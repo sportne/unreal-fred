@@ -1,0 +1,13 @@
+* text=auto
+
+# Keep editable scenes and Unreal packages in Git LFS.
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap filter=lfs diff=lfs merge=lfs -text
+*.ubulk filter=lfs diff=lfs merge=lfs -text
+
+# Keep small reference images and QA screenshots directly in Git.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

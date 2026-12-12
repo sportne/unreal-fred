@@ -1,0 +1,30 @@
+# Unreal project and plugin build products
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Content/Developers/
+/Plugins/**/Binaries/
+/Plugins/**/Intermediate/
+/Plugins/**/Saved/
+
+# Local reviews, source comparisons and evidence archives
+/docs/
+/tools/phase2a/check_viewer.py
+
+# Blender autosaves and simulation caches
+*.blend[0-9]*
+*.blend@
+blendcache_*/
+
+# Local tools and editor state
+/.vs/
+/.idea/
+/*.sln
+/*.slnx
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+Thumbs.db
+.DS_Store

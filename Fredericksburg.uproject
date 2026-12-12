@@ -1,0 +1,16 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Games",
+    "Description": "Fredericksburg, Virginia | Market Square",
+    "Plugins": [
+        { "Name": "ArchVisCharacter", "Enabled": true },
+        { "Name": "AndroidFileServer", "Enabled": false },
+        { "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "EditorToolset", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "GeometryScripting", "Enabled": true, "TargetAllowList": ["Editor"] }
+    ],
+    "TargetPlatforms": ["Windows"]
+}

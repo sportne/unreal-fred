@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "source": "Virginia Geographic Information Network",
+  "license": "CC0-1.0",
+  "retrieved": "2026-12-12",
+  "source_url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VBMP_RCL/FeatureServer/5",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "MS",
+      "properties": {
+        "name": "Market Square pilot",
+        "purpose": "Study boundary along road centerlines",
+        "william_rcl": 353506,
+        "princess_anne_rcl": 353033,
+        "george_rcl": 353047,
+        "caroline_rcl": 353450
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-77.45962408, 38.30369769],
+            [-77.46024779, 38.30345484],
+            [-77.46065454, 38.30329515],
+            [-77.46003546, 38.30231998],
+            [-77.45945218, 38.3025497],
+            [-77.45900478, 38.30272161],
+            [-77.45962408, 38.30369769]
+          ]
+        ]
+      }
+    }
+  ]
+}
