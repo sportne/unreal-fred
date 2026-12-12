@@ -1,0 +1,8 @@
+VERSION 1
+
+88c4f460-8075-5d60-9e5f-613026a93e28:Doors:Doors
+17fc741a-8a6f-56fe-b5e8-14b755e0455d:Masonry:Masonry
+d2f39c85-1ef2-570d-a8d4-93df2b4c1faf:Storefronts:Storefronts
+da0fe5a1-2d48-59ea-b773-455a4905706d:Utilities:Utilities
+5cfe27f1-1e7c-508e-bb5f-149ea1566072:Windows:Windows
+9c1603c0-4ddc-5f39-9238-c19d539a3fdf:Materials:Materials

@@ -1,0 +1,14 @@
+{
+  "meshes": {
+    "SM_SixLight": "Windows",
+    "SM_SteelCasement": "Windows",
+    "SM_ArchedSash": "Windows",
+    "SM_ShopDoor": "Doors",
+    "SM_ServiceDoor": "Doors",
+    "SM_SegmentalArch": "Masonry",
+    "SM_Shopfront": "Storefronts",
+    "SM_Grille": "Utilities"
+  },
+  "unreal_root": "/Game/Fredericksburg/Library",
+  "blend": "Art/Library/Architecture.blend"
+}
