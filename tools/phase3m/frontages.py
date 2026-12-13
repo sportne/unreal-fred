@@ -4,46 +4,79 @@ The side exit, panel spacing and weathering are interpretations of the supplied
 George photograph. Coordinates follow the 2B alley and 3L detail meshes.
 The image is reference only. All surfaces here are generated locally.
 """
+from dataclasses import dataclass
 from math import hypot
 
 from pilot import local, world, signed
 
 
-class Frontages:
-    def __init__(self, recipe):
-        self.start = recipe['frontages']['george_start']
-        self.flare = recipe['frontages']['alley_flare']
-        self.ground, self.alley = recipe['_ground'], recipe['_alley']
-        pts = [local(p) for p in self.alley['vertices']]
-        u, v, _ = zip(*pts)
-        self.low, self.high = round(min(v), 4), round(max(v), 4)
-        assert abs(min(u)-9.25)<.001 and abs(max(u)-50.25)<.001
-        self.report = dict(george_start=self.start, slab_tile_m=[4.5, 3.5],
-                           alley_span=[self.low, self.high], alley_end=50.25)
+@dataclass(frozen=True)
+class Driveway:
+    """World stations, so both sides of an internal tile join agree."""
+    low: float
+    high: float
+    lower_flare: float
+    upper_flare: float
 
     def check_stations(self, stations):
         for edge in (self.low, self.high):
-            if min(abs(x-edge) for x in stations) > .0001:
-                raise ValueError('The driveway needs a road station at each jamb')
+            if min(stations)-.0001 <= edge <= max(stations)+.0001:
+                if min(abs(x-edge) for x in stations) > .0001:
+                    raise ValueError('The driveway needs a road station at each jamb')
 
-    def inside(self, v):
-        return self.low-.0001 <= v <= self.high+.0001
+    def inside(self, x):
+        return self.low-.0001 <= x <= self.high+.0001
 
-    def reveal(self, v):
-        if self.inside(v):
+    def reveal(self, x):
+        if self.inside(x):
             return 0.
-        return min(1., max(self.low-v, v-self.high)/self.flare)
+        return min(1., max((self.low-x)/self.lower_flare, (x-self.high)/self.upper_flare))
+
+
+class Frontages:
+    def __init__(self, recipe):
+        self.start = recipe['frontages']['george_start']
+        flare = recipe['frontages']['alley_flare']
+        self.ground, self.alley = recipe['_ground'], recipe['_alley']
+        pts = [local(p) for p in self.alley['vertices']]
+        u, v, _ = zip(*pts)
+        self.caroline = Driveway(round(min(v), 4), round(max(v), 4), flare, flare)
+        # The uphill edge lies on the street tile seam. Spread the uphill
+        # transition further to avoid adding 12 cm to the steepest slab.
+        self.george = Driveway(47.25, 50.25, flare, 5.5)
+        assert abs(min(u)-9.25)<.001 and abs(max(u)-50.25)<.001
+        self.report = dict(george_start=self.start, slab_tile_m=[4.5, 3.5],
+                           alley_span=[self.caroline.low, self.caroline.high], alley_end=50.25,
+                           george_span=[self.george.low, self.george.high])
 
     @staticmethod
     def slab_uv(u, v):
         return ((u-9.25)/4.5, (115-v)/3.5)
+
+    @staticmethod
+    def george_alley(u, v):
+        """Grid cells between the Caroline backs and St George's.
+
+        The owner's overhead view shows the turn behind Caroline 04.
+        Extend the edges just under the façades to cover their skew.
+        Where the church wall ends, continue to the retaining corner.
+        """
+        if not 58.8 < v < 111.5:
+            return False
+        shops = 46.25
+        if 83.659 < v < 96.585:
+            shops = 35.25 if v < 91.613 else 29.25
+        church = 55.2 if v < 65.76 else 54.135
+        if v > 102.551:
+            church = 50.25
+        return shops < u < church
 
     def finish(self, u, v, mat):
         if mat not in ('SiteSidewalk', 'SiteBrick', 'BrickV'):
             return mat
         if self.start < u < 87.5 and 111.50 < v < 115:
             return 'SiteSlab'
-        if 5.25 < u < 9.25 and self.inside(v):
+        if 5.25 < u < 9.25 and self.caroline.inside(v):
             return 'Asphalt'
         return mat
 
@@ -93,10 +126,13 @@ class Frontages:
             if ground:
                 # The adjoining row at the shop thresholds and three grid
                 # cells across the existing iron gate (posts at 73.18, 75.20).
-                if not (14.25<u<47.25 and 110.506<v<111.50 or
+                if (14.25<u<47.25 and 110.506<v<111.50 or
                         72.585<u<75.50 and 109.51<v<111.50):
+                    new = 'SiteSlab'
+                elif old == 'SiteGround' and self.george_alley(u, v):
+                    new = 'Asphalt'
+                else:
                     continue
-                new = 'SiteSlab'
             else:
                 new = self.finish(u, v, old)
                 if new == old:
@@ -127,8 +163,11 @@ class Frontages:
 
     def complete(self, walk, patch, probes, original):
         from streets import Height
+        from upstand import trim_bank, retaining_wall
+        trim_bank(self.ground, walk)
         self.resurface(walk)
         self.resurface(self.ground, ground=True)
+        self.report['retaining_faces'] = retaining_wall(walk)
         self.ground['name'] = 'SM_3M_Ground'
         slot = walk['materials'].index('Asphalt')
         offset = len(walk['vertices'])
@@ -156,7 +195,8 @@ class Frontages:
                 if m['materials'][i]=='Asphalt':
                     tris.append(tuple(pts[j] for j in f))
         height = Height(tris)
-        for v in (self.low+.16, (self.low+self.high)/2, self.high-.16):
+        low, high = self.caroline.low, self.caroline.high
+        for v in (low+.16, (low+high)/2, high-.16):
             for u in (4.86,5.22,5.29,5.51,7.06,8.24,8.26,9.24,9.26,24.,42.,50.23):
                 z = height.at(u,v)
                 # Like the other street probes, compare against the pre-cut

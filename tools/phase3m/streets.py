@@ -373,8 +373,12 @@ class Arm:
                         key=lambda p:p[1-d])
         self.crown=nearest([p[1-d] for p in self.cut],self.c2)
         require(abs(self.crown-self.c2)<.001,'Missing centreline')
-        self.drive=tile.frontages if tile.frontages and self.d==1 and self.join and (
-            tile.name=='William_Caroline') else None
+        self.drive=None
+        if tile.frontages and self.join:
+            if self.d==1 and tile.name=='William_Caroline':
+                self.drive=tile.frontages.caroline
+            elif self.d==0 and tile.data['u_street']=='George':
+                self.drive=tile.frontages.george
         self.station=self.stations()
 
     def axis(self,p):
@@ -423,7 +427,7 @@ class Arm:
         if self.tile.frontages and self.tile.name=='George_Caroline' and self.name=='u+':
             req.add(self.tile.frontages.start)
         if self.drive:
-            self.drive.check_stations(req)
+            self.drive.check_stations([self.c+self.s*u for u in req])
         return sorted(req)
 
     def rim(self,s,k):
@@ -465,9 +469,10 @@ class Arm:
             endz=min(self.cut,key=lambda p:abs(self.offset(p[1-self.d],k)-curb))[2]
             span=.136*(self.length-s)
             z=max(endz-span,min(z,endz+span))
-        opening=self.drive and self.block(k) and self.drive.reveal(s)<1.
+        station=self.c+self.s*s
+        opening=self.drive and self.block(k) and self.drive.reveal(station)<1.
         if opening:
-            ramp=min(ramp,self.drive.reveal(s))
+            ramp=min(ramp,self.drive.reveal(station))
         h=reveal*ramp*tie
         bevel=min(m['bevel']*tie,h*.3)
         def pt(dx,dz):
@@ -511,7 +516,7 @@ class Arm:
         for k in SIGNS:
             for s,t,x,y in zip(self.station,self.station[1:],self.rows,self.rows[1:]):
                 ramp=self.ramp and abs((s+t)/2-self.cross)<m['crossing_width']/2+m['flare_length']
-                if self.drive and self.block(k) and self.drive.inside((s+t)/2):
+                if self.drive and self.d==1 and self.block(k) and self.drive.inside(self.c+self.s*(s+t)/2):
                     for j in (0,2,3,4):
                         self.tile.quad('Asphalt',x[k][j],y[k][j],y[k][j+1],x[k][j+1])
                 else:
@@ -651,7 +656,7 @@ def build(recipe,out):
         from block_profiles import finish_strip
         from upstand import upstand
         finish_strip(walk)
-        upstand(walk)
+        upstand(walk,fronts)
     patch=blank('Junction',[])
     probes=[]
     records=[]
@@ -669,9 +674,9 @@ def build(recipe,out):
     actors=[dict(name=m['name'].removeprefix('SM_3'),mesh=m['name'],position=[0.,0.,10.]) for m in meshes]
     hide=['SM_Road','L_Site_Sidewalk']
     if fronts:
-        hide+=['SM_Alley','L_Site_Ground']
+        hide+=['SM_Alley','L_Site_Ground','SM_Ground']
     site=dict(meshes=meshes,instances=actors,materials={k:k for m in meshes for k in m['materials']},
-              hide=hide,disable_collision=hide,collision=[a['name'] for a in actors if a['name']!='M_Ground'])
+              hide=hide,disable_collision=hide,collision=[a['name'] for a in actors])
     half=[unpack('ee',pack('ee',*p)) for p in patch['uv0']]
     det=min(-signed(*(half[i] for i in f)) for f in patch['faces'])
     require(det>1e-7,'Half-precision UV collapse on street')

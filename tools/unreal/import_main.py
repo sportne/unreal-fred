@@ -14,6 +14,7 @@ import unreal as u
 
 ROOT = Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()
 SKY = runpy.run_path(str(ROOT / 'tools/unreal/import_sky.py'))
+ground_collision = runpy.run_path(str(ROOT / 'tools/unreal/ground_collision.py'))['ground_collision']
 TEMPLATE = '/Game/MarketSquare/Streets/L_MarketSquare_3M4'
 LEVEL = '/Game/MarketSquare/L_MarketSquare_Main'
 FOLDER = '/Game/MarketSquare/Daylight'
@@ -48,6 +49,12 @@ def materials():
 
 
 def verify():
+    check_level()
+    ground_collision()
+    return LEVEL
+
+
+def check_level():
     assert ED.get_editor_world().get_path_name().split('.')[0] == LEVEL
     actors = {a.get_actor_label(): a for a in ACTORS.get_all_level_actors()}
     assert not {'MS_Atmosphere', 'MS_Haze'}.intersection(actors)
@@ -75,6 +82,10 @@ def run():
         if ED.get_editor_world().get_path_name().split('.')[0] != LEVEL:
             assert LEVELS.load_level(LEVEL, u.LevelEditorUnsavedChangesPolicy.FAIL)
         clean()
+        check_level()
+        if ground_collision(migrate=True):
+            assert LEVELS.save_current_level()
+            clean()
         return verify()
     assert ASSETS.does_asset_exist(TEMPLATE), 'Restore or rebuild the streets template first'
     assert not any(map(ASSETS.does_asset_exist, SEQUENCES.values())), 'Existing main sequences'

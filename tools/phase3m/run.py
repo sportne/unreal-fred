@@ -283,10 +283,12 @@ def validate_outputs(folder, tiles):
     actors = {i["name"]: i for i in site["instances"]}
     frontages = "frontages" in report
     count = 4 if frontages else 3
-    visual = {"M_Ground"} if frontages else set()
+    if frontages:
+        require("M_Ground" in actors and "SM_Ground" in site["disable_collision"],
+                "Regraded street must replace original collision")
     require(len(meshes) == len(site["meshes"]) == count and len(actors) == len(site["instances"]) == count
             and {a["mesh"] for a in actors.values()} == set(meshes)
-            and visual <= actors.keys() and set(site["collision"]) == set(actors) - visual
+            and set(site["collision"]) == set(actors)
             and set(site["hide"]) == set(site["disable_collision"]),
             "Mesh, instance or collision set is inconsistent")
     for m in meshes.values():
@@ -403,7 +405,7 @@ def generate(path=DEFAULT, out=None, refresh=False):
         require(abs(sum(map(projected, site["meshes"])) - footprint) < .001,
                 "Generated road and sidewalk footprint changed")
         require(sum(len(m["faces"]) for m in site["meshes"]) ==
-                faces
+                faces + report.get("frontages", {}).get("retaining_faces", 0)
                 + sum(t["new_faces"]-t["cut_faces"] for t in report["tiles"]),
                 "Incorrect source cut count")
         site["recipe_sha256"] = recipe_sha

@@ -4,6 +4,7 @@ Generate the transfer with tools/phase3m/run.py, save work, stop Play and run
 this script in Unreal. To select another recipe use run(recipe_path=...) via
 runpy. Each build replaces all three street surfaces in its own map, so list
 every junction to retain. Repeating the same build leaves packages untouched.
+After updating 3M4, run import_main.py to synchronize the playable map's ground.
 """
 import importlib.util
 import json
@@ -25,6 +26,7 @@ def module(name, path):
 
 
 runner = module("street_transfer", "tools/phase3m/run.py")
+ground_collision = module("street_ground", "tools/unreal/ground_collision.py").ground_collision
 pilot = module("street_pilot", "tools/unreal/import_3m.py")
 model, builder = pilot.model, pilot.builder
 assets, mel = pilot.ASSETS, pilot.MEL
@@ -68,11 +70,11 @@ def transfer(recipe_path):
     labels = set(LABELS)
     if frontages:
         labels.add("M_Ground")
-        retired.update(("L_Site_Ground", "SM_Alley"))
+        retired.update(("L_Site_Ground", "SM_Alley", "SM_Ground"))
         require(set(SLABS) <= site["materials"].keys(), "Missing sidewalk or ramp finish")
-    require(set(site["collision"]) == LABELS and set(site["hide"]) == retired
+    require(set(site["collision"]) == labels and set(site["hide"]) == retired
             and {i["name"] for i in site["instances"]} == labels
-            and len(site["collision"]) == 3 and len(site["hide"]) == len(site["disable_collision"]) == len(retired),
+            and len(site["collision"]) == len(labels) and len(site["hide"]) == len(site["disable_collision"]) == len(retired),
             "Unexpected street actor set")
     for i in site["instances"]:
         require(i["name"] in labels and i["mesh"] == "SM_3" + i["name"]
@@ -80,7 +82,7 @@ def transfer(recipe_path):
                 and i.get("scale", [1, 1, 1]) == [1, 1, 1], "Invalid street instance")
     allowed = {"Road", "SiteSidewalk", "SiteBrick", "SiteGround", *pilot.FINISHES, *EXTRA}
     if frontages:
-        allowed.update(("SiteSlab", "Sod"))
+        allowed.update(("SiteSlab", "Sod", "Whitewash"))
     require(all(alias == value and alias in allowed for alias, value in site["materials"].items()),
             "Unsupported material binding")
     for m in site["meshes"]:
@@ -102,6 +104,7 @@ def check_owner(name, kind):
 def palette(used, updated):
     shared = {k: pilot.prior.ALIASES[k] for k in ("SiteBrick", "SiteSidewalk", "SiteGround")}
     shared["Sod"] = pilot.LIBRARY + "/MI_3L_Sod"
+    shared["Whitewash"] = pilot.LIBRARY + "/MI_3L_Whitewash"
     shared["Road"] = pilot.ROAD
     for key in pilot.FINISHES:
         shared[key] = pilot.BASE + "/MI_3M_" + key
@@ -232,8 +235,10 @@ def frontage_actors(fresh):
         part = actor.static_mesh_component
         path = (pilot.LIBRARY + "/SM_3L_Site_" if fresh else model.BASE + "/SM_3M_") + key
         require(part.static_mesh.get_path_name().split(".")[0] == path
-                and not part.get_editor_property("override_materials") and not actor.get_actor_enable_collision()
-                and part.get_collision_enabled() == u.CollisionEnabled.NO_COLLISION, "Unexpected " + key)
+                and not part.get_editor_property("override_materials"), "Unexpected " + key)
+        if fresh or key == "Garden":
+            require(not actor.get_actor_enable_collision()
+                    and part.get_collision_enabled() == u.CollisionEnabled.NO_COLLISION, "Collision on " + key)
     return alley, garden, ground
 
 
@@ -346,6 +351,8 @@ def run(recipe_path=runner.DEFAULT):
                 and not alley.static_mesh_component.get_editor_property("cast_shadow"), "Active old alley")
         require(garden.static_mesh_component.static_mesh == garden_mesh
                 and ground.static_mesh_component.static_mesh == meshes["SM_3M_Ground"], "Missing frontage mesh")
+        if ground_collision(migrate=True, folder=model.BASE):
+            placed.append("M_Ground collision")
     if fresh or io.get_dirty_map_packages():
         model.ACTORS.select_nothing()
         require(model.LEVEL.save_current_level(), "Unable to save " + level)

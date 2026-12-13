@@ -1,6 +1,7 @@
 """Offline regression checks. Only fresh temporary output directories are used."""
 from collections import Counter
 import json
+from math import hypot
 from pathlib import Path
 import sys
 import tempfile
@@ -115,8 +116,8 @@ class Transfer(unittest.TestCase):
         folder, manifest = run.generate(path, self.folder/"frontages")
         self.assertEqual(manifest, run.generate(path, self.folder/"repeat")[1])
         site = run.read(folder/"site.json")
-        self.assertEqual(set(site["collision"]), {"M_Sidewalk","M_Road","M_Junction"})
-        self.assertTrue({"SM_Alley","L_Site_Ground"} <= set(site["hide"]))
+        self.assertEqual(set(site["collision"]), {"M_Sidewalk","M_Road","M_Junction","M_Ground"})
+        self.assertTrue({"SM_Alley","L_Site_Ground","SM_Ground"} <= set(site["hide"]))
         probes = [p for p in run.read(folder/"probes.json") if p["kind"]=="alley"]
         self.assertEqual(len(probes), 36)
         self.assertTrue(any(p["new_z_cm"]!=p["old_z_cm"] for p in probes))
@@ -128,13 +129,22 @@ class Transfer(unittest.TestCase):
         ground = meshes["SM_3M_Ground"]
         def triangles(m):
             return [[m["vertices"][i] for i in f] for f in m["faces"]]
-        self.assertEqual(triangles(source), triangles(ground))
+        self.assertEqual(len(source["faces"]), len(ground["faces"]))
+        for before,after in zip(triangles(source), triangles(ground)):
+            for p,q in zip(before,after):
+                self.assertEqual(p[:2],q[:2])
+                if p[2] != q[2]:
+                    u,v,_ = local(q)
+                    self.assertTrue((49.249 < u < 54.14 and 94.59 < v < 102.552) or
+                                    (49.249 < u < 50.251 and 102.55 < v < 111.501) or
+                                    (49.249 < u < 59.963 and abs(v-111.5)<.001))
         walk = meshes["SM_3M_Sidewalk"]
         retained = triangles(walk)[-len(alley["faces"]):]
         self.assertEqual(retained, [[[x,y,round(z-10,7)] for x,y,z in tri]
                                     for tri in triangles(alley)])
         area = gate = 0.
         edges = Counter()
+        lane, drive, wall = [], [], []
         for m in meshes.values():
             pts = [local(p) for p in m["vertices"]]
             for face, slot in zip(m["faces"], m["slots"]):
@@ -142,6 +152,25 @@ class Transfer(unittest.TestCase):
                 tri = [pts[i] for i in face]
                 xs,ys,_ = zip(*tri)
                 x,y = sum(xs)/3,sum(ys)/3
+                if mat=="Whitewash":
+                    wall.append(tri)
+                    self.assertLess(run.det(*(m["uv0"][i] for i in face)), 0)
+                if mat=="Asphalt" and m is ground:
+                    lane.append(tri)
+                    if (47.25<x<54.14 and 96.585<y<102.551 or
+                            47.25<x<50.25 and 102.551<y<111.5):
+                        a,b,c = tri
+                        dx,dy,dz = (q-p for p,q in zip(a,b))
+                        ex,ey,ez = (q-p for p,q in zip(a,c))
+                        slope = hypot(dz*ey-ez*dy, dz*ex-ez*dx) / run.det(a,b,c)
+                        self.assertLess(slope,.20)
+                    for i in face:
+                        u,v,_ = pts[i]
+                        self.assertAlmostEqual(m["uv0"][i][0],u/4,places=5)
+                        self.assertAlmostEqual(m["uv0"][i][1],-v/4,places=5)
+                if 47.25<x<50.25 and 111.5<y<115 and mat!="Whitewash":
+                    self.assertEqual(mat, "SiteSlab" if y<114.84 else "Curb")
+                    drive.append(tri)
                 if 4.90<x<50.25 and 37.50<y<44.60:
                     self.assertEqual(mat, "Asphalt")
                     area += run.det(*tri)/2
@@ -165,6 +194,28 @@ class Transfer(unittest.TestCase):
         self.assertAlmostEqual(gate,(75.5-72.587)*(111.5-109.511),delta=.003)
         self.assertEqual(len(edges), 32)
         self.assertTrue(all(edges[a,b]==edges[b,a]==1 for a,b in edges))
+        from streets import Height
+        asphalt, apron = Height(lane), Height(drive)
+        def seam(tris):
+            return {p for tri in tris for p in tri
+                    if 47.249 < p[0] < 50.251 and abs(p[1]-111.50)<.001}
+        self.assertEqual(len(seam(lane)), 4)
+        self.assertEqual(seam(lane), seam(drive))
+        for u in (47.3,48.5,50.2):
+            for v in (58.81,70.,84.,97.,102.5,108.,111.49):
+                asphalt.at(u,v)
+            # Slab, cap and road all meet on the lowered driveway.
+            self.assertLess(abs(apron.at(u,114.84)-apron.at(u,114.999)),.011)
+        for u,v in ((36,84),(30,92),(46,96),(53,100)):
+            asphalt.at(u,v)
+        for u,v in ((36,82),(30,90),(53,108),(48,112)):
+            with self.assertRaises(ValueError):
+                asphalt.at(u,v)
+        caps = Height(wall)
+        for u,v in ((50.25,105.), (50.25,111.5), (52.,111.5), (57.,111.5)):
+            caps.at(u,v)
+        self.assertAlmostEqual(sum(run.det(*tri) for tri in wall), 0., places=6)
+        self.assertAlmostEqual(sum(run.det(*tri)/2 for tri in drive), 3*3.5,delta=.001)
 
     def test_incomplete_build_never_published(self):
         def partial(recipe, stage):
