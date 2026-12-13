@@ -16,6 +16,10 @@ root = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
 runpy.run_path(root + "/tools/unreal/import_streets.py")["run"](recipe_path="tools/phase3m/corrections.json")
 ```
 
+**Finish the 3M4 update in Main.** Save changes and run [import_main.py](../unreal/import_main.py) via **Execute Python Script**. Both maps reference the same street meshes, but each stores collision on its own actors. [The collision check](../unreal/ground_collision.py) enables the visible `M_Ground` and disables the hidden `SM_Ground` on older maps. It can save the map during migration. Running the street importer with its default recipe targets the single corner in 3M2.
+
+Check both alley mouths from the road and in profile. Trace across each curb, along both edges and through the center to the square. Compare hit elevations with the visible surface. Check the church wall from inside the lane for exposed turf and steep triangles. A continuous surface in plan can still hide a vertical lip or a second collision surface.
+
 ## Market Square frontages
 
 The optional [frontages](frontages.py) settings are specific to this block. The owner's 13 December 2026 review and George Street photograph (capture date unknown, reference only) guide the finishes. Run `python tools/phase3m/concrete.py` with NumPy and Pillow to regenerate the original jointed sidewalk and formed ramp maps.
@@ -23,7 +27,7 @@ The optional [frontages](frontages.py) settings are specific to this block. The 
 - `george_start` stops Caroline brick at the 900 storefront pier (u = 8.94 m). The estimated 1.50 × 1.75 m panels use one shared UV projection across the walking surface, shop thresholds and gate approach. The gate pad ends at v = 109.511 m under the fence. The importer paints the churchyard fence base independently of its garden paving.
 - On Caroline, `alley_flare` sets both estimated curb transition lengths. The 7.10 m opening follows the 2B alley edges. Asphalt continues across the apron and along the original 41 m alley to the square. The replacement sidewalk takes over Caroline alley collision.
 - On George, the owner's second driveway photo (same review, reference only) shows concrete across the entrance. Asphalt covers the side passage and service recess to the back edge of the walk. The estimated 3 m driveway uses `alley_flare` downhill and a longer 5.5 m transition uphill to accommodate the street grade. The [retaining wall and grade adjustment](upstand.py) follow the bank beside the church. Their dimensions are inferred. The replacement ground now carries its own collision in place of the original `SM_Ground`.
-- The old height in each probe is the input height before street reconstruction. The 36 alley probes span the new cut, both joins and the approach to the pavers. Four retained alley triangles at the uphill edge beside 922–924 exceed 20% slope (peak 23.17%). The apron itself is included in the regular patch grade checks.
+- The old height in each probe is the input height before street reconstruction. The 36 Caroline alley probes span the cut, both joins and the approach to the pavers. Four retained alley triangles at the uphill edge beside 922–924 exceed 20% slope (peak 23.17%). The apron itself is included in the regular patch grade checks.
 
 ## Recreate the single corner
 

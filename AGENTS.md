@@ -2,6 +2,8 @@
 
 Read [the project brief](README.md) and [geographic source notes](data/README.md) before working on the pilot.
 
+Use the [block workflow](BLOCK_WORKFLOW.md) for new exteriors and streets. Cover technical correctness, faithfulness to the references and artistic quality in each independent review. Recheck corrections in the integrated level.
+
 - The coordinating agent is the user's point of contact. Assign each substantive work package to an implementer and have a separate colleague review it at a lower model tier or reasoning effort. Give each implementer ownership of specific files or assets. Reviewers report findings to the coordinator, who resolves disagreements and verifies integration.
 - Keep one writer per Blender scene, Unreal map or binary asset. Record the files changed, checks run and outstanding uncertainties at handoff.
 - Exclude the owner's daily driver from routine workloads. Connect only when the owner explicitly requests it for the current task.

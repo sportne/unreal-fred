@@ -12,10 +12,13 @@ The [1.22-hectare block](data/market-square.geojson) lies between William, Carol
 
 ## Edit and rebuild
 
+For the next block, follow the [block workflow](BLOCK_WORKFLOW.md). It covers source checks, fast greyboxing, individual building passes and the final Unreal review.
+
 The checked-in level runs without a build step. Keep the Blender scenes, shared [architecture library](Art/Library/README.md) and texture maps together under `Art/`. The square, Old Town Hall and the individual [block exteriors](Art/MarketSquare/3L) are separate assemblies. Keep manual edits separate from generated outputs.
 
 - Follow the [street recipe](tools/phase3m/README.md) to update the existing street meshes. The importer uses the 3M1 template and builds the 3M4 static level. These meshes are shared with the main level.
-- To check the main level, stop Play, save your work and run [import_main.py](tools/unreal/import_main.py) via **Execute Python Script**. It verifies an existing map. When creating a new map from 3M4 it binds the two daylight and weather sequences to the new lights. If rebuilding the sky assets from scratch, run `python tools/phase3n/clouds.py` first with NumPy and Pillow.
+- After a street import, stop Play, save your work and run [import_main.py](tools/unreal/import_main.py) via **Execute Python Script**. On an existing Main it can migrate and save ground collision, then checks the shared meshes and sky sequences. Other actor changes in 3M4 need explicit integration into Main.
+- When creating Main from 3M4, the importer binds new day and weather sequences to that level’s lights. If rebuilding the sky assets from scratch, run `python tools/phase3n/clouds.py` first with NumPy and Pillow.
 - [Building generators](tools/phase3l/build.py) and [site details](tools/phase3l/site_detail.py) write local transfers under `Saved/`. Recreate the underlying site with `python tools/phase3f/square.py` and `python tools/phase3k/block.py` before running them.
 
 ## Coordinates and sources
