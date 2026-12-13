@@ -2,25 +2,22 @@
 
 A first-person reconstruction of Fredericksburg at 1:1 scale, built for Windows with Unreal Engine 5.9 and Blender 5.2. The long-term goal is a populated city. The current pilot is an exterior walk around **Market Square, circa 2026**.
 
-The [1.22-hectare block](data/market-square.geojson) lies between William, Caroline, George and Princess Anne streets. From William and Caroline, follow Caroline to the alley, walk uphill toward the old Town Hall and return along William. The block is playable in greybox form. A separate level includes the first detailed exterior at 922–924 Caroline Street.
+The [1.22-hectare block](data/market-square.geojson) lies between William, Caroline, George and Princess Anne streets. From William and Caroline, follow Caroline to the alley, walk uphill toward Old Town Hall and return along William. Buildings beyond this block are simplified.
 
 ## Open the project
 
 1. Install Git LFS and run `git lfs install`. After cloning, run `git lfs pull` at the repository root to fetch Blender scenes and Unreal packages.
-2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. Press **Play** and use **WASD** and the mouse.
-3. To see the detailed storefront, open the Caroline level from the Content Browser.
-
-| Level | Unreal package |
-| --- | --- |
-| Market Square greybox · startup | `/Game/MarketSquare/Greybox/L_MarketSquare_2B` |
-| 922–924 Caroline Street | `/Game/MarketSquare/Caroline922/L_Caroline922_Review` |
+2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**.
+3. Press **Play** and use **WASD** and the mouse. The sky runs an eight-minute day and a separate three-minute cloud cover cycle. To fly in the editor, hold the right mouse button and use **WASD** and **Q/E**.
 
 ## Edit and rebuild
 
-Keep the [Blender assembly](Art/Caroline922.blend) and [shared library](Art/Library/README.md) in their relative locations. The assembly links to the library's meshes and materials. The [asset index](data/library.json) maps shared names to Unreal folders.
+The checked-in level runs without a build step. Keep the Blender scenes, shared [architecture library](Art/Library/README.md) and texture maps together under `Art/`. The square, Old Town Hall and the individual [block exteriors](Art/MarketSquare/3L) are separate assemblies. Keep manual edits separate from generated outputs.
 
-The supplied maps are ready to open. To regenerate them, save manual changes separately and stop Play. In the Unreal Editor, use **Execute Python Script** to run [import_2b.py](tools/unreal/import_2b.py) for the [greybox](Art/MarketSquare-2B.json), then [import_3a.py](tools/unreal/import_3a.py) for the [building](Art/Caroline922.json). The building importer uses the greybox as its template and requires the published shared assets.
+- Follow the [street recipe](tools/phase3m/README.md) to update the existing street meshes. The importer uses the 3M1 template and builds the 3M4 static level. These meshes are shared with the main level.
+- To check the main level, stop Play, save your work and run [import_main.py](tools/unreal/import_main.py) via **Execute Python Script**. It verifies an existing map. When creating a new map from 3M4 it binds the two daylight and weather sequences to the new lights. If rebuilding the sky assets from scratch, run `python tools/phase3n/clouds.py` first with NumPy and Pillow.
+- [Building generators](tools/phase3l/build.py) and [site details](tools/phase3l/site_detail.py) write local transfers under `Saved/`. Recreate the underlying site with `python tools/phase3f/square.py` and `python tools/phase3k/block.py` before running them.
 
 ## Coordinates and sources
 
-William and Caroline anchor the [local grid](tools/blender/README.md#local-meters). The greybox stores east, north and NAVD 88 elevation in meters. Convert to Unreal centimeters with `(100x, −100y, 100(z−10))`. The [source notes](data/README.md) identify the geographic inputs and the approved design used for Caroline Street.
+William and Caroline anchor the [local grid](tools/blender/README.md#local-meters). The greybox stores east, north and NAVD 88 elevation in meters. Convert to Unreal centimeters with `(100x, −100y, 100(z−10))`. See [source notes and reuse terms](data/README.md).

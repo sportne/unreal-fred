@@ -6,7 +6,10 @@
 *.umap filter=lfs diff=lfs merge=lfs -text
 *.ubulk filter=lfs diff=lfs merge=lfs -text
 
-# Keep small reference images and QA screenshots directly in Git.
+# Street transfer manifests hash recipe and profile bytes, including line endings.
+tools/phase3m/*.json -text
+
+# Blender scenes reference their original texture maps by relative path.
 *.png binary
 *.jpg binary
 *.jpeg binary

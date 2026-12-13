@@ -4,7 +4,10 @@ Read [the project brief](README.md) and [geographic source notes](data/README.md
 
 - The coordinating agent is the user's point of contact. Assign each substantive work package to an implementer and have a separate colleague review it at a lower model tier or reasoning effort. Give each implementer ownership of specific files or assets. Reviewers report findings to the coordinator, who resolves disagreements and verifies integration.
 - Keep one writer per Blender scene, Unreal map or binary asset. Record the files changed, checks run and outstanding uncertainties at handoff.
+- Exclude the owner's daily driver from routine workloads. Connect only when the owner explicitly requests it for the current task.
 - For work in the live Unreal Editor, start with Unreal MCP `list_toolsets` using the absolute path of the intended `.uproject`. Reuse that path for discovery and calls.
 - Preserve original geographic inputs and source dates. Distinguish observed conditions, estimates and proposed changes. Document the source and permitted use of any material entering the build.
+- Aim for a city residents recognize and enjoy exploring at walking speed. Prioritize distinctive silhouettes, openings, colors and street views. Add surface detail selectively where it improves the view from the sidewalk. Photorealism is optional.
+- Set ordinary windows and doors into actual wall openings. Carry the wall returns to recessed frames, glazing and door leaves. Sills, casings and pediments may project where supported by the reference. Check jambs and heads from an oblique view and thresholds against local grade.
 - Check visible changes from the relevant MS01–MS06 views. Include the build or scene version, comparison evidence and remaining issues. Keep recognition testing separate from guided navigation.
 - Keep complete review packages outside Git. Store local pages, reference comparisons, catalogs, images and test reports under ignored `docs/`. Archive each milestone separately with its source dates, credits and reuse terms. Keep working renders and private excerpts under `Saved/`.

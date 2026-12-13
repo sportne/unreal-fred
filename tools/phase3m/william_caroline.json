@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "u_street": "William",
+  "v_street": "Caroline",
+  "u_extent": [-11, 59.962],
+  "v_extent": [-11, 27.19],
+  "widen": {"amount": 1.0, "full": 13.9, "end": 17.4},
+  "stripe_legs": ["u+", "v+"],
+  "ramp_legs": ["u+", "v+"],
+  "profile": {
+    "crown_rise": 0.091, "return_radius": 2.0, "crossing_offset": 4.75, "crossing_width": 2.6,
+    "ramp_depth": 1.8, "flare_length": 1.3, "tie_length": 4,
+    "stripe_width": 0.4, "stripe_gap": 0.45, "stripe_length": 2.2
+  },
+  "finish": {"block": "SiteBrick", "far": "SiteSidewalk"},
+  "tile_m": {"Asphalt": 4, "Concrete": 1.5, "Gutter": 2, "Curb": 1.5, "Stripe": 1.5},
+  "ue": {
+    "release": "3M2",
+    "site": "Saved/phase3m2/site/site.json",
+    "template": "/Game/MarketSquare/Streets/L_MarketSquare_3M1"
+  }
+}
+
+

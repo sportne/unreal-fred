@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "frame": "William at Caroline, metres, u towards Princess Anne and v towards George, z NAVD88",
+  "source": "SM_Road (2B), SM_3L_Site_Sidewalk (3L.1). Widths follow the model. All return, ramp, curb and surfacing parameters are design estimates.",
+  "trial": {
+    "curb_height": 0.12,
+    "cap_width": 0.16,
+    "gutter_width": 0.35,
+    "gutter_slope": 0.03,
+    "return_radius": 2.0,
+    "crossing_offset": 4.0,
+    "crossing_width": 2.6,
+    "ramp_depth": 1.8,
+    "flare_length": 0.6,
+    "flag_crossfall": 0.03,
+    "target_crossfall": 0.015,
+    "test_lip_range": [0.08,0.16],
+    "parking_width": 2.1,
+    "direction_key": "VGIN road centerlines retrieved 2026-12-13 CC0. +1 increasing station, -1 decreasing station, 0 both. Parking intervals are estimates."
+  },
+  "streets": [
+    {"name":"William","axis":"u","length":100.6,"bands":[8.75,5.75,0,-6.25,-9.5],
+     "walk":[[5.25,94.75,"brick"]],"sample":48,
+     "traffic":{"direction":-1,"source":"VGIN 353506 TF, City 2025 study Table 1","lanes":2,"parking":[[18,78,"block"],[15,82,"far"]]},
+     "ties":[[9.25,17,"Crown widening"],[75.5,90.5,"MS04 stair foot"]]},
+    {"name":"Caroline","axis":"v","length":120.9,"bands":[9.25,5.25,0,-5.5,-9],
+     "walk":[[5.75,115,"brick"]],"sample":41,
+     "traffic":{"direction":-1,"source":"VGIN 353450 FT","lanes":2,"parking":[[17,34,"block"],[48,102,"block"],[17,102,"far"]]},
+     "ties":[[37.5,44.6,"Alley mouth"]]},
+    {"name":"George","axis":"u","length":100.6,"bands":[111.5,115,120.9,127.15,130.5],
+     "walk":[[5.25,12,"brick"],[12,89,"concrete"],[89,94.75,"brick"]],"sample":60,
+     "traffic":{"direction":0,"source":"VGIN 353047 B","lanes":2,"parking":[[16,43,"block"],[19,75,"far"]]},
+     "ties":[[9.25,47.16,"Storefronts"],[47.16,53.36,"Yard approach"]]},
+    {"name":"Princess Anne","axis":"v","length":120.9,"bands":[90.5,94.75,100.6,105.85,110],
+     "walk":[[5.75,115,"brick"]],"sample":100,
+     "traffic":{"direction":1,"source":"VGIN 353033 TF","lanes":2,"parking":[[16,86,"block"],[90,105,"block"],[17,102,"far"]]},
+     "ties":[[20.417,24.306,"MS05 upper landing"],[25.92,55.29,"Old Town Hall"],[55.29,58.76,"Passage"],[92.93,106.54,"Church steps"]]}
+  ]
+}

@@ -142,6 +142,8 @@ def wall(model, record, palette):
         buf = u.GeometryScriptSimpleMeshBuffers()
         buf.vertices = [model.local(*v) for v in record["vertices"]]
         buf.uv0 = [u.Vector2D(*uv) for uv in record["uv0"]]
+        if "normals" in record:
+            buf.normals = [u.Vector(x, -y, z) for x, y, z in record["normals"]]
         buf.triangles = [u.IntVector(*tri) for tri in record["faces"]]
         mesh = u.DynamicMesh()
         mesh.append_buffers_to_mesh(buf)
@@ -151,9 +153,12 @@ def wall(model, record, palette):
         for i, slot in enumerate(record["slots"]):
             if remap[slot]:
                 assert mesh.set_triangle_material_id(i, remap[slot], True)[1]
-        mesh.set_per_face_normals()
+        if "normals" not in record:
+            mesh.set_per_face_normals()
         if asset:
             opts = u.GeometryScriptCopyMeshToAssetOptions()
+            if "normals" in record:
+                opts.enable_recompute_normals = False
             opts.enable_recompute_tangents = True
             opts.replace_materials = True
             opts.new_materials = mats
@@ -161,6 +166,8 @@ def wall(model, record, palette):
                 mesh, asset, opts, u.GeometryScriptMeshWriteLOD())
         else:
             opts = u.GeometryScriptCreateNewStaticMeshAssetOptions()
+            if "normals" in record:
+                opts.enable_recompute_normals = False
             opts.enable_recompute_tangents = True
             opts.enable_collision = True
             opts.collision_mode = u.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE

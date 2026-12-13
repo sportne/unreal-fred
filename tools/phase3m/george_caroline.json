@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "u_street": "George",
+  "v_street": "Caroline",
+  "u_extent": [-11, 23],
+  "v_extent": [-22, 11],
+  "widen": {"amount": 0, "full": 11, "end": 17},
+  "stripe_legs": ["u+", "v-"],
+  "ramp_legs": ["u+", "v-"],
+  "finish": {"block_u": "SiteSidewalk", "block_v": "SiteBrick"},
+  "profile": {
+    "curb_height": 0.12, "tie_length": 4,
+    "crossing_offset": 4.75, "flare_length": 1.3
+  }
+}
