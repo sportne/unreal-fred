@@ -1,0 +1,138 @@
+{
+ "note": "Pinned Phase 4C inputs (per-group digest of 'path sha256' lines). Full per-file list: Saved/phase4c/cache/inputs.lock.json. Check with: python tools/phase4c/pipeline.py verify",
+ "groups": {
+  "raw_vgin_rcl": {
+   "files": 7,
+   "bytes": 6515333,
+   "digest": "872169a8aa37417244a28b32931b81efa79bed3de27773e89eed27487e5012d4",
+   "retrieved": [
+    "2026-12-13T13:48:36",
+    "2026-12-13T13:48:40"
+   ],
+   "recover": "python tools/phase4c/retrieve.py vgin_rcl"
+  },
+  "raw_vgin_bldg": {
+   "files": 24,
+   "bytes": 8146590,
+   "digest": "60d4618efb85ed1ef47f404b6c5b65c13423db21f0b99f80e67589a3ed0b7f8c",
+   "retrieved": [
+    "2026-12-13T13:57:00",
+    "2026-12-13T13:57:17"
+   ],
+   "recover": "python tools/phase4c/retrieve.py vgin_bldg"
+  },
+  "raw_narn_rail": {
+   "files": 3,
+   "bytes": 49516,
+   "digest": "17817cd55d37497bd7ea74c6703fa8653991628090bb1764538e497ae17e911b",
+   "retrieved": [
+    "2026-12-13T13:49:12",
+    "2026-12-13T13:49:30"
+   ],
+   "recover": "python tools/phase4c/retrieve.py narn_rail"
+  },
+  "raw_nbi": {
+   "files": 3,
+   "bytes": 222691,
+   "digest": "9c2d479c5aa5d8a6bfa077756007f632cf7be2c6a7ed66c94f2c989f7cb29f86",
+   "retrieved": [
+    "2026-12-13T13:50:11",
+    "2026-12-13T13:54:23"
+   ],
+   "recover": "python tools/phase4c/retrieve.py nbi"
+  },
+  "raw_nhd": {
+   "files": 10,
+   "bytes": 2212022,
+   "digest": "6b639cbcdd2a1c68b7fffafbeb970f8ff1f4037bdc4be66b86d5db8d525d8a87",
+   "retrieved": [
+    "2026-12-13T13:57:18",
+    "2026-12-13T13:57:27"
+   ],
+   "recover": "python tools/phase4c/retrieve.py nhd"
+  },
+  "raw_dem": {
+   "files": 19,
+   "bytes": 75538999,
+   "digest": "e469f0db512ba1a2ee14d0e4eb07b0062fc4b0ce4d2cda9a2ab167148291aa3d",
+   "retrieved": [
+    "2026-12-13T13:54:35",
+    "2026-12-13T13:58:28"
+   ],
+   "recover": "python tools/phase4c/retrieve.py dem dem_core"
+  },
+  "raw_ept": {
+   "files": 1068,
+   "bytes": 348431429,
+   "digest": "38681cc6968446de4cc8db26dfccfb7c1c6b1e121d0ca920601cee64a3efe9e4",
+   "retrieved": [
+    "2026-12-13T14:09:05",
+    "2026-12-13T20:20:53"
+   ],
+   "recover": "python tools/phase4c/ept.py fetch ... (the four ept_samples commands download the nodes they need)"
+  },
+  "ept_samples": {
+   "files": 10,
+   "bytes": 734122399,
+   "digest": "e9cdc00c4654921eda1701e554e1f4bc0062e2e81aae30d3d4044e002f1a79cc",
+   "retrieved": null,
+   "recover": "python tools/phase4c/ept.py fetch 8,7 250 ; ept.py fetch 9,0 250 play ; ept.py fetch 0,9 250 play ; ept.py fetch 10,10 250 i95  (regions read the baseline boundary: re-sampling changes them; re-lock)"
+  },
+  "vgin_city_roofs": {
+   "files": 23,
+   "bytes": 9502014,
+   "digest": "64c7a4e073acff3246f90e340ee89e4f27202b652786f40f691a908899c7c05b",
+   "retrieved": null,
+   "recover": "python tools/phase2a/footprints.py (live service; compare before replacing)"
+  },
+  "vgin_city_limit": {
+   "files": 1,
+   "bytes": 15665,
+   "digest": "2f5c991ee5288cf05c807f4a4748ab8e22d783a52f76cfba890cb792b25fc458",
+   "retrieved": null,
+   "recover": "no recorded script (VGIN city boundary page from the Phase 2A review cache); restore from backup"
+  },
+  "overture": {
+   "files": 2,
+   "bytes": 4753063,
+   "digest": "e059732f281f09293cadc2f03247aecd9506ea1a5454c744c229b11b984f684e",
+   "retrieved": null,
+   "recover": "no recorded script (Overture Maps extract from the Phase 2A review cache); restore from backup"
+  },
+  "pilot_lidar": {
+   "files": 2,
+   "bytes": 15511872,
+   "digest": "e62d6c7c6a59c09c1552585baee17758b8cde7824c3fb0d28d3f196748e0b8a1",
+   "retrieved": null,
+   "recover": "python tools/phase2a/lidar.py (returns.npy); python tools/phase2b/noaa_check.py (noaa_uvz.npy)"
+  },
+  "pilot_ept_cache": {
+   "files": 32,
+   "bytes": 4920248,
+   "digest": "ffc8df7ce7acd6713d6d25528dbae22d954f05f1ab129758e5080083df8c0fa0",
+   "retrieved": null,
+   "recover": "python tools/phase2a/lidar.py"
+  },
+  "wesm": {
+   "files": 12,
+   "bytes": 1826046,
+   "digest": "dd7ed2e98946fbc9aa259dde23aaae15c25b01f0afbf8ad2b162f2d505b9ee50",
+   "retrieved": null,
+   "recover": "no recorded script (USGS WESM work-unit shapefiles from the Phase 2A review cache); restore from backup"
+  },
+  "authored": {
+   "files": 4,
+   "bytes": 4225187,
+   "digest": "9e5db9f7de33edc7c7b7f8462d9e48dc6240d1a57d01bbec49979f6ed3f81aee",
+   "retrieved": null,
+   "recover": "tracked in Git (Art/, data/) and Saved/phase3m4 via tools/phase3m/run.py"
+  },
+  "source_log": {
+   "files": 1,
+   "bytes": 350659,
+   "digest": "cf39f1e05e30b4eb83063169da89dc02e0930f3943ff0af768b16259414c07d1",
+   "retrieved": null,
+   "recover": "append-only register written by common.fetch; restore from backup"
+  }
+ }
+}

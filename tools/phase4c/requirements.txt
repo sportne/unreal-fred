@@ -1,0 +1,19 @@
+# Phase 4C offline pipeline: verified environment, 14 Dec 2026 (check: python tools/phase4c/pipeline.py env --check)
+# Desktop CPython 3.12.10 (64-bit, Windows). No packages are installed into the interpreter; common.py adds the
+# project's local target folders to sys.path:
+#   Saved/research/lidar/packages   numpy shapely pyproj Pillow pyshp laspy lazrs requests (Phase 2A)
+#   Saved/phase2a/packages          scipy
+#   Saved/research/review/overturelib  pyarrow (read the Overture parquet extracts only)
+# To recreate on a new machine (network): python -m pip install --target <folder> -r tools/phase4c/requirements.txt
+# then place each package in the folder listed above, or point the paths in common.py at one folder.
+# python==3.12.10
+numpy==2.5.5
+shapely==2.2.0
+pyproj==3.8.0
+scipy==1.18.1
+Pillow==13.0.0
+pyarrow==26.0.1
+pyshp==3.1.14
+laspy==2.7.0
+lazrs==0.9.0
+requests==2.34.2
