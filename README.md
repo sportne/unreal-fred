@@ -10,7 +10,19 @@ The [1.22-hectare block](data/market-square.geojson) lies between William, Carol
 2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**.
 3. Press **Play** and use **WASD** and the mouse. The sky runs an eight-minute day and a separate three-minute cloud cover cycle. To fly in the editor, hold the right mouse button and use **WASD** and **Q/E**.
 
-## Edit and rebuild
+## World expansion
+
+The [Phase 4C checklist](PHASE_4C.md) covers the wider city between Route 1, Route 3 and the far bank of the Rappahannock. The full draft is offline. Main remains the default map.
+
+### Explore the William Street pilot
+
+Open **Content → World → WilliamPilot → L_WilliamPilot** in Unreal and press **Play**. Head east on William Street from Caroline toward the river. The 500 × 500 m sample keeps the finished Market Square block and adds rough surroundings. Temporary invisible boundaries stop movement at the edges, partway across Chatham Bridge. Open **Content → MarketSquare → L_MarketSquare_Main** to return to the original level.
+
+Edit the new surroundings in [WilliamPilot.blend](Art/World/WilliamPilot/WilliamPilot.blend) and follow the [Blender export instructions](tools/phase4handoff/README.md) and [Unreal reimport and recovery guide](tools/phase4handoff/ue_pilot.md). Keep the neighboring registry files. The source scene contains only the new geometry. Unreal assembles it with the existing block. Follow the [block workflow](BLOCK_WORKFLOW.md) for later additions.
+
+To inspect the row opposite Market Square, search the Blender Outliner for `VGIN:2317350`. Its 14 editable pieces describe ten estimated frontages. Select `VGIN:2317350/C0011` for the taller roof behind the frontage. Follow the [shared-edge editing instructions](tools/phase4handoff/README.md#reviewed-divisions-in-an-existing-scene) when changing adjoining roofs. Unreal keeps these pieces in a common mesh batch.
+
+## Edit and rebuild the existing Market Square pilot
 
 For the next block, follow the [block workflow](BLOCK_WORKFLOW.md). It covers source checks, fast greyboxing, individual building passes and the final Unreal review.
 

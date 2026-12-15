@@ -7,28 +7,37 @@ Aim for recognition at walking speed. The strongest cues around Market Square we
 1. Start with the [source notes](data/README.md) and [local grid](README.md#coordinates-and-sources). Give each building a stable ID. One footprint can cover several addresses. Use roof breaks, party walls and entrances to decide where the assemblies divide.
 2. Match street photos to individual façades, including ends and backs visible from public paths. Compare dates before combining references. When views disagree, record which condition is being modeled and why. Keep private images out of the assets and Git.
 3. Use aerials for alignments and LiDAR profiles for broad grades. Cross-check abrupt changes near walls against photos from the ground. A retaining wall, stair or landing can explain a height change that a smooth terrain fit would turn into a bank. Repeated bricks or bays can give a rough scale. Mark assumed dimensions as estimates.
-4. Make a fast greybox of the entire block. Review both street directions, paths from the square, entrance widths and the skyline together. Resolve major proportions before adding detail. Keep uncertain minor dimensions adjustable.
+
+## Author a Phase 4C block in Blender
+
+The [offline pipeline](tools/phase4c/PIPELINE.md) produces rough geometry. A [small Blender and Unreal trial](tools/phase4handoff/README.md) verified the editing workflow. See [Phase 4C](PHASE_4C.md) for the remaining production work.
+
+Use the initial greybox to establish geography, rough building volumes and clear routes. Treat canopy patches as an estimate of cover. Check ordinary roads against the terrain and separate decks where crossings require it. Save individual tree locations, sidewalk finishes and architectural detail for the block pass.
+
+Before seeding a row, [check whether one source outline covers several buildings](tools/phase4c/DIVISIONS.md). Use deduplicated Virginia parcels and distinct street numbers to flag possible divisions. Compare the front and rear LiDAR returns separately. Look for sustained roof steps, changes in setback and adjoining façades at the same height. Compare source dates and mark estimates. A tax lot, an address or a roof step alone cannot establish a building boundary. Keep Overture building comparisons separate from the production decisions.
+
+Keep the source footprint ID as the parent. Give supported divisions stable local IDs and keep roof pieces associated with their building. Retain a single editable mass where the evidence is weak. Check the resulting street silhouette against the previous scene before accepting a replacement. When revising an installed area, stage the change on a saved copy and verify the ID mapping and unchanged neighbors before publication.
+
+1. **Generate the greybox once.** Seed a new `.blend` for a block or a manageable group of nearby streets. Give each building its own collection and editable root. Store persistent IDs on building roots and part placements. Preserve them across renames and moves, and give duplicates fresh IDs. Keep streets and site features independently editable.
+2. **Edit in Blender from then on.** Assign one writer per file. Make all corrections there, including changes to massing and grade. Generate any revised source comparison under `Saved/` and bring accepted changes into the authored scene by hand. Never regenerate over it.
+3. **Review the whole greybox.** Check both street directions, paths from the square, entrance widths and the skyline together. Resolve major proportions before adding detail. Keep uncertain minor dimensions adjustable.
+4. **Place [library parts](Art/Library/README.md) in Blender.** Link meshes and materials by relative path. Move and rotate local objects to fit each opening. For a one-off variation, make the mesh local and single-user, name it uniquely and keep shared finishes linked. For a reusable variant, add a distinct library asset and relink selected placements. Check all users before changing the original.
 
 ## Iterate on one building
 
-For Market Square, edit the [layout](tools/phase3k/layout.py) for massing and the street or building module under [phase3l](tools/phase3l) for details. From the repository root, use desktop Python to compare one shell with its detailed version.
-
-```powershell
-python tools/phase3k/block.py
-python tools/phase3l/build.py --only Caroline_03 --plain
-python tools/phase3l/build.py --only Caroline_03
-```
-
-The last two commands write separate JSON transfers and statistics under `Saved/phase3m1/detail/`. They leave the full block transfer and Unreal maps alone. Run `python tools/phase3l/build.py` without flags when the assemblies are ready to combine.
-
-- Keep buildings, site features and streets independently editable. Reuse [library parts](Art/Library/README.md) for repeated elements. Check all users before changing a shared part.
 - Cut real openings and return the wall into recessed frames. Check sills, thresholds, handles, door swing clearance and display cases from an angle. Follow each roof edge from ridge to eave and look under the corners.
 - Start with scaled, tiling materials for masonry, paving and shingles. Add modeled relief where review shows a silhouette, depth or shadow problem. Check UV scale across seams and inspect broad painted surfaces at eye level.
-- Compare triangle counts, material sections and texture memory separately. Consolidate compatible sections within an assembly while retaining independent placement. Measure the result in Unreal before applying the change across the block.
+- Compare triangle counts, material sections and texture memory separately. Measure the result in Unreal before applying a change across the block.
+
+## Publish to Unreal (planned for Phase 4C)
+
+Batch compatible static sections within an assembly at export, keeping the Blender objects editable. Split by collision policy even where materials match. Test thin surfaces from both sides, especially barrier collision and visible deck undersides. Instance repeated meshes with matching materials and collision. Keep interactive parts such as swinging doors separate with their own pivots and IDs.
+
+Track dependencies from each ID to its meshes, materials and output batches. A moved window changes its placement or containing batch. A shared mesh edit updates the mesh and any batches that embed it. Rebuild only affected outputs in the separate world. Stop on conflicting manual edits. Repeat the import and verify that unchanged packages, hand-authored actors and Market Square Main stay intact.
 
 ## Integrate and review
 
-Use the [street recipe](tools/phase3m/README.md) for the perimeter. Decide the surface and curb treatment separately at every entrance. Caroline carries asphalt through the sidewalk. The George side lane ends at a concrete sidewalk with a dropped curb. Check each against its own street view.
+Decide the surface and curb treatment separately at every entrance. Caroline carries asphalt through the sidewalk. The George side lane ends at a concrete sidewalk with a dropped curb. Check each against its own street view.
 
 Have a colleague review the integrated result from three perspectives. Give them a matched reference, the earlier view and the current render. Ask what still looks wrong at the current stage.
 
@@ -38,6 +47,18 @@ Have a colleague review the integrated result from three perspectives. Give them
 | Artistic quality | Inspect the street silhouette, material scale, flat patches, repetitive patterns and visible seams in sun and shade. |
 | Technical correctness | Check collision against visible ground, wall contacts, overlapping faces, material bindings and repeat imports. Verify the sky cycles in Main after map changes. |
 
-Revisit flagged views after corrections. Finish with a whole-block pass from the relevant MS01–MS06 cameras and a pedestrian route through both alleys. For performance comparisons, use a repeatable camera flight on the GTX machine with the same resolution, quality settings, time of day and weather. Warm up shaders first. Keep walking checks separate from timing runs.
+Revisit flagged views after corrections. Finish each block with matched views and a pedestrian route through its main approaches. At Market Square use the relevant MS01–MS06 cameras and both alleys. For performance comparisons, use a repeatable camera flight on the GTX machine with the same resolution, quality settings, time of day and weather. Warm up shaders first. Keep walking checks separate from timing runs.
 
 Record remaining estimates and issues at handoff. Keep the recipe, original assets and playable packages in Git. Keep review pages under ignored `docs/` and temporary transfers, captures and measurements under `Saved/`.
+
+## Reproduce Market Square (legacy Phase 3)
+
+These commands read procedural definitions and omit manual Blender edits. For the original Market Square workflow, edit the [layout](tools/phase3k/layout.py) for massing and the street or building module under [phase3l](tools/phase3l) for details. From the repository root, use desktop Python to compare one shell with its detailed version.
+
+```powershell
+python tools/phase3k/block.py
+python tools/phase3l/build.py --only Caroline_03 --plain
+python tools/phase3l/build.py --only Caroline_03
+```
+
+The last two commands write separate JSON transfers and statistics under `Saved/phase3m1/detail/`. They leave the full block transfer and Unreal maps alone. Run `python tools/phase3l/build.py` without flags when the assemblies are ready to combine. Use the [street recipe](tools/phase3m/README.md) for the perimeter.
