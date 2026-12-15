@@ -19,6 +19,8 @@ C1_SOURCE = ROOT/'Art/World/WilliamPilot'
 FROZEN = ROOT / 'Saved/phase4c/builds/iso_a'
 LIBRARY = ROOT / 'Art/Library/Architecture.blend'
 BUILDINGS = {'building', 'building_provisional'}
+AREAS = ROOT/'Art/World'
+AREA_ID = r'C[1-9][0-9]*'
 
 
 def require(condition, detail):
@@ -52,11 +54,30 @@ def sandbox(path):
     for root in (WORK, CROSSING, CROSSING_B4, C1_WORK, C1_REVISION):
         if path.resolve() == path and path.is_relative_to(root):
             return root
+    work = area_work(path)
+    if work:
+        return work
     raise ValueError(f'Outside trial folders: {path}')
 
 
+def area_work(path):
+    base=ROOT/'Saved/phase4c'
+    if path.resolve()==path and path.is_relative_to(base):
+        parts=path.relative_to(base).parts
+        if len(parts)>=2 and re.fullmatch(r'c[1-9][0-9]*',parts[0]) and parts[1]=='blender':
+            return base/parts[0]/'blender'
+
+
+def artist_scene(path):
+    return path.parent.parent==AREAS and path.name==path.parent.name+'.blend' and path.resolve()==path
+
+
 def center(tile):
-    if tile in ('barriers', 'C1'):
+    if re.fullmatch(r'C3[0-9]{2}',tile) and tile!='C399':
+        n=int(tile[2:])
+        require(n<36,tile)
+        return ((n%6-3)*2000+1000,(n//6-3)*2000+1000,0)
+    if tile=='barriers' or re.fullmatch(AREA_ID,tile):
         return (0, 0, 0)
     return tuple(int(x)*500 + 250 for x in tile.split('_')) + (0,)
 
@@ -117,8 +138,11 @@ def seed(src, path, log, run, selected_ids=None):
     require(path.resolve().is_relative_to(run) and path.resolve() == path, path)
     data = read(src)
     tile = data['tile']
-    pilot = run.is_relative_to(C1_WORK)
-    require(tile == 'C1' if pilot else re.fullmatch(r'[+-]\d+_[+-]\d+|barriers', tile), tile)
+    pilot = area_work(run)
+    if pilot and pilot.parent.name=='c3':
+        require(re.fullmatch(r'C3[0-9]{2}',tile) and data['pivot']==list(center(tile)),tile)
+    else:
+        require(tile == pilot.parent.name.upper() if pilot else re.fullmatch(r'[+-]\d+_[+-]\d+|barriers', tile), tile)
     registry = run/'registry'/f'{tile}.json'
     if registry.exists():
         raise FileExistsError(f'Tile {tile} already registered in {run}')
@@ -137,7 +161,7 @@ def seed(src, path, log, run, selected_ids=None):
     scene['source_sha256'] = sha(src)
     scene['tile'] = tile
     scene['frame'] = data['frame']
-    scene['generator'] = 'phase4c.c1_surface' if pilot else manifest.get('generator','phase4c.greybox')
+    scene['generator'] = 'phase4c.'+pilot.parent.name+'_surface' if pilot else manifest.get('generator','phase4c.greybox')
     scene['generator_revision'] = stage['fingerprint']
     scene['seed_script_sha256'] = sha(Path(__file__))
     expected = {}
@@ -199,8 +223,8 @@ def seed(src, path, log, run, selected_ids=None):
         if area.type == 'VIEW_3D':
             space = area.spaces.active
             space.region_3d.view_location = (*center(tile)[:2], 25)
-            space.region_3d.view_distance = 620
-            space.clip_end = 5000
+            space.region_3d.view_distance = 12000 if tile=='C399' else 2600 if len(tile)==4 else 620
+            space.clip_end = 30000 if tile=='C399' else 5000
             space.shading.color_type = 'MATERIAL'
             space.overlay.show_extras = False
             space.overlay.show_relationship_lines = False
@@ -223,7 +247,7 @@ def save(path, log):
 
 def reopen(path, log):
     # Only open the persistent artist source for reading. save() remains restricted to Saved/.
-    folder = C1_SOURCE if path == C1_SOURCE/'WilliamPilot.blend' else sandbox(path)
+    folder = path.parent if artist_scene(path) else sandbox(path)
     require(path.resolve() == path, path)
     start = perf_counter()
     require('FINISHED' in bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False), path)
@@ -235,7 +259,7 @@ def check_link(block, library):
     name = block.library.filepath
     require(name.startswith('//') and Path(bpy.path.abspath(name)).resolve() == library.resolve(), name)
     if library == LIBRARY:
-        require(Path(bpy.data.filepath) == C1_SOURCE/'WilliamPilot.blend' and library.resolve()==library,
+        require(artist_scene(Path(bpy.data.filepath)) and library.resolve()==library,
                 'Production library is read-only and only valid for the artist scene')
     else:
         require(library.is_relative_to(WORK) and library.resolve() == library and
@@ -323,7 +347,7 @@ def check_registry(run, scene, tile):
     required = {oid+'/body': [oid, False] for oid, rec in expected.items() if not rec['empty']}
     divisions = {}
     path = run/'registry/divisions.json'
-    if tile=='C1' and (path.exists() or 'division_sha256' in scene):
+    if re.fullmatch(AREA_ID,tile) and (path.exists() or 'division_sha256' in scene):
         require(path.is_file(), 'Missing reviewed divisions')
         roster = read(path)
         require(scene.get('division_sha256')==stamp(roster) and roster['tile']==tile and
@@ -374,7 +398,7 @@ def extract(paths, library, log, regroup=False, *, pilot_root=None):
     """The open .blend data is authoritative. Source geography is never reread here."""
     batches, mats, instances, missing, ids, inputs = {}, {}, [], [], set(), {}
     run = pilot_root or library.parents[2]
-    if run == C1_SOURCE:
+    if run.parent==AREAS:
         require(run.resolve()==run and library==LIBRARY, run)
     else:
         sandbox(run)
@@ -389,13 +413,16 @@ def extract(paths, library, log, regroup=False, *, pilot_root=None):
         reopen(path, log)
         scene = bpy.context.scene
         tile = scene['tile']
-        require(bool(pilot_root) == (tile=='C1'), tile)
+        require(bool(pilot_root) == bool(re.fullmatch(AREA_ID,tile)), tile)
         require(tile not in inputs and scene.unit_settings.scale_length == 1, tile)
         inputs[tile] = scene['source_sha256']
+        children={}
         for obj in scene.objects:
             require((obj.type == 'EMPTY' and obj.get('project_id') and obj.parent is None) or
                     (obj.type == 'MESH' and obj.get('placement_id') and obj.parent and obj.parent.get('project_id')),
                     'Unregistered object ' + obj.name)
+            if obj.parent:
+                children.setdefault(obj.parent['project_id'],[]).append(obj)
         divisions = check_registry(run, scene, tile)
         roots = sorted((o for o in scene.objects if o.type == 'EMPTY'), key=lambda o: o['project_id'])
         for root in roots:
@@ -426,7 +453,7 @@ def extract(paths, library, log, regroup=False, *, pilot_root=None):
             first = len(mesh['faces'])
             first_vertex = len(mesh['vertices'])
             parts = []
-            for child in sorted(root.children, key=lambda o: o['placement_id']):
+            for child in sorted(children.get(oid,()), key=lambda o: o['placement_id']):
                 pid = child['placement_id']
                 claim(pid)
                 if child.get('window') or child.get('library_part'):

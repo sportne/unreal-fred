@@ -9,6 +9,13 @@
 # Street transfer manifests hash recipe and profile bytes, including line endings.
 tools/phase3m/*.json -text
 
+# Regional manifests pin file bytes across Windows checkouts.
+Art/World/**/*.json -text
+tools/phase4c/c[23]_*.py -text
+tools/phase4handoff/c[23]*.py -text
+tools/phase4handoff/ue_c[23]*.py -text
+tools/phase4handoff/*c[23]_registry.json -text
+
 # Blender scenes reference their original texture maps by relative path.
 *.png binary
 *.jpg binary

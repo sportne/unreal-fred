@@ -10,7 +10,7 @@ import tempfile
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from assembly import (C1_SOURCE as SOURCE, C1_WORK as WORK, C1_REVISION, LIBRARY, ROOT, encode, extract,
+from assembly import (C1_SOURCE as SOURCE, C1_WORK as WORK, C1_REVISION, LIBRARY, ROOT, area_work, encode, extract,
                       read, reopen, require, save, seed, sha, stamp, write_new)
 from audit import point_data
 from trial import changed, signatures
@@ -102,7 +102,7 @@ def dependencies(data):
 
 
 def output_path(path):
-    require(path.resolve()==path and any(path.is_relative_to(d) for d in (WORK, C1_REVISION)), path)
+    require(path.resolve()==path and (area_work(path) or path.is_relative_to(C1_REVISION)), path)
 
 
 def atomic_file(path, payload):

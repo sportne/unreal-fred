@@ -567,8 +567,10 @@ SCRIPTS = {
     "acquire": ["retrieve.py", "ept.py"],
     "stage": sorted({v["script"] for v in STAGES.values()} - {"test_pipeline.py"}),
     "test": ["test_pipeline.py", "test_partial.py", "test_b2.py", "check_farbank.py", "test_dbg.py", "c1_check.py",
-             "test_divisions.py"],
-    "diagnostic": ["registration.py", "zoom.py", "geo_b2.py", "c1_surface.py", "divisions.py", "c1_divisions.py"],
+             "test_divisions.py", "c2_check.py", "c2_grades.py", "c3_check.py", "c3_exits.py"],
+    "diagnostic": ["registration.py", "zoom.py", "geo_b2.py", "c1_surface.py", "divisions.py", "c1_divisions.py",
+                   "c2_routes.py","c2_surface.py","c2_divisions.py","c2_divisions_review.py",
+                   "c3_routes.py","c3_surface.py","c3_divisions.py","c3_divisions_review.py"],
 }
 SCRATCH = BASE / "scratch"
 SHIM = ("import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / 'tools/phase4c'))"
@@ -603,10 +605,33 @@ def cmd_inventory(a):
 
 
 # ---------------------------------------------------------------- Git / LFS plan check (read-only)
+def regional_owners():
+    for i in range(36):
+        x,y=(i%6-3)*2000+1000,(i//6-3)*2000+1000
+        key=f"C3{i:02d}"
+        yield key,f"{key}_{'W' if x<0 else 'E'}{abs(x)}_{'S' if y<0 else 'N'}{abs(y)}"
+    yield "C399","C399_Global"
+
+
+REGIONAL_BLEND = "|".join(rf"Art/World/{name}/{name}\.blend" for key,name in regional_owners())
+REGIONAL_JSON = "|".join(rf"Art/World/{name}/(?:source|registry/(?:{key}|placements|divisions))\.json"
+                         for key,name in regional_owners())
+REGIONAL_UE = (r"Content/World/C3/(?:L_Fredericksburg\.umap|Sky/LS_MS_WP(?:Day|Weather)\.uasset|"
+               r"Materials/M_WP_C3_(?:trees_2e35decb5e1825a2|water_13dbe81278c71b00)\.uasset|"
+               r"(?:Materials/MI_WP_(?:terrain_far|backdrop)|(?P<c3area>C3(?:[0-2]\d|3[0-5]|99))/"
+               r"Meshes/SM_WP_(?P=c3area)_(?:rail_block|building(?:_provisional)?_(?:block|pass)|road_block|"
+               r"barrier_block_hidden|trees_pass|bridge_structure_(?:pass|block)|riverbed_block|"
+               r"terrain(?:_far)?_block|water_pass|backdrop_pass))_[0-9a-f]{16}\.uasset)")
 PILOT_BINARY = re.compile(r"Art/World/WilliamPilot/WilliamPilot\.blend|"
-                          r"Content/World/WilliamPilot/(?:(?:Materials|Meshes|Sky)/)?[A-Za-z0-9_]+\.(?:umap|uasset)")
+                          r"Content/World/WilliamPilot/(?:(?:Materials|Meshes|Sky)/)?[A-Za-z0-9_]+\.(?:umap|uasset)|"
+                          r"Art/World/WilliamRing/WilliamRing\.blend|Content/World/C2/(?:L_Downtown\.umap|"
+                          r"Sky/LS_MS_WP(?:Day|Weather)\.uasset|(?:Materials/MI_WP_rail|Meshes/SM_WP_C2_"
+                          r"(?:rail_block|building_block|building_provisional_block|building_pass|road_block|"
+                          r"barrier_block_hidden|trees_pass|bridge_structure_pass|riverbed_block|terrain_block|"
+                          r"water_pass))_[0-9a-f]{16}\.uasset)|" + REGIONAL_BLEND + "|" + REGIONAL_UE)
 PILOT = re.compile(PILOT_BINARY.pattern + r"|Art/World/WilliamPilot/(?:source|registry/(?:C1|placements|divisions))\.json"
-                   r"|tools/phase4handoff/ue_pilot_registry\.json")
+                   r"|Art/World/WilliamRing/(?:source|registry/(?:C2|placements|divisions))\.json"
+                   r"|tools/phase4handoff/(?:ue_(?:pilot|c2|c3)|c3)_registry\.json|" + REGIONAL_JSON)
 COMMIT = re.compile(r"^(PHASE_4C\.md|tools/phase4(c|handoff)/[A-Za-z0-9_]+\.(py|md|txt)|tools/phase4refs/\w+\.py"
                     r"|tools/phase4c/inputs\.lock\.json|" + PILOT.pattern + r")$")
 MUST_IGNORE = ["Saved/phase4c/raw/x.geojson", "Saved/phase4c/work/x.npy", "Saved/phase4c/builds/x/greybox/tiles/T_+00_+00.json",
@@ -634,7 +659,9 @@ def cmd_gitplan(a):
             continue
         if PILOT_BINARY.fullmatch(f):
             continue  # Exact pilot package paths only. Check the LFS policy below.
-        if p.suffix.lower() in BINARY_EXT or p.stat().st_size > 1_000_000:
+        # The citywide UE fingerprint index includes all 37 regional owners.
+        limit = 1_500_000 if f == "tools/phase4handoff/ue_c3_registry.json" else 1_000_000
+        if p.suffix.lower() in BINARY_EXT or p.stat().st_size > limit:
             problems.append(f"commit candidate too large or binary: {f} ({p.stat().st_size} bytes)")
         for i, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             m = SECRET.search(line)

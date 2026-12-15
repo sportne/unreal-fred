@@ -2,7 +2,7 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current state, 14 December 2026.** The first [William Street pilot](README.md#explore-the-william-street-pilot) has its own editable Blender scene and saved Unreal map. Main is still the default. The rest of the city is offline in `geo_b4`, with 462 geographic files on a 500 m grid, plus barriers and a backdrop.
+**Current state, 15 December 2026.** The approved [William Street pilot](README.md#explore-the-william-street-pilot) is saved at `04f5f91`. Main is still the default. Downtown covers a 1 km square including the pilot. The separate [full greybox](README.md#world-expansion) combines Downtown with the wider region and distant scenery.
 
 ## Delivery order
 
@@ -17,6 +17,7 @@ Check a box only after verification. Record the build, checks, assumptions and n
 
 - Keep the entire river reach and both islands in bounds. Represent islands naturally without adding crossings or access restrictions. For now players can walk down the bed and underwater. Swimming and boating are future work.
 - End road bridge access at the far abutments. Land beyond remains scenery. Close the rail bridge to pedestrians.
+- At the US 1 and Route 3 interchange, keep both main roads playable about 75 m past the crossing. Stop at each departing ramp entrance. Continue the roads visually. Check actual forks against the road network rather than relying on the five original exit groups.
 - Keep Market Square, its streets and their existing continuations fixed. Fit new surrounding buildings and terrain to them. Preserve Main as the fallback, with no change to startup settings during development.
 - Generate the initial geometry once per area. After handoff, Blender owns geometry and architectural placement. Keep the geographic pipeline for provenance, new areas and deliberate recovery into a separate location. Ordinary changes start in Blender. Never overwrite edited scenes with a fresh geographic build.
 
@@ -71,13 +72,13 @@ The `geo_b4` build passed 75 offline checks. It contains 51,732 distinct object 
 - [ ] Check the 24 uncertain far-shore samples against imagery or field evidence. Review banks, City Dock, islands, launches and river approaches. Keep bed depths labeled as estimates unless measured data is available.
 - [x] Check terrain continuity at protected joins. All 664 exterior vertices match, including the two raw elevation differences above 25 cm. The fixed street ends differ from adjoining generated roads by at most 13 mm. Recheck steep faces during integration.
 - [x] Test one ordinary street and junction against the terrain. In C1 the road and ground share 2,249 edges. The blanket 15 cm lift is gone here. The bridge rises separately. Compare the fitted elevations with 3DEP and keep the original street ends fixed.
-- [ ] Before scaling, review changes of grade near the retained ends of William Street. The largest difference from the bare-earth DEM was 1.24 m. This measures elevation disagreement, not a step in the joined surface. The wider B4 draft still uses lifted road strips.
-- [ ] Resolve Route 1 / Route 3 interchange levels and propose stops for both mainlines and five ramps. Record owner decisions.
-- [ ] Separate overpasses and underpasses from bare terrain. US 1 over William passed the sample checks. Resolve rail intersections with `VGIN:2316729` and `VGIN:2316747` near Caroline from evidence before cutting either mass. Record distant I-95 and other unresolved scenery crossings for later review.
+- [x] Check grades at all eight retained street ends. The largest William Street mismatch was 1.24 m about 25 cm past the west end, and east George Street differed by 2.42 m. The saved street extensions and their joins remain continuous. Both discrepancies fade within 15 m. Keep the fixed ends and review the slopes during streetscape work. The wider B4 draft still uses lifted road strips.
+- [x] Resolve Route 1 / Route 3 levels and choose stops. LiDAR and the bridge inventory place US 1 above William. Ramps follow their embankments. The owner approved the mainline and ramp limits above on 15 December. Include the additional departure 353678 in the collision checks.
+- [x] Separate overpasses from bare terrain for the playable draft. Preserve platform roofs over Caroline on elevated supports. Keep the full 2316729 canopy and the deck-supported 145 m² of 2316747. Model the Eagle Landing footbridge above US 1. Revisit uncertain stair and station volumes and distant scenery crossings including I-95 during refinement.
 - [ ] Review road widths, intersection proportions, bridge approaches and barriers at eye level. Add coarse piers and visible parapets where supported and important to recognition.
 - [ ] Inspect provisional heights, missing or merged structures, and floating or buried foundations. Prioritize prominent outliers. The current playable area uses 946 fallback heights and flags 485 mixed LiDAR readings for review.
 - [x] Rebuild into an isolated folder, rerun regression and partial-build checks and inspect fresh views. The B4 repeat fixed the low and duplicate barriers, closed the bridge edge gap and retained five previously lost small masses. Keep previous trials for comparison.
-- [ ] Resolve remaining route and terrain findings for the first area before handing it to production. Keep wider scenery estimates separate from local route issues.
+- [x] Verify the first area and its neighboring terrain in the integrated greybox. Retain estimated heights and grades for later streetscape review.
 
 ## C0 · Prove the Blender handoff
 
@@ -105,24 +106,33 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Stage Caroline on a copy of the saved Blender scene. Compare Main, the pilot and LiDAR. Preserve the low frontage and the taller roof behind it. Test a single roof change, a shared edge and a second migration on edited copies.
 - [x] Review all 47 flagged footprints and publish the accepted revision. Keep 25 grouped. The other 22 have 87 separately editable sections in 62 estimated groups. Original parent IDs remain stable. Two building batches changed. Verify saved Unreal lookup, both alleys, street routes and unchanged reimport. See the [editing guide](tools/phase4handoff/README.md#reviewed-divisions-in-an-existing-scene).
 - [x] Provide a [screen for future areas](tools/phase4c/DIVISIONS.md) using deduplicated Virginia parcels, National Address Database points and distinct USGS returns. Require reviewed decisions. Skip previously divided or modified geometry. Keep Overture building comparisons private and separate.
-- [ ] Before scaling, verify a saved revision and recovery from interrupted publication in an isolated copy. Recheck ownership across adjacent batches and plan deliberate changes to object membership.
-- [x] Review the pilot with the owner before expanding. The owner accepted the revised William pilot on 15 December 2026. The William Street grade check and interrupted publication test remain open.
+- [x] Verify the saved revision and rehearse interrupted publication in isolated package copies. Stops after writing one mesh, saving the map and writing the pending registry all recovered to the verified earlier package set. Recheck ownership across adjacent batches in C2.
+- [x] Review the pilot with the owner before expanding. The owner accepted the revised William pilot on 15 December 2026.
 
-### Wider world
+### C2 · Downtown
 
-- [ ] Apply the screen before seeding each new area. Inspect prominent rows for sustained roof steps, setbacks and distinct façades, including neighbors at equal height. Record evidence, date and estimates separately. Retain uncertain shapes under their footprint ID.
-- [ ] Inventory live actors, dependencies, visibility, collision and sky bindings via Unreal MCP. Reconcile the offline ownership plan. Refresh the protected inventory after 4A/4B changes.
-- [ ] Resolve decisions affecting the area first. Record the generator revision, input hashes, stable IDs and geographic ownership. Refuse a second seed into an existing assembly. Test that refusal on an edited copy. Route later geographic corrections through a separate comparison and an intentional Blender edit.
-- [ ] Seed new Blender assemblies once from reviewed B2 data, starting with the pilot surroundings. Store editable originals and shared dependencies in LFS where applicable. Keep temporary transfers local.
-- [ ] Create a separate level and generated content namespace. Keep the accepted Main map, source assets and startup settings unchanged.
-- [ ] Scale the Blender export and Unreal import proven in C0. Preserve identity through batching, update changed assemblies and affected dependencies only, and retire obsolete exports without touching authored assets.
-- [ ] Integrate the block, square, foliage, fixed road extensions and generated neighbors. Avoid duplicate ground, buildings, lighting and collision. Confirm joins and ownership in the level.
-- [ ] Check both alley mouths, the four corners and William Street in both directions. Include roads crossing tile boundaries. Then load the entire coarse world and take the first performance baseline below.
-- [ ] Bind one dynamic sky, sun, daylight and weather system to the new map. Verify player start, controls, orientation, horizon and lighting across the world.
-- [ ] Implement ground, building, road, riverbed, bridge and parapet collision. Verify wading, underwater camera and visibility, navigation and island access. Water itself must not block walking.
-- [ ] Test all 36 baseline exits, revised crossings, under-deck areas, perimeter gaps and return routes. Check for escapes and stuck points before and after streaming transitions.
-- [ ] Reimport twice, compare actors and protected packages, exercise one replacement and demonstrate recovery to Main.
-- [ ] Complete an independent technical, fidelity and artistic review of the integrated world.
+- [x] Push the C1 checkpoint, including portable registries, source scenes and playable packages. Keep evidence and caches local.
+- [x] Join a 0.75 km² ring around C1. All 357 shared edges align. Keep whole buildings and canopy patches under one owner and give clipped continuations distinct IDs. Recheck all 976 foundations after fitting ordinary roads to terrain.
+- [x] Screen merged rows and verify the first [adjacent Blender assembly](tools/phase4handoff/c2.md). Divide 16 of 75 candidates into 50 editable sections in 30 estimated groups. Keep 59 grouped. Test repeat export, refusal to reseed and recovery of interrupted publication. The installed [William Ring](Art/World/WilliamRing/WilliamRing.blend) adds 1,563 IDs with no changes to the pilot.
+- [x] Reopen `/Game/World/C2/L_Downtown`. Verify 17 route joins, both alleys, rail barriers, six sky bindings and the Chatham stop. The 889 m return walk passed all 20 legs. Reimport wrote nothing. All 780 protected files matched.
+- [x] Review matched views and the geographic evidence. Preserve the stepped Caroline roofs. Carry estimated Chatham piers, the outer crop and distant horizon into the wider pass. Review the short Sophia grade change near Wolfe during street refinement. Local comparisons are in `docs/phase4c/c2/index.html`.
+
+### C3 · Wider world
+
+- [x] Screen 6,092 ordinary playable buildings outside Downtown and review all 285 flags. Approve 45 sections across 17 parents. Only 864 of the 6,092 had enough LiDAR coverage for a full directional window. Retain uncertain shapes under their footprint ID and revisit same-height neighbors during refinement.
+- [x] Reproduce 36 regional groups and one global group independently. The geographic draft joins all 623 Downtown edges. Verify full-width clearance around all six ramp barriers, both Route 1 carriageways near Hanson and the shore below Route 3. Keep the riverbed, station canopies and Chatham supports marked as estimates.
+- [x] Inventory live actors, dependencies, visibility, collision and sky bindings via Unreal MCP. Reconcile geographic ownership and verify all 174 regional batches after reloading. Refresh the inventory again after 4A and 4B.
+- [x] Pin the geographic inputs, IDs and [regional ownership](tools/phase4handoff/c3.md). Verify refusal to reseed, interrupted installation and export recovery, and rejection of an edit disabling barrier collision. Route future corrections through deliberate Blender edits.
+- [x] Install 37 [regional Blender assemblies](Art/World) with 49,855 additional IDs. All 151 source and registry files matched the approved stage. Reopening and exporting every scene changed nothing. Keep the scenes in LFS and temporary transfers local.
+- [x] Save and reopen `/Game/World/C3/L_Fredericksburg`. The first 179 C3 packages and 952 protected files matched their recorded hashes. The Alvey Drive correction then changed one C320 canopy, raising minimum clearance from 0.21 to 2.96 m without moving its top. One new mesh and two C3 material overrides bring the inventory to 182 packages. Main, the two earlier maps and startup settings remain unchanged.
+- [x] Scale [incremental publication](tools/phase4handoff/ue_c3.md) to 37 groups. A 25 cm roof edit on a copy changed one batch, then zero on repeat. Rebuild all 174 transfers byte for byte from the artist sources without the geographic cache. Rehearse interrupted Blender and Unreal updates in isolation. Retain prior packages while maps depend on them.
+- [x] Integrate the block, square, foliage, fixed road extensions and generated neighbors. Confirm 25,761 terrain joins and verify the installed group identities. Remove temporary pilot limits only in the expanded map.
+- [x] Verify the revised map at both alley mouths, all four corners, 17 joins and 1,911 samples in each direction on William. Load the entire world and run the camera benchmark below.
+- [x] Bind a single dynamic sky with six day and weather bindings. Check player controls and the horizon in the editor, then verify lighting changes in the standalone flight. The scenery edge remains visible at high altitude.
+- [x] Verify pedestrian collision and wading to both islands. One steep bank blocked a climb. The route 8 m south passed both directions. The revised map passed 94 samples on the successful wading paths. The water is nonblocking with an opaque blue underside. Bed depths remain estimates.
+- [x] Audit all 36 baseline exit groups plus eight supplemental IDs. Probe under decks and both perimeter loops. Two ray misses near short barrier tips passed all 176 capsule tests. Recheck these routes if streaming changes.
+- [x] Verify unchanged imports on both builds, replace the Alvey canopy batch and confirm 174 active regional mesh batches. Recovery tests restored all packages after interruption on copies. Main remains available as the unchanged fallback.
+- [x] Complete independent technical, geographic and artistic review for the initial greybox. Keep the measured cuts on Hanover and William. The two hillside samples agreed with the elevation model within 0.7 m. Recheck the Alvey canopy for future vehicles. The local review is in `docs/phase4c/c3/index.html`.
 
 ## After integration
 
@@ -130,19 +140,22 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 
 - [ ] Test the [Phase 3M street recipe](tools/phase3m/README.md) on one neighboring block with its own ground and layout controls. Reuse curb, sidewalk, gutter and crossing treatments before expanding them.
 - [ ] Complete the pilot streetscape with reusable street furniture and planting where supported by references. Check clear paths and sightlines. The broad 20 m LiDAR canopy cells represent cover only. Place individual trees from better evidence.
+- [ ] Supplement tree checks with the city's four oblique views. Compare dates, seasonal cover, overlaps and likely hidden trees. Keep viewer links and review questions local. Confirm trunk locations against independent LiDAR, permitted imagery or ground photos before changing Blender placements. Preserve authored Market Square planting.
 - [ ] Establish nearby context with recognizable massing, roof profiles and frontage rhythm. Replace temporary forms by stable ID. Refresh protection records, repeat the approach walk and recheck MS01–MS06 before broadening detail work.
 
 ### Landmarks and recognition
 
 - [ ] Select landmarks and key sightlines using the boundary, street references and skyline. Include important district features, public spaces and vegetation.
 - [ ] Add lightweight distinctive silhouettes and correct prominent rooflines. Review road approaches, park boundaries, river views and district transitions.
+- [ ] Close the visible gaps under the ends of the US 1 bridge fascia without changing William Street below. Revisit provisional station canopy ends and Chatham pier spacing against closer references.
 - [ ] Compare MS01–MS06 and entrances with the accepted block. Test unguided recognition separately from guided traversal.
 
 ### Performance and streaming
 
-- [ ] Measure a full-world baseline before choosing streaming architecture. Record load time, RAM, VRAM, CPU/GPU frame times, draw calls, sections, actor counts, hitches and incremental build cost.
-- [ ] Compare World Partition, HLODs and simpler tile streaming against measurements. Implement the chosen loading distances and detail policies. Retest transitions and collision.
-- [ ] Run repeatable camera flights on the GTX PC after shader warm-up. Match Main's route and settings, then cover downtown, residential streets, bridges, elevated views and rapid travel. Compare day, night and weather. Keep walking tests separate.
+- [x] Measure the fully loaded map on the 2022 GTX 1650 SUPER. With Epic settings, DX11 and 1080p, three warmed 48 s flights per map averaged 73.5 FPS on Main and 63.4 FPS in the first full world. The revised map measured 63.1 FPS in one repeat. Keep cold builds and flight diagnostics separate. Local timing and memory records are in `docs/phase4c/c3/gtx/index.html`.
+- [x] Keep the initial greybox loaded together. Hiding 126 distant actors changed mean frame time by 0.11 ms in one pair, within observed run variation. This tested visibility only. Peak process private memory rose from 3,748 to 5,303 MiB. Shadow depth rendering accounted for about 1.36 ms of the 2.16 ms frame-time increase.
+- [ ] Profile near and middle-distance shadow costs on matched flights before changing quality. Revisit World Partition, HLODs or simpler tile streaming when adding detail or if loading time and memory approach the target machine's limits. Retest transitions and collision after any loading changes.
+- [x] Compare matched camera flights on Main and the first full greybox across daylight, night and clearing weather. Run a separate 6.58 km elevated and rapid route across downtown, the river and residential streets. Keep walking tests separate.
 
 ### Acceptance and preservation
 

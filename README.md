@@ -12,7 +12,17 @@ The [1.22-hectare block](data/market-square.geojson) lies between William, Carol
 
 ## World expansion
 
-The [Phase 4C checklist](PHASE_4C.md) covers the wider city between Route 1, Route 3 and the far bank of the Rappahannock. The full draft is offline. Main remains the default map.
+Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock. Main remains the default map.
+
+Start at Market Square. Go east on William Street for Chatham Bridge or west toward the Route 1 overpass. Scenery continues beyond the playable area. The outer buildings are rough volumes and the green forms show canopy cover. River depth and bridge supports are estimates. Expect unfinished grades and invisible limits at the perimeter.
+
+The full map combines the existing block, the two smaller areas below and [37 editable regional scenes](tools/phase4handoff/c3.md). Edit the scene that owns the object. Keep the registry alongside each scene and export only the changed groups. Follow the [Unreal update and recovery guide](tools/phase4handoff/ue_c3.md) to preview the changes and verify the map.
+
+### Walk across Chatham Bridge
+
+Open **Content → World → C2 → L_Downtown** and press **Play**. Follow William Street east from Caroline to cross the bridge. The walk ends at the far abutment. This 1 km square includes the pilot below and has temporary limits at its outer edges. Trees represent canopy cover and most buildings are still simple masses.
+
+The surrounding ring has its own [Blender scene](Art/World/WilliamRing/WilliamRing.blend) and [export guide](tools/phase4handoff/c2.md). The central area still uses WilliamPilot.
 
 ### Explore the William Street pilot
 
