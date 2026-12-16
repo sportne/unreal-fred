@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "brown": "#753816",
+    "blue": "#17449d",
+    "border": "#ebe8dc",
+    "letters": "#f7f6ee"
+  },
+  "legends": {
+    "William": {"name": "WILLIAM", "suffix": "ST", "face": "brown"},
+    "Caroline": {"name": "CAROLINE", "suffix": "ST", "face": "brown"},
+    "George": {"name": "GEORGE", "suffix": "ST", "face": "brown"},
+    "PrincessAnne": {"name": "PR. ANNE", "suffix": "ST", "face": "brown"},
+    "District": {"name": "HISTORIC DISTRICT", "suffix": "", "face": "blue"}
+  }
+}
