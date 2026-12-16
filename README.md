@@ -10,6 +10,8 @@ The [1.22-hectare block](data/market-square.geojson) lies between William, Carol
 2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**.
 3. Press **Play** and use **WASD** and the mouse. The sky runs an eight-minute day and a separate three-minute cloud cover cycle. To fly in the editor, hold the right mouse button and use **WASD** and **Q/E**.
 
+For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Game/World/MarketStreets/Context/L_MarketContext` and press **Play**. This separate level combines the street fixtures with the revised building greyboxes. Main remains the default.
+
 ## World expansion
 
 Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock. Main remains the default map.

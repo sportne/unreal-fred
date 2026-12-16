@@ -8,6 +8,7 @@ Use the [block workflow](BLOCK_WORKFLOW.md) for new exteriors and streets. Cover
 - Use Astra agents for implementation, testing and routine peer review. Reserve Claude Opus 5.5 at high effort for independent review of significant designs, changes and milestones. Route its findings back to the implementer.
 - For new Phase 4C geometry, seed the editable greybox once. Preserve Blender edits and stable IDs across exports. Follow the [world checklist](PHASE_4C.md) and [block workflow](BLOCK_WORKFLOW.md). Keep existing Market Square sources intact.
 - Keep one writer per Blender scene, Unreal map or binary asset. Record the files changed, checks run and outstanding uncertainties at handoff.
+- Name one coordinator to curate [practices](practices/README.md). Send only the relevant guide with each assignment. At handoff, report any reusable fix or exception with evidence, or say “none”. A separate reviewer checks where it applies and a case where it fails. The coordinator folds verified lessons into the existing guidance before closing the work.
 - Exclude the owner's daily driver from routine workloads. Connect only when the owner explicitly requests it for the current task.
 - For work in the live Unreal Editor, start with Unreal MCP `list_toolsets` using the absolute path of the intended `.uproject`. Reuse that path for discovery and calls.
 - Preserve original geographic inputs and source dates. Distinguish observed conditions, estimates and proposed changes. Document the source and permitted use of any material entering the build.

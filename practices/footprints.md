@@ -1,0 +1,5 @@
+# Decide what a footprint represents
+
+**Several addresses share an outline.** Compare party walls and setbacks with roof profiles at the front and rear. A change behind the shops may be a setback room. At 905–907 Charles, two storefronts share a continuous roof. Keep uncertain divisions editable under one parent. For new seeds use the [division checks](../tools/phase4c/DIVISIONS.md#new-area) and [test cases](../tools/phase4c/test_divisions.py). Preserve existing [shared edges](../tools/phase4handoff/README.md#reviewed-divisions-in-an-existing-scene) in authored rows.
+
+**A solid blocks the sidewalk.** Inspect every adjacent polygon, including unaddressed strips at alley mouths. Match the plan corners, street view and height of the LiDAR returns. At 301 William, `VGIN:2317328` wraps around the corner as a canopy. Reshape a confirmed projection under its own ID and remove any duplicate on the host. Missing addresses alone prove nothing. Check the join along both walls, clearance over the sloping walk and passage past fixtures in Unreal.

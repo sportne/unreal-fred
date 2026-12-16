@@ -39,6 +39,37 @@ Inspect `Saved/phase4b/artist/Preview01/`. The `merged/` folder contains the sta
 Give the Unreal writer the staged `current.json`, its SHA-256 from `report.json`, the parent IDs, comparison views and unresolved estimates. Use [ue_context.py](ue_context.py) for the separate context level. Staging leaves production Blender and Unreal files untouched.
 
 After integrated review, the designated Blender writer verifies the source still matches `before` and the candidate matches `merged` in the report. Preserve the backup, install only the accepted scene, then run the normal pilot export and check its hash against `export`. Start subsequent work from this accepted scene and a new frozen baseline. Do not reuse older working copies against a newer source.
+
+## Check the transfer before Unreal review
+
+On a fresh checkout, run the [normal pilot export](../phase4handoff/README.md) first to create `Saved/phase4c/c1/blender/publish/current.json`. If Context has just been installed, finish the corresponding Blender installation and export before checking again. Investigate any disagreement with the Context registry.
+
+Run [preflight.py](preflight.py) from the repository root with the Blender path above. The first command checks the installed WilliamPilot scene and published transfer. The second checks a new preview against that installation. The tool opens the preview from a temporary copy and prints its findings to the console. It leaves scenes, publications, reports and Unreal packages unchanged.
+
+```powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/phase4b/preflight.py
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/phase4b/preflight.py -- --stage Preview01
+```
+
+The default check uses C1 terrain and roads. To include the fixed streets, use the reviewed local seven-layer snapshot. It lives outside Git and the pilot export does not recreate it.
+
+```powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/phase4b/preflight.py -- --grade Saved/phase4b/ue/grade.json
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/phase4b/preflight.py -- --stage Preview01 --grade Saved/phase4b/ue/grade.json
+```
+
+With `--grade`, the tool requires the 16 December 2026 Crown snapshot SHA-256 `92d2eaedcd89cfa609eda0bbede39dac2997df769adf22c31b23d3ee37496c5d`. For a separately reviewed replacement, verify its street version and local metre coordinates, then pass `--expect-grade` followed by the digest from that independent review. Recheck thresholds and collision in the integrated level.
+
+Stop on a nonzero exit. Checks cover export and hash agreement, unused building batch slots, winding and edge incidence, intersections between triangles sharing no vertex within a parent, street contacts and open-edge burial. Each edge gets at least five samples spaced at most 0.5 m apart. Review the following even on success.
+
+- `staged_parents` records changes from the current installation. `audited_parents` includes them and every installed Context parent. Compare this full list with Unreal's `plan.changed` before approval. Unreal compares with the original C1 greybox. If a change restores a parent to that greybox, it can drop out of the Unreal list. Stop for a separate retirement migration.
+- `source_warnings` reports missing or changed working scenes listed by the preview and changes to the staging script. Check the assignments against the intended roster independently. Restage if a later edit should be included.
+- `source_flags` lists placement-local Blender triangles facing against their polygon or smaller than 10⁻⁷ m². Inspect both halves of a twisted roof in plan and oblique views.
+- `topology` uses parent-local transfer triangle indices. Check near-opposing neighbors (normal dot product below −0.99999), collinear triangles after export rounding and open edges. A positive sampled burial depth alone cannot establish a continuous foundation.
+- `contacts` counts triangle pairs touching another building, including unchanged neighbors. Use the **same preview run** to compare `baseline_contacts` and `contacts`. The `--stage` command checks `audited_parents` on both sides, so a newly edited building's existing joints appear in both lists. Inspect `added_contacts`, `lost_contacts` and `changed_contacts`. Retriangulation alone can change counts at a retained joint.
+
+The 16 December Stage11 baseline had eight source flags, eight near-opposing pairs, two collinear triangles (2317349 #246 and 2317424 #2339), six buried foundation loops and 25 contacting building pairs. These include three upward-facing roof transitions, the narrow chimney return at 2317303 and an awning attached to its host at 2317274–2317298. Review each new finding individually. Matching totals do not establish a match in geometry.
+
 ## Review in Unreal
 
 Open `/Game/World/MarketStreets/L_MarketStreets` in UE 5.9, stop Play, deselect actors and resolve unsaved work. Use exclusive editor access. For agent work start Unreal MCP on the absolute project path as described in [AGENTS.md](../../AGENTS.md). The following snippets use editor Python with top-level await.
@@ -85,11 +116,11 @@ For supplemental checks at 823 Caroline, the Amelia steps, the rear gallery on S
 
 ## Install the reviewed transfer
 
-Use the reviewed transfer hash and full parent list as independent inputs. For the example of one edited Caroline parent the editor commands are
+Use the reviewed transfer hash and complete approved parent list as independent inputs. Replace both placeholders with the reviewed values before running these editor commands.
 
 ```python
 approved_sha = 'REPLACE_WITH_REVIEWED_TRANSFER_SHA256'
-approved_ids = ['VGIN:2317350']
+approved_ids = ['REPLACE_WITH_ALL_REVIEWED_PARENT_IDS']
 result = ue['install'](path, approved_sha, approved_ids)
 assert ue['L'].load_level(ue['SOURCE'])
 assert ue['install'](path, approved_sha, approved_ids)['repeat']

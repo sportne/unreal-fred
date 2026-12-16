@@ -4,6 +4,8 @@
 
 The library holds eight reusable architectural objects and 27 material assets. Geometry is in meters, Z is up and the finished face points toward local −Y. Object positions in the library do not affect placements in the building.
 
+For a future block of similar houses, see the [proposed residential reuse trial](../../practices/houses.md).
+
 ## Reuse in Blender 5.2
 
 - **Without changing preferences**, open your destination file. Choose **File → Link**, browse into `Architecture.blend`, then select an entry under **Mesh** or **Material**. Keep relative paths enabled. For a mesh, assign the linked data to a local mesh object in Object Data Properties. This leaves the transform editable while the geometry and its materials follow the library. For example, create a plane at the desired pivot and choose `SM_SixLight` from its mesh data dropdown.
@@ -33,4 +35,4 @@ A checkout includes the published library. To seed a missing library, append `--
 
 The [building importer](../../tools/unreal/import_3a.py) updates building-specific assets and placements. It reads the published shared library and stops if an asset is missing, its path redirects or its source signature differs.
 
-Publish shared changes manually. Re-export the linked building, check affected users in Unreal’s Reference Viewer and back up their packages. Update the canonical shared assets in Unreal and confirm geometry, material slots and parameters. Set `Library_Source` metadata using the importer’s `digest` of each updated mesh record or material parameter list. Save the packages before [rebuilding the level](../../README.md#edit-and-rebuild).
+Publish shared changes manually. Re-export the linked building, check affected users in Unreal’s Reference Viewer and back up their packages. Update the canonical shared assets in Unreal and confirm geometry, material slots and parameters. Set `Library_Source` metadata using the importer’s `digest` of each updated mesh record or material parameter list. Save the packages before [rebuilding the level](../../README.md#edit-and-rebuild-the-existing-market-square-pilot).

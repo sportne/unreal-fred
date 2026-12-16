@@ -2,6 +2,8 @@
 
 Aim for recognition at walking speed. The strongest cues around Market Square were the street slope, gaps between buildings, rooflines, storefront depth and rhythm of openings. Spend the first pass on those relationships.
 
+Use the [task index](practices/README.md) to find a relevant check. For the existing Market Square surroundings, follow the [Context workflow](tools/phase4b/README.md) for editing, staging and installation.
+
 ## Establish the block
 
 1. Start with the [source notes](data/README.md) and [local grid](README.md#coordinates-and-sources). Give each building a stable ID. One footprint can cover several addresses. Use roof breaks, party walls and entrances to decide where the assemblies divide.
