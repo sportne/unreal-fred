@@ -48,8 +48,7 @@ def surface(mat):
     if 'fred_texture' in mat:
         path = (ROOT / mat['fred_texture']).resolve()
         assert path.is_relative_to(LIB) and re.fullmatch(r'T_Fred_[A-Za-z0-9_]+\.png',path.name)
-        if path.stem.startswith('T_Fred_StreetNames'):
-            runpy.run_path(str(ROOT/'tools/phase4a/signs.py'))['check_atlas'](path)
+        runpy.run_path(str(ROOT/'tools/phase4a/atlas.py'))['check_atlas'](path)
         result.update(texture=path.relative_to(ROOT).as_posix(), sha256=sha(path))
     return result
 

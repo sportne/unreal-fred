@@ -1,0 +1,11 @@
+{
+  "ink":"#163957", "blue":"#295580", "sky":"#78afbe", "paper":"#f4dfad",
+  "ivory":"#fff4d8", "gold":"#e0a853", "brick":"#a75340", "shade":"#693f44",
+  "faces":{
+    "Rights":{"title":["Inalienable","Rights"],"illustration":"quill"},
+    "Crisis":{"title":["Constitutional","Crisis"],"illustration":"scales"},
+    "Civil":{"title":["Civil","Rights"],"illustration":"street"},
+    "Alley":{"title":["Center of","Eighteenth","Century","Urban Life"],"illustration":"square"},
+    "Footsteps":{"title":["Historic","Footsteps"],"illustration":"bank"}
+  }
+}

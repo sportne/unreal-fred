@@ -104,19 +104,27 @@ async def capture(ctx, cams, dest, stage):
         rt.release_render_target2d(target)
 
 
-async def render(stage,views=VIEWS,group='standard',trial=False,fill=False):
+async def render(stage,views=VIEWS,group='standard',trial=False,fill=False,*,comparison=None):
     assert stage in ('before','after')
     source = C3 if stage == 'before' else TEST
     env['clean']()
     origin, camera = wp.package(), ED.get_level_viewport_camera_info()
     assert origin in (C3,TEST)
     path = OUT / (group+'_cameras.json')
+    if comparison:
+        assert not trial and not fill and origin==TEST
+        source = TEST
+        path = comparison/'cameras.json'
     if stage == 'before':
         assert source==origin or L.load_level(source)
-        path.write_text(json.dumps(record(views),indent=2))
+        snapshot = record(views)
+        if comparison and path.exists():
+            assert snapshot==json.loads(path.read_bytes())
+        else:
+            path.write_text(json.dumps(snapshot,indent=2))
     cams = json.loads(path.read_bytes())
     assert set(cams)==set(views)
-    dest = OUT/group/stage
+    dest = (comparison or OUT/group)/stage
     dest.mkdir(exist_ok=True,parents=True)
     env['clean']()
     assert IO.new_map_from_template(source,False)

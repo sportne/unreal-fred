@@ -1,0 +1,7 @@
+{
+  "colors": {"ink": "#171B1F", "sheet": "#F3F2E9"},
+  "legends": {
+    "OneWayLeft": ["ONE", "WAY"],
+    "OneWayRight": ["ONE", "WAY"]
+  }
+}

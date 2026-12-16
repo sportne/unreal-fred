@@ -1,0 +1,7 @@
+{
+  "colors": {"ink": "#191C15", "sheet": "#FFDD28"},
+  "legends": {
+    "PedYieldLeft": ["LEFT TURN", "YIELD TO", "IN CROSSWALK"],
+    "PedYieldRight": ["RIGHT TURN", "YIELD TO", "IN CROSSWALK"]
+  }
+}

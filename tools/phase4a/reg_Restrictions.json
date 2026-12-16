@@ -1,0 +1,8 @@
+{
+  "colors": {"ink": "#191E20", "sheet": "#F4F3ED", "red": "#C21D2B"},
+  "legends": {
+    "DoNotEnter": ["DO NOT", "ENTER"],
+    "SidewalkNotice": ["BICYCLING", "AND", "SKATEBOARDING", "ON", "SIDEWALK", "PROHIBITED"],
+    "NoBikeSidewalk": ["ON", "SIDEWALK"]
+  }
+}

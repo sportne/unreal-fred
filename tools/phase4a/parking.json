@@ -1,0 +1,13 @@
+{
+  "colors": {
+    "sheet": "#f1f0e7",
+    "green": "#008857",
+    "blue": "#174672",
+    "cream": "#f0dfb8"
+  },
+  "legends": {
+    "ParkingRight": "ARKING",
+    "ParkingLeft": "P",
+    "ParkingTwoHour": ["2", "HOUR", "PARKING"]
+  }
+}

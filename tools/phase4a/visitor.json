@@ -1,0 +1,13 @@
+{
+  "heading": ["VISITOR", "CENTER"],
+  "colors": {
+    "blue": "#2157A6",
+    "night": "#123768",
+    "river": "#48A6CB",
+    "sky": "#8ECFDD",
+    "cream": "#FFF6DB",
+    "white": "#FBFCF6",
+    "brick": "#CA6642",
+    "gold": "#F0BB63"
+  }
+}
