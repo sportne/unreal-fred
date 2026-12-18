@@ -2,6 +2,8 @@
 
 Edit the surrounding greyboxes in [WilliamPilot.blend](../../Art/World/WilliamPilot/WilliamPilot.blend). Keep the finished block, streets and original Unreal maps fixed. Follow the [block workflow](../../BLOCK_WORKFLOW.md) and [shared roof instructions](../phase4handoff/README.md#reviewed-divisions-in-an-existing-scene). Never run a seed over the artist scene.
 
+For a row of existing seed buildings, [screen the street first](../../practices/street.md). The [checked batch preview](street/README.md#build-a-checked-preview) accepts a reviewed fit description or a pinned manual scene and captures disposable Unreal comparisons. Installation remains a separate decision.
+
 ## Start an edit
 
 Use the repository root, Blender 5.2 and the current saved C1 export. If that export is missing, use the [normal pilot export](../phase4handoff/README.md). Investigate a mismatch with an existing export before changing either file.

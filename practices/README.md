@@ -5,6 +5,7 @@
 - [Flat openings, floating thresholds or uneven stairs](entrances.md)
 - [Missing fixes, merged mesh folds, open seams or unused material slots](transfer.md)
 - [A camera suggests a defect or a fix needs integrated review](views.md)
+- [Screen and batch street greyboxes for comparison](street.md)
 - [Context staging, preflight, install and recovery](../tools/phase4b/README.md)
 - [C2/C3 expansion or `Protected source changed C1`](transfer.md#before-extending-to-c2-or-c3)
 - [Weekly budget and cost per accepted unit](budget.md)
