@@ -1,5 +1,9 @@
 # Fit an entrance to the street
 
+**No entrance was identified in the imagery.** Keep a viable procedural entrance unless a [supported zero door count](references.md#stage-3-image-trial) rules out that wall. If the only door is lost, repeat the [clearance and frontage checks](footprints.md) on eligible walls. Prefer a clear approach to the street. Otherwise preview the yard or service side with the most clearance. Record the door as inferred and flag the route and grade for review. A gap alone cannot establish access. Never cut into a party wall to satisfy a count. If no safe candidate remains, hold the previous draft for review.
+
+Check that each standalone building still has an entrance after correcting openings. A wing may share an entrance with the rest of its building. Verify thresholds and access in the assembled scene before accepting the result.
+
 **A window or door reads as paint.** Inspect the wall from both sides of the approach. Look for a face spanning the opening, missing jambs or a head that stops short of the recessed frame. On a fresh rectangular wall, the [Context wall helper](../tools/phase4b/README.md#start-an-edit) cuts returns with positive depth. Edit irregular or previously cut faces by hand. Where the reference shows glazing, distinguish the door glass and solid lower panels with separate finishes. At 324 William the displays rake inward while the corner door stays vertical.
 
 **A sill floats or stairs sink.** Sample the center and corners against the highest local walking surface across [all grade layers](../tools/phase4b/README.md#review-in-unreal). Recheck either side of a missed triangle edge. Flag gaps without support. Compare a raised sill with its landing, the lowest tread with grade at the toe, then adjacent tread heights. Measuring the second tread from terrain overstated the first rise at 304 Amelia. Walk the approach after reload and check for collision snags.

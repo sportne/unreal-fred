@@ -1,7 +1,9 @@
 # Find a block practice
 
+- [Choose the next pass for a building](../BLOCK_WORKFLOW.md#building-maturity)
 - [One footprint spans several addresses, or a canopy blocks a shop](footprints.md)
 - [Photos, drawings and dates disagree](references.md)
+- [Check a pinned building and interpret opening counts](references.md#stage-3-image-trial)
 - [Flat openings, floating thresholds or uneven stairs](entrances.md)
 - [Missing fixes, merged mesh folds, open seams or unused material slots](transfer.md)
 - [A camera suggests a defect or a fix needs integrated review](views.md)
@@ -9,7 +11,7 @@
 - [Context staging, preflight, install and recovery](../tools/phase4b/README.md)
 - [C2/C3 expansion or `Protected source changed C1`](transfer.md#before-extending-to-c2-or-c3)
 - [Weekly budget and cost per accepted unit](budget.md)
-- [Similar houses and paint schemes, proposed trial](houses.md)
+- [Choose provisional finishes and test house reuse](houses.md)
 
 ## Curate at handoff
 

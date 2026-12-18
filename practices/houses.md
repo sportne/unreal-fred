@@ -1,5 +1,9 @@
 # Test residential reuse on a small street
 
+**Provisional finishes.** Draw from weighted options once and save the choice by building ID. Keep the seed for replay. When changing tiled wall materials, multiply the vertical UV coordinate by the old repeat height divided by the new one. Check course spacing against a known wall height. Preserve the separate UV layout of the door and window atlas.
+
+**Neighborhood variation.** Determine compatible roof finishes from the current roof slopes. Recheck them after changing the mesh, even if the ID stays the same. Flag untested slopes. Use known neighboring styles where available and label any estimates from footprint size or shape. Freeze that evidence before drawing so processing order cannot change the street. Compare the odds with and without neighbors using the same random draw. A shift in odds may leave the selected style unchanged.
+
 **Proposed Blender trial for 4B.** [Context](../tools/phase4b/ue_context.py) publishes one mesh per changed parent with face materials. Shared house instances and per-instance paint would require a new importer workflow. The [C3 publisher](../tools/phase4handoff/c3_publish.py) requires one material per batch.
 
 1. Check rigid plan fit, compare both orientations against independent roof-height samples and measure neighbor contacts before and after. In C320, a half-turn still gave 99% plan overlap on one pair. Another fit opened a gap at a provisional neighbor. Confirm roof, bays, porch, entrance side and grade from dated views. If unresolved, reuse the wall method and preserve the target corners. Avoid non-uniform scaling.

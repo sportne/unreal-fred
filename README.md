@@ -14,6 +14,8 @@ For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Gam
 
 ## World expansion
 
+The [building maturity guide](BLOCK_WORKFLOW.md#building-maturity) outlines how individual greyboxes progress to detailed exteriors.
+
 Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock. Main remains the default map.
 
 Start at Market Square. Go east on William Street for Chatham Bridge or west toward the Route 1 overpass. Scenery continues beyond the playable area. The outer buildings are rough volumes and the green forms show canopy cover. River depth and bridge supports are estimates. Expect unfinished grades and invisible limits at the perimeter.
