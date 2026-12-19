@@ -4,6 +4,8 @@
 
 Check that each standalone building still has an entrance after correcting openings. A wing may share an entrance with the rest of its building. Verify thresholds and access in the assembled scene before accepting the result.
 
+**A capsule hits the ground before the door.** On Sophia Street a horizontal sweep ran into the uphill slope. [Sample the ground along the approach](../tools/phase4b/streaming/ue_collision.py) and sweep the capsule along that profile, including paths just to either side of center. This tests clearance. Check step heights and slopes against player movement limits separately, since following the sampled heights can carry the test over a ledge.
+
 **A window or door reads as paint.** Inspect the wall from both sides of the approach. Look for a face spanning the opening, missing jambs or a head that stops short of the recessed frame. On a fresh rectangular wall, the [Context wall helper](../tools/phase4b/README.md#start-an-edit) cuts returns with positive depth. Edit irregular or previously cut faces by hand. Where the reference shows glazing, distinguish the door glass and solid lower panels with separate finishes. At 324 William the displays rake inward while the corner door stays vertical.
 
 **A sill floats or stairs sink.** Sample the center and corners against the highest local walking surface across [all grade layers](../tools/phase4b/README.md#review-in-unreal). Recheck either side of a missed triangle edge. Flag gaps without support. Compare a raised sill with its landing, the lowest tread with grade at the toe, then adjacent tread heights. Measuring the second tread from terrain overstated the first rise at 304 Amelia. Walk the approach after reload and check for collision snags.

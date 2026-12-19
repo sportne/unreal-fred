@@ -6,14 +6,16 @@ Use the [task index](practices/README.md) to find a relevant check. For the exis
 
 ## Building maturity
 
-These four stages track each building independently of project phases such as 4C. The world greybox exists. Stages 2 and 3 ran as isolated Blender trials. Their results have not been deployed to Unreal.
+These four stages track each building independently of project phases such as 4C. Use the [streamed regional level](tools/phase4b/streaming/README.md) to review stage 2 exteriors and individual stage 3 corrections in context. A procedural finish alone says nothing about the observed appearance of a building.
 
 1. **Editable mass.** Seed the footprint once with a LiDAR height estimate and a stable building ID.
-2. **Procedural exterior.** [Weight styles and finishes](practices/houses.md) by local frequency and neighboring buildings. Save each choice. Infer roof form and pitch, match roofing to pitch and texture the walls. [Check street access and adjoining walls](practices/footprints.md) before cutting simple recessed doors and windows. Add chimneys or rooftop equipment only where evidence supports them.
+2. **Procedural exterior.** Use the [offline preview generator](tools/phase4b/procedural/README.md) for simple buildings. [Weight styles and finishes](practices/houses.md) by local frequency and neighboring buildings. Save each choice. Infer roof form and pitch, match roofing to pitch and texture the walls. [Check street access and adjoining walls](practices/footprints.md) before cutting simple recessed doors and windows. Add chimneys or rooftop equipment only where evidence supports them.
 3. **Image corrections.** Use [one Luna Low pass per building](practices/references.md#stage-3-image-trial) to compare the draft with permitted oblique views. Verify identity and roof profile before changing even a color. Preview supported changes, [recheck the entrance](practices/entrances.md) and flag conflicts for review. Preserve manual edits and reliable measurements.
 4. **Detailed exterior.** Refine distinctive features in Blender, including decorative work and reusable library parts. Assemble in Unreal and review from the sidewalk.
 
 Record each property's source, date, permitted use and confidence against the stable ID. Keep changes editable. Apply accepted revisions only to affected parts in the owning scene. Never reseed a block to advance one building.
+
+For a streamed building, identify the near mesh and distant proxy by stable ID. Verify the other members of the batch are unchanged. Review both distances and the handoff between them. Keep the fully loaded comparison intact. Use a [packaged crossing test](practices/transfer.md#check-a-streamed-copy) before changing streaming settings in response to editor pauses.
 
 Aim for roughly 80% fidelity in each recreation. Judge it qualitatively by how recognizable and attractive the views are at walking speed. Eventually detail most buildings in the playable area and within 200 m beyond it. Distant buildings can remain procedural.
 

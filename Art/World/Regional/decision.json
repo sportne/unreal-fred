@@ -1,0 +1,32 @@
+{
+  "id": "VGIN:2317466",
+  "scene": "SophiaNorth.blend",
+  "stage": 3,
+  "condition_year": 2026,
+  "batch": "SM_Regional02_0201",
+  "source_preview": "regional02/preview/part-0007.blend",
+  "references": [
+    {
+      "source": "VGIN 2026 Q4 city footprint and 2026 Q3 road centerline VGIN_RCL:353444",
+      "use": "CC0. Footprint and approach to Sophia Street. Dimensions and access remain estimates."
+    },
+    {
+      "source": "USGS 3DEP Northern Virginia, 2022-12-27",
+      "use": "Public domain. Retain the fitted 2.50% roof slope. High confidence in the plane, estimated eaves and grade."
+    },
+    {
+      "source": "City parcel viewer, EagleView, 2026-03-17 and 2026-03-26",
+      "url": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30517743&x=-77.45943770",
+      "use": "Visual reference only. Local written observations from the prior pinned study. No imagery in assets or review.",
+      "identification": "High. Pin checked in four rotations. The 18 m long northeast wall faces Sophia Street. The earlier unpinned gable identification conflicts with the measured roof.",
+      "observed": "Reddish brown brick, light frames and roof edge, pale near-flat roof. Moderate confidence in four ground-floor windows on edge 2. Door and short-end opening types unclear."
+    }
+  ],
+  "interpretation": {
+    "materials": "Original project textures. Clay brick and light trim approximate appearance. Workshop character is inferred. The retained gray Membrane finish is darker than observed. Roof material remains uncertain.",
+    "windows_by_edge": [0, 2, 4, 2],
+    "openings": "Edge 0 remains blocked. Edge 1 and 3 counts remain procedural. All spacing, glazing, trim and sill heights are estimates. Recesses are 0.19 m.",
+    "entrance": "One inferred door on edge 2. Retain the clear approach. Raise threshold 0.275 m to 9.817 m NAVD88 above the sampled local C1 surface. Verify access and grade after map changes."
+  },
+  "editing": "Edit the single existing object in SophiaNorth.blend. Retain its source_id and packed Regional02 materials. Use the export action in tools/phase4b/procedural/sophia.py. Reconcile any later edits to this batch before applying the result."
+}

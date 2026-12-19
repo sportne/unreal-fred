@@ -14,9 +14,13 @@ For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Gam
 
 ## World expansion
 
+Open **Content → World → Regional → L_RegionalStream** after pulling Git LFS. The [streamed level](tools/phase4b/streaming/README.md) is ready to play. Press **Play** to start at Market Square. The editor may show only the always-loaded parts until you load a region. The game streams nearby buildings and shows simplified silhouettes farther away. Market Square remains the startup level.
+
+Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) takes precedence over the original procedural building. The optional historical import and batch update tools use additional local inputs.
+
 The [building maturity guide](BLOCK_WORKFLOW.md#building-maturity) outlines how individual greyboxes progress to detailed exteriors.
 
-Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock. Main remains the default map.
+Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock.
 
 Start at Market Square. Go east on William Street for Chatham Bridge or west toward the Route 1 overpass. Scenery continues beyond the playable area. The outer buildings are rough volumes and the green forms show canopy cover. River depth and bridge supports are estimates. Expect unfinished grades and invisible limits at the perimeter.
 

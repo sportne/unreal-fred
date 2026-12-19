@@ -16,6 +16,26 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 
 **Unused batch slots.** Trace the unused finish to its source mesh. Remove only empty slots in the owned copy, preserving shared finishes. Re-export and compare per-face material names and geometry outside the intended change. Slot numbers can shift.
 
+## Check a streamed copy
+
+**One site edit can overwrite its neighbors.** The [Sophia transfer](../tools/phase4b/streaming/source/README.md) rebuilds a 24-building mesh from one edited scene and 23 frozen neighbors. Check the accepted revision, current scene, export and installed package before writing. Compare the other members by stable ID, geometry, UVs and material. If a second site changed, reconcile both edits against the current batch first. Refresh the near mesh and its proxy together. A changed footprint or pivot needs a new partition check.
+
+**A clean dependency report can miss a stale reimport path.** The regional textures still pointed into a temporary export after the package check passed. Import from durable Art files, then inspect the saved import paths too. A working package alone proves nothing about a later reimport.
+
+**A cold commandlet misses boundary collisions.** Run identical traces on the source and the copy. In the regional trial both missed thousands of hits until the test read the mesh triangles and probed each hidden barrier before scoring. Wait for mesh compilation, then compare the same rays in both directions. Check short joins with a player-sized capsule. These checks verify loaded geometry. Test the active cells separately in a running game as the camera moves out and back.
+
+**A distant proxy can keep its original mesh loaded.** After an HLOD rebuild, compare the expected and inspected package lists, including the HLOD layer, actors, meshes and materials. Fail on a missing entry. Query direct hard dependencies in the Asset Registry. Editor metadata can mention a source without loading it. A clean direct check still leaves indirect references and runtime residency untested. Measure memory separately.
+
+**A downtown flight can miss every streaming transition.** Pair the warmed downtown route with a camera crossing a known activation threshold and an elevated skyline view. Compare distant silhouettes to the fully loaded source. Keep screenshots, forced collection and distance-field builds out of the timing runs.
+
+**Visibility snapshots can miss completed level additions.** Enable `CsvCategory LevelStreamingDetail enable` before recording. Compare `AddToWorldLevelCompleteCount` and `AddToWorldLevelIncompleteCount` with `LevelStreaming/NumLevelsMakingVisible`. The last counter can stay at zero throughout a successful crossing. Mark missing columns as unavailable. Check matched images for gaps and avoid pairing mesh names with visibility flags from different frames.
+
+**Worst frames can coincide with camera queries.** Report all frames first. Repeat the calculation excluding five frames either side of each query to check sensitivity. A query and real streaming work can coincide, so keep the original timings and avoid assigning cause from the timestamp alone.
+
+**A successful cook can omit assets.** The first GTX cook reported zero warnings in its summary despite missing 308 dependencies. Search the full cook and runtime logs for missing packages, including display messages. Check the staged IoStore listing against expected assets, then confirm visible materials in a matched shot. When restoring dependencies, repeat the editor comparison on the same corrected inputs.
+
+**A pause in `UnrealEditor -game` can come from editor-only work.** Before changing the streaming grid, repeat the crossing in a warmed Development package with the same camera and content. In UE 5.9 the GTX editor trace showed static mesh compilation waits inside `AddToWorld`. The corresponding asset compilation calls in `World.cpp` are guarded by `WITH_EDITOR`. Check adjacent ticks for mesh waits and use a separate trace to identify other work. A clean warm flight leaves first-use and long-session behavior untested.
+
 ## Before extending to C2 or C3
 
 **`Protected source changed C1`.** The [C3 publisher](../tools/phase4handoff/c3_publish.py) checks both inner scenes and their available transfers against [protected hashes](../tools/phase4handoff/c3_registry.json). Stage11 changed the C1 scene and transfer. C3 still expects their pre-4B versions. The [geography check](../tools/phase4handoff/c3.py) also pins the earlier transfer. The [Unreal package checks](../tools/phase4handoff/ue_c3_reader.py) can pass independently. Changing C2 can also invalidate C3.

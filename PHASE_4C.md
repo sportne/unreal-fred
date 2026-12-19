@@ -2,7 +2,7 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current state, 15 December 2026.** The approved [William Street pilot](README.md#explore-the-william-street-pilot) is saved at `04f5f91`. Main is still the default. Downtown covers a 1 km square including the pilot. The separate [full greybox](README.md#world-expansion) combines Downtown with the wider region and distant scenery.
+**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. Continue building work in the [streamed level](tools/phase4b/streaming/README.md) included with the project. Keep `Regional02` locally as the fully loaded procedural comparison. The first image-guided correction covers one Sophia Street property in a batch of 24.
 
 ## Delivery order
 
@@ -154,7 +154,8 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 
 - [x] Measure the fully loaded map on the 2022 GTX 1650 SUPER. With Epic settings, DX11 and 1080p, three warmed 48 s flights per map averaged 73.5 FPS on Main and 63.4 FPS in the first full world. The revised map measured 63.1 FPS in one repeat. Keep cold builds and flight diagnostics separate. Local timing and memory records are in `docs/phase4c/c3/gtx/index.html`.
 - [x] Keep the initial greybox loaded together. Hiding 126 distant actors changed mean frame time by 0.11 ms in one pair, within observed run variation. This tested visibility only. Peak process private memory rose from 3,748 to 5,303 MiB. Shadow depth rendering accounted for about 1.36 ms of the 2.16 ms frame-time increase.
-- [ ] Profile near and middle-distance shadow costs on matched flights before changing quality. Revisit World Partition, HLODs or simpler tile streaming when adding detail or if loading time and memory approach the target machine's limits. Retest transitions and collision after any loading changes.
+- [x] Adopt World Partition for the regional procedural buildings. Use 600 m cells with a 1 km loading range and simplified distant buildings out to 6 km. Validate collision, travel and the return to Market Square after loading changes. On the 2022 GTX, the earlier warmed Development comparison of Regional02 and StreamProxy01 recorded no frames over 33.33 ms in 12 flights. Use packaged results for performance decisions. The comparison is local at `docs/stream02/gtx/index.html`.
+- [ ] Profile near and middle-distance shadow costs on matched flights before changing quality.
 - [x] Compare matched camera flights on Main and the first full greybox across daylight, night and clearing weather. Run a separate 6.58 km elevated and rapid route across downtown, the river and residential streets. Keep walking tests separate.
 
 ### Acceptance and preservation
