@@ -10,6 +10,9 @@
 
 # Local reviews, source comparisons and evidence archives
 /docs/
+/Content/Review/
+/Content/__ExternalActors__/Review/
+/Content/__ExternalObjects__/Review/
 /tools/phase2a/check_viewer.py
 
 # Blender autosaves and simulation caches
