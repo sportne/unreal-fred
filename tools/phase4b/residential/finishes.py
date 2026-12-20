@@ -14,6 +14,12 @@ C = {
     "brick": "974e3f",
     "burgundy": "844537",
     "sand": "d7b984",
+    "navy": "41525f",
+    "white": "e6e6dc",
+    "taupe": "c5b9a6",
+    "mist": "bbcfd6",
+    "oxblood": "992d29",
+    "zinc": "898d90",
     "trim": "f3e9d4",
     "stone": "b5a18a",
     "pine": "24453f",
@@ -42,7 +48,7 @@ M = {
     for m, c in COL.items()
 }
 TILE = {"brick": (2.16, 1.92), "slate": (2.4, 2.0)}
-for m in ("cream", "sage", "blue", "burgundy", "sand"):
+for m in ("cream", "sage", "blue", "burgundy", "sand", "navy", "white", "taupe", "mist"):
     TILE[m] = (2.4, 1.92)
 
 

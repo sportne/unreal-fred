@@ -1,0 +1,224 @@
+{
+  "units": "metres",
+  "origin": "William and Caroline. East, north, NAVD 88.",
+  "placement": "Transform each local point by yaw_deg counterclockwise around +Z then translate by pivot_enz_m. Unreal centimetres = [100E, -100N, 100(Z - 10)].",
+  "source": "One local upright exterior per file. Root properties building_id, world_enz and bearing_degrees identify the site. Child placement_id properties persist across edits.",
+  "evidence": {
+    "footprints": "VGIN Building Footprints 2026 Q4, CC0. Rectangular decompositions, steps and setbacks are interpretations.",
+    "terrain": "USGS 3DEP Northern Virginia returns, 2022-12-27, public domain. Heights and foundation fits are estimates against project terrain.",
+    "addresses": "US DOT National Address Database 2026-09-30, public domain. Names are for orientation only.",
+    "views": "City of Fredericksburg ParcelViewer, EagleView obliques. Private visual comparison only. No imagery, textures or sign artwork licensed for reuse by this record.",
+    "view_dates": {
+      "N": "2026-03-26",
+      "W": "2026-03-26",
+      "S": "2026-03-21",
+      "E": "2026-03-26"
+    },
+    "reviewed": "2026-12-19",
+    "artwork": "Original project meshes, materials, textures and stylized sign lettering. No photographs included.",
+    "assumptions": "Openings, trim, roof junctions and paint estimated. Counts in the scene include inferred features. No survey or occupancy claim."
+  },
+  "buildings": [
+    {
+      "id": "VGIN:2321965",
+      "name": "317 Germania Street",
+      "file": "2321965.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -965.322353,
+        1195.906267,
+        19.84
+      ],
+      "yaw_deg": 39.5,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31452666&x=-77.47067343",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Dark navy-gray single story at Charles corner. White trim, gray gable along Germania, rear cross wing on Charles. Three windows along Germania plus one at inset, two on Charles, one on garden end. Steps to inset and door on rear wing inside elbow.",
+      "uncertain": "Front door likely faces Charles on inset return. Siding, exact openings in shadow uncertain. Door side and roof intersection estimated.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321969",
+      "name": "311 Germania Street",
+      "file": "2321969.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -952.595461,
+        1208.121144,
+        20.29
+      ],
+      "yaw_deg": 42.35,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31467564&x=-77.47048345",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Distinct pale projecting gable with paired windows and dark shutters between 317 and 307. Two dark porch roofs on white posts, pale gray roofs and dark rear roof patch. Offset front paths.",
+      "uncertain": "Retain approved 311 recipe and its earlier comparison dated 2026-03-26 and 2025-02-26. Hidden doors and roof patch purpose uncertain. Hidden openings and rear roof patch unresolved.",
+      "earlier_view_dates": [
+        "2025-02-26",
+        "2026-03-26"
+      ]
+    },
+    {
+      "id": "VGIN:2321970",
+      "name": "2405 Charles Street",
+      "file": "2321970.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -981.776072,
+        1221.93466,
+        19.37
+      ],
+      "yaw_deg": 310.0,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31470468&x=-77.47077037",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Light warm gray house. Gray-green roof ridge along Charles, front-right cross gable with shuttered pair and small attic window, dormer over enclosed left porch, brick chimney toward Progress. Porch shows four windows front and three on Progress side. Germania wall three below and one upper. Rear covered stairs and one adjacent window.",
+      "uncertain": "White entry on narrow porch return facing Germania appears likely. Exact frame divisions, rear door and tree-hidden openings uncertain. Porch side glazing simplified. Rear access and roof junctions estimated. Shutter dimensions estimated.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321972",
+      "name": "Octagonal garden tower",
+      "file": "2321972.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -952.265091,
+        1233.094611,
+        19.55
+      ],
+      "yaw_deg": 47.5,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31480628&x=-77.47051248",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Pale blue-white octagonal tower behind 311 near 307 fence. Dark ribbed trim, tapering dark roof and raised lantern. Tall narrow window toward 311 and small upper dormer.",
+      "uncertain": "Door side, window count, materials and lantern details unresolved. Tree canopy may contaminate heights. Window count, door side and height estimated. Small dormer omitted.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321974",
+      "name": "307 Germania Street",
+      "file": "2321974.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -940.4169,
+        1228.437392,
+        19.98
+      ],
+      "yaw_deg": 40.98,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31482368&x=-77.47037635",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "White house with light-gray gable facing Germania, small chimney near rear. Weathered white sloping porch cover on left two thirds, rusty streaks, white railing and path to porch right. Window to right. Princess Anne wall shows a pair then two singles and low sloped white bulkhead.",
+      "uncertain": "Entry likely near center behind porch. Attic use, rear and obscured openings unknown. Bulkhead and weathering simplified. Central door inferred.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321976",
+      "name": "2400 Princess Anne Street",
+      "file": "2321976.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -912.97993,
+        1239.157708,
+        18.84
+      ],
+      "yaw_deg": 127.71,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31487065&x=-77.47016942",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Single-story diner at Germania corner. Light walls and dark flat roof, red fascia with lettering, projecting roof sign above center Princess Anne path. Broad glazing either side of entry, four high rear lights near Germania. Exhaust stacks and boxes on roof, rear utility projections.",
+      "uncertain": "Central Princess Anne entry supported by path and sign. Fascia hides most glazing, including both side elevations. Exact divisions and materials uncertain. Glazing divisions and service access estimated. Lettering is an original approximation.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321978",
+      "name": "312 Progress Street",
+      "file": "2321978.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -995.671541,
+        1249.890476,
+        17.67
+      ],
+      "yaw_deg": 219.2,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31490560&x=-77.47101576",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Two-story warm brick block, tan-gray gable facing Progress, white half-round vent, black shutters. Front upper three windows, lower left window and right entrance with light header. Charles side four upper, three lower. Parking side three per floor. Shorter aligned rear gable extension with Charles-facing recessed entry and upper window on return. Rear one lower and three upper including two narrow lights.",
+      "uncertain": "Center lower front hidden by trees. Basement depth, finish and details in shade uncertain. Middle ground-floor bay inferred. Basement depth and colors estimated.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321980",
+      "name": "garden shed",
+      "file": "2321980.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -943.263637,
+        1248.055302,
+        18.35
+      ],
+      "yaw_deg": 125.5,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31494844&x=-77.47043993",
+      "identification": "adjacent",
+      "confidence": "moderate",
+      "observed": "Small white shed between 307 and garage beside parking area. Dark low roof. Door with wooden steps toward Princess Anne and small side opening.",
+      "uncertain": "Moderate match due to tree cover. Roof pitch and remaining walls uncertain. Do not use tree heights. Side opening position inferred. Roof height and stair materials estimated.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321981",
+      "name": "308 Progress rear deck",
+      "file": "2321981.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -965.616888,
+        1248.474126,
+        17.78
+      ],
+      "yaw_deg": 37.9,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31496258&x=-77.47064909",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Open rear deck attached to 308. Pale rails with short stairs toward Germania and yard. No independent roof visible.",
+      "uncertain": "Stair offset, rear door, deck height estimated. Trees overlap footprint. Deck height, stair position and rail spacing estimated.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321983",
+      "name": "308 Progress Street",
+      "file": "2321983.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -971.887094,
+        1261.410027,
+        17.19
+      ],
+      "yaw_deg": 217.9,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31501239&x=-77.47072842",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Narrow white two-story house with dark gray stepped gables toward Progress, right projecting bay with shuttered upper pair. Broad dark porch cover on pale posts and rails. Paired windows near center of Charles side both floors and small upper opening near rear. Rear upper pair above deck.",
+      "uncertain": "Likely front entry on left near steps. Trees and porch obscure ground openings and Princess Anne side. Porch rail spacing inferred. Entry and obscured windows estimated.",
+      "earlier_view_dates": []
+    },
+    {
+      "id": "VGIN:2321985",
+      "name": "2410 Princess Anne Street and 2404 Princess Anne Street",
+      "file": "2321985.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -943.088042,
+        1264.881209,
+        17.23
+      ],
+      "yaw_deg": 128.4,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31517482&x=-77.47054436",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Cream garage and attached office. Germania end flat with red sloped edge on two sides, two glazed vehicle bays on Princess Anne, three gridded windows toward Germania. Progress end red hip roof, centered red door flanked by two wide shop windows facing Princess Anne. Low flat rear addition.",
+      "uncertain": "Garage top reads light March 21 and dark March 26. Prefer dark gray from later flight. Finish uncertain. Possible side door and window on Progress end. Addresses do not establish tenancy. Service door and roof details estimated. Two address points share one building ID.",
+      "earlier_view_dates": []
+    }
+  ]
+}
