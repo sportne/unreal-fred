@@ -1,5 +1,7 @@
 # Fit an entrance to the street
 
+**A lower roof can clip the sill of a clear opening.** At 1107 Charles the opening checks passed while a projecting sill intersected the roof by 3 cm. Check the outer sill edge against the intended roof surface. Sample both corners for a single plane and add points at ridges, flashing and other breaks. Trace from above both surfaces, identify the roof hit and verify the corrected gap from an elevated view.
+
 **No entrance was identified in the imagery.** Keep a viable procedural entrance unless a [supported zero door count](references.md#stage-3-image-trial) rules out that wall. If the only door is lost, repeat the [clearance and frontage checks](footprints.md) on eligible walls. Prefer a clear approach to the street. Otherwise preview the yard or service side with the most clearance. Record the door as inferred and flag the route and grade for review. A gap alone cannot establish access. Never cut into a party wall to satisfy a count. If no safe candidate remains, hold the previous draft for review.
 
 Check that each standalone building still has an entrance after correcting openings. A wing may share an entrance with the rest of its building. Verify thresholds and access in the assembled scene before accepting the result.
@@ -11,5 +13,7 @@ Check that each standalone building still has an entrance after correcting openi
 **A sill floats or stairs sink.** Sample the center and corners against the highest local walking surface across [all grade layers](../tools/phase4b/README.md#review-in-unreal). Recheck either side of a missed triangle edge. Flag gaps without support. Compare a raised sill with its landing, the lowest tread with grade at the toe, then adjacent tread heights. Measuring the second tread from terrain overstated the first rise at 304 Amelia. Walk the approach after reload and check for collision snags.
 
 **A trace hits the front wall before the return.** A shallow oblique ray can strike the exterior plane. For a straight recess, direct the ray through the aperture and across the jamb or head plane midway into the recess. Confirm both the hit actor and wall-normal depth. Check for a separate frontage or porch proxy if the ray still misses. This check does not apply directly to dormer glazing outside the seed wall plane.
+
+**A correctly recessed window disappears.** After assembly, trace outward from the center and edges of each opening against the whole building, including other wings. At 2405 Charles the jamb checks passed while a wing covered three windows and part of a fourth. Inspect hits from the street before changing the opening. A porch screen may be intentional, and a few clear rays can miss a narrow obstruction.
 
 **A foundation ray misses at the C1 edge.** Compare the same point in the installed baseline and draft, then probe both sides against C1 and C2 terrain. At 415 William only C2 covered the corner. Keep the authored corner and the formal hold. Neighboring coverage is diagnostic only. The [experimental offline fitter](../tools/phase4b/street/README.md) previews reviewed descriptions on copied C1 seed bodies. A successful preview cannot clear the hold.

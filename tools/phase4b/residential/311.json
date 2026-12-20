@@ -1,0 +1,193 @@
+{
+  "id": "VGIN:2321969",
+  "volumes": [
+    {
+      "id": "body",
+      "x": 0,
+      "y": 1.8,
+      "w": 8.08,
+      "d": 4.82,
+      "z": 0,
+      "h": 2.96,
+      "roof": "gable_x",
+      "rise": 0.94,
+      "material": "cream",
+      "openings": [
+        {
+          "id": "left",
+          "side": "front",
+          "type": "window",
+          "u": 1.36,
+          "z": 0.78,
+          "w": 1.07,
+          "h": 1.45
+        },
+        {
+          "id": "middle",
+          "side": "front",
+          "type": "window",
+          "u": 4.1,
+          "z": 0.78,
+          "w": 1.07,
+          "h": 1.45
+        },
+        {
+          "id": "entry",
+          "side": "front",
+          "type": "door",
+          "u": 6.64,
+          "z": 0.14,
+          "w": 1,
+          "h": 2.14,
+          "paint": {
+            "door": "pine",
+            "terra": "moss"
+          }
+        },
+        {
+          "id": "garden",
+          "side": "back",
+          "type": "window",
+          "u": 1.65,
+          "z": 0.78,
+          "w": 1.07,
+          "h": 1.45
+        },
+        {
+          "id": "yard",
+          "side": "back",
+          "type": "window",
+          "u": 4.15,
+          "z": 0.78,
+          "w": 1.07,
+          "h": 1.45
+        }
+      ],
+      "porch": {
+        "left": -0.08,
+        "depth": 1.86,
+        "width": 8.18,
+        "posts": [
+          0.27,
+          2.83,
+          5.48,
+          7.85
+        ]
+      }
+    },
+    {
+      "id": "gable",
+      "x": 8.04,
+      "y": 0,
+      "w": 3.68,
+      "d": 6.56,
+      "z": 0,
+      "h": 2.92,
+      "roof": "gable_y",
+      "rise": 0.98,
+      "material": "cream",
+      "openings": [
+        {
+          "id": "left",
+          "side": "front",
+          "type": "window",
+          "u": 1.31,
+          "z": 0.78,
+          "w": 0.8,
+          "h": 1.45,
+          "shutters": [
+            "left"
+          ]
+        },
+        {
+          "id": "right",
+          "side": "front",
+          "type": "window",
+          "u": 2.37,
+          "z": 0.78,
+          "w": 0.8,
+          "h": 1.45,
+          "shutters": [
+            "right"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rear",
+      "x": 5.59,
+      "y": 6.51,
+      "w": 11.1,
+      "d": 5.47,
+      "z": 0,
+      "h": 3.02,
+      "roof": "gable_x",
+      "rise": 0.76,
+      "material": "cream",
+      "openings": [
+        {
+          "id": "entry",
+          "side": "front",
+          "type": "door",
+          "u": 7.52,
+          "z": 0.14,
+          "w": 1,
+          "h": 2.14,
+          "paint": {
+            "door": "pine",
+            "terra": "moss"
+          }
+        },
+        {
+          "id": "porch",
+          "side": "front",
+          "type": "window",
+          "u": 9.9,
+          "z": 0.78,
+          "w": 1.07,
+          "h": 1.45
+        },
+        {
+          "id": "garden",
+          "side": "back",
+          "type": "door",
+          "u": 3.78,
+          "z": 0.14,
+          "w": 1,
+          "h": 2.14,
+          "paint": {
+            "door": "pine",
+            "terra": "moss"
+          }
+        },
+        {
+          "id": "yard",
+          "side": "back",
+          "type": "window",
+          "u": 7.9,
+          "z": 0.78,
+          "w": 0.82,
+          "h": 1.45
+        }
+      ],
+      "porch": {
+        "left": 6.18,
+        "depth": 3.4,
+        "width": 4.98,
+        "posts": [
+          0.19,
+          2.54,
+          4.78
+        ]
+      }
+    }
+  ],
+  "name": "311 Germania Street",
+  "source": {
+    "plan": "VGIN Q4 2026 CC0. Estimate from three rectangular masses",
+    "roof": "USGS 3DEP Northern Virginia 2022-12-27 public domain, inferred roof profile",
+    "estimates": "Roof intersections, wall splits and dimensions, doorway placement and access, flat grade, paint, hidden openings, panes and decorative details inferred. Original project artwork.",
+    "reference": "Fredericksburg ParcelViewer, EagleView obliques 2026-03-26 and 2025-02-26, private visual comparison only. https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31463848&x=-77.47049213",
+    "observed": "Pale walls, grey roofs, two dark porch covers on light posts, projecting gable, front window pair and dark shutters. Two windows on rear main, glazed door and window on return."
+  }
+}

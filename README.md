@@ -18,7 +18,7 @@ Open **Content → World → Regional → L_RegionalStream** after pulling Git L
 
 Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) takes precedence over the original procedural building. The optional historical import and batch update tools use additional local inputs.
 
-The [building maturity guide](BLOCK_WORKFLOW.md#building-maturity) outlines how individual greyboxes progress to detailed exteriors.
+The [building maturity guide](BLOCK_WORKFLOW.md#building-maturity) outlines how individual greyboxes progress to detailed exteriors. For new houses, see [when to use shared panels or a custom shell](BLOCK_WORKFLOW.md#choose-the-residential-assembly).
 
 Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock.
 

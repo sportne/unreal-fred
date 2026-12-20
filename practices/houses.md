@@ -1,8 +1,16 @@
-# Test residential reuse on a small street
+# Choose reusable residential parts
+
+Follow the [residential assembly decision](../BLOCK_WORKFLOW.md#choose-the-residential-assembly) for new houses. Reuse the component when only a dimension or finish changes. Reuse an entire house only after checking the actual roof, frontage, side clearances and grade. The existing Context editing workflow below still applies to its own scenes.
 
 **Provisional finishes.** Draw from weighted options once and save the choice by building ID. Keep the seed for replay. When changing tiled wall materials, multiply the vertical UV coordinate by the old repeat height divided by the new one. Check course spacing against a known wall height. Preserve the separate UV layout of the door and window atlas.
 
 **Neighborhood variation.** Determine compatible roof finishes from the current roof slopes. Recheck them after changing the mesh, even if the ID stays the same. Flag untested slopes. Use known neighboring styles where available and label any estimates from footprint size or shape. Freeze that evidence before drawing so processing order cannot change the street. Compare the odds with and without neighbors using the same random draw. A shift in odds may leave the selected style unchanged.
+
+**Compare assemblies with the same openings and cameras.** Count shared meshes once, include the level size above an empty baseline and check how many distinct sites actually use each part. In the three-building study, only 26 of 62 kit meshes appeared on multiple sites. Measure editor files, packaged files and rendering separately. On the Germania block the hybrid used slightly less editor storage once materials were included, while the scalable kit used much less packaged mesh and placement data. A joined version of the same parts controls for geometry but cannot predict the time or quality of a hand-built model.
+
+**Brick courses change height across panels.** For rectangular walls with consistent UV axes, use one unit panel and pass two texture scales and two offsets per instance. Apply the same coordinates to color and normal maps via a vertex interpolator. Keep even a single panel instanced when its material reads instance data. Check a close oblique view around a sill after reload and packaging. At 311 Germania the courses lined up while the block used one panel size instead of 70. Check gables, rotated UV islands and returns separately.
+
+**An assembly appears to use far less GPU memory.** Check the driver budget alongside usage. On the GTX block test, both counters intermittently returned zero for the complete models and empty map. Exclude paired dropouts only from those memory averages, report missing counts and keep all frame timings. If gaps coincide with memory pressure or cover an entire run, repeat the measurement before ranking methods.
 
 **Proposed Blender trial for 4B.** [Context](../tools/phase4b/ue_context.py) publishes one mesh per changed parent with face materials. Shared house instances and per-instance paint would require a new importer workflow. The [C3 publisher](../tools/phase4handoff/c3_publish.py) requires one material per batch.
 

@@ -19,6 +19,16 @@ For a streamed building, identify the near mesh and distant proxy by stable ID. 
 
 Aim for roughly 80% fidelity in each recreation. Judge it qualitatively by how recognizable and attractive the views are at walking speed. Eventually detail most buildings in the playable area and within 200 m beyond it. Distant buildings can remain procedural.
 
+### Choose the residential assembly
+
+Check the footprint, neighboring structures and an independent view before assuming a building is a house. Mark uncertain uses as provisional. At 1707 Princess Anne a rectangular footprint and gable suggested a cottage, but the city views showed a brick structure beside a large stack.
+
+For new residential exteriors, start with the [shared panel kit](tools/phase4b/residential/README.md) (D). Fit the walls, roof and openings to the individual house in Blender. Reuse parts in Unreal and vary the finish by wall. A different paint scheme or a different wall length can use the same mesh.
+
+Use a **custom Blender shell with shared inserts** (B) when the kit would distort a characteristic footprint, roof junction, porch or façade. Check the street view and an oblique view before choosing. An extra wing alone is insufficient reason to switch. Preserve the actual outline and entrance side when neighboring houses look alike.
+
+The assembly choice is independent of maturity. A convincing kit assembly can still be a stage 2 estimate. Check [image evidence](practices/references.md) for stage 3. Use the separate review level to check new work before regional integration. Leave existing authored buildings and streamed batches in place until their replacements pass the checks below.
+
 ## Establish the block
 
 1. Start with the [source notes](data/README.md) and [local grid](README.md#coordinates-and-sources). Give each building a stable ID. One footprint can cover several addresses. Use roof breaks, party walls and entrances to decide where the assemblies divide.
