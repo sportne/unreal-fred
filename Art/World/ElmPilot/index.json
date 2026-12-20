@@ -1,0 +1,829 @@
+{
+  "units": "metres",
+  "origin": "William and Caroline. East, north, NAVD 88.",
+  "placement": "Transform each local point by yaw_deg counterclockwise around +Z then translate by pivot_enz_m. Unreal centimetres = [100E, -100N, 100(Z - 10)].",
+  "source": "One local upright exterior per file. Root properties building_id, world_enz and bearing_degrees identify the site. Child placement_id properties persist across edits. Rowhouse-base.json records the shared layout, example files and conventions for future variations. Saved scenes are authoritative.",
+  "evidence": {
+    "footprints": "VGIN Building Footprints 2026 Q4, CC0. Rectangular decompositions, steps and setbacks are interpretations.",
+    "terrain": "USGS 3DEP Northern Virginia returns, 2022-12-27, public domain. Heights and foundation fits are estimates against project terrain.",
+    "addresses": "US DOT National Address Database 2026-09-30, public domain. Names are for orientation only.",
+    "views": "City of Fredericksburg ParcelViewer, EagleView obliques. Private visual comparison only. No redistribution of imagery or inclusion in assets or reviews.",
+    "view_dates": {
+      "N": "2026-03-26",
+      "W": "2026-03-26",
+      "S": "2026-03-21",
+      "E": "2026-03-26"
+    },
+    "reviewed": "2026-12-19",
+    "artwork": "Original project meshes, materials, textures and architectural details. No photographs included.",
+    "assumptions": "Openings, trim, roof junctions and paint estimated. Counts in the scene include inferred features. No survey or occupancy claim."
+  },
+  "buildings": [
+    {
+      "id": "VGIN:2320148",
+      "name": "437 Elm Street",
+      "file": "2320148.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1052.253623,
+        1025.508942,
+        20.27
+      ],
+      "yaw_deg": 43.65,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3129964&x=-77.4716843",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Two-story muted sage gray, white trim and light front gable. Two pairs of upper front lights with darker shutters, shallow dark shed porch on narrow posts. Charcoal main roof with central stack. One-story dark rear shed wing.",
+      "uncertain": "Under-porch entrance and rear openings partly hidden. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 59,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320147",
+          "source_parent": "VGIN:2320148",
+          "art_parent": "VGIN:2320148"
+        }
+      ]
+    },
+    {
+      "id": "VGIN:2320149",
+      "name": "2301 Fall Hill Avenue",
+      "file": "2320149.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -1095.200016,
+        1027.974822,
+        20.13
+      ],
+      "yaw_deg": 316.52,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3129501&x=-77.471954",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Three-story salmon-brown brick corner block with nine small square windows across upper long walls. Dark low parapet roof, four pale rooftop boxes. Narrow stacked slots and small glass entry at Elm offset with shallow hood.",
+      "uncertain": "Lower windows partly concealed by trees and wires. Parking entrance obscured. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 522,
+      "mapped_parts": []
+    },
+    {
+      "id": "VGIN:2320150",
+      "name": "Elm shed",
+      "file": "2320150.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1069.108214,
+        1042.873813,
+        20.0
+      ],
+      "yaw_deg": 42.2,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3131134&x=-77.4718413",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Small pale detached shed behind 437, light gray gable, door on short end.",
+      "uncertain": "Detail partly obscured by branches. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 5,
+      "mapped_parts": []
+    },
+    {
+      "id": "VGIN:2320157",
+      "name": "444 Germania Street",
+      "file": "2320157.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1079.330036,
+        1076.151811,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3133319&x=-77.4719486",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Dark brick. Thin pale floor bands, paired windows left and one right on upper floors. Two separate white gabled dormers. End has several paired windows. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320153",
+          "source_parent": "VGIN:2320157",
+          "art_parent": "VGIN:2320157"
+        },
+        {
+          "id": "VGIN:2320156",
+          "source_parent": "VGIN:2320157",
+          "art_parent": "VGIN:2320157"
+        }
+      ],
+      "variant": "double",
+      "run": 1,
+      "bay_from_Fall_Hill": 1
+    },
+    {
+      "id": "VGIN:2320160",
+      "name": "442 Germania Street",
+      "file": "2320160.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1075.067075,
+        1080.575501,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3133718&x=-77.4718999",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Light beige-gray with shutters, two separated windows on each upper floor. Dark door hood, no dormers. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320154",
+          "source_parent": "VGIN:2320157",
+          "art_parent": "VGIN:2320160"
+        },
+        {
+          "id": "VGIN:2320159",
+          "source_parent": "VGIN:2320160",
+          "art_parent": "VGIN:2320160"
+        }
+      ],
+      "variant": "plain",
+      "run": 1,
+      "bay_from_Fall_Hill": 2
+    },
+    {
+      "id": "VGIN:2320164",
+      "name": "440 Germania Street",
+      "file": "2320164.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1069.846374,
+        1083.813731,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.313401&x=-77.4718402",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Gray above red brick. Wide front pediment, small white vent, two spaced shuttered windows on each upper floor. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320155",
+          "source_parent": "VGIN:2320164",
+          "art_parent": "VGIN:2320164"
+        },
+        {
+          "id": "VGIN:2320162",
+          "source_parent": "VGIN:2320164",
+          "art_parent": "VGIN:2320164"
+        },
+        {
+          "id": "VGIN:2320165",
+          "source_parent": "VGIN:2320164",
+          "art_parent": "VGIN:2320164"
+        }
+      ],
+      "variant": "gable",
+      "run": 1,
+      "bay_from_Fall_Hill": 3
+    },
+    {
+      "id": "VGIN:2320171",
+      "name": "438 Germania Street",
+      "file": "2320171.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1065.583413,
+        1088.23742,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3134409&x=-77.4717914",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Dark slate blue. White projecting three-light bay at second floor with shallow cap, two separated windows at third. Dark cap. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320158",
+          "source_parent": "VGIN:2320164",
+          "art_parent": "VGIN:2320171"
+        },
+        {
+          "id": "VGIN:2320166",
+          "source_parent": "VGIN:2320171",
+          "art_parent": "VGIN:2320171"
+        },
+        {
+          "id": "VGIN:2320168",
+          "source_parent": "VGIN:2320171",
+          "art_parent": "VGIN:2320171"
+        },
+        {
+          "id": "VGIN:2320170",
+          "source_parent": "VGIN:2320171",
+          "art_parent": "VGIN:2320171"
+        }
+      ],
+      "variant": "box",
+      "run": 1,
+      "bay_from_Fall_Hill": 4
+    },
+    {
+      "id": "VGIN:2320173",
+      "name": "436 Germania Street",
+      "file": "2320173.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1060.362713,
+        1091.475652,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31347&x=-77.4717317",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Tan brick. Thin pale floor bands, paired windows left and one right on upper floors. Single white gabled dormer with twin lights. Dark hood above entry. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320161",
+          "source_parent": "VGIN:2320173",
+          "art_parent": "VGIN:2320173"
+        },
+        {
+          "id": "VGIN:2320172",
+          "source_parent": "VGIN:2320173",
+          "art_parent": "VGIN:2320173"
+        }
+      ],
+      "variant": "single",
+      "run": 1,
+      "bay_from_Fall_Hill": 5
+    },
+    {
+      "id": "VGIN:2320179",
+      "name": "434 Germania Street",
+      "file": "2320179.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1056.099752,
+        1095.89934,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3135099&x=-77.471683",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Cream above red brick, dark shutters. One ground window, two separated per upper floor. Two separate white gabled dormers. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320167",
+          "source_parent": "VGIN:2320173",
+          "art_parent": "VGIN:2320179"
+        },
+        {
+          "id": "VGIN:2320176",
+          "source_parent": "VGIN:2320179",
+          "art_parent": "VGIN:2320179"
+        }
+      ],
+      "variant": "twin",
+      "run": 1,
+      "bay_from_Fall_Hill": 6
+    },
+    {
+      "id": "VGIN:2320183",
+      "name": "432 Germania Street",
+      "file": "2320183.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1050.879051,
+        1099.137572,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.313539&x=-77.4716233",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Red-brown brick. Thin pale floor bands, paired windows left and one right on upper floors. No dormers. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320180",
+          "source_parent": "VGIN:2320183",
+          "art_parent": "VGIN:2320183"
+        },
+        {
+          "id": "VGIN:2321917",
+          "source_parent": "VGIN:2320183",
+          "art_parent": "VGIN:2320183"
+        }
+      ],
+      "variant": "brick",
+      "run": 1,
+      "bay_from_Fall_Hill": 7
+    },
+    {
+      "id": "VGIN:2321897",
+      "name": "433 Elm Street",
+      "file": "2321897.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -1040.734002,
+        1035.588169,
+        20.32
+      ],
+      "yaw_deg": 39.83,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3130867&x=-77.4715272",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Two-story butter yellow with dark shutters. Gray hip, small hipped dormer and rear chimney. Two upper front groups above full porch with three white posts, divided blue-gray steps. Two windows each level left, three upstairs right above two and door. Long white-railed ramp behind low rear wing.",
+      "uncertain": "Front doors concealed by porch. Ramp grade and details uncertain. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 92,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321893",
+          "source_parent": "VGIN:2321897",
+          "art_parent": "VGIN:2321897"
+        }
+      ]
+    },
+    {
+      "id": "VGIN:2321909",
+      "name": "425 Elm Street",
+      "file": "2321909.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -1012.272591,
+        1053.77536,
+        20.31
+      ],
+      "yaw_deg": 40.05,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3132496&x=-77.4712136",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "White two-story hip with tan roof and three upper front windows over porch on four white posts. Right wall blank, one-story rear with arched glazing. Cleared lots either side.",
+      "uncertain": "Front door position and rear glazing type uncertain. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 264,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321903",
+          "source_parent": "VGIN:2321909",
+          "art_parent": "VGIN:2321909"
+        }
+      ]
+    },
+    {
+      "id": "VGIN:2321918",
+      "name": "415 Elm Street",
+      "file": "2321918.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -991.915298,
+        1076.181114,
+        20.29
+      ],
+      "yaw_deg": 39.63,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3134656&x=-77.4709684",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Red brick Cape Cod, steep tan side gable and prominent left brick stack. White center entrance with broad white window group left and single right. Both sides two lower and paired attic lights. Wide white shed dormer at rear with three lights, low addition and light terrace roof.",
+      "uncertain": "Window subdivisions and terrace supports uncertain. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 902,
+      "mapped_parts": []
+    },
+    {
+      "id": "VGIN:2321920",
+      "name": "430 Germania Street",
+      "file": "2321920.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1046.61609,
+        1103.56126,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3135789&x=-77.4715746",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Gray with black shutters. White projecting three-light bay at second floor with shallow cap, two separated windows at third. Dark cap. Gray end has one low window and a rear side door. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Exact finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2320186",
+          "source_parent": "VGIN:2321920",
+          "art_parent": "VGIN:2321920"
+        },
+        {
+          "id": "VGIN:2320187",
+          "source_parent": "VGIN:2321920",
+          "art_parent": "VGIN:2321920"
+        },
+        {
+          "id": "VGIN:2320189",
+          "source_parent": "VGIN:2321920",
+          "art_parent": "VGIN:2321920"
+        },
+        {
+          "id": "VGIN:2321919",
+          "source_parent": "VGIN:2320183",
+          "art_parent": "VGIN:2321920"
+        }
+      ],
+      "variant": "box",
+      "run": 1,
+      "bay_from_Fall_Hill": 8
+    },
+    {
+      "id": "VGIN:2321921",
+      "name": "411 Elm Street",
+      "file": "2321921.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -980.177109,
+        1084.989032,
+        20.25
+      ],
+      "yaw_deg": 38.46,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3135515&x=-77.4708349",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Mottled gray-beige stone-faced cottage with taupe side gable and ridge stack. Forward left gable, single window and sheltered entry to right. Three lower windows and one attic light each side. Two rear windows and small hipped stoop.",
+      "uncertain": "Porch opening and masonry finish uncertain. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 1113,
+      "mapped_parts": []
+    },
+    {
+      "id": "VGIN:2321925",
+      "name": "407 Elm Street",
+      "file": "2321925.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -967.945088,
+        1095.163051,
+        20.22
+      ],
+      "yaw_deg": 38.92,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3136269&x=-77.4706955",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "White cottage with dark gray side gable, central stack, front gable with one window on right and tucked porch on left. Small attic windows on both sides and enclosed low rear porch.",
+      "uncertain": "Front entrance under overhang obscured. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 581,
+      "mapped_parts": []
+    },
+    {
+      "id": "VGIN:2321930",
+      "name": "426 Germania Street",
+      "file": "2321930.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1032.234548,
+        1113.898683,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.313672&x=-77.47141",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Reddish brown brick. Thin pale floor bands, paired windows left and one right on upper floors. Plain roof. Brick end has a window forward and door aft. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321922",
+          "source_parent": "VGIN:2321930",
+          "art_parent": "VGIN:2321930"
+        },
+        {
+          "id": "VGIN:2321927",
+          "source_parent": "VGIN:2321930",
+          "art_parent": "VGIN:2321930"
+        }
+      ],
+      "variant": "brick",
+      "run": 2,
+      "bay_from_Fall_Hill": 1
+    },
+    {
+      "id": "VGIN:2321934",
+      "name": "424 Germania Street",
+      "file": "2321934.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1027.971587,
+        1118.322373,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3137119&x=-77.4713613",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Pale upper over red brick, two separated windows each upper floor. Two separate white gabled dormers. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321924",
+          "source_parent": "VGIN:2321930",
+          "art_parent": "VGIN:2321934"
+        },
+        {
+          "id": "VGIN:2321933",
+          "source_parent": "VGIN:2321934",
+          "art_parent": "VGIN:2321934"
+        }
+      ],
+      "variant": "twin",
+      "run": 2,
+      "bay_from_Fall_Hill": 2
+    },
+    {
+      "id": "VGIN:2321941",
+      "name": "422 Germania Street",
+      "file": "2321941.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1022.750886,
+        1121.560603,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.313741&x=-77.4713016",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Pale unfinished wrap. White projecting three-light bay at second floor with shallow cap, two separated windows at third. Pale cap. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321926",
+          "source_parent": "VGIN:2321941",
+          "art_parent": "VGIN:2321941"
+        },
+        {
+          "id": "VGIN:2321936",
+          "source_parent": "VGIN:2321941",
+          "art_parent": "VGIN:2321941"
+        },
+        {
+          "id": "VGIN:2321938",
+          "source_parent": "VGIN:2321941",
+          "art_parent": "VGIN:2321941"
+        },
+        {
+          "id": "VGIN:2321940",
+          "source_parent": "VGIN:2321941",
+          "art_parent": "VGIN:2321941"
+        }
+      ],
+      "variant": "box",
+      "run": 2,
+      "bay_from_Fall_Hill": 3
+    },
+    {
+      "id": "VGIN:2321943",
+      "name": "Charles shed",
+      "file": "2321943.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -973.741479,
+        1123.717146,
+        20.17
+      ],
+      "yaw_deg": 218.9,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3137784&x=-77.470756",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "One-story white garage-sized building with charcoal gable along long axis at alley bend. Side glazing.",
+      "uncertain": "Tree obscures doors and side openings. Use inferred garage role cautiously. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 369,
+      "mapped_parts": []
+    },
+    {
+      "id": "VGIN:2321946",
+      "name": "420 Germania Street",
+      "file": "2321946.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1018.487925,
+        1125.984293,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3137809&x=-77.4712529",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Light brown brick. Thin pale floor bands, paired windows left and one right on upper floors. Two separate white gabled dormers. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321931",
+          "source_parent": "VGIN:2321941",
+          "art_parent": "VGIN:2321946"
+        },
+        {
+          "id": "VGIN:2321945",
+          "source_parent": "VGIN:2321946",
+          "art_parent": "VGIN:2321946"
+        }
+      ],
+      "variant": "double",
+      "run": 2,
+      "bay_from_Fall_Hill": 4
+    },
+    {
+      "id": "VGIN:2321949",
+      "name": "418 Germania Street",
+      "file": "2321949.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1013.267225,
+        1129.222524,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3138101&x=-77.4711932",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Unfinished wrap, two separated upper windows per floor. No dormer. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321937",
+          "source_parent": "VGIN:2321949",
+          "art_parent": "VGIN:2321949"
+        },
+        {
+          "id": "VGIN:2321948",
+          "source_parent": "VGIN:2321949",
+          "art_parent": "VGIN:2321949"
+        }
+      ],
+      "variant": "plain",
+      "run": 2,
+      "bay_from_Fall_Hill": 5
+    },
+    {
+      "id": "VGIN:2321953",
+      "name": "416 Germania Street",
+      "file": "2321953.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1009.004263,
+        1133.646213,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3138499&x=-77.4711444",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Gray above red brick. Wide front pediment, small white vent, two spaced shuttered windows on each upper floor. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321944",
+          "source_parent": "VGIN:2321949",
+          "art_parent": "VGIN:2321953"
+        },
+        {
+          "id": "VGIN:2321951",
+          "source_parent": "VGIN:2321953",
+          "art_parent": "VGIN:2321953"
+        }
+      ],
+      "variant": "gable",
+      "run": 2,
+      "bay_from_Fall_Hill": 6
+    },
+    {
+      "id": "VGIN:2321956",
+      "name": "414 Germania Street",
+      "file": "2321956.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -1003.783562,
+        1136.884444,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3138791&x=-77.4710848",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Dark brown brick. Thin pale floor bands, paired windows left and one right on upper floors. Single white gabled dormer with twin lights. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321947",
+          "source_parent": "VGIN:2321956",
+          "art_parent": "VGIN:2321956"
+        },
+        {
+          "id": "VGIN:2321955",
+          "source_parent": "VGIN:2321956",
+          "art_parent": "VGIN:2321956"
+        }
+      ],
+      "variant": "single",
+      "run": 2,
+      "bay_from_Fall_Hill": 7
+    },
+    {
+      "id": "VGIN:2321957",
+      "name": "2300 Charles Street",
+      "file": "2321957.blend",
+      "assembly": "B",
+      "pivot_enz_m": [
+        -932.878994,
+        1119.675979,
+        20.09
+      ],
+      "yaw_deg": 129.03,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3138109&x=-77.4704763",
+      "identification": "pinned",
+      "confidence": "high",
+      "observed": "Two-story medium brown brick at Charles and Elm, stepped returns with dark slit glazing. Flat dark roof, prominent raised parapets on diagonal opposite corners, two pale rooftop boxes per enclosure. Dark canopy at recessed Elm entry and another at parking lot. Charles two square cross windows above three narrow openings. Three square windows over three narrow lights toward 407.",
+      "uncertain": "Entrances shaded. Glazing and equipment detail uncertain. Simplified intersections and rear details. Stock gray or slate roofs, siding and red brick approximate visible finishes.",
+      "roof_samples_2022": 536,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321932",
+          "source_parent": "VGIN:2321957",
+          "art_parent": "VGIN:2321957"
+        }
+      ]
+    },
+    {
+      "id": "VGIN:2321961",
+      "name": "412 Germania Street",
+      "file": "2321961.blend",
+      "assembly": "D",
+      "pivot_enz_m": [
+        -999.520601,
+        1141.308132,
+        20.04
+      ],
+      "yaw_deg": 218.935,
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.313919&x=-77.471036",
+      "identification": "adjacent",
+      "confidence": "high",
+      "observed": "Gray upper, black shutters, red brick below. White projecting three-light bay at second floor with shallow cap, two separated windows at third. Pale blue-gray cap. Side one low window. Three-story attached row, staggered units, charcoal side gable. Typical white trim, right entry with short steps, window pair at left. Rear pale deck rail, glazed center doors flanked by windows, paired windows above and garage below.",
+      "uncertain": "Under construction in March. Final finish, individual lower openings, deck depths, roof pitch and hardware uncertain. No rooftop samples from 2022. Height, dormer intersections, balcony details and completion of construction are estimates. Shared red brick approximates the observed brown, red and tan hues.",
+      "roof_samples_2022": 0,
+      "mapped_parts": [
+        {
+          "id": "VGIN:2321950",
+          "source_parent": "VGIN:2321956",
+          "art_parent": "VGIN:2321961"
+        },
+        {
+          "id": "VGIN:2321958",
+          "source_parent": "VGIN:2321961",
+          "art_parent": "VGIN:2321961"
+        },
+        {
+          "id": "VGIN:2321959",
+          "source_parent": "VGIN:2321961",
+          "art_parent": "VGIN:2321961"
+        },
+        {
+          "id": "VGIN:2321960",
+          "source_parent": "VGIN:2321961",
+          "art_parent": "VGIN:2321961"
+        }
+      ],
+      "variant": "box",
+      "run": 2,
+      "bay_from_Fall_Hill": 8
+    }
+  ],
+  "association_note": "Use the physical rear deck immediately behind each house. Source parent associations retained alongside the artistic placement. Small step outlines, surface slivers and canopies are interpreted within the owning exterior.",
+  "retired": [
+    {
+      "id": "VGIN:2321928",
+      "confidence": "high",
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3136848&x=-77.4707573",
+      "observed": "Open light gray pad in rear yard of 407 between enclosed rear porch and tree. No separate building.",
+      "uncertain": "Extent partly in tree shadow. Do not assume mapped height represents a roof.",
+      "decision": "High returns are irregular and likely include tree canopy. The March 2026 views indicate an open surface. Keep the ground clear for this pilot. Original source unchanged."
+    },
+    {
+      "id": "VGIN:2321929",
+      "confidence": "high",
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.3136493&x=-77.4709147",
+      "observed": "Open pale parking surface behind 411 with parked vehicles by the alley. No building visible from any of four angles.",
+      "uncertain": "Surface composition uncertain. No evidence for separate walls at mapped height.",
+      "decision": "Only two high returns from one corner. The March 2026 views identify an open parking area. Keep the ground clear for this pilot. Original source unchanged."
+    }
+  ]
+}

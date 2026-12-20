@@ -5,14 +5,15 @@ import re
 
 import unreal as u
 from regional import ACTORS, BASE, CONTENT, MAP, OBJECTS, SOURCE, disk, read, sha, write
-from regional import DISTANT, GERMANIA, KIT, NEIGHBORS
+from regional import CUSTOM, DISTANT, ELM_KIT, GERMANIA_KIT, KITS, NEIGHBORS
 
 
 def check():
     installed = os.environ.get("FRED_STREAM_HISTORICAL") != "1"
     folders = [BASE, ACTORS, OBJECTS]
     if installed:
-        folders.append(KIT)
+        folders.extend(KITS)
+    kit_paths = tuple(kit + "/" for kit in KITS)
     registry = u.AssetRegistryHelpers.get_asset_registry()
     registry.search_all_assets(True)
     registry.wait_for_completion()
@@ -30,8 +31,10 @@ def check():
         return sorted(str(p) for p in values)
 
     swaps = read("reload")
+    custom_far = set(DISTANT.values()) if installed else set()
     if installed:
-        assert swaps[GERMANIA]["proxy"] == DISTANT, "Reload the installed Germania level"
+        for k in CUSTOM:
+            assert swaps[k]["proxy"] == DISTANT[k], ("Reload the installed level", k)
     actors = {r["package"] for r in swaps.values()}
     meshes = {r["proxy"] for r in swaps.values()}
     proxy = actors | meshes | {BASE + "/HLOD_Proxy", BASE + "/M_Far"}
@@ -39,7 +42,12 @@ def check():
     hard = {k: refs(k) for k in sorted(proxy)}
     for key, values in hard.items():
         assert not any(p.startswith(BASE + "/Source/") for p in values), key
-        assert not any(p.startswith(KIT + "/") and p != DISTANT for p in values), key
+        assert not any(
+            p.startswith(kit_paths) and p not in custom_far for p in values
+        ), key
+        assert not any(
+            p.startswith(BASE + "/Far/") and p not in meshes for p in values
+        ), key
         if key in actors:
             assert set(values) & meshes == {
                 r["proxy"] for r in swaps.values() if r["package"] == key
@@ -75,7 +83,11 @@ def check():
                     ), (key, token)
     assert proxy <= files.keys() and MAP in files
     write("packages", files)
-    pending = {p for p in files if not p.startswith((BASE + "/Source/", KIT + "/"))}
+    # Retained template and superseded meshes must not seed the dependency walk.
+    pending = {
+        p for p in files
+        if not p.startswith((BASE + "/Source/", BASE + "/Far/", *kit_paths))
+    }
     visited = {}
     while pending:
         k = pending.pop()
@@ -90,12 +102,18 @@ def check():
             if v.startswith("/Game/"):
                 pending.add(v)
     for k in swaps:
-        mesh = NEIGHBORS if installed and k == GERMANIA else BASE + "/Source/Meshes/" + k
+        mesh = NEIGHBORS[k] if installed and k in CUSTOM else BASE + "/Source/Meshes/" + k
         assert mesh in visited, mesh
+    assert meshes <= visited.keys()
     if installed:
-        assert KIT + "/SM_Collision_0149" in visited
-        assert DISTANT in visited
-        assert BASE + "/Source/Meshes/" + GERMANIA not in visited
+        assert GERMANIA_KIT + "/SM_Collision_0149" in visited
+        assert ELM_KIT + "/sage" in visited
+        for k in CUSTOM:
+            assert ELM_KIT + "/SM_Collision_" + k[-4:] in visited
+            assert BASE + "/Source/Meshes/" + k not in visited
+            assert BASE + "/Far/SM_Far_" + k[-4:] not in visited
+        assert GERMANIA_KIT + "/SM_Neighbors_0149" not in visited
+        assert GERMANIA_KIT + "/SM_Far_0149" not in visited
     write("closure", visited)
     u.log(
         f"Checked {len(proxy)} proxy packages, {len(files)} regional files and {len(visited)} project references"

@@ -2,6 +2,8 @@
 
 Follow the [residential assembly decision](../BLOCK_WORKFLOW.md#choose-the-residential-assembly) for new houses. Reuse the component when only a dimension or finish changes. Reuse an entire house only after checking the actual roof, frontage, side clearances and grade. The existing Context editing workflow below still applies to its own scenes.
 
+**A deck belongs to the next townhouse.** On the 400 block of Germania, eight of 16 rear decks had the wrong parent in the initial inventory. Rotate each footprint into the row's local axes. Compare all four corners with the rear wall and the aerial view, then check the balcony threshold at the actual setback. Keep the original and corrected associations together. The repeated 7.1–7.2 m² deck footprint was a clue on this row. A similar-sized porch on Elm faces the street and a small map sliver may represent no separate structure at all.
+
 **A chimney floats above a rotated wing.** The residential kit rotates the roof frame for `gable_y`. Place a stack in that frame, then check its actual base against the slope at the center, corners and edge midpoints. This caught a displaced chimney at [307 Germania](../Art/World/GermaniaPilot/README.md). For an exterior stack, check ground support and flashing where it meets the wall or eave instead.
 
 **Provisional finishes.** Draw from weighted options once and save the choice by building ID. Keep the seed for replay. When changing tiled wall materials, multiply the vertical UV coordinate by the old repeat height divided by the new one. Check course spacing against a known wall height. Preserve the separate UV layout of the door and window atlas.

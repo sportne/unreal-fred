@@ -1,6 +1,7 @@
 # Find a block practice
 
 - [Choose the next pass for a building](../BLOCK_WORKFLOW.md#building-maturity)
+- [Build a residential block and preserve adjacent work](../BLOCK_WORKFLOW.md#residential-block-process)
 - [One footprint spans several addresses, or a canopy blocks a shop](footprints.md)
 - [Photos, drawings and dates disagree](references.md)
 - [Check a pinned building and interpret opening counts](references.md#stage-3-image-trial)

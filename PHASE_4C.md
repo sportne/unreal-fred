@@ -2,7 +2,7 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction and the [Germania pilot](#germania-pilot). Keep `Regional02` locally as the fully loaded procedural comparison.
+**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction and [both Germania blocks](#germania-pilot). Keep `Regional02` locally as the fully loaded procedural comparison.
 
 ## Delivery order
 
@@ -166,7 +166,8 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Test one hidden collision mesh in the Germania C2 copy. Collision faces fell from 41,668 to 39,902 with the visible kit unchanged. All 20 door traces and 60 capsule approaches preserved existing contacts. At 2405 Charles the +12 cm probe still hit the wall return. Both walks reached the door, with maximum path differences of 0.00047 cm on center and 0.0144 cm at +12 cm.
 - [x] Recheck batch bounds, 135 neighbors and the near and distant handoff. Both versions stayed below 19 ms during continuous GTX flights. With the 1 ms setting unchanged, three of five jumps paused on the original pilot and none of five on the combined mesh. Separate traces showed the revised cell finished removal in one pass.
 - [x] Install [Germania in L_RegionalStream](tools/phase4b/streaming/README.md#germania) with one hidden collision mesh for 522 solid placements. Keep individual Blender sources and the unpartitioned comparison intact.
-- [ ] Check combined collision on a second block before wider adoption. Keep interactive parts separate when play requires a specific object or surface material. Recheck contact, arrival and departure when multiple detailed blocks are loaded together.
+- [x] Check combined collision and streaming with two adjacent blocks. Install the [26 Elm exteriors](Art/World/ElmPilot/README.md) and adopt the [residential block process](BLOCK_WORKFLOW.md#residential-block-process) for future work. Keep interactive parts separate. The original Market Square, Sophia and Germania edits remain in place.
+- [ ] If instant travel is introduced, test loading the destination before a camera cut. The GTX returned smoothly by continuous flight, but jumping back after memory cleanup stalled in both builds. See [streaming checks](practices/transfer.md#check-a-streamed-copy).
 
 ### Acceptance and preservation
 

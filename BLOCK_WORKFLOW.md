@@ -23,13 +23,21 @@ Aim for roughly 80% fidelity in each recreation. Judge it qualitatively by how r
 
 Check the footprint, neighboring structures and an independent view before assuming a building is a house. Mark uncertain uses as provisional. At 1707 Princess Anne a rectangular footprint and gable suggested a cottage, but the city views showed a brick structure beside a large stack.
 
-For new residential exteriors, start with the [shared panel kit](tools/phase4b/residential/README.md) (D). Fit the walls, roof and openings to the individual house in Blender. Reuse parts in Unreal and vary the finish by wall. A different paint scheme or a different wall length can use the same mesh.
+**Adopted after the Germania–Progress and Germania–Elm blocks, 19 December 2026.** Start new residential exteriors with the [shared panel kit](tools/phase4b/residential/README.md) (D). Fit the walls, roof and openings to the individual house in Blender. Reuse parts in Unreal and vary the finish by wall. A different paint scheme or a different wall length can use the same mesh.
 
 Use a **custom Blender shell with shared inserts** (B) when the kit would distort a characteristic footprint, roof junction, porch or façade. Check the street view and an oblique view before choosing. An extra wing alone is insufficient reason to switch. Preserve the actual outline and entrance side when neighboring houses look alike.
 
 The assembly choice is independent of maturity. A convincing kit assembly can still be a stage 2 estimate. Check [image evidence](practices/references.md) for stage 3. Use the separate review level to check new work before regional integration. Leave existing authored buildings and streamed batches in place until their replacements pass the checks below.
 
-For a static block with many repeated parts, follow the [Germania example](tools/phase4b/streaming/README.md#germania). Keep the visible kit editable and group solid surfaces on the same streamed actor for collision. Keep moving parts and anything needing distinct hit or surface information separate. [Test sideways contact](practices/transfer.md) as well as walking up to doors. Validate a second block before applying this across the region.
+### Residential block process
+
+1. **Map the whole block first.** Identify every source ID, including small attached parts, existing replacements and open sites. Assign each to an owner. Record the evidence and uncertainty for changes to that inventory. Compare dated views, ground levels and roof returns. Missing older returns on new construction leave the height uncertain.
+2. **Test one representative house.** Check the plan, floor setbacks, ridge direction, entrances, party walls and grade before repeating a base. The [Elm example](Art/World/ElmPilot/README.md) shares a plan across 16 houses with seven frontage designs. Use a separate shell if the fit fails. Check both ends of an attached row and sightlines between rows.
+3. **Save each exterior once.** Assign one writer per Blender scene. Give each copy its own building and placement IDs, pivot and orientation. Keep shared parts reusable and fit openings, decks, thresholds, paint and roof variants per site. Save the evidence and variant in the block index or linked recipe. Edit that house in Blender thereafter. Rebuild only affected outputs.
+4. **Stage against the installed world.** In a copy, preserve other occupants of each streaming batch, including earlier blocks. Replace the relevant geometry at both distances. Instance matching visible parts. Group static solids in a hidden collision mesh per owning actor and assembly, loaded with the visuals. Keep interactive parts and parts requiring distinct hit or surface information separate. Rebuild collision for solid shape or placement changes. Paint alone leaves collision intact.
+5. **Review and install together.** Compare matched street, side, rear and distant views. Check [approaches and sideways contact](practices/transfer.md), both sides of cell boundaries and departure and return. Have an independent reviewer check technical correctness, fidelity and artistic quality. Resolve findings with the author. Promote the approved sources, materials, actors, collision and distant proxies together. Reopen the installed level, repeat the checks including MS01–MS06, and confirm protected assets are unchanged. Keep review evidence local.
+
+Record [effort per accepted building](practices/budget.md), distinct parts and reused placements separately. Repetition on a townhouse row can make an entire block cheaper per house. Measure mixed streets separately before projecting a regional cost.
 
 ## Establish the block
 
@@ -58,7 +66,9 @@ Keep the source footprint ID as the parent. Give supported divisions stable loca
 - Start with scaled, tiling materials for masonry, paving and shingles. Add modeled relief where review shows a silhouette, depth or shadow problem. Check UV scale across seams and inspect broad painted surfaces at eye level.
 - Compare triangle counts, material sections and texture memory separately. Measure the result in Unreal before applying a change across the block.
 
-## Publish to Unreal (planned for Phase 4C)
+## Publish to Unreal
+
+For a new streamed replacement, identify every affected batch in the [streaming guide](tools/phase4b/streaming/README.md#elm). Register the approved geometry and group checks in [`CUSTOM`](tools/phase4b/streaming/regional.py) and make sure [stock generation](tools/phase4b/streaming/build.py) cannot overwrite it. Rehearse recovery in a copy. The starter house exporter only writes a transfer file.
 
 Batch compatible static sections within an assembly at export, keeping the Blender objects editable. Split by collision policy even where materials match. Test thin surfaces from both sides, especially barrier collision and visible deck undersides. Instance repeated meshes with matching materials and collision. Keep interactive parts such as swinging doors separate with their own pivots and IDs.
 

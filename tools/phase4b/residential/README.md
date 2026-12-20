@@ -2,6 +2,8 @@
 
 Use D for ordinary houses. Use B for a house that needs a custom shell. See the [assembly decision](../../../BLOCK_WORKFLOW.md#choose-the-residential-assembly) and [reference checks](../../../practices/references.md) before choosing. This pilot creates a separate Unreal review map on level ground. It does not replace a house in the streamed world.
 
+For production follow the [residential block process](../../../BLOCK_WORKFLOW.md#residential-block-process). Use the [Elm example](../../../Art/World/ElmPilot/README.md) to adapt an existing rowhouse. Its base record describes a family of saved scenes. The seed command below expects a single-house recipe such as `311.json`.
+
 ## Seed once
 
 Use `311.json` only to seed the example. For changes to 311 Germania, open `2321969.blend` in the [editable Germania pilot](../../../Art/World/GermaniaPilot/README.md). Each exterior has its own authored scene. Never reseed these files.

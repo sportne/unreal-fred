@@ -1,0 +1,235 @@
+{
+  "title": "Three-storey attached house on Germania Street",
+  "version": 1,
+  "type": "Placement recipe for the editable Blender scenes",
+  "authority": "The saved scene owns each exterior. This record describes the initial assembly. Never refresh an existing house from this file.",
+  "new_site": [
+    "Check an independent view, footprint, neighboring walls and local grade. Select a matching example from the families below. Each VGIN number names its .blend file.",
+    "Copy the example to a new file alongside its swatches. Assign the new site ID to the root building_id and collection, replace the site prefix of each child placement_id and retain distinct suffixes. Update the root source, world_enz and bearing_degrees.",
+    "Adjust wall panels, matching cuts, reveals and inserts as a group. Keep external end windows and transverse doors off shared walls. Measure eave contacts, ridge elevations, apron slope and steps against the new site. Refresh UVs in the residential Blender tool and inspect oblique views.",
+    "After the first save, edit only the new scene. Update the index and review the near mesh, collision, distant proxy and surrounding actors before installation."
+  ],
+  "frame": "Metres. The front wall is at Y = 0 facing local negative Y. Front and rear opening centres increase along X. Sill and door base heights are above the root. Refer to index.json for world positions.",
+  "source": "VGIN 2026 Q4 CC0 plan with a regularized 20 by 40 foot module. Proportions, materials and grade are estimates from March 2026 visual comparisons. See index.json for dates and confidence.",
+  "body": {
+    "w": 6.096,
+    "d": 12.192,
+    "h": 9.02,
+    "rise": 3.03,
+    "roof": "gable_x"
+  },
+  "layout": {
+    "unit_pitch_m": 6.096,
+    "alternate_setback_m": 0.762,
+    "units_per_run": 8,
+    "party_roof_overhang_m": 0,
+    "street_eave_overhang_m": 0.278,
+    "front_belt_height_m": 3.0,
+    "rear_deck": {
+      "x": 0.122,
+      "y": 12.192,
+      "z_top": 3.09,
+      "width": 5.852,
+      "depth": 1.22,
+      "railing": "Five baluster runs and two end returns",
+      "support_centers": [
+        0.23,
+        5.866
+      ]
+    }
+  },
+  "baseline": {
+    "id": "VGIN:2320183",
+    "name": "432 Germania Street",
+    "finish": {
+      "front": "brick",
+      "right": "white",
+      "left": "white"
+    },
+    "openings": [
+      {
+        "type": "window",
+        "side": "front",
+        "u": 1.34,
+        "w": 0.98,
+        "h": 1.65,
+        "z": 0.86
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 2.63,
+        "w": 0.98,
+        "h": 1.65,
+        "z": 0.86
+      },
+      {
+        "type": "door",
+        "side": "front",
+        "u": 4.56,
+        "w": 1,
+        "h": 2.14,
+        "z": 0.14
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 1.23,
+        "w": 0.977,
+        "h": 1.63,
+        "z": 3.83
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 2.55,
+        "w": 0.977,
+        "h": 1.63,
+        "z": 3.83
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 4.71,
+        "w": 0.977,
+        "h": 1.63,
+        "z": 3.83
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 1.23,
+        "w": 0.977,
+        "h": 1.63,
+        "z": 6.83
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 2.55,
+        "w": 0.977,
+        "h": 1.63,
+        "z": 6.83
+      },
+      {
+        "type": "window",
+        "side": "front",
+        "u": 4.71,
+        "w": 0.977,
+        "h": 1.63,
+        "z": 6.83
+      },
+      {
+        "type": "door",
+        "side": "back",
+        "u": 3.048,
+        "w": 4.91,
+        "h": 2.33,
+        "z": 0.053,
+        "insert": "roll_up"
+      },
+      {
+        "type": "window",
+        "side": "back",
+        "u": 1.08,
+        "w": 1,
+        "h": 1.53,
+        "z": 3.87
+      },
+      {
+        "type": "window",
+        "side": "back",
+        "u": 5.016,
+        "w": 1,
+        "h": 1.53,
+        "z": 3.87
+      },
+      {
+        "type": "door",
+        "side": "back",
+        "u": 3.048,
+        "w": 1.78,
+        "h": 2.14,
+        "z": 3.1542,
+        "insert": "shop_door"
+      },
+      {
+        "type": "window",
+        "side": "back",
+        "u": 2.431,
+        "w": 0.96,
+        "h": 1.53,
+        "z": 6.85
+      },
+      {
+        "type": "window",
+        "side": "back",
+        "u": 3.665,
+        "w": 0.96,
+        "h": 1.53,
+        "z": 6.85
+      }
+    ]
+  },
+  "families": [
+    {
+      "key": "brick",
+      "form": "Paired and single upper sash under a continuous side gable",
+      "examples": [
+        "VGIN:2320183",
+        "VGIN:2321930"
+      ]
+    },
+    {
+      "key": "double",
+      "form": "Paired and single upper sash with two dormers",
+      "examples": [
+        "VGIN:2320157",
+        "VGIN:2321946"
+      ]
+    },
+    {
+      "key": "single",
+      "form": "Paired and single upper sash with one two-light dormer",
+      "examples": [
+        "VGIN:2320173",
+        "VGIN:2321956"
+      ]
+    },
+    {
+      "key": "plain",
+      "form": "Two separated upper windows under a continuous side gable",
+      "examples": [
+        "VGIN:2320160",
+        "VGIN:2321949"
+      ]
+    },
+    {
+      "key": "twin",
+      "form": "Two separated upper windows with two dormers",
+      "examples": [
+        "VGIN:2320179",
+        "VGIN:2321934"
+      ]
+    },
+    {
+      "key": "gable",
+      "form": "Broad projecting front pediment and vent",
+      "examples": [
+        "VGIN:2320164",
+        "VGIN:2321953"
+      ]
+    },
+    {
+      "key": "box",
+      "form": "Three-light projecting oriel at the second storey",
+      "examples": [
+        "VGIN:2320171",
+        "VGIN:2321920",
+        "VGIN:2321941",
+        "VGIN:2321961"
+      ]
+    }
+  ],
+  "variation": "Follow the individual source records for shutters, paint, door hoods, gable-end openings and deliberately incomplete finishes. Footing depths, step counts and apron slopes vary with grade."
+}

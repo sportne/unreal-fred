@@ -4,7 +4,7 @@ Search the [batch index](../../../../tools/phase4b/streaming/source/batches.json
 
 **Edit `VGIN:2317466` only in [SophiaNorth.blend](../SophiaNorth.blend).** The earlier version in part-0007 remains for comparison with the original transfer. Exclude it from further edits and exports. See the [Sophia decision](../decision.json).
 
-For batch 0149, check the [Germania index](../../GermaniaPilot/index.json) first. Edit its 11 listed IDs in their [individual scenes](../../GermaniaPilot/README.md). The corresponding part-0009 objects remain the procedural baseline. Exporting them over the streamed replacements would undo the block edits.
+For batches 0122, 0123 and 0149, search the [Elm index](../../ElmPilot/index.json) including `mapped_parts` and `retired`. Follow the corrected `art_parent` to the [individual exterior](../../ElmPilot/README.md). Batch 0149 also contains the 11 [Germania–Progress exteriors](../../GermaniaPilot/README.md) in the [Germania index](../../GermaniaPilot/index.json). The original regional objects remain the procedural baseline. Exporting them over the streamed replacements would undo both block edits.
 
 | First ID | Last ID | Editable scene |
 | ---: | ---: | --- |

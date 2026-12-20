@@ -12,7 +12,7 @@ import unreal as u
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ue_far
-from regional import DISTANT, GERMANIA, KIT, NEIGHBORS
+from regional import CUSTOM, DISTANT, ELM_KIT, GERMANIA_KIT, NEIGHBORS
 from regional import ACTORS, BASE, MAP, ROOT, SOURCE, cell, disk, read, sha, write
 
 if (
@@ -128,40 +128,22 @@ def prepare():
     )
 
 
-def check_germania_transform(transform, pivot):
+def check_transform(transform, pivot):
     assert math.dist(transform.translation.to_tuple(), pivot) < 0.1
     assert transform.rotation.rotator().is_near_equal(u.Rotator(), 0.01)
     assert math.dist(transform.scale3d.to_tuple(), (1, 1, 1)) < 0.0001
 
 
-def check_germania(original):
-    """Verify the streamed replacement without changing frozen source receipts."""
-    a = wp.actors()[GERMANIA]
-    # Wait for async source data before querying the combined component bounds.
-    for component in a.get_components_by_class(u.StaticMeshComponent):
-        assert component.static_mesh.get_num_triangles(0) > 0
-    sm = a.static_mesh_component.static_mesh
-    assert E.get_metadata_tag(sm, "Regional02") == (
-        "e1829f742ab4daf32f4b2aa4d50330b3f2e3eb1469ecab97ddd3a7816a71d7f0"
-    )
-    original[GERMANIA].update(mesh=NEIGHBORS + ".SM_Neighbors_0149", tri=50952)
-    groups = a.get_components_by_class(u.InstancedStaticMeshComponent)
-    assert len(groups) == 43 and sum(c.get_instance_count() for c in groups) == 715
-    assert all(
-        c.is_visible()
-        and not c.get_editor_property("hidden_in_game")
-        and c.get_collision_enabled() == u.CollisionEnabled.NO_COLLISION
-        for c in groups
-    )
+def check_body(a, pivot, kit, tag, number, triangles):
     (body,) = [
         c
         for c in a.get_components_by_class(u.StaticMeshComponent)
-        if c.component_has_tag("GER_Collision_0149")
+        if c.component_has_tag(tag + "_Collision_" + number)
     ]
-    assert body.static_mesh == u.load_asset(KIT + "/SM_Collision_0149")
+    assert body.static_mesh == u.load_asset(kit + "/SM_Collision_" + number)
     assert body.get_attach_parent() == a.root_component
-    check_germania_transform(body.get_world_transform(), original[GERMANIA]["pos"])
-    assert body.static_mesh.get_num_triangles(0) == 39902
+    check_transform(body.get_world_transform(), pivot)
+    assert body.static_mesh.get_num_triangles(0) == triangles
     setup = body.static_mesh.get_editor_property("body_setup")
     assert setup.get_editor_property("double_sided_geometry")
     assert (
@@ -171,18 +153,75 @@ def check_germania(original):
     assert not body.is_visible() and body.get_editor_property("hidden_in_game")
     assert str(body.get_collision_profile_name()) == "BlockAll"
     assert body.get_collision_enabled() == u.CollisionEnabled.QUERY_AND_PHYSICS
-    for name in (
-        "brick", "brick_N", "cream", "mist", "navy",
-        "siding_N", "slate", "slate_N", "taupe", "white",
-    ):
-        src = ROOT / "Art/World/GermaniaPilot" / (name + ".png")
-        tex = u.load_asset(KIT + "/" + name)
+
+
+def check_textures(kit, names):
+    for name in names:
+        src = ROOT / "Art/World" / (kit.split("/")[-1] + "Pilot") / (name + ".png")
+        tex = u.load_asset(kit + "/" + name)
         digest = hashlib.sha256(
             src.relative_to(ROOT).as_posix().encode() + src.read_bytes()
         )
         assert E.get_metadata_tag(tex, "KitSource") == digest.hexdigest(), src
-        names = tex.get_editor_property("asset_import_data").extract_filenames()
-        assert [Path(p).resolve() for p in names] == [src], src
+        paths = tex.get_editor_property("asset_import_data").extract_filenames()
+        assert [Path(p).resolve() for p in paths] == [src], src
+
+
+def group_record(component):
+    (tag,) = component.get_editor_property("component_tags")
+    package = component.static_mesh.get_path_name().split(".")[0]
+    materials = [
+        component.get_material(i).get_path_name()
+        for i in range(component.get_num_materials())
+    ]
+    # Keep per-instance data in the same order as the world transforms.
+    transforms = []
+    for i in range(component.get_instance_count()):
+        t = component.get_instance_transform(i, True)
+        values = (*t.translation.to_tuple(), *t.rotation.to_tuple(), *t.scale3d.to_tuple())
+        transforms.append([round(v * 100000) for v in values])
+    width = component.get_editor_property("num_custom_data_floats")
+    custom = component.get_editor_property("per_instance_sm_custom_data")
+    assert len(custom) == len(transforms) * width
+    return (
+        str(tag), package, materials, transforms, width, [round(v * 100000) for v in custom]
+    )
+
+
+def check_blocks(original):
+    """Check the installed replacements against the frozen source actors."""
+    actors = wp.actors()
+    for k, spec in CUSTOM.items():
+        a, row, number = actors[k], original[k], k[-4:]
+        components = a.get_components_by_class(u.StaticMeshComponent)
+        # Wait for async source data before querying the combined component bounds.
+        for c in components:
+            assert c.static_mesh.get_num_triangles(0) > 0
+        sm = a.static_mesh_component.static_mesh
+        assert E.get_metadata_tag(sm, "Regional02") == spec["near_sha"], k
+        row.update(mesh=NEIGHBORS[k] + ".SM_Neighbors_" + number, tri=spec["near"])
+        center, radius = a.get_actor_bounds(False)
+        assert cell(center.to_tuple()) == cell(row["center"]), k
+        for field, v in (("center", center), ("radius", radius)):
+            assert math.dist(v.to_tuple(), spec[field]) < 0.1, (k, field, v)
+            row[field] = list(v.to_tuple())
+        groups = []
+        for c in a.get_components_by_class(u.InstancedStaticMeshComponent):
+            assert c.get_attach_parent() == a.root_component
+            assert c.is_visible() and not c.get_editor_property("hidden_in_game")
+            assert c.get_collision_enabled() == u.CollisionEnabled.NO_COLLISION
+            groups.append(group_record(c))
+        digest = hashlib.sha256(json.dumps(sorted(groups)).encode()).hexdigest()
+        assert digest == spec["groups_sha"], (k, digest)
+        assert len(components) == 2 + len(groups) + (number == "0149"), k
+        check_body(a, row["pos"], ELM_KIT, "ELM", number, spec["collision"])
+        if number == "0149":
+            check_body(a, row["pos"], GERMANIA_KIT, "GER", number, 39902)
+    check_textures(GERMANIA_KIT, (
+        "brick", "brick_N", "cream", "mist", "navy",
+        "siding_N", "slate", "slate_N", "taupe", "white",
+    ))
+    check_textures(ELM_KIT, ("sage",))
 
 
 def proxies(save=False):
@@ -216,12 +255,12 @@ def proxies(save=False):
             assert math.dist(pos, rows[k]["pivot"]) < 0.1, k
             far = BASE + "/Far/" + k.replace("Regional02", "Far")
             digest = rows[k]["sha"]
-            if installed and k == GERMANIA:
-                check_germania_transform(c.get_instance_transform(0, True), rows[k]["pivot"])
-                far = DISTANT
-                digest = "14d794bb714fd0da87fbc8bb14cb102356e2797e48a01759504d1ad1149a635c"
+            if installed and k in CUSTOM:
+                check_transform(c.get_instance_transform(0, True), rows[k]["pivot"])
+                far = DISTANT[k]
+                digest = CUSTOM[k]["far_sha"]
                 assert old == u.load_asset(far), (
-                    "Germania 0149 requires its custom proxy. Restore the tracked "
+                    f"{k} requires its custom proxy. Restore the tracked "
                     "HLOD actor after a stock rebuild."
                 )
             if save:
@@ -248,16 +287,17 @@ def proxies(save=False):
                 "tri": sm.get_num_triangles(0),
                 "pos": list(pos),
             }
-    expected_triangles = 376828 + (2935 - 2851 if installed else 0)
     assert set(rows) == set(result)
-    assert sum(r["tri"] for r in result.values()) == expected_triangles
     if save:
+        assert sum(r["tri"] for r in result.values()) == 376828
         assert u.EditorLoadingAndSavingUtils.save_packages(packages, False)
         write("swap", result)
         return
     expected = read("swap")
+    assert sum(r["tri"] for r in expected.values()) == 376828
     if installed:
-        expected[GERMANIA].update(proxy=DISTANT, tri=2935)
+        for k, spec in CUSTOM.items():
+            expected[k].update(proxy=DISTANT[k], tri=spec["far"])
     assert result == expected
     W.load_actors([d.guid for d in descs if not str(d.label).startswith("HLOD_Proxy/")])
     prepared = read("prepared")
@@ -265,7 +305,7 @@ def proxies(save=False):
     assert prepared["source_sha"] == sha(disk(SOURCE, ".umap"))
     original = prepared["actors"]
     if installed:
-        check_germania(original)
+        check_blocks(original)
     compare(original)
     groups = {}
     for k, r in result.items():

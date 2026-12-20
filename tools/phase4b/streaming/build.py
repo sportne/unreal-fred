@@ -10,7 +10,7 @@ from regional import (
     ACTORS,
     BASE,
     HERE,
-    KIT,
+    KITS,
     MAP,
     OBJECTS,
     OUT,
@@ -197,11 +197,13 @@ if __name__ == "__main__":
     )
     options = parser.parse_args()
     mode = options.mode
-    if mode in ("build", "prepare", "convert", "hlod", "swap") and disk(KIT, "").exists():
+    if mode in ("build", "meshes", "prepare", "convert", "hlod", "swap") and any(
+        disk(kit, "").exists() for kit in KITS
+    ):
         raise RuntimeError(
-            "Stock generation would replace the custom Germania batch 0149. "
-            "Use verify or update. Recreate the historical template only in "
-            "an isolated project without Content/Germania."
+            "Stock generation would replace the Elm and Germania batches 0122, 0123 and 0149. "
+            "Use verify, or update for Sophia only. Recreate the historical template only in "
+            "an isolated project without Content/Germania or Content/Elm."
         )
     OUT.mkdir(exist_ok=True, parents=True)
     if mode in ("build", "prepare"):
