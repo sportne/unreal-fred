@@ -10,6 +10,7 @@ from regional import (
     ACTORS,
     BASE,
     HERE,
+    KIT,
     MAP,
     OBJECTS,
     OUT,
@@ -105,7 +106,7 @@ def game(render):
     return [MAP, "-game", *args, "-seconds=60", "-ExecCmds=" + ",".join(commands)]
 
 
-def run(task, folder):
+def run(task, folder, historical=False):
     print("Running", task, flush=True)
     if task == "far":
         subprocess.run([sys.executable, HERE / "far.py", folder], check=True)
@@ -157,7 +158,11 @@ def run(task, folder):
             subprocess.run(
                 args,
                 check=True,
-                env=dict(os.environ, FRED_STREAM_TASK=task),
+                env=dict(
+                    os.environ,
+                    FRED_STREAM_TASK=task,
+                    FRED_STREAM_HISTORICAL="1" if historical else "0",
+                ),
                 stdout=stdout,
                 stderr=subprocess.STDOUT,
             )
@@ -192,6 +197,12 @@ if __name__ == "__main__":
     )
     options = parser.parse_args()
     mode = options.mode
+    if mode in ("build", "prepare", "convert", "hlod", "swap") and disk(KIT, "").exists():
+        raise RuntimeError(
+            "Stock generation would replace the custom Germania batch 0149. "
+            "Use verify or update. Recreate the historical template only in "
+            "an isolated project without Content/Germania."
+        )
     OUT.mkdir(exist_ok=True, parents=True)
     if mode in ("build", "prepare"):
         assert disk(SOURCE, ".umap").exists()
@@ -201,4 +212,4 @@ if __name__ == "__main__":
         )
         assert not disk(ACTORS, "").exists() and not disk(OBJECTS, "").exists()
     for stage in MODES.get(mode, [mode]):
-        run(stage, options.folder)
+        run(stage, options.folder, historical=mode == "build")

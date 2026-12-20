@@ -4,6 +4,8 @@ Search the [batch index](../../../../tools/phase4b/streaming/source/batches.json
 
 **Edit `VGIN:2317466` only in [SophiaNorth.blend](../SophiaNorth.blend).** The earlier version in part-0007 remains for comparison with the original transfer. Exclude it from further edits and exports. See the [Sophia decision](../decision.json).
 
+For batch 0149, check the [Germania index](../../GermaniaPilot/index.json) first. Edit its 11 listed IDs in their [individual scenes](../../GermaniaPilot/README.md). The corresponding part-0009 objects remain the procedural baseline. Exporting them over the streamed replacements would undo the block edits.
+
 | First ID | Last ID | Editable scene |
 | ---: | ---: | --- |
 | 2279770 | 2302012 | [part-0001.blend](part-0001.blend) |

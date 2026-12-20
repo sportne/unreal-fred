@@ -29,6 +29,8 @@ Use a **custom Blender shell with shared inserts** (B) when the kit would distor
 
 The assembly choice is independent of maturity. A convincing kit assembly can still be a stage 2 estimate. Check [image evidence](practices/references.md) for stage 3. Use the separate review level to check new work before regional integration. Leave existing authored buildings and streamed batches in place until their replacements pass the checks below.
 
+For a static block with many repeated parts, follow the [Germania example](tools/phase4b/streaming/README.md#germania). Keep the visible kit editable and group solid surfaces on the same streamed actor for collision. Keep moving parts and anything needing distinct hit or surface information separate. [Test sideways contact](practices/transfer.md) as well as walking up to doors. Validate a second block before applying this across the region.
+
 ## Establish the block
 
 1. Start with the [source notes](data/README.md) and [local grid](README.md#coordinates-and-sources). Give each building a stable ID. One footprint can cover several addresses. Use roof breaks, party walls and entrances to decide where the assemblies divide.

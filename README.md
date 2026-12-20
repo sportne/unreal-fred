@@ -16,7 +16,7 @@ For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Gam
 
 Open **Content → World → Regional → L_RegionalStream** after pulling Git LFS. The [streamed level](tools/phase4b/streaming/README.md) is ready to play. Press **Play** to start at Market Square. The editor may show only the always-loaded parts until you load a region. The game streams nearby buildings and shows simplified silhouettes farther away. Market Square remains the startup level.
 
-Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) takes precedence over the original procedural building. The optional historical import and batch update tools use additional local inputs.
+Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) and [11 Germania exteriors](Art/World/GermaniaPilot/README.md) take precedence over the original procedural buildings in the streamed level. The optional historical import and batch update tools use additional local inputs.
 
 The [building maturity guide](BLOCK_WORKFLOW.md#building-maturity) outlines how individual greyboxes progress to detailed exteriors. For new houses, see [when to use shared panels or a custom shell](BLOCK_WORKFLOW.md#choose-the-residential-assembly).
 

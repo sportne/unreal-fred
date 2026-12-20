@@ -10,15 +10,24 @@ The project includes the playable level and its distant building meshes in Git L
 
 The editor can start with only the always-loaded actors visible. In **Window → World Partition → World Partition Editor**, select downtown around the origin, right-click and choose **Load Region from Selection**. Select Player Start in the Outliner and press **F** to focus the viewport. The regions you load in the editor are local to your workstation.
 
-Save and review changed packages together. World Partition stores actors and folders separately from the map. Keep these three tracked trees alongside the shared Market Square and World assets.
+Save and review changed packages together. World Partition stores actors and folders separately from the map. Keep these four tracked trees alongside the shared Market Square and World assets.
 
 - [Content/World/Regional](../../../Content/World/Regional) contains the streamed map, its sky sequences, the HLOD layer, distant meshes and [full-detail source assets](source/README.md).
 - [Content/__ExternalActors__/World/Regional](../../../Content/__ExternalActors__/World/Regional) contains level actors and generated HLOD actors.
 - [Content/__ExternalObjects__/World/Regional](../../../Content/__ExternalObjects__/World/Regional) contains external objects including actor folders.
+- [Content/Germania](../../../Content/Germania) contains the replacement meshes and materials for batch 0149.
 
-Use the streamed map for level work. Its full-detail meshes are shared with the unpartitioned template. Editing a shared mesh affects both levels. Preserve stable IDs and editable sources for building revisions. A stock HLOD rebuild can restore full-detail mesh references to the distant actors.
+Use the streamed map for level work. Editing a mesh shared with the unpartitioned template affects both levels. Preserve stable IDs and editable sources for building revisions. Avoid the stock HLOD rebuild on this map. It can replace the hand-selected distant meshes with full-detail references.
 
 The level streams 323 procedural batches covering 23,066 buildings. The detail grid has 600 m cells and a 1 km loading range. Distances apply to cells. The other 372 source actors, including the core and 14 retained mesh batches, keep their original roles. Distant geometry uses a dedicated instanced HLOD layer with 1.2 km cells and a 6 km range. Its single-material meshes preserve estimated roof and wall envelopes. They omit openings and store approximate finish colours per vertex. Expect visual changes at transitions and missing silhouettes beyond the far range.
+
+## Germania
+
+Load the area near X −96000, Y −124100 in World Partition. The [11 editable exteriors](../../../Art/World/GermaniaPilot/README.md) replace their original procedural versions only in the streamed level. The original source batch remains in the unpartitioned template.
+
+- The near actor `SM_Regional02_0149` uses `/Game/Germania/SM_Neighbors_0149` for 135 neighbors and 43 instanced groups for the new visuals. Leave collision off on those groups.
+- Its hidden `SM_Collision_0149` blocks for 522 solid placements at the actor pivot. Bake the transformed solid triangles relative to that pivot. Keep moldings, bargeboards and shutters decorative. Preserve exposed trim on solid parts. Check [door approaches and sideways motion](../../../practices/transfer.md) after any geometry change. This mesh returns one component and one default physical surface.
+- The distant actor uses `/Game/Germania/SM_Far_0149` with collision disabled. Check the full path because the original proxy has the same name. Preserve the other buildings and actor bounds when revising the silhouettes. Verify the near view, travel out of range and return.
 
 ## Local maintenance inputs
 
@@ -47,9 +56,9 @@ The first command updates the shared near mesh in place. The second regenerates 
 
 ## Recreate once in an isolated project copy
 
-Use this procedure for grid, pivot, grouping or envelope changes after revising the frozen inputs and checks to match the new design. To restore the existing level, recover the matching tracked packages together.
+This procedure recreates the historical procedural level without Germania. To recover the current level, restore all four tracked trees together from the same revision. A fresh conversion changes actor identities and requires a fresh integration of the block.
 
-1. In the isolated copy only, set aside the existing partition and external trees. Keep `Content/World/Regional/Source` intact as the only child of `Content/World/Regional`. Both Regional external trees must be absent. Run [source verification](source/README.md#verify-the-source-packages) to create matching local source receipts. The historical adoption procedure is unnecessary with the checked-in Source tree.
+1. In the isolated copy only, set aside `Content/Germania`, the existing partition and external trees. Keep `Content/World/Regional/Source` intact as the only child of `Content/World/Regional`. Both Regional external trees must be absent. Run [source verification](source/README.md#verify-the-source-packages) to create matching local source receipts. The historical adoption procedure is unnecessary with the checked-in Source tree.
 2. Supply the frozen [regional estimate](../procedural/README.md) inputs listed above and the matching Sophia transfer under `Saved/stream03/buildings/export`. Use `--folder` with the build command for a different transfer directory.
 3. Run the full build once. Keep the resulting packages and receipts together.
 
@@ -61,6 +70,8 @@ python tools/phase4b/streaming/build.py render
 The build generates distant meshes, prepares the template and its own sky bindings, temporarily places the conversion INI next to that template, then converts the level in place. The native HLOD builder first instances the near meshes. The swap stage replaces those references with independent far meshes and disables their collision. If a stage fails, restore the three package trees and matching receipts together.
 
 ## Verification
+
+Normal verification expects the installed Germania actors, collision and ten texture sources in [Art/World/GermaniaPilot](../../../Art/World/GermaniaPilot). When an intentional edit changes batch counts or mesh fingerprints, check the replacement against the Blender sources and the surrounding buildings before updating the checks in `ue_stream.py`.
 
 Run `python tools/phase4b/streaming/build.py verify` against the saved build and its matching receipts. The reload checks every original actor, the two autoplay sequences and their six bindings, and all 323 proxy assignments across 178 cells. The package audit checks direct hard references for 503 HLOD-related packages and traverses project dependencies including soft package references. Unreal embeds its generation command line in the HLOD actor history. The raw text scan exempts the generation log argument ending in `Saved/stream03/map/hlod.log`. The registry checks have no such exception. These checks do not measure memory residency.
 

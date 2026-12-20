@@ -1,16 +1,22 @@
 """Inspect the saved project dependency graph, including all external actors."""
 
+import os
 import re
 
 import unreal as u
 from regional import ACTORS, BASE, CONTENT, MAP, OBJECTS, SOURCE, disk, read, sha, write
+from regional import DISTANT, GERMANIA, KIT, NEIGHBORS
 
 
 def check():
+    installed = os.environ.get("FRED_STREAM_HISTORICAL") != "1"
+    folders = [BASE, ACTORS, OBJECTS]
+    if installed:
+        folders.append(KIT)
     registry = u.AssetRegistryHelpers.get_asset_registry()
     registry.search_all_assets(True)
     registry.wait_for_completion()
-    registry.scan_paths_synchronous([BASE, ACTORS, OBJECTS], True)
+    registry.scan_paths_synchronous(folders, True)
 
     def refs(package, soft=False):
         options = u.AssetRegistryDependencyOptions()
@@ -24,6 +30,8 @@ def check():
         return sorted(str(p) for p in values)
 
     swaps = read("reload")
+    if installed:
+        assert swaps[GERMANIA]["proxy"] == DISTANT, "Reload the installed Germania level"
     actors = {r["package"] for r in swaps.values()}
     meshes = {r["proxy"] for r in swaps.values()}
     proxy = actors | meshes | {BASE + "/HLOD_Proxy", BASE + "/M_Far"}
@@ -31,6 +39,7 @@ def check():
     hard = {k: refs(k) for k in sorted(proxy)}
     for key, values in hard.items():
         assert not any(p.startswith(BASE + "/Source/") for p in values), key
+        assert not any(p.startswith(KIT + "/") and p != DISTANT for p in values), key
         if key in actors:
             assert set(values) & meshes == {
                 r["proxy"] for r in swaps.values() if r["package"] == key
@@ -40,7 +49,7 @@ def check():
     write("hard", hard)
 
     files = {}
-    for folder in (BASE, ACTORS, OBJECTS):
+    for folder in folders:
         for path in disk(folder, "").rglob("*"):
             if path.suffix in (".uasset", ".umap"):
                 key = "/Game/" + path.relative_to(CONTENT).with_suffix("").as_posix()
@@ -66,7 +75,7 @@ def check():
                     ), (key, token)
     assert proxy <= files.keys() and MAP in files
     write("packages", files)
-    pending = {p for p in files if not p.startswith(BASE + "/Source/")}
+    pending = {p for p in files if not p.startswith((BASE + "/Source/", KIT + "/"))}
     visited = {}
     while pending:
         k = pending.pop()
@@ -80,7 +89,13 @@ def check():
         for v in visited[k]:
             if v.startswith("/Game/"):
                 pending.add(v)
-    assert all(BASE + "/Source/Meshes/" + k in visited for k in swaps)
+    for k in swaps:
+        mesh = NEIGHBORS if installed and k == GERMANIA else BASE + "/Source/Meshes/" + k
+        assert mesh in visited, mesh
+    if installed:
+        assert KIT + "/SM_Collision_0149" in visited
+        assert DISTANT in visited
+        assert BASE + "/Source/Meshes/" + GERMANIA not in visited
     write("closure", visited)
     u.log(
         f"Checked {len(proxy)} proxy packages, {len(files)} regional files and {len(visited)} project references"

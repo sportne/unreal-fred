@@ -2,7 +2,7 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction. The [Germania pilot](#germania-pilot) runs only in a separate project copy. Keep `Regional02` locally as the fully loaded procedural comparison.
+**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction and the [Germania pilot](#germania-pilot). Keep `Regional02` locally as the fully loaded procedural comparison.
 
 ## Delivery order
 
@@ -163,8 +163,10 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Test [11 editable exteriors](Art/World/GermaniaPilot/README.md) in a copy of `L_RegionalStream`. All 135 retained neighbors in batch 0149 matched the original near and distant geometry and materials. Three settled views confirmed the detailed batch at the block, the proxy at distance and the detailed batch on return.
 - [x] Compare warmed Development packages on one GTX 1650 SUPER. Four continuous flights covering 1.2 km each way stayed under 20 ms per frame. An abrupt 1.2 km jump produced a 59.59–61.37 ms frame in all three original pilot runs and no comparable stall in the baseline. A separate trace attributed 50.16 ms of a 61.07 ms frame to opening and closing the streaming pause screen.
 - [x] Repeat the jump with temporary component removal budgets. Both pilot jumps at 4 ms avoided the stall. The baseline stalled once at 0.15 ms. Keep the 1 ms project default pending wider tests. See the local results in `Saved/germania/hitch/`.
-- [ ] Trial a separate simplified collision mesh in the copy. Clearing collision bodies took 1.60 ms in the trace and may have left cell removal unfinished. Keep the visible kit, building boundaries, recessed openings and thresholds intact. Repeat the 20 door tests and 60 capsule approaches. At 2405 Charles the center cleared and the +12 cm offset hit the wall return. Check both on foot.
-- [ ] Before rollout, verify batch bounds and all 135 neighbors again. Check near and distant visibility through both transitions. Repeat the matched flights and jumps with unchanged streaming settings.
+- [x] Test one hidden collision mesh in the Germania C2 copy. Collision faces fell from 41,668 to 39,902 with the visible kit unchanged. All 20 door traces and 60 capsule approaches preserved existing contacts. At 2405 Charles the +12 cm probe still hit the wall return. Both walks reached the door, with maximum path differences of 0.00047 cm on center and 0.0144 cm at +12 cm.
+- [x] Recheck batch bounds, 135 neighbors and the near and distant handoff. Both versions stayed below 19 ms during continuous GTX flights. With the 1 ms setting unchanged, three of five jumps paused on the original pilot and none of five on the combined mesh. Separate traces showed the revised cell finished removal in one pass.
+- [x] Install [Germania in L_RegionalStream](tools/phase4b/streaming/README.md#germania) with one hidden collision mesh for 522 solid placements. Keep individual Blender sources and the unpartitioned comparison intact.
+- [ ] Check combined collision on a second block before wider adoption. Keep interactive parts separate when play requires a specific object or surface material. Recheck contact, arrival and departure when multiple detailed blocks are loaded together.
 
 ### Acceptance and preservation
 

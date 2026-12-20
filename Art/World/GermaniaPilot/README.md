@@ -1,6 +1,6 @@
 # Germania block exterior sources
 
-These are the pilot sources for the block bounded by Germania, Charles, Progress and Princess Anne streets. The installed regional world in the main project is unchanged. The pilot was integrated in a separate project copy. Use [the site index](index.json) for stable IDs, local pivots, source dates, confidence and inferred features. [Shared panels and custom shells](../../../BLOCK_WORKFLOW.md#choose-the-residential-assembly) are both used here.
+These are the editable sources for the block bounded by Germania, Charles, Progress and Princess Anne streets in [L_RegionalStream](../../../tools/phase4b/streaming/README.md#germania). Use [the site index](index.json) for stable IDs, local pivots, source dates, confidence and inferred features. [Shared panels and custom shells](../../../BLOCK_WORKFLOW.md#choose-the-residential-assembly) are both used here.
 
 | Address or feature | Blender file | Assembly |
 | --- | --- | --- |
@@ -30,4 +30,4 @@ New-Item -ItemType Directory -Force -Path Saved/GermaniaEdit | Out-Null
 
 This command produces a local transfer only. For world placement, rotate each placement around local +Z by the indexed yaw, then add the east, north and elevation pivot. Add the same yaw to the local rotation. Preserve the local texture mapping. Use the [project coordinates](../../../README.md#coordinates-and-sources) to convert to Unreal.
 
-The regional pilot replaces these IDs in batch 0149. Preserve the other members of that batch and its bounds. Check both the detailed actor and its distant proxy, test approach clearance and compare matching cameras before promoting an edit. The single-house review launcher uses a test pad. The [Sophia update](../../../tools/phase4b/streaming/README.md#refresh-the-edited-batch) is scoped to a different batch.
+The streamed level replaces these IDs in batch 0149. Preserve the 135 other members and the batch bounds. A change to a solid part's dimensions, placement or opening requires updating the shared collision mesh together with the visible instances. A paint change alone does not. Recheck the [near actor and distant proxy](../../../tools/phase4b/streaming/README.md#germania), test approach clearance and compare matching cameras before promoting an edit. The single-house review launcher uses a test pad. The [Sophia update](../../../tools/phase4b/streaming/README.md#refresh-the-edited-batch) is scoped to a different batch.

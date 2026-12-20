@@ -14,6 +14,10 @@ MAP = BASE + "/L_RegionalStream"
 SOURCE = BASE + "/Source/RegionalSource"
 ACTORS = "/Game/__ExternalActors__/World/Regional"
 OBJECTS = "/Game/__ExternalObjects__/World/Regional"
+GERMANIA = "SM_Regional02_0149"
+KIT = "/Game/Germania"
+NEIGHBORS = KIT + "/SM_Neighbors_0149"
+DISTANT = KIT + "/SM_Far_0149"
 STOPS = [(12, -286, 925), (105, -140000, 0), (205, 0, 0)]
 
 
