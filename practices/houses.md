@@ -2,6 +2,8 @@
 
 Follow the [residential assembly decision](../BLOCK_WORKFLOW.md#choose-the-residential-assembly) for new houses. Reuse the component when only a dimension or finish changes. Reuse an entire house only after checking the actual roof, frontage, side clearances and grade. The existing Context editing workflow below still applies to its own scenes.
 
+**A chimney floats above a rotated wing.** The residential kit rotates the roof frame for `gable_y`. Place a stack in that frame, then check its actual base against the slope at the center, corners and edge midpoints. This caught a displaced chimney at [307 Germania](../Art/World/GermaniaPilot/README.md). For an exterior stack, check ground support and flashing where it meets the wall or eave instead.
+
 **Provisional finishes.** Draw from weighted options once and save the choice by building ID. Keep the seed for replay. When changing tiled wall materials, multiply the vertical UV coordinate by the old repeat height divided by the new one. Check course spacing against a known wall height. Preserve the separate UV layout of the door and window atlas.
 
 **Neighborhood variation.** Determine compatible roof finishes from the current roof slopes. Recheck them after changing the mesh, even if the ID stays the same. Flag untested slopes. Use known neighboring styles where available and label any estimates from footprint size or shape. Freeze that evidence before drawing so processing order cannot change the street. Compare the odds with and without neighbors using the same random draw. A shift in odds may leave the selected style unchanged.

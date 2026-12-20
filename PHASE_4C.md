@@ -2,7 +2,7 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. Continue building work in the [streamed level](tools/phase4b/streaming/README.md) included with the project. Keep `Regional02` locally as the fully loaded procedural comparison. The first image-guided correction covers one Sophia Street property in a batch of 24.
+**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction. The [Germania pilot](#germania-pilot) runs only in a separate project copy. Keep `Regional02` locally as the fully loaded procedural comparison.
 
 ## Delivery order
 
@@ -157,6 +157,14 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Adopt World Partition for the regional procedural buildings. Use 600 m cells with a 1 km loading range and simplified distant buildings out to 6 km. Validate collision, travel and the return to Market Square after loading changes. On the 2022 GTX, the earlier warmed Development comparison of Regional02 and StreamProxy01 recorded no frames over 33.33 ms in 12 flights. Use packaged results for performance decisions. The comparison is local at `docs/stream02/gtx/index.html`.
 - [ ] Profile near and middle-distance shadow costs on matched flights before changing quality.
 - [x] Compare matched camera flights on Main and the first full greybox across daylight, night and clearing weather. Run a separate 6.58 km elevated and rapid route across downtown, the river and residential streets. Keep walking tests separate.
+
+### Germania pilot
+
+- [x] Test [11 editable exteriors](Art/World/GermaniaPilot/README.md) in a copy of `L_RegionalStream`. All 135 retained neighbors in batch 0149 matched the original near and distant geometry and materials. Three settled views confirmed the detailed batch at the block, the proxy at distance and the detailed batch on return.
+- [x] Compare warmed Development packages on one GTX 1650 SUPER. Four continuous flights covering 1.2 km each way stayed under 20 ms per frame. An abrupt 1.2 km jump produced a 59.59–61.37 ms frame in all three original pilot runs and no comparable stall in the baseline. A separate trace attributed 50.16 ms of a 61.07 ms frame to opening and closing the streaming pause screen.
+- [x] Repeat the jump with temporary component removal budgets. Both pilot jumps at 4 ms avoided the stall. The baseline stalled once at 0.15 ms. Keep the 1 ms project default pending wider tests. See the local results in `Saved/germania/hitch/`.
+- [ ] Trial a separate simplified collision mesh in the copy. Clearing collision bodies took 1.60 ms in the trace and may have left cell removal unfinished. Keep the visible kit, building boundaries, recessed openings and thresholds intact. Repeat the 20 door tests and 60 capsule approaches. At 2405 Charles the center cleared and the +12 cm offset hit the wall return. Check both on foot.
+- [ ] Before rollout, verify batch bounds and all 135 neighbors again. Check near and distant visibility through both transitions. Repeat the matched flights and jumps with unchanged streaming settings.
 
 ### Acceptance and preservation
 

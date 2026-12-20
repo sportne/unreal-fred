@@ -36,6 +36,10 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 
 **A pause in `UnrealEditor -game` can come from editor-only work.** Before changing the streaming grid, repeat the crossing in a warmed Development package with the same camera and content. In UE 5.9 the GTX editor trace showed static mesh compilation waits inside `AddToWorld`. The corresponding asset compilation calls in `World.cpp` are guarded by `WITH_EDITOR`. Check adjacent ticks for mesh waits and use a separate trace to identify other work. A clean warm flight leaves first-use and long-session behavior untested.
 
+**A jump can stall even when the same route flies smoothly.** Time both directions continuously and repeat the jump with the same lead-in. In a separate trace, follow one cell through `RemoveFromWorld` and `RouteActorEndPlay`. At Germania a removal spanned two passes. Starting and stopping the streaming pause screen took 50 ms of a 61 ms frame. Inspect `BeginStreamingPause` and `EndStreamingPause` inside `BlockTillLevelStreamingCompleted` before changing geometry. Total removal time alone cannot predict a pause. One run exceeded the nominal 1 ms allowance and finished without the screen.
+
+Unreal can append CSV counters mid-run. At Germania the first header had 310 columns and the last had 316. Verify the shorter header is an exact prefix. Keep valid frame times and report coverage for each late counter, treating absent fields as unavailable. Repeat the run if columns move or core timings are missing.
+
 ## Before extending to C2 or C3
 
 **`Protected source changed C1`.** The [C3 publisher](../tools/phase4handoff/c3_publish.py) checks both inner scenes and their available transfers against [protected hashes](../tools/phase4handoff/c3_registry.json). Stage11 changed the C1 scene and transfer. C3 still expects their pre-4B versions. The [geography check](../tools/phase4handoff/c3.py) also pins the earlier transfer. The [Unreal package checks](../tools/phase4handoff/ue_c3_reader.py) can pass independently. Changing C2 can also invalidate C3.

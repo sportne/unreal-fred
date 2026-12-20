@@ -4,6 +4,8 @@ Use D for ordinary houses. Use B for a house that needs a custom shell. See the 
 
 ## Seed once
 
+Use `311.json` only to seed the example. For changes to 311 Germania, open `2321969.blend` in the [editable Germania pilot](../../../Art/World/GermaniaPilot/README.md). Each exterior has its own authored scene. Never reseed these files.
+
 Run from the project root in PowerShell with Blender 5.2, Python 3.12 and Unreal 5.9. The Unreal launcher uses the default Epic installation path and the project's existing ground textures.
 
 ~~~powershell
@@ -12,7 +14,7 @@ $tool = "tools/phase4b/residential/blender.py"
 & $blender -b --factory-startup --python-exit-code 1 --python $tool -- seed tools/phase4b/residential/311.json Saved/residential/geo
 ~~~
 
-The destination must be new. If it already contains an authored scene, open `house.blend` there. Save an authored scene and its textures separately before clearing `Saved/`. Only the initial example and tools live in source control. Preserve any accepted hand edits as a small, independently owned building source before publication.
+The destination must be new. If it already contains an authored scene, open `house.blend` there. Save an authored scene and its textures separately before clearing `Saved/`. Preserve any accepted hand edits as a small, independently owned building source before publication.
 
 The [example](311.json) uses VGIN ID 2321969. Coordinates are local meters. The street is on the negative Y side. Each rectangular volume has an origin (`x`, `y`, `z`), width, depth, wall height and gable rise. The roof name gives the ridge axis. Use `material` for the default finish and `"sides": {"back": "brick"}` for a wall override. Opening centers use `u` from the minimum X on front and back or minimum Y on either flank. Opening `z` is the bottom elevation relative to the building origin. Give each volume and opening its own persistent ID.
 
