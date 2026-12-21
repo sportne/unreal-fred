@@ -14,6 +14,8 @@ For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Gam
 
 ## World expansion
 
+The [regional rollout](REGIONAL_BACKLOG.md) has reached R6. The GTX benchmark is next. The [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md) are in Git. The combined R6 game and its geographic inputs stay local pending the adoption decision.
+
 Open **Content → World → Regional → L_RegionalStream** after pulling Git LFS. The [streamed level](tools/phase4b/streaming/README.md) is ready to play. Press **Play** to start at Market Square. The editor may show only the always-loaded parts until you load a region. The game streams nearby buildings and shows simplified silhouettes farther away. Market Square remains the startup level.
 
 Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) and 37 individually editable exteriors on the [Germania–Progress](Art/World/GermaniaPilot/README.md) and [Germania–Elm](Art/World/ElmPilot/README.md) blocks take precedence over the original procedural buildings in the streamed level. The optional historical import and batch update tools use additional local inputs.

@@ -2,7 +2,9 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current state, 19 December 2026.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction and [both Germania blocks](#germania-pilot). Keep `Regional02` locally as the fully loaded procedural comparison.
+**Current priority** is the [regional backlog](REGIONAL_BACKLOG.md). Complete and verify regional coverage before the first GTX benchmark of the combined world. Track that work in the backlog. The checklist below records the earlier build sequence and remaining acceptance work.
+
+**Installed baseline.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction and [both Germania blocks](#germania-pilot). Keep `Regional02` locally as the fully loaded procedural comparison.
 
 ## Delivery order
 
@@ -34,11 +36,11 @@ The following figures describe the local build against `0ab96c5`. The new tools 
 - [x] Address all seven self-review findings and complete independent technical, geographic and artistic review. Record estimates and unresolved limitations.
 - [x] Pass all 58 offline checks together, including sampled repeat builds, building replacement and protection checks.
 
-Local evidence lives in `docs/phase4c/review/` (overview, viewer, source register and findings) and `Saved/phase4c/` (inputs, transfers, tests and checkpoint). Keep review packages and photographs out of Git.
+The [pipeline](tools/phase4c/PIPELINE.md) describes the inputs and checks. Keep original geography separate from disposable review material.
 
 ## A · Pipeline engineering
 
-See [tools/phase4c/PIPELINE.md](tools/phase4c/PIPELINE.md) for the method. Local evidence is in `docs/phase4c/review/pipeline/`.
+See [tools/phase4c/PIPELINE.md](tools/phase4c/PIPELINE.md) for the method.
 
 - [x] Inventory production, diagnostic and experimental scripts. Separate reusable code from local exploration without losing source data or useful tests. *`pipeline.py inventory`: 31 tracked-candidate files; 25 exploration scripts moved to ignored `Saved/phase4c/scratch/`.*
 - [x] Document supported Python environment, pinned dependencies, caches, source dates, checksums, credits and recovery of missing inputs. *Python 3.12.10 and 10 pinned packages; 16 SHA-256-locked input groups, about 1.2 GB; `verify` passes. Overture, city outline and WESM have no recovery script.*
@@ -52,7 +54,7 @@ See [tools/phase4c/PIPELINE.md](tools/phase4c/PIPELINE.md) for the method. Local
 
 ### B1 · Street-level reference coverage
 
-Tools: `tools/phase4refs/` (kept apart from `tools/phase4c` so A's inventory and gitplan checks are unchanged). Local evidence: `docs/phase4c/references/` and `Saved/phase4c/references/`.
+Tools: `tools/phase4refs/` (kept apart from `tools/phase4c` so A's inventory and gitplan checks are unchanged).
 
 - [x] Build a persistent inventory of **every building**, including the authored block, ordinary buildings and surrounding scenery. Link stable building IDs to source footprints and group parts of the same structure. Distinguish buildings from generated masses. Report playable and scenery coverage separately. *The initial inventory covers 25,675 source records and 26,083 units including authored entries. The 380 entries labeled `storefront` are candidate outlines within 107 larger footprints. Their use and identity need verification. There are 19,012 photo targets across 5,464 playable, 5,613 near scenery and 7,935 far scenery targets.*
 - [ ] Refresh the photo inventory against the B2 ID crosswalk before production. Keep source targets even where a footprint is too small for the first greybox.
@@ -64,7 +66,7 @@ Tools: `tools/phase4refs/` (kept apart from `tools/phase4c` so A's inventory and
 
 ### B2 · Terrain, buildings and transport
 
-The `geo_b4` build passed 75 offline checks. It contains 51,732 distinct object IDs. All 25,675 earlier building records reconcile to 23,162 shapes and 2,513 small exclusions. It restores 57 empty records without losing any previously visible mass. Local evidence is under `Saved/phase4c/builds/geo_b4/` and `docs/phase4c/geography/b4/`.
+The `geo_b4` build passed 75 offline checks. It contains 51,732 distinct object IDs. All 25,675 earlier building records reconcile to 23,162 shapes and 2,513 small exclusions. It restores 57 empty records without losing any previously visible mass.
 
 - [x] Test the 2D crossing calculation and summary on both road and river pier records. Check support footprints against the lower roads and tracks, including skewed crossings. Omit unsupported guesses that obstruct travel.
 - [x] Split building batches by collision policy. Verify the exported flags independently of object order. All 7,290 playable masses block and all 15,872 scenery masses have collision off. Check actual player movement in C.
@@ -82,7 +84,7 @@ The `geo_b4` build passed 75 offline checks. It contains 51,732 distinct object 
 
 ## C0 · Prove the Blender handoff
 
-The [handoff trial](tools/phase4handoff/README.md) used three frozen `iso_a` samples, then a separate `geo_b4` crossing. Local comparisons are in `docs/phase4c/c0/index.html`. These experiments used a disposable Unreal level. Production packages, player movement and citywide performance remain untested.
+The [handoff trial](tools/phase4handoff/README.md) used three frozen `iso_a` samples, then a separate `geo_b4` crossing. These experiments used a disposable Unreal level. Production packages, player movement and citywide performance remain untested.
 
 - [x] Seed selectable Blender buildings from face ranges. Verify IDs, source links, pivots, meters, orientation, elevations, separate site layers and buildings spanning a tile edge.
 - [x] Edit a roof and place a linked window on two buildings in a sandbox. Save, reopen and verify shared geometry, a single local variant and a shared finish. Preserve the production library.
@@ -94,7 +96,7 @@ The [handoff trial](tools/phase4handoff/README.md) used three frozen `iso_a` sam
 
 ### C1 · William Street pilot
 
-This is one 500 × 500 m area centered on William and Caroline. It spans parts of four source tiles. Keep those source IDs and avoid importing the same surfaces again when adding neighbors. Eleven buildings straddle the boundary and stay whole. Local checks and comparisons are under `docs/phase4c/c1/` and `Saved/phase4c/c1/`.
+This is one 500 × 500 m area centered on William and Caroline. It spans parts of four source tiles. Keep those source IDs and avoid importing the same surfaces again when adding neighbors. Eleven buildings straddle the boundary and stay whole.
 
 - [x] Inventory Main and preserve the original streets and block. Replace 55 temporary context shapes, the apron and the old walk limit only in the separate pilot.
 - [x] Seed [the editable scene](Art/World/WilliamPilot/WilliamPilot.blend) with 221 building masses, 38 road segments, 43 canopy patches and site geometry. Keep the portable registry, input hashes and source credits with it. Check all 376 IDs, simulate export without GIS files and refuse a second seed.
@@ -102,7 +104,7 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Walk from the player start to the near part of Chatham Bridge and back in Play in Editor. All 12 checkpoints passed over 315.92 m. The entire bridge and far bank are outside this test.
 - [x] Preview and rehearse an edit using the existing IDs, materials and batches. A copied roof edit changed one building batch. An interruption before saving returned to Main cleanly. The unchanged repeat rebuilt nothing. All 748 protected files matched.
 - [x] Review the pilot independently for technical correctness, geographic fit and visual legibility. Preserve approximate grades, canopy shapes and boundary limits as open review notes.
-- [x] Investigate lost roof variation opposite Market Square. On Caroline (`VGIN:2317350`), Main used eleven estimated roof sections inside one outline. C1 used one elevation. The parcel and address checks flag 41 of 164 primary footprints, including all seven previously divided examples. A separate LiDAR check adds six possible cases across the 221 masses. These 47 warrant inspection. Keep the local comparison under `docs/phase4c/c1/divisions/`.
+- [x] Investigate lost roof variation opposite Market Square. On Caroline (`VGIN:2317350`), Main used eleven estimated roof sections inside one outline. C1 used one elevation. The parcel and address checks flag 41 of 164 primary footprints, including all seven previously divided examples. A separate LiDAR check adds six possible cases across the 221 masses. These 47 warrant inspection.
 - [x] Stage Caroline on a copy of the saved Blender scene. Compare Main, the pilot and LiDAR. Preserve the low frontage and the taller roof behind it. Test a single roof change, a shared edge and a second migration on edited copies.
 - [x] Review all 47 flagged footprints and publish the accepted revision. Keep 25 grouped. The other 22 have 87 separately editable sections in 62 estimated groups. Original parent IDs remain stable. Two building batches changed. Verify saved Unreal lookup, both alleys, street routes and unchanged reimport. See the [editing guide](tools/phase4handoff/README.md#reviewed-divisions-in-an-existing-scene).
 - [x] Provide a [screen for future areas](tools/phase4c/DIVISIONS.md) using deduplicated Virginia parcels, National Address Database points and distinct USGS returns. Require reviewed decisions. Skip previously divided or modified geometry. Keep Overture building comparisons private and separate.
@@ -115,7 +117,7 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Join a 0.75 km² ring around C1. All 357 shared edges align. Keep whole buildings and canopy patches under one owner and give clipped continuations distinct IDs. Recheck all 976 foundations after fitting ordinary roads to terrain.
 - [x] Screen merged rows and verify the first [adjacent Blender assembly](tools/phase4handoff/c2.md). Divide 16 of 75 candidates into 50 editable sections in 30 estimated groups. Keep 59 grouped. Test repeat export, refusal to reseed and recovery of interrupted publication. The installed [William Ring](Art/World/WilliamRing/WilliamRing.blend) adds 1,563 IDs with no changes to the pilot.
 - [x] Reopen `/Game/World/C2/L_Downtown`. Verify 17 route joins, both alleys, rail barriers, six sky bindings and the Chatham stop. The 889 m return walk passed all 20 legs. Reimport wrote nothing. All 780 protected files matched.
-- [x] Review matched views and the geographic evidence. Preserve the stepped Caroline roofs. Carry estimated Chatham piers, the outer crop and distant horizon into the wider pass. Review the short Sophia grade change near Wolfe during street refinement. Local comparisons are in `docs/phase4c/c2/index.html`.
+- [x] Review matched views and the geographic evidence. Preserve the stepped Caroline roofs. Carry estimated Chatham piers, the outer crop and distant horizon into the wider pass. Review the short Sophia grade change near Wolfe during street refinement.
 
 ### C3 · Wider world
 
@@ -132,13 +134,13 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 - [x] Verify pedestrian collision and wading to both islands. One steep bank blocked a climb. The route 8 m south passed both directions. The revised map passed 94 samples on the successful wading paths. The water is nonblocking with an opaque blue underside. Bed depths remain estimates.
 - [x] Audit all 36 baseline exit groups plus eight supplemental IDs. Probe under decks and both perimeter loops. Two ray misses near short barrier tips passed all 176 capsule tests. Recheck these routes if streaming changes.
 - [x] Verify unchanged imports on both builds, replace the Alvey canopy batch and confirm 174 active regional mesh batches. Recovery tests restored all packages after interruption on copies. Main remains available as the unchanged fallback.
-- [x] Complete independent technical, geographic and artistic review for the initial greybox. Keep the measured cuts on Hanover and William. The two hillside samples agreed with the elevation model within 0.7 m. Recheck the Alvey canopy for future vehicles. The local review is in `docs/phase4c/c3/index.html`.
+- [x] Complete independent technical, geographic and artistic review for the initial greybox. Keep the measured cuts on Hanover and William. The two hillside samples agreed with the elevation model within 0.7 m. Recheck the Alvey canopy for future vehicles.
 
 ## After integration
 
 ### 4A and 4B · Finish the pilot surroundings
 
-- [ ] Test the [Phase 3M street recipe](tools/phase3m/README.md) on one neighboring block with its own ground and layout controls. Reuse curb, sidewalk, gutter and crossing treatments before expanding them.
+- [x] Test the [Phase 3M street recipe](tools/phase3m/README.md) beyond the original block. The [street trials](tools/phase4roads/README.md) covered Germania, Progress at Fall Hill and William. [Roads 06](tools/phase4roads/regional.md) extended the preview across the region. Adoption remains open.
 - [ ] Complete the pilot streetscape with reusable street furniture and planting where supported by references. Check clear paths and sightlines. The broad 20 m LiDAR canopy cells represent cover only. Place individual trees from better evidence.
 - [ ] Supplement tree checks with the city's four oblique views. Compare dates, seasonal cover, overlaps and likely hidden trees. Keep viewer links and review questions local. Confirm trunk locations against independent LiDAR, permitted imagery or ground photos before changing Blender placements. Preserve authored Market Square planting.
 - [ ] Establish nearby context with recognizable massing, roof profiles and frontage rhythm. Replace temporary forms by stable ID. Refresh protection records, repeat the approach walk and recheck MS01–MS06 before broadening detail work.
@@ -152,9 +154,9 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 
 ### Performance and streaming
 
-- [x] Measure the fully loaded map on the 2022 GTX 1650 SUPER. With Epic settings, DX11 and 1080p, three warmed 48 s flights per map averaged 73.5 FPS on Main and 63.4 FPS in the first full world. The revised map measured 63.1 FPS in one repeat. Keep cold builds and flight diagnostics separate. Local timing and memory records are in `docs/phase4c/c3/gtx/index.html`.
+- [x] Measure the fully loaded map on the 2022 GTX 1650 SUPER. With Epic settings, DX11 and 1080p, three warmed 48 s flights per map averaged 73.5 FPS on Main and 63.4 FPS in the first full world. The revised map measured 63.1 FPS in one repeat. Keep cold builds and flight diagnostics separate.
 - [x] Keep the initial greybox loaded together. Hiding 126 distant actors changed mean frame time by 0.11 ms in one pair, within observed run variation. This tested visibility only. Peak process private memory rose from 3,748 to 5,303 MiB. Shadow depth rendering accounted for about 1.36 ms of the 2.16 ms frame-time increase.
-- [x] Adopt World Partition for the regional procedural buildings. Use 600 m cells with a 1 km loading range and simplified distant buildings out to 6 km. Validate collision, travel and the return to Market Square after loading changes. On the 2022 GTX, the earlier warmed Development comparison of Regional02 and StreamProxy01 recorded no frames over 33.33 ms in 12 flights. Use packaged results for performance decisions. The comparison is local at `docs/stream02/gtx/index.html`.
+- [x] Adopt World Partition for the regional procedural buildings. Use 600 m cells with a 1 km loading range and simplified distant buildings out to 6 km. Validate collision, travel and the return to Market Square after loading changes. On the 2022 GTX, the earlier warmed Development comparison of Regional02 and StreamProxy01 recorded no frames over 33.33 ms in 12 flights. Use packaged results for performance decisions.
 - [ ] Profile near and middle-distance shadow costs on matched flights before changing quality.
 - [x] Compare matched camera flights on Main and the first full greybox across daylight, night and clearing weather. Run a separate 6.58 km elevated and rapid route across downtown, the river and residential streets. Keep walking tests separate.
 
@@ -171,7 +173,7 @@ This is one 500 × 500 m area centered on William and Caroline. It spans parts o
 
 ### Acceptance and preservation
 
-- [ ] Resolve Overture/OSM trail and height reuse, attribution and export restrictions. Keep city GIS layers excluded pending permission. Confirm no local references are packaged.
+- [ ] Resolve Overture/OSM trail and height reuse, attribution and export restrictions. Preserve the [sidewalk presence only](tools/phase4roads/regional.md#check-which-side-has-a-sidewalk) allowance. Keep city geometry and private references out of the package.
 - [ ] Audit the clean-checkout and LFS footprint. Verify rebuild or load from a clean checkout. Retain useful tests and remove obsolete intermediates only after validation.
 - [ ] Review the complete world independently from all three perspectives. Resolve significant defects and present the explorable world and remaining estimates for owner acceptance.
 - [ ] Obtain explicit approval before changing the startup map. Commit, tag and push the milestone only when authorized.

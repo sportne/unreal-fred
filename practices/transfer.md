@@ -16,7 +16,15 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 
 **Unused batch slots.** Trace the unused finish to its source mesh. Remove only empty slots in the owned copy, preserving shared finishes. Re-export and compare per-face material names and geometry outside the intended change. Slot numbers can shift.
 
+## Instances shift after reopening a level
+
+Compare the saved world transforms with the intended positions after loading the level in a fresh process. A whole group displaced by the negative of its actor origin points to a lost parent offset. A correct readback during import can miss this.
+
+In the [landscape trial](../tools/phase4roads/landscape_tree_ue.py), the static actor and its instanced mesh component could both use identity transforms. Supplying explicit local transforms then preserved all 109 trees and 109 trunk colliders. Verify rotation and scale as well as position. For a moving parent or an offset level, convert the intended world transforms into the actual parent space instead. Check terrain contact and blocking independently of visible foliage.
+
 ## Check a streamed copy
+
+**A building changed but the placement map looks identical.** In the regional kit rollout, all 203 affected cell sections still contained buildings after the swap. A cell flag cannot tell you which footprint is present. Pin the site list, per-instance assignments and geometry to the installed revision. Remove only the old face ranges for each replaced ID. Query the new faces and check that the old ranges are absent and neighbors still match. For buildings spanning a zone line, count the site once and test its footprint on both sides. Check the unloaded and reloaded level separately for rendering and collision.
 
 **A house has the right parts but the wrong paint or position.** At Elm, checking the mesh name and instance count missed a moved panel and a paint swap. Compare [the installed group records](../tools/phase4b/streaming/ue_stream.py) with the approved version. Include resolved material paths and keep each transform together with its texture mapping in instance order. Check package or source hashes separately for a material edited in place. Its path may stay the same.
 
@@ -47,6 +55,20 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 **A quick return can hide the reload cost.** Repeat a return to the same camera before and after Unreal collects unused objects. Log the wait away, pending levels, completed export bundles and time spent in `FlushAsyncLoading`. At Elm both returns added seven levels. The early jump peaked below 19 ms with 14 levels pending cleanup. With none pending, loading blocked for 184–231 ms. If the assets stay in memory through collection, the test still measures reactivation. Check a continuous approach separately.
 
 Unreal can append CSV counters mid-run. At Germania the first header had 310 columns and the last had 316. Verify the shorter header is an exact prefix. Keep valid frame times and report coverage for each late counter, treating absent fields as unavailable. Repeat the run if columns move or core timings are missing.
+
+## Relocate an editable scene
+
+Open it in a clean checkout with Git LFS. A successful open can hide missing materials. Resolve each image relative to its owning library. The [tree scenes](../Art/World/R5a/README.md) kept their relative link to `Planting.blend` at the same directory depth. Moving one level higher broke it. The [houses](../Art/World/R3a/README.md) needed new links to the existing Elm maps because the old paths pointed into a sibling folder under `Saved/`.
+
+Compare the exported placements, texture hashes and buffers before retiring the old path. Use the documented NumPy version for binary comparisons. Switching from 2.5.5 to Blender's bundled 2.3.4 changed 20 of 158 building array hashes through rounding below 0.000000000001 m.
+
+## Check a packaged regional build
+
+**The staged configuration changed during cooking.** Hash an independent copy before applying the launch settings, immediately before cooking and again afterward. In the [R6 review](../REGIONAL_BACKLOG.md#generate-ground-and-vegetation-then-integrate), Unreal 5.9 appended Android File Server editor defaults to the staged configuration. Check the entire original prefix and allow only a single verified section with the expected keys. Investigate a changed prefix, duplicate section, unknown setting or changed runtime asset. Keep the local settings values out of review reports.
+
+**The loaded actor count differs.** Check stable actor identities against the accepted map. The R6 readback omitted the generated editor-only minimap. Verify editor-only status before excluding a label. A missing player, terrain or distant actor still fails. Inspect the cooked container for referenced assets and partition cells, launch without a map override and check the actual game on both sides of a streaming boundary. A clean cook alone can leave the wrong startup map.
+
+**A district looks empty.** Compare eligible source alignments, transferred geometry and final surface samples separately. R6 found all eligible road upgrades yet the southwest scenery lacked both I-95 approaches. An earlier export chose tiles by the midpoint of each road. Intersect the full line with the world boundary and check pavement along the clipped portion. A missing road ID at a shared junction can still have complete pavement. Record the location, length and actual fallback either way.
 
 ## Before extending to C2 or C3
 

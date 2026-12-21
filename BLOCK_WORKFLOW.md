@@ -88,7 +88,7 @@ Have a colleague review the integrated result from three perspectives. Give them
 
 Revisit flagged views after corrections. Finish each block with matched views and a pedestrian route through its main approaches. At Market Square use the relevant MS01–MS06 cameras and both alleys. For performance comparisons, use a repeatable camera flight on the GTX machine with the same resolution, quality settings, time of day and weather. Warm up shaders first. Keep walking checks separate from timing runs.
 
-Record remaining estimates and issues at handoff. Keep the recipe, original assets and playable packages in Git. Keep review pages under ignored `docs/` and temporary transfers, captures and measurements under `Saved/`.
+Record remaining estimates and issues at handoff. Keep the recipe, original assets and adopted playable packages in Git. Use ignored `docs/` and `Saved/` for temporary reviews. Remove review outputs when the review ends unless the owner asks to retain them. Check that no source, active build or benchmark depends on a file before removing it.
 
 ## Reproduce Market Square (legacy Phase 3)
 
