@@ -1,0 +1,41 @@
+"""Recheck sampled bases after explicitly loading terrain collision."""
+import unreal as u,sys
+from pathlib import Path
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+from run import *
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region'
+E=u.EditorAssetLibrary
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+W=u.WorldPartitionBlueprintLibrary
+V=u.Vector
+assert L.load_level(level)
+descs={str(x.label):x for x in W.get_actor_descs()}
+owned=set(read('../R4a/verify')['owners'])
+assert len(owned)==49
+W.load_actors([descs[k].guid for k in owned])
+actors={x.get_actor_label():x for x in A.get_all_level_actors()}
+for k in sorted(owned):
+    c=actors[k].root_component
+    assert c.static_mesh.get_num_triangles(0)>0 and str(c.get_collision_profile_name())=='BlockAll'
+world=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+args=[u.TraceTypeQuery.ECC_VISIBILITY,False,[a for k,a in actors.items() if k not in owned],u.DrawDebugTrace.NONE]
+points=read('contacts')
+ids={r['id'] for r in points}
+positions={r['id']:r for r in read('trees/placements')['placements'] if r['id'] in ids}
+for r in points:
+    p=positions[r['id']]
+    assert r['actor']==r['hit']
+    expected='SM_WP_'+p['area']+'_terrain'
+    a=V(p['x']*100,-p['y']*100,(p['z']-10)*100)
+    dz=V(0,0,30)
+    hit=u.SystemLibrary.line_trace_single(world,a+dz,a-dz,*args)
+    owner=None;delta=None
+    if hit:
+        d=hit.to_dict()
+        owner=d['hit_actor'].get_actor_label()
+        delta=(d['impact_point'].z-a.z)/100
+    r.update(ground=owner,offset_m=delta,area=p['area'],matches=owner is not None and owner.startswith(expected))
+write('base_contacts',points)
+u.log('R5 base checks '+str([len(points),sum(r['ground'] is None for r in points),sum(not r['matches'] for r in points),max(abs(r['offset_m'] or 0) for r in points)]))

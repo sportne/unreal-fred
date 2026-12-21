@@ -1,0 +1,11 @@
+from pathlib import Path
+import subprocess,sys
+from checkpoint import here,world,check
+exe=Path('C:/Program Files/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+args=[exe,world/'Fredericksburg.uproject','-corelimit=6','-nullRHI','-run=PythonScript','-script='+str(here/'readonly_ue.py'),'-ModelContextProtocolPort=8651','-ini:Engine:[/Script/Engine.RendererSettings]:r.GenerateMeshDistanceFields=False','-unattended','-nop4','-NoSound','-NoSplash','-nosaveconfig','-NoAutoSave','-abslog='+str(here/'verify.log')]
+if __name__=='__main__':
+ with (here/'verify.out').open('wb') as f:
+  r=subprocess.run(args,stdout=f,stderr=subprocess.STDOUT)
+ print('UE return code',r.returncode,flush=True)
+ check()
+ r.check_returncode()

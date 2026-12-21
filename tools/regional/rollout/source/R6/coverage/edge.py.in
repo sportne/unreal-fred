@@ -1,0 +1,34 @@
+from common6 import *
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface
+import shapely as sh
+np=surface.np
+def main():
+    plan=read(S/'roads6/plan/region.json')['links']
+    dc=read(O/'endpoints.json')
+    box=sh.box(-6500,-4500,4500,6000)
+    tile=sh.box(-6500,-4500,-4000,-4000)
+    g=surface.window(box.bounds)
+    trees=R/'R5a/trees';a=np.load(trees/'all.npy',mmap_mode='r')
+    pts=sh.points(a[np.load(trees/'reason.npy')==0,2:4]+.5)
+    c300=[k for k,h in plan.items() if h['owners'] and sh.LineString(h['xy']).intersects(tile)]
+    labels=surface.enums()['classes']
+    def cover(poly):
+        if poly.is_empty:return {}
+        l,b,r,t=poly.bounds
+        x,y=np.meshgrid(np.arange(math.floor(l),math.ceil(r))+.5,np.arange(math.floor(b),math.ceil(t))+.5)
+        q=sh.intersects_xy(poly,x,y)
+        ix=((y[q]+4500).astype(int),(x[q]+6500).astype(int))
+        f=g['appearance'][ix]
+        return dict(centers=len(f),hard=int(np.sum(f==4)),mapped_road=int(np.isin(g['codes'][ix],[20,23]).sum()),stems=int(sh.intersects(poly,pts).sum()),types=dict(zip(labels,np.bincount(f,minlength=len(labels)).tolist())))
+    for k,v in dc.items():
+        row=plan[k];line=sh.LineString(row['xy'])
+        polygon=line.buffer(row['width']/2,cap_style='flat').intersection(box)
+        relevant=line.intersection(box)
+        coords=sh.get_coordinates(sh.line_interpolate_point(relevant,(np.arange(math.ceil(relevant.length))+.5)*relevant.length/math.ceil(relevant.length)))
+        ix=((coords[:,1]+4500).astype(int),(coords[:,0]+6500).astype(int))
+        v.update(width=row['width'],footprint=cover(polygon),C300=cover(polygon.intersection(tile)),centerline_samples=len(coords),centerline_hard=int(np.sum(g['appearance'][ix]==4)))
+        print(k,v['footprint'],v['C300'],v['centerline_hard'],len(coords))
+    print('C300',c300)
+    put('edge',dict(records=dc,C300_transfer=c300))
+if __name__=='__main__':main()

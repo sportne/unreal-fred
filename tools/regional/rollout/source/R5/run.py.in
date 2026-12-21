@@ -1,0 +1,30 @@
+from pathlib import Path
+import hashlib,json,shutil,subprocess,os,sys,time
+here=Path(__file__).resolve().parent
+repo=here.parents[2]
+sys.path.insert(0,str(repo/'Saved/research/lidar/packages')) if 'unreal' not in sys.modules else None
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+def write(n,v): (here/(n+'.json')).write_text(json.dumps(v,indent=2))
+def read(n):return json.loads((here/(n+'.json')).read_bytes())
+def inventory(p):
+    from concurrent.futures import ThreadPoolExecutor
+    files=[f for sub in ('Content','Config','Fredericksburg.uproject') for f in ([p/sub] if (p/sub).is_file() else (p/sub).rglob('*')) if f.is_file()]
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        return dict(zip((f.relative_to(p).as_posix() for f in files),pool.map(sha,files)))
+exe=Path('C:/Program Files/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe')
+level='/Game/World/Regional/L_RegionalStream'
+def launch(mode):
+    stage='region'
+    base=mode.startswith(('before','probe','control'))
+    assert mode in ('smoke','verify','install','sweep','beforeRegion','afterRegion','afterStreet','afterTest','afterWarm')
+    out=here/('archive/region' if base else 'region')
+    game=mode.startswith(('before','after'))
+    args=(__import__('cameras').commands(mode) if game else ['-nullRHI','-run=PythonScript','-script='+str(here/('sweep.py' if mode=='sweep' else 'smoke.py' if mode=='smoke' else 'install_ue.py'))])
+    cmd=[exe,out/'Fredericksburg.uproject','-corelimit=6',*args,'-ModelContextProtocolPort='+str(8741+6*int(mode=="sweep")+int(game)+2*int(base)+4*int(stage=='pilot')),'-ini:Engine:[/Script/Engine.RendererSettings]:r.GenerateMeshDistanceFields=False','-unattended','-nop4','-NoSound','-NoSplash','-nosaveconfig','-NoAutoSave','-abslog='+str(here/(mode+'.log'))]
+    t=time.perf_counter()
+    with (here/(mode+'.out')).open('wb') as f:
+        result=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,MODKIT_TASK=mode,ROAD_MODE=mode,ROAD_STAGE=stage))
+    with (here/'effort.txt').open('a') as f:print(mode,time.ctime(),round(time.perf_counter()-t,2),result.returncode,file=f)
+    result.check_returncode()
+if __name__=='__main__':
+    for mode in sys.argv[1:]:launch(mode)

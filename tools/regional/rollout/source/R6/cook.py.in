@@ -1,0 +1,15 @@
+from stage import *
+cfg=dest/'Config/DefaultEngine.ini'; orig='/Game/MarketSquare/L_MarketSquare_Main.L_MarketSquare_Main'
+assert cfg.read_text().count(orig)==2
+assert sha(cfg)==files['Config/DefaultEngine.ini'] and sha(world)==files['Fredericksburg.uproject']
+cfg.write_text(cfg.read_text().replace(orig,level+'.L_RegionalStream')+'\n!D3D12TargetedShaderFormats=ClearArray\n',encoding='ascii')
+world.write_text('\n'.join(s for s in world.read_text().splitlines() if not re.search('ModelContextProtocol|AndroidFileServer',s))+'\n',encoding='ascii')
+assert read(world)['EngineAssociation']=='5.9'
+p=files|{'Config/DefaultEngine.ini':sha(cfg),'Fredericksburg.uproject':sha(world)}
+write(root/'packaged.json',p)
+cmd=[engine/'Build/BatchFiles/RunUAT.bat','BuildCookRun','-project='+str(world),'-platform=Win64','-clientconfig=Development','-nocompileeditor','-installed','-nop4','-utf8output','-unattended','-cook','-map='+level,'-stage','-stagingdirectory='+str(root/'package'),'-pak','-iostore','-package','-nodebuginfo','-nosign']
+write(root/'uat.json',list(map(str,cmd)))
+with (root/'cook.log').open('wb') as out:
+ rc=subprocess.run(cmd,cwd=root,stdout=out,stderr=subprocess.STDOUT).returncode
+write(root/'cook_rc.json',rc)
+sys.exit(rc)

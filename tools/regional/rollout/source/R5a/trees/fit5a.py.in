@@ -1,0 +1,124 @@
+from size import *
+import ctypes as ct
+from functools import lru_cache
+from scipy.spatial.distance import pdist
+lib=ct.CDLL(str(OUT/'trees.dll'))
+p=ct.c_void_p;i=ct.c_int
+lib.add.argtypes=[i,p,i];lib.seat.argtypes=[p,i,p,i,p];lib.paint.argtypes=[p,p,i,i];lib.spaces.argtypes=[p,i,p]
+for func in [lib.add,lib.seat,lib.paint,lib.spaces]:func.restype=None
+def ptr(a):
+    assert a.flags.c_contiguous
+    return a.ctypes.data
+def paint(dst,polys):
+    assert dst.shape==c.SHAPE and dst.dtype==np.uint8
+    v=np.ascontiguousarray(polys,'f8')
+    assert v.ndim==3 and v.shape[-1]==2
+    lib.paint(ptr(dst),ptr(v),len(v),v.shape[1])
+MESH=['BroadTree','StreetTree','MatureShade','TallWood']
+ASSET=OUT.parent/'assets'
+@lru_cache(None)
+def stock(name):
+    path=meshfile(name) if name in MESH[:2] else ASSET/(name+'.json')
+    m=read(path)['meshes'][0];v=np.array(m['vertices'])
+    hull=sh.get_coordinates(sh.MultiPoint(v[:,:2]).convex_hull)
+    ring=v[m['root_seat_indices']] if 'root_seat_indices' in m else v[v[:,2]<-.058]
+    trunk=m.get('trunk_radius_m',.185 if name=='BroadTree' else .120)
+    return dict(ring=np.unique(ring,axis=0),hull=hull,height=v[:,2].max(),radius=np.linalg.norm(v[:,:2],axis=1).max()+.001,
+        span=pdist(hull).max(),trunk=trunk,flare=np.linalg.norm(ring[:,:2],axis=1).max())
+def props(k):return np.array([stock(m)[k] for m in MESH])
+def polygons(x,y,yaw,sx,sy,name):
+    return (stock(name)['hull'][None,:,:]*np.stack([sx,sy],1)[:,None,:])@angles(yaw)+np.stack([x,y],1)[:,None,:]
+def new(k):return np.load(OUT/(k+'.npy'),mmap_mode='r')
+def run():
+    radius=props('radius');span=props('span');height=props('height')
+    print('radius span height',radius,span,height,flush=True)
+    terrain=surface.grade.owners
+    for i,name in enumerate(terrain):
+        tri=surface.grade.triangles(name)
+        lib.add(i,ptr(tri),len(tri))
+    a=new('all')
+    px,py,ix,iy,cm,hits,dist,code,zone,bits,reasons,k=a.astype('i4').T
+    x,y=ix+.5,iy+.5
+    h=cm/100.
+    rank=((px.astype('i8')*73856093)^(py.astype('i8')*19349663)^(k*16777619))&0x7fffffff
+    rank=((rank^(rank>>13))*1274126177)&0x7fffffff
+    yaw=rank%360
+    strict,clear,c4,c7,c9=new('disks').T
+    maximum=np.minimum(clear-.56,11.4)
+    # Original two forms remain fallback for low support and constrained sites.
+    small=((maximum<3.1)|(h<7.5)|((code==26)&(rank%4==0))).astype('i4')
+    r=np.minimum.reduce([maximum,np.where(small==1,3.18,6.75),h*np.where(small==1,.34,.43),np.where(small==1,2.7,5.65)+(rank%1024)/800])
+    bx=np.floor(r/radius[small]*1000)/1000
+    by=np.round(bx*(.845+((rank>>10)%512)*.00029),3)
+    bz=np.round(np.clip(h/height[small]*(.96+(rank%25)*.003),np.maximum(.88,bx*.8),np.minimum(bx*1.72,2.75)),3)
+    mesh=small.copy();sx=bx.copy();sy=by.copy();sz=bz.copy()
+    # Profile lanes for measured maxima only. Widths are partitions, not crowns.
+    q=dict(np.load(OUT/'peak_support.npz'))
+    loc=np.where((k==0)&(hits>=4)&(a[:,10]==0))[0]
+    orig=arr('peak')
+    loc=np.where((orig[:,5]>=4)&(orig[:,10]==0))[0]
+    assert np.array_equal(px[loc],q['px'])
+    robust=np.zeros(len(a),bool);robust[loc]=q['robust']
+    d=np.zeros(len(a));d[loc]=q['spacing']
+    width=np.zeros(len(a));width[loc]=q['width']
+    widths=np.load(OUT/'widths.npz')
+    partition=np.zeros(len(a))
+    xkey=(px-L)+(py-B)*c.W
+    pkey=(widths['px']-L)+(widths['py']-B)*c.W
+    first=xkey[:len(orig)]
+    index=np.argsort(first)
+    keep=index[np.searchsorted(first[index],pkey)]
+    assert np.array_equal(first[keep],pkey)
+    partition[keep]=widths['profile']
+    mature=robust&(h>=20)&(h<=28)&(d>=12)&(width>=15)&(c7>=.75)&(maximum>=radius[2]*.865)
+    ratio=np.clip(.86+(h-20)*.019+np.clip((d-12)*.012,0,.11),.865,1.145)
+    ratio=np.minimum(ratio,maximum/radius[2])
+    mesh[mature]=2;sx[mature]=np.floor(ratio[mature]*1000)/1000
+    sy[mature]=np.round(sx[mature]*(.963+rank[mature]%37*.001),3)
+    sz[mature]=np.round(np.clip(h[mature]/24,.835,1.166),3)
+    # Estimated woodland mix draws from the *lower* portion of the measured
+    # tall distribution, only in nearly continuous 19 m forest interiors.
+    generic=(k==2)|(k==4)
+    measured=robust&(h>=25)&(h<=35)&(partition>=8.5)&(d>=6)
+    guessed=generic&(c9>.94)&(rank%100<32)&(h>=16)
+    tall=(measured|guessed)&~mature&(code==40)&(c7>.79)&(maximum>=radius[3]*.79)
+    spread=np.where(generic,10.55+((rank>>10)%256)/145,np.clip(partition,10.5,15.45))
+    ratio=np.minimum(spread/span[3],maximum/radius[3])
+    mesh[tall]=3;sx[tall]=np.floor(ratio[tall]*1000)/1000
+    sy[tall]=np.round(sx[tall]*(.96+(rank[tall]>>7)%40*.001),3)
+    sz[tall]=np.round(np.where(generic[tall],(25.2+((rank[tall]>>10)%256)/45)/30,h[tall]/30),3).clip(.835,1.166)
+    planned=mesh.copy()
+    sel=np.where(reasons==0)[0]
+    center=surface.prior.arrays()['z'];dz=np.zeros((len(a),4),'f8')
+    def seat(rows):
+        for j,name in enumerate(MESH):
+            ids=rows[mesh[rows]==j]
+            if not len(ids):continue
+            ring=stock(name)['ring'];angle=np.deg2rad(yaw[ids])
+            data=np.column_stack((x[ids],y[ids],sx[ids],sy[ids],sz[ids],np.cos(angle),np.sin(angle)))
+            result=np.zeros((len(ids),4),'f8')
+            lib.seat(ptr(data),len(ids),ptr(ring),len(ring),ptr(result))
+            dz[ids]=result
+            print('seat',name,len(ids),flush=True)
+    seat(sel)
+    z,owner,slope,root=dz.T
+    fallback=sel[(mesh[sel]>=2)&((slope[sel]>.50)|(root[sel]>.262)|(owner[sel]<0))]
+    for layer,raw in [(mesh,small),(sx,bx),(sy,by),(sz,bz)]:layer[fallback]=raw[fallback]
+    seat(fallback)
+    sink=np.maximum(0,np.ceil((root+.018)*1000)/1000)
+    invalid=(owner<0)|(np.abs(z-center[iy-B,ix-L])>.002)|(slope>.50)|(sink>.28)
+    reasons[(reasons==0)&invalid]=6
+    assert (sx[sel]*radius[mesh[sel]]<=maximum[sel]+.0001).all()
+    assert (sx[sel]*props('flare')[mesh[sel]]<1.5).all()
+    order=np.lexsort((px,py,-hits,-cm,k))
+    limit=np.where(mesh==2,121,np.where(mesh==3,81,np.where((k==0)|(k==3),32,43)))
+    key=np.ascontiguousarray(np.column_stack((ix,iy,limit))[order],'i4')
+    active=(reasons[order]==0).astype('u1')
+    lib.spaces(ptr(key),len(order),ptr(active))
+    reasons[order[(active==0)&(reasons[order]==0)]]=7
+    pick=np.where(reasons==0)[0]
+    print('fitted',len(pick),np.bincount(reasons),np.bincount(k[pick]),np.bincount(mesh[pick]),flush=True)
+    np.save(OUT/'reason.npy',reasons)
+    np.savez(OUT/'fit.npz',px=px,py=py,x=x,y=y,z=z,owner=owner.astype('i2'),slope=slope,root=root,sink=sink,
+        mesh=mesh,yaw=yaw,sx=sx,sy=sy,sz=sz,reasons=reasons,planned=planned)
+if __name__=='__main__':run()

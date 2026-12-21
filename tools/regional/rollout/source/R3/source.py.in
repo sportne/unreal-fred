@@ -1,0 +1,91 @@
+"""R3 inventory facts in local EN metres. This module never writes outside R3."""
+import sys,json,hashlib,math,os,re,time
+from pathlib import Path
+from functools import lru_cache
+from collections import Counter,defaultdict
+out=Path(__file__).resolve().parent
+root=out.parents[2]
+saved=root/'Saved'
+pc=saved/'phase4c'
+r2=out.parent/'R2'
+r2test=out.parent/'R2-test'
+frozen=pc/'builds/geo_b4'
+sys.path.insert(0,str(saved/'research/lidar/packages'))
+sys.path.append(str(saved/'phase2a/packages'))
+import numpy as np,shapely as sh,pyproj
+origin='+proj=tmerc +lat_0=38.30369769 +lon_0=-77.45962408 +k=1 +ellps=WGS84 +units=m'
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(p):return json.loads(p.read_bytes())
+def save(p,v):
+ assert p.resolve().is_relative_to(out)
+ p.write_text(json.dumps(v,allow_nan=False,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+def rel(p):return p.relative_to(root).as_posix()
+def areas():
+ sys.path.insert(0,str(root/'tools/phase4c'))
+ import c3_exits as ex
+ play,stats=ex.enclosure(ex.stops(pc/'c3/geo/final'))
+ prev=read(pc/'c3/exits/final/report.json')
+ assert all(stats[k]==prev[k] for k in ['rings','segments','perimeter_m'])
+ return play
+def feature(g,**properties):return dict(type='Feature',geometry=sh.geometry.mapping(g),properties=properties)
+def geojson(path,rows):save(path,dict(type='FeatureCollection',coordinate_reference=origin,features=rows))
+def projection(tri):
+ p=sh.polygons(tri[:,:,:2])
+ areas=sh.area(p)
+ valid=areas>0
+ p=p[valid]
+ try:g=sh.coverage_union_all(p)
+ except Exception:g=None
+ if g is None or not g.is_valid:
+  g=sh.union_all(p)
+ assert g.is_valid
+ return g,float(areas.sum()),int(np.count_nonzero(~valid))
+def run():
+ assert read(r2/'manifest.json')['build_id']=='R2-8dc3528e7a613419'
+ manifests=read(r2/'manifest.json')['files']
+ live=read(r2/'verifyRegion.json')
+ overlays=read(r2test/'mesh_map.json')
+ assets=read(out.parent/'R1/actors.json')
+ owners={}
+ for name,a in sorted(assets.items()):
+  if not re.fullmatch('SM_WP_C[0-9]+_terrain(_far)?_block',name):continue
+  area=name.split('_')[2]
+  source=pc/(area.lower()+'/blender/publish/current.json' if len(area)==2 else 'c3/blender/publish/'+area+'/current.json')
+  s=read(source)
+  ins,=[q for q in s['instances'] if q['mesh']==name]
+  m,=[q for q in s['meshes'] if q['name']==name]
+  assert ins['yaw']==0 and a['tri']==len(m['faces'])
+  offset=np.asarray(ins['position'])
+  assert np.allclose(offset,np.array(a['pos'])/[100,-100,100]+[0,0,10])
+  idents=[{'id':o['id'],'tile':o.get('source_tile'),'source':o['source']} for o in m['objects']]
+  registry,=list((root/'Art/World').glob('*/registry/'+area+'.json'))
+  reg=read(registry)
+  assert all(i['id'] in reg['ids'] for i in idents)
+  mesh=a['mesh']
+  pkg='Content/'+mesh.split('.')[0][6:]+'.uasset'
+  assert sha(out.parent/'world/region'/pkg)==manifests[pkg]
+  tracked=dict(publish=rel(source),publish_sha256=sha(source),registry=rel(registry),registry_sha256=sha(registry),objects=idents,mesh=mesh,package=pkg,package_sha256=manifests[pkg])
+  if name in overlays:
+   row=overlays[name]
+   path=root/row['readback']['path']
+   assert sha(path)==row['readback']['sha256'] and row['installed_sha256']==manifests[pkg]
+   data=np.fromfile(path,dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(6,))])
+   ii=np.flatnonzero(data['slot']==row['labels'].index('Terrain'))
+   xyz=(data['xyz'][ii].astype(float)+row['actor_origin_ue_cm'])/[100,-100,100]+[0,0,10]
+   tracked.update(readback=row['readback'],grade_source='R2 LOD0 Terrain')
+  else:
+   ii=np.arange(len(m['faces']))
+   xyz=np.asarray(m['vertices'])[m['faces']]+offset
+   tracked['grade_source']='published Blender terrain'
+  assert np.isfinite(xyz).all()
+  g,raw,vertical=projection(xyz)
+  for key,arr in [('xyz',xyz),('faces',ii.astype(np.int32))]:
+   target=out/'grade'/(name+'_'+key+'.npy')
+   np.save(target,arr)
+   tracked[key]=dict(path=rel(target),sha256=sha(target))
+  owners[name]=dict(id=name,area=area,far='terrain_far' in name,collision=a['collision'],triangles=len(xyz),nonprojecting=vertical,raw_m2=raw,area_m2=g.area,xy=list(g.bounds),z=[float(xyz[:,:,2].min()),float(xyz[:,:,2].max())],origin=ins['position'],**tracked)
+  (out/'grade'/(name+'.wkb')).write_bytes(g.wkb)
+  print(name,len(xyz),round(g.area,1),round(raw-g.area,4),vertical,flush=True)
+  save(out/'grade/index.json',owners)
+if __name__=='__main__':run()

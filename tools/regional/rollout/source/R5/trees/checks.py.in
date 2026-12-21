@@ -1,0 +1,95 @@
+from r5 import *
+from collections import Counter
+from fit import RADIUS
+REASONS=['placed','no sufficient local high samples','footprint or grade evidence','truncated outer window','insufficient continuous woodland','undersized crown','root grade or sink','spacing','retained proxy']
+MODES=['local peak estimate','sampled woodland','unmeasured woodland']
+def run():
+    d=surface.window((L,B,U,T))
+    g=d['zone'];codes=d['codes']
+    seen=nd.maximum_filter(arr('seen'),size=5,mode='constant')
+    a=arr('all');r=arr('reason')
+    z=a[:,8];kind=a[:,11]
+    legacy=read(HERE/'proxy_ids.json')
+    names=['mapped','old','new','retained','combined','old_on','old_off','new_on','new_off','retained_on','retained_off','combined_on','combined_off','gained_on','lost_on','uncovered','nonforest','nonforest_uncovered','nonforest_unmeasured','nonforest_unmeasured_uncovered','mapped_unmeasured','unmeasured_uncovered','no_data','uncovered_hard','uncovered_wet','uncovered_soft','uncovered_other']
+    count=np.zeros((3,len(names)),dtype='i8')
+    missing=np.zeros((3,256),'i8')
+    occupied=np.zeros((3,256),'i8')
+    old=arr('old');new=arr('new');ret=arr('retained')
+    for j in range(0,c.H,250):
+        sl=slice(j,j+250)
+        m=codes[sl];zone=g[sl]
+        target=np.isin(m,CROWN)
+        a0=old[sl]>0;at=new[sl]>0;keep=ret[sl]>0
+        assert not (at&keep).any()
+        after=at|keep
+        left=target&~after
+        other=target&(m!=40)
+        blind=np.repeat(np.repeat(seen[j//5:(j+250)//5],5,axis=1),5,axis=0)==0
+        hard=left&np.isin(m,[23,24,25])
+        wet=left&(m>=50)
+        soft=left&np.isin(m,DRY)
+        for i,h in enumerate([target,a0,at,keep,after,a0&target,a0&~target,at&target,at&~target,keep&target,keep&~target,after&target,after&~target,target&after&~a0,left&a0,left,other,other&left,other&blind,other&blind&left,target&blind,blind&left,m==0,hard,wet,soft,left&~(hard|wet|soft)]):
+            count[:,i]+=np.bincount(zone[h],minlength=3)
+        missing+=np.bincount(zone[left].astype('i4')*256+m[left],minlength=768).reshape(3,256)
+        occupied+=np.bincount(zone[target].astype('i4')*256+m[target],minlength=768).reshape(3,256)
+    meta=read(HERE/'audit.json')
+    proxies=meta['proxies']
+    actor=read(R/'R1/actors.json')
+    by_zone={}
+    for i,name in enumerate(zones):
+        q=z==i;live=q&(r==0)
+        stock=[j for j in legacy if j['zone']==i]
+        size=dict(zip(names,count[i].tolist()))
+        assert size['combined_on']+size['uncovered']==size['mapped']
+        assert size['combined_on']-size['old_on']==size['gained_on']-size['lost_on']
+        by_zone[name]=dict(area_m2=size,
+            missing_by_code={k:int(missing[i,k]) for k in CROWN},mapped_by_code={k:int(occupied[i,k]) for k in CROWN},
+            candidates=int(q.sum()),placed=int(live.sum()),held=int((q&~live).sum()),
+            disposition=dict(zip(REASONS,np.bincount(r[q],minlength=len(REASONS)).tolist())),
+            placed_mode=dict(zip(MODES,np.bincount(kind[live],minlength=3).tolist())),
+            near=int(live.sum()),cylinders=int(live.sum()),distant=int(live.sum()),proxy_count=len(stock),retired=sum(v['retired'] for v in stock),
+            retained=sum(not v['retired'] for v in stock))
+        print(name,size['mapped'],size['nonforest_unmeasured_uncovered'],size['combined_on'],flush=True)
+    districts={}
+    for a0,fit in read(G/'topology.json')['cores'].items():
+        if a0=='Core':continue
+        west,south,east,north=fit
+        mask=(a[:,2]>=west)&(a[:,2]<east)&(a[:,3]>=south)&(a[:,3]<north)
+        g0=surface.window(fit)
+        dry=np.isin(g0['codes'],DRY)
+        districts[a0]=dict(geographic_bounds=fit,dry_mapped_centers=int(dry.sum()),forest_centers=int((g0['codes']==40).sum()),
+            candidates=int(mask.sum()),placed=int((mask&(r==0)).sum()),retained_stock=int(sum(1 for p in legacy if not p['retired'] and west<=p['x']<east and south<=p['y']<north)))
+    print('empty',[(k,v) for k,v in districts.items() if v['placed']==0])
+    put('districts.json',districts)
+    save=dict(coverage='One-metre sample centres within convex near crowns and retained coarse proxy polygons. Excludes separate Market Square authored meshes. No leaf opacity or tree count inferred from area.',areas=by_zone,nonforest_definition='mapped codes other than 40, including wetland crowns',unmeasured_definition='no returns of any class in 5x5 neighboring 5 m cells from the three primary caches',mapped_codes=CROWN,
+        owners={k:dict(mesh=v['mesh'],spatial=actor[v['mesh']]['spatial'],original=v['original']//24,retained=v['retained']//24,retired=len(v['retired'])) for k,v in proxies.items()})
+    put('coverage.json',save)
+    fit=dict(np.load(HERE/'fit.npz'));live=r==0
+    ii=a[live,2].astype('i4')-L;jj=a[live,3].astype('i4')-B
+    assert np.all(np.isin(codes[jj,ii],DRY))
+    assert np.all(np.abs(d['z'][jj,ii]-fit['z'][live])<.002)
+    radius=RADIUS[fit['mesh'][live]]*fit['sx'][live]
+    assert np.all(a[live,6]-.5>=radius+.5999)
+    # Independent disk-to-closed-cell distance against all veto layers.
+    # This tests the complete crown disk, a fortiori the smaller trunk disk.
+    minimum=np.minimum(radius+.55,1.5)
+    valid=(d['finish']>0)&(d['finish']<=3)&(d['extra_path']==0)&(d['extra_bare']==0)
+    for dx in range(-7,8):
+        for dy in range(-7,8):
+            dist=np.hypot(max(0,abs(dx)-.5),max(0,abs(dy)-.5))
+            q=(radius+.55>=dist)|(1.5>=dist)
+            if not q.any():continue
+            assert valid[jj[q]+dy,ii[q]+dx].all()
+    xy=np.stack((ii,jj),axis=1)
+    neighbor=float(cKDTree(xy).query(xy,2)[0][:,1].min())
+    assert neighbor>=5 and np.all(fit['root'][live]-fit['sink'][live]<=-.01799)
+    examples=np.linspace(0,len(ii)-1,501).astype(int)
+    for i in examples:assert not surface.blocked(ii[i]+L+.5,jj[i]+B+.5,1.5)
+    print('PASS',len(ii),neighbor,len(examples))
+    points=dict(min_spacing_m=neighbor,installed=int(live.sum()),radius_m=1.5,crown_additional_margin_m=.55,
+        radius_max=float(radius.max()),sample_api=len(examples),root_gap_max_m=float((fit['root'][live]-fit['sink'][live]).max()),
+        terrain_slope_max=float(fit['slope'][live].max()),seat_sink_max_m=float(fit['sink'][live].max()),
+        no_conflicts=True,height_source_by_bit={int(k):int(v) for k,v in Counter(a[live,9]).items()})
+    put('checks.json',points)
+    np.savez(HERE/'candidates.npz',id=np.array([f'T5_{k}_{px}_{py}' for px,py,k in a[:,[0,1,11]].tolist()]),x=fit['x'],y=fit['y'],kind=kind,zone=z,lulc=a[:,7],status=r,peak_x=a[:,0]+.5,peak_y=a[:,1]+.5,source=a[:,9],hits=a[:,5])
+if __name__=='__main__':run()

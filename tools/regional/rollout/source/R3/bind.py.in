@@ -1,0 +1,56 @@
+"""Bind the installed R2 geography, raster footprints and signed mask. No game edits."""
+from grid import *
+sys.path.insert(0,str(out/'mask'))
+import mask
+def finish():
+ mid=mask.validate(with_sources=True)
+ touches=read(out/'touches.json')
+ assert mid==touches['id']==read(out/'details.json')['id']==read(out/'mask/checks.json')['mask_id']
+ roots=[out.parent/'R1/actors.json',r2/'manifest.json',r2/'postflight.json',r2/'verifyRegion.json',r2test/'handoff.json',r2test/'mesh_map.json',frozen/'greybox/manifest.json',frozen/'coverage/grid.json',pc/'c3/geo/final/manifest.json',pc/'c3/exits/final/report.json',pc/'c2/geo/final/tiles/T_C2.json',saved/'ground-study/crosswalk.csv',root/'tools/phase4c/c3_exits.py']
+ c3=read(pc/'c3/geo/final/manifest.json')
+ for name,spec in c3['tiles'].items():
+  if any('barrier' in m.lower() for m in spec['meshes']):
+   path=pc/'c3/geo/final/tiles'/name
+   assert sha(path)==spec['sha256'];roots.append(path)
+ for s in read(out/'sources/sources.json')['files']:
+  assert sha(root/s['path'])==s['sha256'];roots.append(root/s['path'])
+ for name,v in read(out/'raster.json')['files'].items():assert sha(out/name)==v
+ roots.extend(out/name for name in ('grade/index.json','owners.json','owners.geojson','zones.geojson','grid.json','legacy100.json','stream.json','overlaps.geojson','touches.json','mask/manifest.json','mask/checks.json','mask/mask.py','raster.json','source_counts.json','sources/sources.json'))
+ for k,d in owners.items():
+  for n in ('publish','registry'):
+   assert sha(root/d[n])==d[n+'_sha256']
+  assert sha(out.parent/'world/region'/d['package'])==d['package_sha256']
+  for n in ('xyz','faces'):assert sha(root/d[n]['path'])==d[n]['sha256']
+  if 'readback' in d:assert sha(root/d['readback']['path'])==d['readback']['sha256']
+ pins={rel(p):sha(p) for p in roots}
+ counts=read(out/'source_counts.json')
+ cells=read(out/'source_cells.json')
+ for row in cells.values():
+  for part in row['zones'].values():part['veto']=[]
+ for kind,rows in touches['classes'].items():
+  for k,z in rows:cells[k]['zones'][z]['veto'].append(kind)
+ for z,r in counts['zones'].items():
+  bins=[a['zones'][z] for a in cells.values() if z in a['zones']]
+  r['presence']={k:sum(k in b['veto'] for b in bins) for k in mask.KINDS}
+  def support(codes,cat):
+   match=lambda b:sum(b['codes'].get(str(i),0) for i in codes)
+   flagged=[q for q in bins if match(q)>0]
+   return dict(source_cells=len(flagged),source_centers=sum(match(q) for q in flagged),modeled_cells=r['presence'][cat],source_only_sections=sum(cat not in q['veto'] for q in flagged),source_only_centers=sum(match(q) for q in flagged if cat not in q['veto']))
+  r['screen']=dict(water=support(range(10,15),'water'),building=support([21,24],'building'),road=support([20,23],'road'))
+  print(z,r['presence'],r['screen']['water'],flush=True)
+ actor_rows=read(out/'owners.json')
+ assert len(actor_rows)==49
+ summary=dict(area_owners=len(set(x['area'] for x in actor_rows.values())),meshes=len(actor_rows),near=sum(not x['far'] for x in actor_rows.values()),far=sum(x['far'] for x in actor_rows.values()),triangles=sum(x['triangles'] for x in actor_rows.values()),nonprojecting=sum(x['nonprojecting'] for x in actor_rows.values()),domain_m2=(R-X)*(T-Y),cells=len(cells),stream=len(read(out/'stream.json')),source_tiles=len(set(t for r in cells.values() for t in r['source'])),zones=counts['zones'],audit_flags=counts['flags'],overlaps_m2=sum(v['overlap_m2'] for v in cells.values()))
+ assert summary['source_tiles']==462 and summary['overlaps_m2']==0
+ geojson(out/'cells.geojson',[feature(sh.box(*r['bounds']),id=k,zones=list(r['zones']),owners=sorted(set(q['owner'] for q in r['parts'])),stream=r['stream']) for k,r in cells.items()])
+ meta=dict(schema=1,parent=read(r2/'manifest.json')['build_id'],mask=mid,projection=origin,bounds=[X,Y,R,T],elevation='NAVD 88 metres, UE cm = [100 E, -100 N, 100 (Z - 10)]. Grade samples are witnesses per part, not parcel-wide values.',playable='C3 effective wall enclosure, including inner ring. Not proof of walkability. Buffer uses 128 chord segments per quadrant, up to 3.8 mm circular error.',grids='128 m local EN inventory, 500 m geo_b4 source tiles, 600 m Unreal XY index. Each uses floor division from origin. World-edge cells clipped. Stream keys are geometric links only.',use='Require current grade, permitted ground evidence and a fresh local mask query at each proposed footprint, including neighboring owners. All nine classes veto. Do not infer clearance from this inventory. Unknown, disputed, wet, unsupported and protected ground is held. R3a must refresh moved building footprints.',links=dict(mask='mask/manifest.json',veto='mask/mask.py',grade='grade.py',raster='raster.json',stream='stream.json',legacy='legacy100.json',sources='sources/sources.json'),pins=pins,summary=summary,owners=actor_rows,cells=cells)
+ uid=hashlib.sha256(json.dumps(meta,sort_keys=True,allow_nan=False,separators=(',',':')).encode()).hexdigest()
+ meta['id']='R3-'+uid[:16]
+ save(out/'inventory.json',meta)
+ handoff={k:v for k,v in meta.items() if k not in ('owners','cells')}
+ handoff['downstream_holds']=['Any geometric veto is a hold. An empty query alone never grants permission. Require exposed terrain, compatible permitted evidence and local clearance.','Where roads or structures indicated by 2021 codes 20/21/23/24 lack matching model coverage, keep them available for R4 hardscape interpretation. Hold for R5 planting, including beneath canopy. Preserve other impervious 22 and 25 as potential access.','Hold 10 through 14 water indications even where no modeled water intersects. Treat wetland and uncertain surface indications separately. No extrapolation from these section counts.','Refresh the mask and inventory after R3a before placing vegetation or ground.']
+ handoff.update(inventory_sha256=sha(out/'inventory.json'),cells_sha256=sha(out/'cells.geojson'),code={p.name:sha(p) for p in out.glob('*.py') if p.stem in ('source','grade','grid','stream','raster','veto','evidence','bind')})
+ save(out/'handoff.json',handoff)
+ print(meta['id'],summary['triangles'],summary['nonprojecting'])
+if __name__=='__main__':finish()
+

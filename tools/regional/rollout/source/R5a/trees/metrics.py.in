@@ -1,0 +1,69 @@
+from fit5a import *
+from collections import Counter
+def run():
+    a=new('all');r=new('reason');d=dict(np.load(OUT/'fit.npz'))
+    old=dict(np.load(BASE/'fit.npz'));old_n=len(arr('reason'))
+    assert np.array_equal(a[:old_n,:10],arr('all')[:,:10])
+    assert np.array_equal(a[:old_n,11],arr('all')[:,11])
+    pick=np.where(r==0)[0]
+    assert np.array_equal(d['reasons'],r)
+    grid=new('disks')[pick]
+    x,y,mesh,sx,sy,sz,sink=[d[k][pick] for k in ('x','y','mesh','sx','sy','sz','sink')]
+    ids=a[pick];kind=ids[:,11];zone=ids[:,8]
+    assert (sx>=sy).all() and (sx>0).all()
+    ztop=props('height')[mesh]*sz-sink
+    xy=np.column_stack((x,y));nn=cKDTree(xy).query(xy,2)[0][:,1]
+    radius=props('radius')[mesh]*sx
+    assert (radius+.55<grid[:,1]).all() and (grid[:,0]>1.5).all()
+    assert (d['root'][pick]-sink<=-.01799).all()
+    assert (sx*props('flare')[mesh]<1.5).all()
+    assert np.all(np.isin(ids[:,7],DRY))
+    assert nn.min()>=5.65
+    for j in np.linspace(0,len(x)-1,1001).astype('i4'):assert not surface.blocked(float(x[j]),float(y[j]),1.5)
+    observed=(kind!=2)&(kind!=4)
+    target=ids[:,4]/100.
+    def compare(t,h):
+        delta=h-t
+        return dict(n=len(h),source=pct(t),visual_apex=pct(h),mean_signed_m=round(float(delta.mean()),3),mae_m=round(float(np.abs(delta).mean()),3),median_signed_m=round(float(np.median(delta)),3)) if len(h) else dict(n=0)
+    def paired(ok):
+        use=ok&(pick<old_n)
+        use[use]=arr('reason')[pick[use]]==0
+        j=pick[use]
+        prior_h=props('height')[old['mesh'][j]]*old['sz'][j]-old['sink'][j]
+        return dict(r5=compare(target[use],prior_h),r5a=compare(target[use],ztop[use]))
+    modes=['measured_peak','measured_stand','estimated_stand','measured_infill','estimated_infill']
+    body={}
+    spans=np.zeros(len(pick))
+    for j,name in enumerate(MESH):
+        k=mesh==j
+        hull=stock(name)['hull']
+        i1,i2=np.triu_indices(len(hull),1)
+        v=hull[i1]-hull[i2]
+        q=np.where(k)[0]
+        for start in range(0,len(q),5000):
+            u=q[start:start+5000]
+            spans[u]=np.sqrt(((sx[u,None]*v[:,0])**2+(sy[u,None]*v[:,1])**2).max(1))
+        assert (radius[k]<12).all()
+        same=cKDTree(xy[k]).query(xy[k],2)[0][:,1]
+        body[name]=dict(n=len(q),estimated_without_height=int((k&~observed).sum()),visual_height=pct(ztop[k]),height_bounds=[float(ztop[k].min()),float(ztop[k].max())],
+            span=pct(spans[k]),span_bounds=[float(spans[k].min()),float(spans[k].max())],height_to_width=pct(ztop[k]/spans[k]),
+            same_form_spacing=pct(same),min_same=float(same.min()),peak_fit=compare(target[k&(kind==0)],ztop[k&(kind==0)]),
+            paired_peak_fit=paired(k&(kind==0)))
+    result={}
+    for j,name in enumerate(zones):
+        rows=a[:,8]==j
+        keep=zone==j
+        result[name]=dict(placed=int(keep.sum()),considered=int(rows.sum()),held=int((rows&(r>0)).sum()),
+            reasons={int(u):int(v) for u,v in Counter(r[rows]).items()},variants=dict(zip(MESH,np.bincount(mesh[keep],minlength=4).tolist())),
+            modes=dict(zip(modes,np.bincount(kind[keep],minlength=5).tolist())),
+            new_variants=int((keep&(mesh>=2)).sum()),same_r5_id=int((arr('reason')[pick[keep&(pick<old_n)]]==0).sum()),
+            restored_after_proxy=int((arr('reason')[pick[keep&(pick<old_n)]]==8).sum()),overhang_exception=int(((radius+.55>=grid[:,0])&keep).sum()),
+            paired_peak_fit=paired(keep&(kind==0)))
+    summary=dict(zones=result,variant=body,paired_peak_fit=paired(kind==0),paired_support_fit=paired(observed),all_peaks=compare(target[kind==0],ztop[kind==0]),
+        installed=len(pick),n_unmeasured=int((~observed).sum()),old_candidates=old_n,all_candidates=len(a),min_spacing=float(nn.min()),
+        min_clearance=float(grid[:,0].min()),max_flare=float((sx*props('flare')[mesh]).max()),max_radius=float(radius.max()),
+        edge_concession=int((radius+.55>=grid[:,0]).sum()),min_margin=float((grid[:,1]-radius).min()),max_buried=float((d['root'][pick]-sink).max()),
+        fallback_before_spacing=int((d['planned']!=d['mesh']).sum()),fallback_selected=int((d['planned'][pick]!=mesh).sum()))
+    print(result,summary['paired_peak_fit'],flush=True)
+    write('metrics.json',summary)
+if __name__=='__main__':run()

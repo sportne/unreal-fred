@@ -1,0 +1,60 @@
+from fit5a import *
+import shutil
+HERE=OUT
+from collections import Counter
+def label(x,y):
+    a,b=int(x//600),int(y//600)
+    edge=min(x%600,600-x%600,y%600,600-y%600)<12
+    return f'{"E" if a>=0 else "W"}{abs(a):03}_{"N" if b>=0 else "S"}{abs(b):03}_'+('Edge' if edge else 'Core')
+def main():
+    a=new('all');q=new('reason');d=dict(np.load(HERE/'fit.npz'))
+    RADIUS=props('radius');TRUNK=props('trunk');HEIGHT=props('height');disks=new('disks')
+    geo=list(surface.grade.owners.values())
+    tags=Counter();counts=Counter();groups=Counter()
+    idx=set();xy=set()
+    keys=[f'T5_{k}_{px}_{py}' for px,py,k in a[:,[0,1,11]].tolist()]
+    assert len(set(keys))==len(keys)
+    out=HERE/'placements.json'
+    m=open(out.with_suffix('.tmp'),'wb')
+    m.write(b'{"placements":[')
+    for i in np.where(q==0)[0].tolist():
+        px,py,e,n,cm,hits,dist,code,zone,bits,_,kind=a[i].tolist()
+        k=keys[i];x=e+.5;y=n+.5
+        assert k not in idx and (x,y) not in xy
+        idx.add(k);xy.add((x,y))
+        site=f'{e//128}_{n//128}';cell=f'{e//600}_{n//600}'
+        j=int(d['mesh'][i]);mesh='SM_Fred_'+MESH[j];grade=geo[int(d['owner'][i])]
+        sx,sy,sz=[round(float(d[t][i]),3) for t in ['sx','sy','sz']]
+        owner=label(x,y)
+        row=dict(id=k,x=x,y=y,z=round(float(d['z'][i]),6),mesh=mesh,scale=[sx,sy,sz],yaw_deg=int(d['yaw'][i]),
+            sink_m=float(d['sink'][i]),radius_m=round(float(sx*RADIUS[j]),4),trunk_m=round(float(sx*TRUNK[j]),4),height_m=round(float(sz*HEIGHT[j]),3),
+            site=site,cell=cell,area=grade['area'],zone=zone,owner=owner,kind=kind,class_2021=code,hits=hits,source_bits=bits,
+            height_input_m=cm/100,clearance_m=round(float(disks[i,0]),5),candidate=i)
+        if len(idx)>1:m.write(b',')
+        m.write(json.dumps(row,separators=(',',':')).encode())
+        tags[mesh]+=1;counts[grade['area']]+=1;groups[owner]+=1
+    m.write(b'],"evidence":"2021 Chesapeake Bay and class 1 USGS 2022 height samples. Estimated stems. kinds 2 and 4 have no height evidence. See audit and README."}')
+    m.close()
+    Path(m.name).replace(out)
+    digest=sha(out)
+    far=read(BASE/'audit.json')['far']
+    far.update(read(ASSET/'meshes.json'))
+    for key,v in far.items():
+        fresh=key[8:] in MESH[2:]
+        source=ASSET if fresh else BASE
+        src=source/(key+'.far')
+        assert sha(src)==v['sha']
+        shutil.copyfile(src,OUT/src.name)
+        assert sha(ASSET/(key[8:]+'.json') if fresh else meshfile(key[8:]))==v['source']
+        v.update(placements=digest,instances=tags[key],threshold_cm=75000)
+    legacy=read(BASE/'legacy.json')
+    proxies={k:dict(mesh=v['mesh'],original=v['original'],retained=0,offset=v['offset'],retired=[o['id'] for o in v['objects']]) for k,v in legacy['owners'].items()}
+    retired=[item for p in proxies.values() for item in p['retired']]
+    assert len(set(retired))==len(retired)==23599
+    save=dict(placements_sha=digest,placements=len(idx),proxies=proxies,far=far,areas=counts,groups=groups,
+        owner='R5Tree_ + owner (spatial) and R5Far_ + owner (nonspatial), 750m horizontal switch. Collider only on spatial owner at grade.',
+        input_ground=read(G/'handoff.json')['id'],placement=read(G/'handoff.json')['placement_id'],
+        inputs={k:sha(OUT/k) for k in ('reason.npy','all.npy','fit.npz','disks.npy')})
+    write('audit.json',save)
+    print(digest,len(idx),tags,len(groups),flush=True)
+if __name__=='__main__':main()

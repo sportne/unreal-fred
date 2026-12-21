@@ -1,0 +1,62 @@
+"""Bind validated R3a UE packages, removals, near kit placements and the R3 source inventory."""
+from prepare_additions import ROOT,HERE,R3A,R3,read,sha,write
+import hashlib,json
+def fp(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def run():
+    verified=read(R3A/'verify.json');stage=read(R3A/'manifest.json')
+    mask=read(HERE/'mask-input.json');meta=read(HERE/'inventory-input.json')
+    transfer=read(R3A/'buildings/transfer.json');selected=read(R3A/'buildings/selected.json')
+    ledger=read(HERE/'installed-sites-input.json');prep=read(R3A/'work/prepared.json')
+    readbacks={'SM_Regional02_'+k:v for k,v in verified['batches'].items()}
+    assert set(selected)==set(ledger) and set(prep)==set(readbacks)
+    published_hash=sha(R3A/'buildings/transfer.json')
+    assert verified['source']['transfer']==published_hash
+    pmap={p['id']:(p['site'],p['mesh']) for s in transfer['scenes'] for p in s['placements']}
+    seen=set();triangles=0
+    for g in verified['groups']:
+        for id in g['ids']:
+            site,k=pmap[id];assert id not in seen and k==g['mesh'] and selected[site]['batch']==g['batch'];seen.add(id)
+        assert g['triangles']==len(transfer['meshes'][g['mesh']]['tri'])*len(g['ids'])
+        triangles+=g['triangles']
+    assert seen==pmap.keys() and triangles==sum(v['faces'] for v in ledger.values())
+    map_root=R3A.parent/'world/region'
+    tracked=stage['files']
+    assert fp(tracked)==stage['sha256'] and stage['build_id']=='R3a-'+stage['sha256'][:16]
+    previous=read(R3A.parent/'R2/manifest.json')['files']
+    changed={n for n,h in tracked.items() if previous.get(n)!=h}
+    assert previous.keys()<=tracked.keys()
+    for k,p in prep.items():
+        rec=readbacks[k]
+        assert set(rec['removed'])==set(p['removed'])
+        assert rec['pivot']==p['pivot'] and rec['collision']['triangles']==p['collision']
+        assert rec['collision']['sha']==p['collision_sha']
+        for asset in [rec['near'],rec['far'],*rec['meshes']]:
+            assert asset.startswith('/Game/')
+            name='Content/'+asset[6:].split('.')[0]+'.uasset'
+            assert name in changed and sha(map_root/name)==tracked[name],name
+    for k in changed:
+        assert sha(map_root/k)==tracked[k]
+        mask['pins'][(map_root/k).relative_to(ROOT).as_posix()]=tracked[k]
+    mask['stage']=stage['build_id']
+    for p in [R3A/'manifest.json',R3A/'verify.json',R3A/'buildings/evidence.json',R3A/'buildings/inventory.json',R3/'handoff.json',R3/'inventory.json',HERE/'mask/mask.py',HERE/'retained-neighbors.json',HERE/'contact-changes.json',HERE/'installed-sites-input.json']:
+        mask['pins'][p.relative_to(ROOT).as_posix()]=sha(p)
+    mask['id']='R3a-mask-'+fp({k:v for k,v in mask.items() if k!='id'})[:16]
+    write(HERE/'mask/manifest.json',mask)
+    h3=read(R3/'handoff.json')
+    assert sha(R3/'inventory.json')==h3['inventory_sha256']
+    meta.update(schema=2,parent=stage['build_id'],prior_inventory=h3['id'],mask=mask['id'],use='Require a supported grade, permitted local ground evidence and clearance from every class across neighboring owners. Query the current mask for exact building extents. Respect the environmental and protected-area holds in the R3 handoff.')
+    meta.pop('id')
+    meta['links']={k:(v if k in ('mask','veto') else '../../R3/'+v) for k,v in meta['links'].items()}
+    meta['links'].update(current_buildings='../buildings/inventory.json',installed_footprints='installed-sites-input.json',contacts='contact-changes.json',cells='../../R3/cells.geojson')
+    meta['pins'].update({p.relative_to(ROOT).as_posix():sha(p) for p in [HERE/'mask/manifest.json',R3A/'verify.json',R3A/'manifest.json',HERE/'installed-sites-input.json',HERE/'contact-changes.json']})
+    meta['summary']['new_buildings']=dict(sites=len(ledger),placements=len(seen),triangles=triangles,changed_batches=len(prep))
+    meta['id']='R3a-inventory-'+fp(meta)[:16]
+    write(HERE/'inventory.json',meta)
+    handoff={k:v for k,v in meta.items() if k not in ('cells','owners')}
+    handoff.update(inventory_sha256=sha(HERE/'inventory.json'),cells_sha256=sha(R3/'cells.geojson'),downstream_holds=h3['downstream_holds'][:-1]+['Use this R3a mask for new kit and remaining building geometry. Rebind if the staged world or any pinned source changes.'],engine_report='../verify.json')
+    handoff['supporting_code']={p.relative_to(ROOT).as_posix():sha(p) for p in [HERE/'mask/evidence.py',R3/'mask/evidence.py',R3/'grade.py',HERE/'mask/mask.py']}
+    write(HERE/'handoff.json',handoff)
+    print(meta['id'],mask['id'],len(ledger),len(seen),len(changed))
+if __name__=='__main__':run()
+
+

@@ -1,0 +1,44 @@
+from common6 import *
+def main():
+    filenames=['chain','streets','road_centers','limits','edge','buildings','ground','trees','districts']
+    chain,street,pixels,limits,edge,b,g,t,districts=[read(O/(k+'.json')) for k in filenames]
+    gh=read(R/'R4a/ground/handoff.json');th=read(R/'R5a/trees/handoff.json')
+    assert gh['placement_id']==th['placement'] and gh['id']==th['ground']==chain['ground']
+    plan=read(S/'roads6/plan/region.json')['links'];keys=read(S/'roads6/plan/region_coverage.json')['links']
+    assert all(plan[k]['playable_m'] for k,r in keys.items() if r['edge_m'])
+    refs=read(R/'R2-test/coverage.json')['coverage']
+    zones={}
+    for key in NAMES:
+        street_zone=street['zones'][key]
+        street_zone['gap_midpoint']={'gaps':0,'length_m':0,'up_to_10m':0}|street_zone['gap_midpoint']
+        assert not pixels['zones'][key]['sections_missing_veto']
+        assert pixels['zones'][key]['screen']==g['zones'][key]['screens']['road']
+        zones[key]=dict(streets=street_zone,projected_street_centers=pixels['zones'][key]['area_center_m2'],outside_transfer_m=limits['outside_transfer'][key]['length_m'],buildings=b['zones'][key],ground=g['zones'][key],trees=t['zones'][key])
+    def aggregate(name,*fields):
+        def field(rec):
+            value=rec[name]
+            for f in fields:value=value[f]
+            return value
+        return sum(field(q) for q in zones.values())
+    a=aggregate
+    roads=a('streets','total_m');walks=a('streets','walk_edges_m')
+    assert abs(roads+street['outside_exported_alignment_m']-sum(refs['all_m'].values()))<.001
+    assert abs(walks-refs['side_m'])<.001
+    assert a('streets','gap_midpoint','gaps')==662
+    assert a('ground','extra_path')+a('ground','extra_bare')==371136
+    assert a('ground','grade_centers')==a('ground','carried')+a('ground','inferred')
+    assert a('trees','placed')==t['generated_stems'] and a('buildings','active')==23140
+    assert all(bool(d['road'])==bool(d['transferred_crossings']) for d in districts.values())
+    assert all(bool(d['trees']['placed'])==bool(d['trees']['candidates']) for d in districts.values())
+    assert all(d['terrain_centers'] for d in districts.values())
+    assert sum(sum(d['buildings'].values()) for d in districts.values())==23140
+    zero=[k for k,v in districts.items() if not v['road']]
+    missing=[v for v in edge['records'].values() if not v['inside_midpoint']]
+    assert len(missing)==4 and sum(v['footprint']['stems'] for v in missing)==0
+    assert not edge['C300_transfer']
+    totals=dict(centerline_m=roads,walk_edge_m=walks,active_registered=a('buildings','active'),kit=b['new']+sum(b['adopted'].values()),procedural=a('buildings','status','fallback'),domain_centers=a('ground','domain_centers'),projected_terrain_m2=a('ground','exact_projection','terrain_m2'),terrain_centers=a('ground','grade_centers'),inferred_centers=a('ground','inferred'),placement_extra=a('ground','extra_path')+a('ground','extra_bare'),generated_trees=a('trees','placed'),without_local_height=a('trees','without_local_height'),canopy_target=a('trees','canopy_centers','target'),canopy_mapped=a('trees','canopy_centers','mapped'))
+    exceptions=dict(roadless_C3=zero,only_outside_midpoint_roadless='C300',outside_midpoint_m=sum(v['in_domain_m'] for v in missing),edge_footprint_centers=sum(v['footprint']['centers'] for v in missing),hard_edge_centers=sum(v['footprint']['hard'] for v in missing),trunks_inside_edge_widths=0,apron_unowned_covered_m=edge['records']['761080']['road_contact_m'],without_trees=[k for k,v in districts.items() if not v['trees']['placed']],without_registered_buildings=[k for k,v in districts.items() if not v['buildings']],accepted_links=sum(r['edge_m']>0 for r in keys.values()),walk_plan_links=sum(r['plan']=='full' for r in keys.values()),draft_playable_m=sum(refs['measured_m'].values()),outside_alignment_m=street['outside_exported_alignment_m'])
+    put('summary',dict(source=chain['stage']['source'],package=chain['package'],inventory=chain['inventory'],mask=chain['mask'],ground=chain['ground'],placement=gh['placement_id'],vegetation=chain['trees'],zones=zones,totals=totals,exceptions=exceptions,support_sha256={x+'.json':sha(O/(x+'.json')) for x in filenames}))
+    print(totals,exceptions)
+if __name__=='__main__':main()
+

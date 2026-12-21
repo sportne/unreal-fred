@@ -1,0 +1,27 @@
+from stage import *
+from collections import Counter
+art=read(here/'verified.json')
+far=read(here/'verified_far.json')
+contacts=read(here/'base_contacts.json')
+assert [v['id'] for v in contacts]==[v['id'] for v in read(here/'contacts.json')]
+assert len(contacts)==2006
+route=read(here/'verifyR5_routes.json')
+prev=read(base/'R4a/verifyR4_routes.json')
+assert set(prev)==set(route)
+hit=read(here/'verifyR5_hits.json')
+prior=read(base/'R4a/verifyR4_hits.json')
+d={k:[(i,p) for i,p in r['blocked'] if p[0].startswith('R5Tree_')] for k,r in route.items() if prev[k]!=r}
+affected=[(k,z) for k,v in d.items() for z in v]
+bad=[v for v in contacts if v['hit']!=v['actor']]
+offset=[v for v in contacts if not v['matches'] or v['offset_m'] is None or abs(v['offset_m'])>.002]
+ids=Counter(i for g in art.values() if not g['collision'] for i in g['ids'])
+assert max(ids.values())==1 and ids==Counter(i for g in art.values() if g['collision'] for i in g['ids'])==Counter(i for g in far.values() for i in g['ids'])
+full=sum(v['count']*v['triangles'] for v in art.values() if not v['collision'])
+proxy=sum(v['count']*v['triangles'] for v in far.values())
+result=dict(stations=sum(r['n'] for r in route.values()),routes=len(route),changed=list(d),new_contacts=affected,baseline_contacts=sum(len(r['blocked']) for r in prev.values()),contacts=sum(len(r['blocked']) for r in route.values()),hits_identical=hit==prior,hit_count=len(hit),trunk_checks=len(contacts),wrong_trunk=bad,weak_foot=offset,max_error_cm=max(abs(x["offset_m"] or 0)*100 for x in contacts),
+      instances=len(ids),near_components=len(art),far_components=len(far),potential_lod0_full=full,potential_lod0_far=proxy)
+write(here/'route_check.json',result)
+print({k:v if not isinstance(v,list) else len(v) for k,v in result.items()})
+if d:print(str(affected[:2])[:160])
+if offset:print(offset[:2])
+if bad:print(bad[:2])

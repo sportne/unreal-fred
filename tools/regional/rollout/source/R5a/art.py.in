@@ -1,0 +1,62 @@
+from run import *
+import unreal as u,struct,collections
+A=u.EditorAssetLibrary
+def near_asset(name,materials,install):
+    assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region'
+    assert name in ('SM_Fred_TallWood','SM_Fred_MatureShade')
+    path='/Game/RegionalVegetation/'+name
+    record=read('assets/meshes')[name]
+    src=here/'assets'/(name+'.near')
+    signature=sha(src)
+    assert signature==record['near_sha']
+    n=record['full']
+    raw=src.read_bytes()
+    assert len(raw)==100*n
+    slots=list(struct.unpack('<'+str(n)+'i',raw[60*n:64*n]))
+    assert set(slots)=={0,1}
+    if not A.does_asset_exist(path):
+        assert install
+        b=u.GeometryScriptSimpleMeshBuffers()
+        b.vertices=[u.Vector(*p) for p in struct.iter_unpack('<3f',raw[:36*n])]
+        b.uv0=[u.Vector2D(*p) for p in struct.iter_unpack('<2f',raw[36*n:60*n])]
+        b.normals=[u.Vector(*p) for p in struct.iter_unpack('<3f',raw[64*n:])]
+        b.triangles=[u.IntVector(j,j+1,j+2) for j in range(0,n*3,3)]
+        dm=u.DynamicMesh()
+        dm.append_buffers_to_mesh(b)
+        assert dm.get_triangle_count()==n
+        dm.enable_material_i_ds()
+        if hasattr(dm,'set_all_triangle_material_i_ds'):
+            dm.set_all_triangle_material_i_ds(u.GeometryScript_List.convert_array_to_index_list(slots))
+        else:
+            for j,m in enumerate(slots):
+                if m:assert dm.set_triangle_material_id(j,m,True)[1]
+        opts=u.GeometryScriptCreateNewStaticMeshAssetOptions()
+        opts.enable_collision=False
+        opts.enable_recompute_normals=False
+        opts.enable_recompute_tangents=True
+        sm,status=u.GeometryScript_NewAssetUtils.create_new_static_mesh_asset_from_mesh(dm,path,opts)
+        assert status==u.GeometryScriptOutcomePins.SUCCESS
+        mat=[]
+        for k,ref in zip(['Bark','Leaf'],materials):
+            x=u.StaticMaterial()
+            x.set_editor_property('material_interface',ref)
+            x.set_editor_property('material_slot_name',u.Name(k))
+            mat.append(x)
+        sm.set_editor_property('static_materials',mat)
+        A.set_metadata_tag(sm,'TreeNearInput',signature)
+        assert A.save_loaded_asset(sm,False)
+    sm=u.load_asset(path)
+    assert sm and A.get_metadata_tag(sm,'TreeNearInput')==signature
+    assert sm.get_num_triangles(0)==n,(name,sm.get_num_triangles(0),n)
+    assert sm.get_num_sections(0)==2
+    assert [sm.get_material(i) for i in range(2)]==materials
+    copy,status=u.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(sm,u.DynamicMesh(),u.GeometryScriptCopyMeshFromAssetOptions(),u.GeometryScriptMeshReadLOD())
+    assert status==u.GeometryScriptOutcomePins.SUCCESS
+    stream=collections.Counter()
+    for i in range(copy.get_triangle_count()):
+        slot,valid=copy.get_triangle_material_id(i)
+        assert valid
+        stream[slot]+=1
+    assert stream==collections.Counter(slots)
+    u.log('R5a mesh '+str([name,n,stream,sm.get_bounding_box()]))
+    return sm

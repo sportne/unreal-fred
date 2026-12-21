@@ -1,0 +1,39 @@
+import surface
+from helper import *
+def main():
+    a=surface.data()
+    r=prior.arrays()
+    totals=np.zeros((3,6,6),dtype='i8')
+    extra=[];n=0
+    for j in range(0,c.H,140):
+        k=slice(j,j+140)
+        p=a['extra_path'][k];b=a['extra_bare'][k]
+        old=r['finish'][k];f=a['finish'][k]
+        eligible=(old>0)&(old<=3)
+        assert np.array_equal(eligible&(f==4),p)
+        assert np.array_equal(eligible&(f==5),b)
+        live=eligible&~((p>0)|(b>0))
+        assert not ((r['veto'][k]!=0)&live).any()
+        assert not ((f>=4)&live).any()
+        assert not (live&~np.isfinite(r['z'][k])).any()
+        n+=int(live.sum())
+        q=(r['zone'][k].astype('i4')*6+old)*6+f
+        totals+=np.bincount(q.ravel(),minlength=totals.size).reshape(totals.shape)
+        for mask in (p,b):
+            if not mask.any():continue
+            y,x=map(int,np.unravel_index(mask.argmax(),mask.shape))
+            x+=L+.5;y+=B+.5+j
+            assert surface.blocked(x,y) and not surface.baseline_blocked(x,y)
+            assert surface.blocked(x+1,y,.5) and surface.blocked(x,y-1,.5)
+            extra.append((x,y))
+    assert surface.blocked(L,B) and surface.lookup(U,T)==None
+    assert surface.window((L,B,L+2,B+2))['appearance'].shape==(2,2)
+    examples={}
+    for name,x,y in [('Hawke',-444.5,298.5),('HawkeYard',-442.5,298.5),('Charles',-277.5,276.5),('CharlesLot',-275.5,276.5),('Bunker',-1206.5,645.5),('Bank',71.5,121.5),('Authored',-18.5,-167.5)]:
+        row=surface.lookup(x,y)
+        row['blocked']=surface.blocked(x,y)
+        examples[name]=row
+    save('placement_checks.json',dict(region_transitions={name:totals[i].tolist() for i,name in enumerate(prior.ZONES)},region_note='Full domain. R4 finish rows, R4a appearance columns.',
+        zero_new_permissions=True,protected_leaks=0,hard_or_bare_leaks=0,soft_centers_after_screen=n,tangent_case_count=len(extra),examples=examples))
+    print(n,len(extra),examples,flush=True)
+if __name__=='__main__':main()

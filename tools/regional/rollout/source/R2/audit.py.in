@@ -1,0 +1,63 @@
+from install import *
+from collections import Counter
+def canon(path):return json.loads(re.sub(r'0x[0-9a-fA-F]+','0',path.read_text()))
+def verify():
+ rep=dict(build_id=read(out/'manifest.json')['build_id'],roads06_sha256=sha(old.parent/'geo/region/manifest.json'))
+ assert rep['roads06_sha256']==read(old/'packed.json')['source']
+ for name in ['verifyRegion','verifyRegion_descs']:
+  n=name+'.json'
+  a,b=canon(out/n),canon(old/n)
+  assert a==b
+  rep[name]=dict(count=len(a),sha256=digest(a),canonicalized='runtime memory addresses only')
+ meshes=read(out/'verifyRegion.json')
+ assert all(v['collision']=='BlockAll' and v['two'] and 'CTF_USE_COMPLEX_AS_SIMPLE' in v['body'] for v in meshes.values())
+ for n in ['verifyRegion_hits.json','verifyRegion_routes.json']:
+  print(n,sha(old/n),sha(out/n),flush=True)
+  rep[n]=dict(candidate=sha(out/n),reference=sha(old/n))
+ hits=read(out/'verifyRegion_hits.json')
+ assert hits==read(old/'verifyRegion_hits.json')
+ assert all(h and h[0]==label and abs(h[1]-z)<=.002 for label,mat,x,y,z,h in hits)
+ rep['face_samples']=dict(count=len(hits),max_abs_delta_m=max(abs(h[1]-z) for label,mat,x,y,z,h in hits),materials=Counter(x[1] for x in hits))
+ a=read(out/'verifyRegion_routes.json')
+ b=read(old/'verifyRegion_routes.json')
+ assert set(a)==set(b)
+ def hits_set(d):return {(k,i,hit[0]) for k,row in d.items() for i,hit in row['blocked']}
+ diff={k:{x for x in row if row[x]!=b[k].get(x)} for k,row in a.items() if row!=b[k]}
+ print('diff',len(diff),list(diff.items())[:4],flush=True)
+ assert hits_set(a)==hits_set(b)
+ assert a==b
+ del b
+ base=read(old/'control_routes.json')
+ keys={'road':set(base),'walk':{k for k in a if k.startswith('walk_')},'repair':{k for k in a if k.startswith('repair_')},'stair':{k for k in a if k.startswith('stair_')}}
+ assert set.union(*keys.values())==set(a)
+ rep['routes']={}
+ for group,ks in keys.items():
+  v=[a[k] for k in ks]
+  rep['routes'][group]=dict(routes=len(v),stations=sum(x['n'] for x in v),missing=sum(len(x['missing']) for x in v),contacts=sum(len(x['blocked']) for x in v),affected_routes=sum(bool(x['blocked']) for x in v),max_step_m=max(x['max_step'] for x in v),same_as_06=True)
+  assert not any(x['missing'] for x in v)
+  if group!='walk':assert not any(x['blocked'] for x in v)
+ rep['contacts']=dict(total=len(hits_set(a)),affected={k:len(v['blocked']) for k,v in a.items() if v['blocked']},blockers=Counter(x[2] for x in hits_set(a)),new=0,removed=0)
+ assert hits_set(a)=={(x['route'],x['index'],x['who']) for x in read(old/'baseline.json')['capsule_hits']}
+ rep['road_height_max_delta_m']=max(abs(h[2]-o[2]) for k in base for h,o in zip(a[k]['hits'],base[k]['hits'],strict=True))
+ assert rep['road_height_max_delta_m']==0
+ paths=read(out/'region/transfer/walks.json')
+ for group in ['walk','repair']:
+  errors=[abs(h[2]-p[2]) for k in keys[group] for h,p in zip(a[k]['hits'],paths[k],strict=True) if p[-1]]
+  assert max(errors)<.002
+  rep['routes'][group].update(checks=len(errors),max_design_delta_m=max(errors))
+ rep['readback']={}
+ reuse=read(old/'reuse.json')
+ for k,s in read(ref/'transfer/catalog.json').items():
+  src=ref/'transfer'/(k+'.read')
+  assert sha(world/('Content/'+meshes[k]['path'][6:].split('.')[0]+'.uasset'))==read(old/'installRegion_changes.json')[k]['new']
+  fresh=k not in reuse
+  if fresh: assert sha(src)==sha(out/'region/transfer'/src.name)
+  assert src.stat().st_size==64*s['n'] and s['n']==meshes[k]['tri']
+  rep['readback'][k]=dict(fresh=fresh,reference_sha256=sha(src),n=s['n'])
+ rep['triangles']=sum(s['n'] for s in rep['readback'].values())
+ rep['fresh_triangles']=sum(s['n'] for s in rep['readback'].values() if s['fresh'])
+ assert rep['triangles']==read(old/'packed.json')['triangles']
+ assert 'Success - 0 error(s), 0 warning(s)' in (out/'verifyRegion.log').read_text(encoding='utf8')
+ print(rep['routes'],rep['contacts']['blockers'],rep['fresh_triangles'])
+ write('verification',rep)
+if __name__=='__main__':verify()

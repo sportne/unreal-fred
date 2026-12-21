@@ -1,0 +1,73 @@
+from r5 import *
+def apply():
+    assert surface.validate()=='R4a-ground-b139919066c4b2d8'
+    assert read(G/'handoff.json')['placement_id']=='R4a-placement-4e543256b7af8b13'
+    layers=surface.window((L,B,U,T))
+    pins={}
+    top=np.zeros(c.SHAPE,'u2')
+    evidence=np.zeros(c.SHAPE,'u1')
+    for file,tag,bit in [('d8_7',0,1),('d9_0_play',2,2),('d0_9_play',3,4)]:
+        path=W/('ept_'+file+'.npy')
+        cloud=np.load(path,mmap_mode='r')
+        count=raw=0
+        for i in range(0,len(cloud),500000):
+            p=cloud[i:i+500000]
+            p=p[(p[:,3]==1)&((tag==0)|(p[:,4]==tag))]
+            raw+=len(p)
+            x=np.floor(p[:,0]).astype('i4')-L;y=np.floor(p[:,1]).astype('i4')-B
+            ok=(x>=0)&(x<c.W)&(y>=0)&(y<c.H)
+            x,y,q=x[ok],y[ok],p[ok,2]
+            h=q-layers['z'][y,x]
+            ok=(h>4)&(h<36)&np.isin(layers['codes'][y,x],DRY)&(layers['veto'][y,x]==0)
+            x,y=x[ok],y[ok]
+            np.maximum.at(top,(y,x),np.rint(h[ok]*100).astype('u2'))
+            np.bitwise_or.at(evidence,(y,x),bit)
+            count+=len(y)
+        pins[file]=dict(file=pin(path),sha=sha(path),class1=raw,used_before_dedup=count,bit=bit)
+        print(file,raw,count,flush=True)
+    np.save(HERE/'tops.npy',top);np.save(HERE/'evidence.npy',evidence)
+    print('grid',np.count_nonzero(top),flush=True)
+    out=dict(sources=pins,ground=sha(G/'handoff.json'),dedup='One highest return per world 1m square. Additional hits at same XY cannot add evidence.',occupied=int(np.count_nonzero(top)))
+    put('evidence.json',out)
+    result=[]
+    # Global grid clearance includes every cross-owner neighbor. Chessboard
+    # steps minus 0.5m safely bound the distance to closed blocked squares.
+    for start in range(0,c.H,512):
+        end=min(c.H,start+512);lo=max(0,start-15);hi=min(c.H,end+15)
+        s=slice(lo,hi)
+        f=layers['finish'][s]
+        safe=(f>=1)&(f<=3)&(layers['extra_path'][s]==0)&(layers['extra_bare'][s]==0)
+        gap=nd.distance_transform_cdt(np.pad(safe,1),metric='chessboard')[1:-1,1:-1]
+        gap=np.clip(gap,0,12).astype('u1')
+        peak=nd.maximum_filter(top[s],size=9,mode='constant')
+        center=slice(start-lo,end-lo)
+        j,i=np.where((peak[center]==top[start:end])&(peak[center]>=510))
+        j+=start-lo
+        # Candidate is the fixed world peak, snapped to a nearby safer base if needed.
+        # Use integer-weighted quality so overlap strips cannot disagree.
+        n=len(i)
+        hits=np.zeros(n,'i2');score=np.full(n,-10000,'i2')
+        sx=i.copy();sy=j.copy()
+        for dx in range(-4,5):
+            for dy in range(-4,5):
+                if dx**2+dy**2>20:continue
+                u=i+dx;v=j+dy
+                k=np.where((u>=0)&(u<c.W)&(v>=0)&(v<hi-lo))[0]
+                u=u[k];v=v[k]
+                hits[k]+=top[v+lo,u]>0
+                if dx**2+dy**2>6:continue
+                ok=(gap[v,u]>=3)&np.isin(layers['codes'][v+lo,u],DRY)
+                u=u[ok];v=v[ok];m=k[ok]
+                value=gap[v,u].astype('i2').clip(0,8)*5-(dx**2+dy**2)*3
+                gain=value>score[m]
+                sx[m[gain]]=u[gain];sy[m[gain]]=v[gain];score[m[gain]]=value[gain]
+        h=top[j+lo,i]
+        code=layers['codes'][sy+lo,sx]
+        zone=layers['zone'][sy+lo,sx]
+        reason=np.where(hits<3,1,np.where(score<0,2,0))
+        reason[(i<5)|(i>=c.W-5)|(j+lo<5)|(j+lo>=c.H-5)]=3
+        result.append(np.column_stack([i+L,j+lo+B,sx+L,sy+lo+B,h,hits,gap[sy,sx],code,zone,evidence[j+lo,i],reason]).astype('i2'))
+    d=np.vstack(result)
+    np.save(HERE/'peak.npy',d)
+    print(len(d),np.bincount(d[:,-1]),np.bincount(d[:,8]),flush=True)
+if __name__=='__main__':apply()

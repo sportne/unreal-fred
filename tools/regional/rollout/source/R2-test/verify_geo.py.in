@@ -1,0 +1,68 @@
+"""Read-only recomputation using the Roads 06 checkers. Keep all outputs beside this script."""
+from pathlib import Path
+import sys, hashlib, json, io
+from contextlib import redirect_stdout
+O=Path(__file__).resolve().parent
+ROOT=O.parents[2]
+sys.path.insert(0,str(ROOT/'tools/phase4roads'))
+import regional_plan_check as ck
+import regional_plan_coverage as cv
+import regional_plan_runs as rn
+from collections import Counter
+import math
+assert __debug__ and ROOT==ck.ROOT
+P=ROOT/'Saved/roads6/plan'
+M=P.parent/'geo/region/manifest.json'
+assert hashlib.sha256(M.read_bytes()).hexdigest()=='262738a16386f56aeba48071342f41ba3675cdfd1a91420c249613720ec25fe7'
+def emit(filename,value):
+    (O/filename).write_text(json.dumps(value,sort_keys=True,indent=1,allow_nan=False)+'\n',encoding='utf8')
+def validate(p,data):
+    assert json.loads(json.dumps(data))==ck.read(p),p
+    print('Matched',p,file=sys.stderr,flush=True)
+# Compare exact exports and inhibit writes to the original coverage cache.
+ck.save=cv.save=validate
+cv.OUT=P
+cv.GEO=P.parent/'geo'
+ck.check('region',P)
+# Only consume verified footprint caches. Stop if a cache is missing or stale.
+def no_cache_mutation(event,args):
+    if event=='os.mkdir': raise RuntimeError(('mkdir denied',args))
+    if event=='open' and args[1] and any(x in str(args[1]) for x in 'wax+') and not Path(args[0]).resolve().is_relative_to(O):
+        raise RuntimeError(('external write denied',args))
+sys.addaudithook(no_cache_mutation)
+with redirect_stdout(io.StringIO()):
+    plan,base,coverage,edges=cv.report('region')
+print('Checking exact combined gap domain',flush=True)
+p0,c0,e0,d0,f0=rn.collect('roads5','region')
+p1,c1,e1,d1,f1=rn.collect('roads6','region')
+assert p1==plan and c1==json.loads(json.dumps(coverage)) and set(e0)<=set(e1)
+def pair(t):return tuple(sorted((t[-4:-2],t[-2:])))
+def point(line):return list(line.interpolate(.5,normalized=True).coords[0])
+ids={pair(t):t[0] for t in d0|d1}
+prior,now=[],[]
+rn.runs(e0,d0,e1,prior)
+stats=rn.runs(e1,d0|d1,e0,now)
+published=ck.read(P/'region_continuity.json')
+assert stats==published['after']['edges']
+assert json.loads(json.dumps(f1))==published['after']['mesh']
+short=set().union(*(missing for line,missing,_ in prior if line.length<=10))
+long=set().union(*(missing for line,missing,_ in prior if line.length>10))
+notes={pair(tuple(e)):row['reason'] for path in M.parent.glob('*_gaps.json') for row in ck.read(path) for e in row['edges']}
+gaps=[]
+for line,missing,_ in now:
+    names=sorted({ids[p] for p in missing})
+    origin='prior short' if missing & short else 'shortened long' if missing & long else 'newly bounded'
+    gaps.append(dict(length_m=line.length,midpoint_EN_m=point(line),VGIN_ids=names,
+                     streets=sorted({plan['links'][i]['name'] or '(unnamed)' for i in names}),
+                     chain_EN_m=list(line.coords),prior=origin,observed_holds=sorted({notes[p] for p in missing if p in notes})))
+gaps.sort(key=lambda x:(-x['length_m'],x['midpoint_EN_m']))
+short_counts=Counter(row['prior'] for row in gaps if row['length_m']<=10)
+ledger=rn.gap_ledger(P,'region',e0,e1,d0,d1,plan)
+assert ledger['current_breakdown']==short_counts
+old=ck.read(P/'region_gaps.json')
+assert old['baseline']==ledger['baseline'] and old['unclosed']==ledger['unclosed'] and ledger['lost_edges_m']==0
+assert len(gaps)==stats['internal_gaps'] and abs(sum(x['length_m'] for x in gaps)-stats['gap_m'])<1e-6
+emit('gaps.json',dict(scope='Roads 05 + 06 eligible edge union, missing chains bounded by walk at both ends. Not all street deficiencies. Empty holds mean no matched local reason.',stats=stats,short_by_origin=short_counts,gaps=gaps))
+emit('coverage.json',dict(geometry_sha256=hashlib.sha256(M.read_bytes()).hexdigest(),playable_total_m=sum(coverage['totals']['measured_m'].values()),coverage=coverage['totals'],continuity=published['after'],fixed_prior_domain=old['fixed_after'],discarded_prior_m=ledger['lost_edges_m'],protection=ck.read(P/'region_protection.json')))
+print('PASS',len(gaps),short_counts,flush=True)
+

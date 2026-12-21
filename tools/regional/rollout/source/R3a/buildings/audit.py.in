@@ -1,0 +1,109 @@
+"""Independent checks of the reloaded Blender transfers against R3 and prior shells."""
+from publish import *
+sys.path.insert(0,str(S/'regional-rollout/R3/mask'))
+import mask
+from mask import sh
+R=S/'regional-rollout';P=R/'R3'
+def save(f,v):
+    (O/f).write_text(json.dumps(v,sort_keys=True,allow_nan=False,indent=1)+'\n',encoding='utf8')
+def main():
+    assert __debug__
+    inputs=read(O/'evidence.json')
+    for p,h in inputs['pins'].items():assert sha(ROOT/p)==h,p
+    assert mask.validate()==inputs['mask']
+    data=read(O/'transfer.json');items=data['scenes'][0]['placements']
+    stock=read(S/'elm/adoption/frozen/transfer.json')
+    assert all(stock['meshes'][k]==v for k,v in data['meshes'].items())
+    assert len(items)==len({i['id'] for i in items})
+    group=defaultdict(list)
+    for o in items:group[o['site']].append(o)
+    selected=read(O/'selected.json');inventory=read(O/'inventory.json');recipes=read(O/'recipes.json')
+    current=read(R/'R3a/index.json')
+    cuts={v['id']:v for v in read(S/'phase4b/procedural/regional02/plan.json')['buildings'] if v['id'] in selected}
+    by_class=Counter(v['mesh'] for v in items)
+    assert set(selected)==set(recipes)==set(cuts)==set(group)
+    ids=list(selected)
+    poses=[];rects=[];colors={};profiles={};metrics={}
+    # Both sides return to 16 cm and both insert types have a recessed head.
+    for key,h,w in [('fitted_window',1.65,1.12),('fitted_door',2.2,1.)]:
+        tr=np.asarray([v[1:] for v in data['meshes'][key]['tri'][:6]]).reshape(-1,3,5)[:,:,:3]
+        assert set(np.unique(tr[:,:,1]))=={0.,.16}
+        assert np.allclose(tr[:2,:,0],-w/2) and np.allclose(tr[2:4,:,0],w/2) and np.allclose(tr[4:,:,2],h)
+    local={k:np.array([t[1:] for t in v['tri']]).reshape(-1,3,5)[:,:,:3] for k,v in data['meshes'].items()}
+    for id,row in selected.items():
+        site=recipes[id];v,=site['volumes'];d,w=v['d'],v['w'];case=cuts[id]
+        a=transform([[0,0,0],[w,0,0],[w,d,0],[0,d,0]],site['loc'],site['yaw'])[:,:2]
+        src=sh.Polygon(case['footprint']);rect=sh.Polygon(a);rects.append(rect)
+        iou=rect.intersection(src).area/rect.union(src).area
+        assert iou>.985 and row['error']<=.1
+        assert case['front']==row['front'] and case['style'] in ('sash','cottage')
+        assert case['access']['mode']=='road'
+        n=np.array(row['normal']);pts=np.array(row['door'])
+        door,=[p for p in group[id] if p['mesh']=='fitted_door']
+        assert np.linalg.norm(np.array(door['loc'])-pts)<.001
+        assert np.linalg.norm(np.array(case['access']['door'])-pts[:2])<.001
+        assert np.dot(n,(a[0]-a[3])/d)>.999999
+        slope=v['rise']/(d/2 if v['roof']=='gable_x' else w/2)
+        assert abs(slope-case['pitch'])<1e-9
+        if v['roof']!='flat':
+            assert all(len(e)==(3 if (i-row['front'])%2==(0 if v['roof']=='gable_y' else 1) else 2) for i,e in enumerate(case['eaves']))
+        assert abs(row['top']-max(p[2] for t in case['roof'] for p in t))<1e-8
+        planes=[p for p in group[id] if p['mesh']=='wall_unit']
+        openings=[p for p in group[id] if p['mesh'].startswith('fitted_')]
+        assert len(openings)==len(v['openings'])
+        panels=sum(t['scale'][0]*t['scale'][2] for t in planes)
+        holes=sum(o['w']*o['h'] for o in v['openings'])
+        assert abs(2*(w+d)*v['h']-panels-holes)<.002
+        # Recheck actual exported triangle envelope and door access, all owners.
+        pts_all=np.concatenate([transform(local[p['mesh']],p['loc'],p['yaw'],p['scale']) for p in group[id]])
+        hull=sh.MultiPoint(pts_all[:,:,:2].reshape(-1,2)).convex_hull
+        approach=sh.LineString([pts[:2],pts[:2]+1.15*n]).buffer(.74,cap_style=2)
+        guard=sh.union_all([hull,approach]);poses.append(guard)
+        count_same=0;count_adjacent=0
+        sh.prepare(guard)
+        for kind,owner,idx,xyz,geom in mask.records(guard.bounds):
+            if kind=='building' and owner==row['batch']:
+                own=np.logical_or.reduce([(idx>=lo)&(idx<hi) for lo,hi in current[id]['near']])
+                count_same+=int(own.sum());count_adjacent+=int((~own).sum())
+                geom=geom[~own]
+            assert not sh.intersects(guard,geom).any(),(id,kind,owner)
+        assert count_same
+        levels=np.asarray(row['grade'][:9]);clear=pts[2]-.066-levels
+        assert clear.min()>-1e-6 and clear.max()<.165
+        colors[id]=v['material']
+        profiles[id]=[v['roof'],v['material'],[(o['type'],round(o['z'],1)) for o in v['openings'] if o['side']=='front']]
+        metrics[id]=dict(iou=iou,threshold_gap_m=clear.max(),pitch=slope,
+                         eave_height_m=v['h']+v['z'],own_faces=count_same,other_faces_same_batch=count_adjacent,
+                         proxy_peak_difference_m=pts_all[:,:,2].max()-row['top'],paint=v['material'])
+    tr=sh.STRtree(poses)
+    assert all(tr.query(g,predicate='intersects').tolist()==[i] for i,g in enumerate(poses))
+    repeats=[]
+    for i,g in enumerate(rects):
+        for j in range(i):
+            a,b=ids[i],ids[j]
+            if selected[a]['road']!=selected[b]['road'] or np.dot(selected[a]['normal'],selected[b]['normal'])<.94:continue
+            if g.distance(rects[j])>12:continue
+            if colors[a]==colors[b]:
+                repeats.append(dict(a=a,b=b,material=colors[a],matching_front=profiles[a]==profiles[b]))
+    reports={}
+    for zone in ['playable','scenery200','remaining']:
+        rows=[v for v in inventory.values() if v['zone']==zone]
+        active=[v for v in rows if v['status'] not in ('retired','absorbed')]
+        candidate=[v for v in active if v['candidate'] and v['status'] in ('selected','fallback')]
+        reports[zone]=dict(records=len(rows),active=len(active),status=Counter(v['status'] for v in rows),
+             provisional_residential=len(candidate),candidate_outcomes=Counter(v['reason'] for v in candidate),all_reasons=Counter(v['reason'] for v in rows))
+    packs=read(O/'packages.json')
+    methods=Counter(x['method'] for x in read(S/'germania/geo/volumes.json')+read(S/'elm/adoption/frozen/volumes.json'))
+    result=dict(status='PASS',transfer=sha(O/'transfer.json'),reports=reports,
+                stages=Counter(r['tier'] for r in selected.values()),profiles=Counter(r['roof'] for r in selected.values()),
+                selected=len(selected),existing=methods,mesh_count=len(local),instances=by_class,
+                batches=len(packs),groups=sum(v['groups'] for v in packs.values()),placement_count=len(items),
+                kit_triangles=sum(len(v) for v in local.values()),placed_triangles=sum(by_class[k]*len(v) for k,v in local.items()),
+                collision=sum(v['collision']['count'] for v in packs.values()),far=sum(v['far']['count'] for v in packs.values()),
+                color=Counter(colors.values()),review_repeats=repeats,minimum_iou=min(v['iou'] for v in metrics.values()),
+                max_corner_m=max(v['error'] for v in selected.values()),max_threshold_gap_m=max(v['threshold_gap_m'] for v in metrics.values()),
+                shared_batch_neighbors=sum(v['other_faces_same_batch'] for v in metrics.values()),scene_count=len(read(O/'scenes.json')))
+    save('audit.json',result);save('metrics.json',metrics)
+    print('PASS',str({k:v for k,v in result.items() if k not in ('reports','review_repeats')}),len(repeats))
+if __name__=='__main__':main()
+

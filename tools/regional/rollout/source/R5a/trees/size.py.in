@@ -1,0 +1,58 @@
+from pathlib import Path
+import sys
+OUT=Path(__file__).resolve().parent
+BASE=OUT.parents[1]/'R5/trees'
+sys.path.append(str(BASE))
+from r5 import *
+def write(k,v):
+    f=OUT/k
+    f.write_bytes((json.dumps(v,separators=(',',':'),allow_nan=False)+'\n').encode())
+    return sha(f)
+def pct(v):
+    return np.round(np.percentile(v,[10,25,50,75,90,95,99]),2).tolist() if len(v) else []
+def run():
+    a=arr('peak').astype('i4')
+    a=a[(a[:,5]>=4)&(a[:,10]==0)]
+    x,y=a[:,0]-L,a[:,1]-B
+    height=a[:,4]/100
+    code=surface.prior.arrays()['codes'];zone=surface.prior.arrays()['zone']
+    cover=np.isin(code,CROWN)
+    sample=cKDTree(a[:,:2]).query(a[:,:2],2)[0][:,1]
+    rays=[]
+    for angle in np.arange(8)*np.pi/8:
+        span=np.ones(len(x))
+        for sign in [-1,1]:
+            free=np.ones(len(x),bool)
+            for radius in range(1,18):
+                u=x+int(np.rint(np.cos(angle)*sign*radius));v=y+int(np.rint(np.sin(angle)*sign*radius))
+                free&=cover[v,u]
+                span+=free
+        rays.append(span)
+    width=np.median(rays,axis=0)
+    # Secondary height support from high cells, independent of sparse maxima.
+    top=arr('tops')
+    mat=np.stack([top[y+dy,x+dx] for dx in range(-3,4) for dy in range(-3,4) if dx*dx+dy*dy<=9],1)
+    support=np.sort(mat,1)[:,-3]/100
+    robust=support>=.70*height
+    result={}
+    def tab(t):
+        return dict(n=int(t.sum()),height=pct(height[t]),spacing=pct(sample[t]),run_median=pct(width[t]),within20_28=int((t&(height>=20)&(height<=28)).sum()),within25_35=int((t&(height>=25)&(height<=35)).sum()))
+    for name,mask in [('all',height>0),('robust',robust),('forest',code[y,x]==40),('shade',code[y,x]!=40),('wide_nonforest',robust&(code[y,x]!=40)&(width>=15)&(sample>=12)),('forest_supported',robust&(code[y,x]==40)&(width>=10)),('mature_fit',robust&(height>=20)&(height<=28)&(width>=15)&(sample>=12)&(a[:,6]>=9)),('tall_fit',robust&(height>=25)&(height<=35)&(width>=10)&(code[y,x]==40)&(a[:,6]>=7))]:
+        result[name]=tab(mask)
+        print(name,result[name],flush=True)
+    for i,name in enumerate(zones):result[name]=tab(robust&(a[:,8]==i))
+    write('size.json',result)
+    np.savez(OUT/'peak_support.npz',px=a[:,0],py=a[:,1],height=height,spacing=sample,width=width,robust=robust,third=support)
+    # 8-connected components in the measured area, excluding any that touch crop edges.
+    xs=slice(2900,8800);ys=slice(1500,7700)
+    labels,n=nd.label(cover[ys,xs],np.ones((3,3),'u1'))
+    ids=labels[y-ys.start,x-xs.start]
+    counts=np.bincount(ids,minlength=n+1);sizes=np.bincount(labels.ravel())
+    boundary=np.unique(np.r_[labels[0],labels[-1],labels[:,0],labels[:,-1]])
+    solo=(counts[ids]==1)&~np.isin(ids,boundary)&(sizes[ids]>=20)&(sizes[ids]<=700)&robust
+    result['isolated']=tab(solo);result['isolated']['area_equivalent_diameter']=pct(2*np.sqrt(sizes[ids[solo]]/np.pi))
+    target=solo&(height>=20)&(height<=28)
+    result['isolated_20_28']=tab(target);result['isolated_20_28']['area_equivalent_diameter']=pct(2*np.sqrt(sizes[ids[target]]/np.pi))
+    print('isolated',result['isolated_20_28'],flush=True)
+    write('size.json',result)
+if __name__=='__main__':run()

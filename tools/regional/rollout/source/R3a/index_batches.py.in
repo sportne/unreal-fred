@@ -1,0 +1,86 @@
+from head import *
+manifest=read(ex/'manifest.json')['batches']
+indexes=read(ROOT/'tools/phase4b/streaming/source/batches.json')['rows']
+swap=read(old/'swap.json')
+
+keys=[k for k in indexes if k.startswith('SM_Regional02_') and k[-4:] not in {'0201','0122','0123','0149'}]
+print(len(keys))
+allids={i for k in keys for i in manifest[int(k[-4:])]['ids']}
+cases={x['id']:x for x in read(source/'regional02/plan.json')['buildings'] if x['id'] in allids}
+stats=read(source/'regional02/preview/stats.json')['buildings']
+parts={}
+for j in sorted(set(stats[i]['file'] for i in allids)):
+    parts.update({k:r for k,r in pickle.loads((ex/Path(j).with_suffix('.pickle')).read_bytes()).items() if k in allids})
+reports={}
+offline=read(old/'offline.json')
+colors=offline['palette']
+for k in keys:
+    no=k[-4:]
+    index=indexes[k]
+    batch=manifest[int(no)]
+    ids=batch['ids']
+    assert batch['name']==k
+
+    prior=HERE/no
+    prior.mkdir(exist_ok=True)
+    pivot=np.array(batch['pivot'])
+    sc=np.array([100,-100,100])
+    palette=list(read(ex/'palette.json'))
+    def near(keys):
+        p,v,uv,mi=zip(*(parts[i] for i in keys))
+        xyz=np.concatenate([(a+(b-(pivot+[0,0,1000])/sc))*sc for a,b in zip(v,p)]).astype('f')
+        slots=np.array([batch['materials'].index(palette[i]) for i in np.concatenate(mi)],dtype='i')
+        order=np.argsort(slots,kind='stable')
+        return [a[order] for a in (xyz,np.concatenate(uv),slots,np.repeat(list(keys),list(map(len,mi))))]
+    def flat(a):return b''.join(x.tobytes() for x in a[:3])
+    def bounds(a):return [a[0].reshape(-1,3).min(axis=0).tolist(),a[0].reshape(-1,3).max(axis=0).tolist()]
+    def digest(a,i):return sha(b''.join(x[a[-1]==i].tobytes() for x in a[:-1]))
+
+    raw=near(ids)
+    assert flat(raw)==(ex/batch['file']).read_bytes()
+    assert sha(flat(raw))==index['digest']
+    def far(update,omit=()):
+        tris=[];rgb=[];labels=[]
+        for i in ids:
+            if i in omit:continue
+            c=cases[i];roof=c['roof_finish'];wall=c['finish']
+            def tri(a,b,d,m):
+                tris.append((a,b,d));rgb.append(colors[m] if isinstance(m,str) else m);labels.append(i)
+            if i in update:
+                s=update[i]
+                for (a,b,d),m in zip(s['proxy'],s['proxy_materials'],strict=True):
+                    mat=germat if i in germania else elm["materials"]
+                    tone=mat.get('d_'+m,mat.get(m))['color']
+                    tri(a,b,d,[x/255 for x in tone])
+            elif stats[i]['tier']=='minimum':
+                for a,b,d in c['seed_triangles']:
+                    nz=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])
+                    tri(a,b,d,roof if abs(nz)>1e-6 else wall)
+            else:
+                for e in c['eaves']:
+                    for a,b in itertools.pairwise(e):
+                        lo1=[*a[:2],c['ground']-.1];lo2=[*b[:2],c['ground']-.1]
+                        tri(lo1,lo2,b,wall);tri(lo1,b,a,wall)
+                for a,b,d in c['roof']:
+                    nz=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])
+                    if nz<0:b,d=d,b
+                    tri(a,b,d,roof)
+        return ((np.array(tris)*sc-[0,0,1000]-pivot).astype('<f'),np.array(rgb,dtype='<f'),np.array(labels))
+
+    assert flat(far({})[:2])==(old/(k+'.far')).read_bytes()
+
+    proxy=far({})
+    def spans(labels):
+        out={i:[] for i in ids}
+        x=np.r_[0,np.where(labels[1:]!=labels[:-1])[0]+1,len(labels)].tolist()
+        for a,b in itertools.pairwise(x):
+            out[labels[a]].append([a,b])
+        return out
+    ns,fs=map(spans,[raw[-1],proxy[-1]])
+    for i in ids:
+        assert i not in reports
+        reports[i]=dict(batch=k,near=ns[i],far=fs[i])
+    np.savez(prior/'owners.npz',near=raw[-1],far=proxy[-1])
+    if int(no)%20==0:print(no,len(reports))
+write(d/'index.json',reports)
+print('complete',len(reports))

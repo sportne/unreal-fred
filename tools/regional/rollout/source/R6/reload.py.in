@@ -1,0 +1,5 @@
+from stage import *
+assert read(root/'cook_rc.json')==0
+cmd=[engine/'Binaries/Win64/UnrealEditor-Cmd.exe',world,'-corelimit=5','-nullRHI','-run=PythonScript','-script='+str(root/'reload_ue.py'),'-ModelContextProtocolPort=8704','-ini:Engine:[/Script/Engine.RendererSettings]:r.GenerateMeshDistanceFields=False','-unattended','-nop4','-NoSound','-NoSplash','-nosaveconfig','-NoAutoSave','-abslog='+str(root/'reload.log')]
+with (root/'reload.out').open('wb') as out:
+ subprocess.run(cmd,cwd=root,check=True,stdout=out,stderr=subprocess.STDOUT)

@@ -1,0 +1,36 @@
+from stage import *
+sys.path.insert(0,str(base/'R1'));import checkpoint as cp
+from collections import Counter
+def package(n):return 'Content/'+n.split('.')[0][6:]+'.uasset'
+def build():
+    ok=read(here/'install_ok.json')
+    art=read(here/'installed.json');distant=read(here/'installed_far.json')
+    proxies=read(here/'installed_proxies.json')
+    audit=read(here/'trees/audit.json')
+    assert sha(here/'trees/placements.json')==audit['placements_sha']==ok['source']
+    active=cp.inventory(world)
+    actors={package(a['package']) for a in [*art.values(),*distant.values()]}
+    assets={k for k in active if k.startswith('Content/RegionalVegetation/')}
+    assert len(assets)==9 and len(actors)==ok['actors']
+    assert set(active)-set(s)==assets|actors
+    assert (set(s)-set(active))==set(retire)
+    changed={k for k in stock if s[k]!=active[k]}
+    assert not changed
+    assert len(retire)==15 and sum(r['count'] for r in proxies.values())==23599
+    assert cp.inventory(base/'R5/region')==read(base/'R5/manifest.json')['files']
+    assert cp.inventory(base/'R4a/region')==s
+    cp.independent(world,base/'R4a/region',files=stock)
+    assert cp.inventory(cp.world)==read(base/'R3a/manifest.json')['files']
+    assert cp.inventory(repo)==read(base/'R1/manifest.json')['files']|read(base/'R1/excluded_review.json')
+    added=actors|assets
+    stage_id=cp.digest(active)
+    paths={k:active[k] for k in sorted(added|changed)}
+    entry=dict(build_id='R5a-'+stage_id[:16],parent=read(base/'R4a/manifest.json')['build_id'],sha256=stage_id,parent_sha256=cp.digest(s),
+        candidate=str(world),files=active,changed=paths,added=len(added),external=len(actors),
+        modified=len(changed),removed=retire,unchanged=len(stock)-len(changed),actor_packages=sorted(actors),new_assets=sorted(assets),
+        proxy_packages=sorted(changed),bytes_new=sum((world/k).stat().st_size for k in added),
+        bytes_modified=sum((world/k).stat().st_size for k in changed),placement_sha=ok['source'])
+    if (here/'manifest.json').exists():assert read(here/'manifest.json')==entry
+    else:write(here/'manifest.json',entry)
+    print(entry['build_id'],len(active),len(changed),len(added),entry['bytes_new'])
+if __name__=='__main__':build()

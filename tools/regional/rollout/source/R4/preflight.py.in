@@ -1,0 +1,14 @@
+from stage import *
+s=(here/'ground_ue.py').read_text(encoding='utf-8-sig').replace("assert verify or mode=='install'","assert mode=='sweep' and not verify").replace("info=read(ground/'textures.json')","info=read(ground/'topology.json')").replace("    assert E.save_loaded_asset(v,False),v.get_path_name()","    pass # check only, no saves")
+s=s[:s.index('    pages={}')]+"""
+    t=u.load_asset('/Engine/EngineResources/DefaultTexture')
+    assert isinstance(t,u.Texture2D),t
+    pages={k:t for k in info['bounds']}
+    master=create_master(t,t)
+"""+s[s.index("    log('master ready')"):s.index("        if not verify:\n            assert c.get_material(0)")]+"""
+        assert c.get_material(0)==original,(key,c.get_material(0),original)
+        report[key]=dict(n=n,base=params(original),others=extras,position=p['pos'],path=sm.get_path_name())
+    write(here/'preflight.json',report)
+"""+s[s.index("sys.path.insert(0,str(here))"):]
+(here/'sweep.py').write_text(s)
+compile(s,'sweep.py','exec')

@@ -1,0 +1,102 @@
+"""Independent checks on installed inputs, retained controls, seams and raster cautions."""
+from mask import *
+from collections import Counter
+import re
+assert __debug__
+R=HERE.parents[1];P=R/'R2-test';S=ROOT/'Saved';W=S/'roads2/world'
+def test():
+    build=validate(with_sources=True)
+    m=read(HERE/'manifest.json');src=read(HERE/'sources.json')
+    assert 'Saved/regional-rollout/R2-test/mesh_map.json' in m['pins']
+    assert 'Saved/regional-rollout/R2/verifyRegion_descs.json' in m['pins']
+    counts=Counter()
+    for key,v in src.items():counts[key.split('/')[0]]+=v['count']
+    assert counts=={k:d['count'] for k,d in m['classes'].items()}
+    assert max(v.get('beyond_descriptor_m',0.) for v in src.values())<=.0001
+    ext='Content/MarketSquare/Greybox/SM_RoadExtension.uasset'
+    h=sha(R/'world/region'/ext)
+    assert h==read(W/'original.json')[ext]==read(R/'R2/manifest.json')['files'][ext]
+    ext_input=read(W/'installed.json')['SM_RoadExtension']
+    ext_geo=np.array([v[1:] for v in read(W/'SM_RoadExtension.json')])
+    assert ext_input['tri']==ext_input['filtered']==len(ext_geo)==200
+    box=(-160,-230,130,75)
+    fixed=query(box,['authored'])['authored']
+    assert 'bounds:SM_RoadExtension' not in fixed['owners']
+    for key in ['visible_ground_authored','collision_ground_authored','visible_buildings_authored','collision_buildings_authored','legacy_street_2B_kept','pilot_ring']:
+        assert key in fixed['owners']
+    n=0
+    for _,owner,indices,xyz,g in records(box,['authored']):
+        if owner=='SM_RoadExtension':
+            assert np.array_equal(xyz,ext_geo[indices])
+            n+=len(indices)
+    assert n==200
+    area=sh.union_all(fixed['geometry']);box0=sh.box(*src['authored/SM_RoadExtension']['bounds_EN_m'])
+    gained=box0.difference(area).area
+    # Match every ledger chain and the specific local contacts. Verify exact road ownership.
+    gaps=read(P/'gaps.json')['gaps']
+    expected=read(P/'holds.json')
+    with closing(sqlite3.connect(DB.as_uri()+'?mode=ro&immutable=1',uri=True)) as con:
+        stored={name:sh.from_wkb(g) for name,g in con.execute("select owner,payload from chunks where encoding='wkb' and kind='held'")}
+        for i,item in enumerate(gaps):
+            g=stored[f'gap:{i:04d}'];assert g.covers(sh.LineString(item['chain_EN_m']))
+        assert len(gaps)==662
+        assert stored['Day:736947'].covers(sh.Point(-502.6,-324.1))
+        assert stored['Willis:353325'].covers(sh.Point(-705.537998,-866.924004))
+        assert con.execute("SELECT rtreecheck('idx')").fetchone()[0]=='ok'
+        assert con.execute("select count(*) from idx").fetchone()[0]==m['chunks']
+        assert con.execute('select count(*) from chunks').fetchone()[0]==m['chunks']
+    tally=Counter()
+    for i,hld in expected.items():
+        if hld['owners']:tally[hld['reason']]+=1
+        for o in hld['owners']:
+            hold=src[f"held/R2:{i}:{o['mesh']}"]
+            assert hold['count']==o['count'] and hold['policy']==hld['reason']
+    assert tally['uncertain crossing']==3 and tally['grade separation']==27
+    play={a['properties']['zone']:sh.geometry.shape(a['geometry']) for a in read(HERE.parent/'zones.geojson')['features']}
+    witnesses={}
+    for name in ('SM_WP_C303_rail_block','SM_WP_C324_water_pass','SM_WP_C324_riverbed_block'):
+        kind='rail' if 'rail' in name else 'water'
+        b=src[kind+'/'+name]['bounds_EN_m']
+        row=query(b,[kind])[kind];gs=row['geometry'][row['owners']==name]
+        assert len(gs)==src[kind+'/'+name]['count']
+        pt=sh.point_on_surface(gs[sh.area(gs).argmax()])
+        assert play['remaining'].covers(pt)
+        witnesses[name]=dict(x=pt.x,y=pt.y,count=len(gs),zone='remaining')
+    cuts={}
+    for x,y in [(-600,1200),(-600,1152),(-500,-324),(0,0),(-705,-867)]:
+        whole=query((x-16,y-16,x+16,y+16))
+        allids={i for v in whole.values() for i in v['ids']}
+        assert len(allids)==sum(len(v['ids']) for v in whole.values())
+        parts=set()
+        for dx in (0,-16):
+            for dy in (0,-16):
+                r=query((x+dx,y+dy,x+dx+16,y+dy+16))
+                parts.update(i for v in r.values() for i in v['ids'])
+        assert allids==parts
+        cuts[str((x,y))]=len(parts)
+    # Check the empty woodland quadrant directly from full C320 road and walk source arrays.
+    for kind in ('road','terrain'):
+        a=read(P/'mesh_map.json')[f'SM_WP_C320_{kind}_block']
+        t=np.fromfile(ROOT/a['readback']['path'],dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+        q=(t['xyz']+np.array(a['actor_origin_ue_cm']))[:,:,:2]/[100,-100]
+        overlap=((q.max(1)>=[-616,1184])&(q.min(1)<=[-584,1216])).all(1)
+        if kind=='terrain':overlap &= np.array(a['labels'])[t['slot']]!='Terrain'
+        assert not sh.intersects(sh.polygons(q[overlap]),sh.box(-616,1184,-584,1216)).any()
+    assert cuts[str((-600,1200))]==0 and sum(int(v>0) for v in cuts.values())>=3
+    # Check kit coordinate transforms independently against actor pivots and vertical datum.
+    kit={}
+    desc=read(R/'R2/verifyRegion_descs.json')
+    for family in ('elm','germania'):
+        groups={k:v for k,v in src.items() if k.startswith('building/'+family+':')}
+        assert len(groups)==(26 if family=='elm' else 11)
+        for key,v in groups.items():
+            z,Z=map(float,re.findall(r'z: ([-0-9.]+)',desc[v['batch']]))
+            assert z-.05<=100*(v['z_m'][0]-10) and 100*(v['z_m'][1]-10)<=Z+.05,key
+        kit[family]=dict(sites=len(groups),placements=sum(v['placements'] for v in groups.values()),faces=sum(v['count'] for v in groups.values()))
+    print('PASS',build,'source checks, exact extension, cuts, scenery, protected routes and kits')
+    return dict(status='PASS',mask_id=build,pins=len(m['pins']),indexed_counts=counts,
+          extension=dict(hash=h,triangles=n,excess_bbox_m2=gained),
+          R2_exact_holds=tally,gap_chains=len(gaps),site_holds=['Day:736947','Willis:353325'],
+          scenery_controls=witnesses,four_corner_id_counts=cuts,kit=kit)
+if __name__=='__main__':
+    (HERE/'checks.json').write_text(json.dumps(test(),indent=1,sort_keys=True)+'\n',encoding='utf8')

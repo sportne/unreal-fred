@@ -1,0 +1,44 @@
+"""Pin the offline source transfer. Engine validation is separately owned."""
+from r5 import *
+def run():
+    g=read(G/'handoff.json')
+    assert g['id']==surface.validate()=='R4a-ground-b139919066c4b2d8'
+    meta=read(HERE/'audit.json')
+    files={}
+    def require(p,h=None):
+        value=sha(p)
+        assert not h or value==h,p
+        files[pin(p)]=value
+    for k in ['r5.py','peak.py','stand.py','fit.py','legacy.py','reconcile.py','publish.py','checks.py','bind.py','trees.cpp','compile.ps1',
+            'candidates.npz','audit.json','old.npy','retained.npy','new.npy','evidence.npy','tops.npy','seen.npy','peak.npy','checks.json',
+            'coverage.json','districts.json','alternative/summary.json','alternative/trial.py']:
+        require(HERE/k)
+    for k in ['projection.json','retirements.json','sensor_boundary.json']:
+        require(R/'R5-test'/k)
+    require(G/'handoff.json')
+    require(R/'R1/actors.json')
+    require(HERE/'placements.json',meta['placements_sha'])
+    for k,h in meta['inputs'].items():require(HERE/k,h)
+    for k,v in meta['far'].items():
+        require(HERE/(k+'.far'),v['sha'])
+        require(meshfile(k[8:]),v['source'])
+    for v in read(HERE/'evidence.json')['sources'].values():require(ROOT/v['file'],v['sha'])
+    original=read(HERE/'legacy.json')
+    for k,h in original['pins'].items():require(ROOT/k,h)
+    for area,v in meta['proxies'].items():
+        require(HERE/(area+'.npy'),original['owners'][area]['sha'])
+        if v['retired']:require(HERE/(area+'_proxy.json'),v['sha'])
+    owner=read(HERE/'coverage.json')['owners']
+    retained=sum(v['retained'] for v in owner.values())
+    assert retained==20213 and all(not v['spatial'] for v in owner.values())
+    size=meta['placements']
+    assert size==sum(v['instances'] for v in meta['far'].values())==sum(meta['groups'].values())
+    payload=dict(assumption='12 float32 values per 3x4 affine transform and 2 float32 custom coordinates per visible instance. Mathematical instance payload only. No actor, GPU alignment, physics, acceleration data, materials, storage, runtime overhead or mesh residency.',near_transforms_and_custom_bytes=size*56,collision_transform_bytes=size*48,far_transforms_and_custom_bytes=size*56,all_transforms_and_custom_bytes=size*160,far_mesh_transfer_bytes=sum((HERE/(k+'.far')).stat().st_size for k in meta['far']),by_zone={k:v['placed']*160 for k,v in read(HERE/'coverage.json')['areas'].items()})
+    info=dict(id='R5-trees-'+hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()[:16],ground=g['id'],placement=g['placement_id'],mask=g['mask'],terrain=read(G/'handoff.json')['inventory'],
+        stable_id='T5_{kind}_{floor peak east}_{floor peak north}. See candidates.npz and README.md.',
+        near_actor='R5Tree_ + owner',distant_actor='R5Far_ + owner',cell='floor EN / 600',switch_m=750,near=size,distant=size,collision=size,
+        paired_groups=len(meta['groups']),retained=retained,retired=23599-retained,authored_R1_MSG=len(original['authored']),
+        coverage='coverage.json',projection='../../R5-test/projection.json',placement_rows='placements.json',proxy_ids='proxy_ids.json',memory=payload,pins=files)
+    put('handoff.json',info)
+    print(info['id'],payload)
+if __name__=='__main__':run()

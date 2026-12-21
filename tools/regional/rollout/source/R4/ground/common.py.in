@@ -1,0 +1,37 @@
+from pathlib import Path
+import sys, json, hashlib
+OUT=Path(__file__).resolve().parent
+ROOT=OUT.parents[3]
+S=ROOT/'Saved'; R=S/'regional-rollout'; INV=R/'R3a/inventory'; G=R/'R3'
+sys.path[:0]=[str(INV/'mask'),str(G),str(S/'research/lidar/packages'),str(S/'phase2a/packages')]
+import mask, numpy as np, shapely as sh
+from PIL import Image
+from mask import sha,read
+def save(name,data):
+    (OUT/name).write_bytes((json.dumps(data,indent=1,sort_keys=True,allow_nan=False)+'\n').encode())
+L,B,U,T=read(INV/'handoff.json')['bounds']; W=U-L;H=T-B
+SHAPE=(H,W)
+CLASSES=['hold','turf','woodland','rough','hard','bare']
+REASONS=['assigned','authored','building','road','walk','deck','rail','water','median','held','ambiguous grade','terrain edge','no terrain','no source or conflict','water or wetland evidence','road or structure evidence','unresolved hardscape','uncertain land use','isolated tree canopy']
+def topology():
+    owners={};boxes={}
+    for owner,d in read(G/'grade/index.json').items():
+        k=d['area']
+        tag=k if len(k)>2 else 'Core'
+        owners[owner]=tag
+        boxes.setdefault(tag,[]).append(d['xy'])
+    bounds={};cores={}
+    for tag,bb in boxes.items():
+        l,b,r,t=map(int,sh.total_bounds([sh.box(*q) for q in bb]))
+        cores[tag]=[l,b,r,t]
+        def aligned(a,h):
+            if tag=='Core':return (-512,512)
+            start=(a-16)//32*32
+            width=next(s for s in (1024,2048,4096) if s+start>=h+16)
+            return start,start+width
+        l,r=aligned(l,r);b,t=aligned(b,t)
+        bounds[tag]=[l,b,r,t]
+    assert len(owners)==49 and len(bounds)==37
+    return dict(owners=owners,bounds=bounds,cores=cores,world=[L,B,U,T],pixel_m=1,classes=CLASSES,reasons=REASONS)
+if __name__=='__main__':save('topology.json',topology())
+

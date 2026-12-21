@@ -1,0 +1,9 @@
+"""Use R3's frozen evidence rules and original raster origin with the R3a mask."""
+from importlib.util import module_from_spec,spec_from_file_location
+import mask
+spec=spec_from_file_location('_r3_source_evidence',mask.BASE/'evidence.py')
+original=module_from_spec(spec)
+spec.loader.exec_module(original)
+# R3 resolves its rasters relative to the mask module it imported. Its files remain in R3.
+original.HERE=mask.BASE
+withheld=original.withheld

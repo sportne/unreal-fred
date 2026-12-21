@@ -1,0 +1,19 @@
+"""Read the immutable R4 footprint in a fresh process."""
+from pathlib import Path
+import sys,json,hashlib
+HERE=Path(__file__).resolve().parent
+R4=HERE.parents[1]/'R4/ground'
+sys.path.insert(0,str(R4))
+from importlib.util import module_from_spec,spec_from_file_location
+sp=spec_from_file_location('_r4_surface',R4/'surface.py')
+prior=module_from_spec(sp)
+sp.loader.exec_module(prior)
+import paint as base
+sys.path.remove(str(R4))
+np=prior.np
+c=prior.c
+read,sha=c.read,c.sha
+from scipy import ndimage as nd
+L,B,U,T=prior.L,prior.B,prior.U,prior.T
+def save(name,record):
+    (HERE/name).write_bytes((json.dumps(record,sort_keys=True,indent=1,allow_nan=False)+'\n').encode())

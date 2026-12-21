@@ -1,0 +1,82 @@
+"""Clip stock county rasters, preserving zero and disagreement. No finish predictions."""
+from source import *
+import io,struct
+sys.path.insert(0,str(saved/'ground-study/lib'))
+import tifffile as tif
+from PIL import Image
+project=pyproj.Transformer.from_crs(origin,5070,always_xy=True)
+x0,y0,x1,y1=read(pc/'c3/geo/final/manifest.json')['bounds']
+u,v=project.transform(*sh.get_coordinates(sh.segmentize(sh.box(x0,y0,x1,y1),5)).T)
+U,V=int(np.floor(u.min()))-2,int(np.ceil(v.max()))+2
+W,H=int(np.ceil(u.max()))-U+2,V-int(np.floor(v.min()))+2
+def decode(payload):
+ # Decode just one 512x512 8-bit LZW tile as a single-strip TIFF with libtiff via Pillow.
+ if not payload:return np.zeros((512,512),'u1')
+ tags={256:512,257:512,258:8,259:5,262:1,273:0,277:1,278:512,279:len(payload),284:1}
+ tags[273]=14+len(tags)*12
+ header=struct.pack('<2sHIH',b'II',42,8,len(tags))
+ buf=header+b''.join(struct.pack('<HHII',k,4,1,x) for k,x in tags.items())+bytes(4)+payload
+ with Image.open(io.BytesIO(buf)) as img:
+  a=np.asarray(img)
+  assert img.mode=='L' and a.shape==(512,512)
+  return a
+def clip(path):
+ with tif.TiffFile(path) as t, path.open('rb') as f:
+  p=t.pages[0];x,y=[round(i) for i in p.tags['ModelTiepointTag'].value[3:5]]
+  assert p.tilewidth==p.tilelength==512 and p.compression==5 and p.predictor==1 and p.bitspersample==8
+  assert p.tags['ModelPixelScaleTag'].value[:2]==(1,1) and int(p.tags[42113].value)==0
+  tags=p.geotiff_tags
+  # User-defined Albers compared parameter by parameter with EPSG:5070.
+  assert [tags[field+'GeoKey'] for field in ['GeographicType','ProjCoordTrans','ProjLinearUnits','ProjStdParallel1','ProjStdParallel2','ProjNatOriginLong','ProjNatOriginLat','ProjFalseEasting','ProjFalseNorthing','GTRasterType']]==[4269,11,9001,29.5,45.5,-96.,23.,0.,0.,1]
+  width=(p.shape[1]+511)//512
+  a=np.zeros((H,W),'u1')
+  for i,(offset,n) in enumerate(zip(p.dataoffsets,p.databytecounts)):
+   r,c=divmod(i,width)
+   l=x+c*512-U; b=V-y+r*512
+   if l>=W or b>=H or l+512<=0 or b+512<=0:continue
+   f.seek(offset)
+   tile=decode(f.read(n))
+   r0=max(0,b); r1=min(b+512,H,V-y+p.shape[0])
+   c0=max(0,l); c1=min(l+512,W,x-U+p.shape[1])
+   a[r0:r1,c0:c1]=tile[r0-b:r1-b,c0-l:c1-l]
+  if path.name.startswith('fred'):
+   full=np.array(Image.open(path))
+   assert np.array_equal(a[V-y:V-y+full.shape[0],x-U:x-U+full.shape[1]],full)
+  return a
+def run():
+ # Retain one code where present, plus source bit flags. No priority on conflicting classifications.
+ grid=np.zeros((H,W),'u1')
+ src=np.zeros_like(grid)
+ sources=sorted(read(out/'sources/sources.json')['files'],key=lambda x:x['path'].split('/')[-1])
+ ids={}
+ for j,info in enumerate(sources):
+  p=root/info['path']
+  assert sha(p)==info['sha256']
+  tile=clip(p)
+  valid=tile!=0
+  conflict=(tile!=grid)&valid&(src!=0)
+  print(p.name,np.count_nonzero(valid),np.count_nonzero(conflict),flush=True)
+  ids[1<<j]=info['path']
+  src[valid]|=1<<j
+  src[conflict]|=128
+  grid[valid]=tile[valid]
+  grid[conflict]=0
+  del tile,valid,conflict
+ n=Counter()
+ index=defaultdict(dict)
+ for yn in range(y0,y1,128):
+  x,y=np.meshgrid(np.arange(x0,x1)+.5,np.arange(yn,min(yn+128,y1))+.5)
+  u,v=project.transform(x,y)
+  a,b=(V-v).astype('i4'),(u-U).astype('i4')
+  assert 0<=a.min()<=a.max()<H and 0<=b.min()<=b.max()<W
+  raw=src[a,b]; mapped=grid[a,b]
+  n.update({str(k):int(v) for k,v in zip(*np.unique(raw,return_counts=True))})
+  if yn==y0:
+   masks=[np.lib.format.open_memmap(out/name,mode='w+',dtype='u1',shape=(y1-y0,x1-x0)) for name in ('codes.npy','sources.npy')]
+  for ary,vals in zip(masks,[mapped,raw]):ary[yn-y0:yn-y0+len(a)]=vals
+ for m in masks:m.flush()
+ meta=dict(bounds=[x0,y0,x1,y1],cell_m=1,centers=True,first_center=[x0+.5,y0+.5],rows='south to north',columns='west to east',transform='local metric TM to EPSG:5070 using pyproj always_xy and floor from NW corner',bits=ids,conflict_bit=128,counts=n,zero='No evidence or conflicting class. Hold pending review.',files={name:sha(out/name) for name in ('codes.npy','sources.npy')})
+ save(out/'raster.json',meta)
+ print(n,flush=True)
+if __name__=='__main__':run()
+

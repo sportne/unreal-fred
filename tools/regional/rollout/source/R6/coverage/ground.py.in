@@ -1,0 +1,46 @@
+from common6 import *
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface
+from PIL import Image
+np=surface.np
+def ground():
+    h=read(R/'R3a/inventory/handoff.json')
+    t=read(R/'R4a/ground/textures.json'); audit=read(R/'R4a/verify.json')
+    referenced=pins()
+    assert len(audit['owners'])==49
+    pages=set()
+    for key,rec in audit['owners'].items():
+        for name in ('package','mesh','override'):assert pkg(rec[name]) in referenced,rec[name]
+        label=rec['page'];pages.add(label)
+        assert t['bounds'][label]==rec['bounds']
+    assert pages==set(t['bounds'])
+    for k in pages:
+        name=f'T_Ground_{k}.png'
+        v=R/'R4a/ground'/name; l,b,r,y=t['bounds'][k]
+        assert sha(v)==t['hashes'][name]
+        with Image.open(v) as pic:
+            assert pic.size==(r-l,y-b) and pic.getextrema()[3]==(255,255)
+    print('verified opaque pages',len(pages),flush=True)
+    g=surface.window(h['bounds'])
+    totals=read(R/'R4a/ground/totals.json')
+    districts={}
+    for k,(l,b,r,y) in t['cores'].items():
+        if k=='Core':continue
+        s=np.s_[b+4500:y+4500,l+6500:r+6500]
+        q=np.isfinite(g['z'][s])
+        assert np.all(g['appearance'][s][q]>0)
+        districts[k]=int(q.sum())
+    d={}
+    for j,name in enumerate(NAMES):
+        zone=h['summary']['zones'][name]
+        q=(g['zone']==j);on=q&np.isfinite(g['z'])
+        def tab(label,field,mask=on):
+            return dict(zip(label,np.bincount(g[field][mask].astype(int),minlength=len(label)).tolist()))
+        state=dict(domain_centers=int(q.sum()),grade_centers=int(on.sum()),finish=tab(totals['classes'],'appearance'),method=tab(totals['methods'],'method'),confidence=tab(totals['confidence'],'confidence'))
+        assert all(value==totals['zones'][name][k] for k,value in state.items()),name
+        state.update(carried=state['method']['R4-supported'],inferred=state['grade_centers']-state['method']['R4-supported'],placement_reasons=tab(t['reasons'],'reason',q),extra_path=int(g['extra_path'][q].sum()),extra_bare=int(g['extra_bare'][q].sum()),exact_projection={k:zone[k] for k in ('area_m2','terrain_m2','no_terrain_m2')},screens=zone['screen'])
+        d[name]=state
+        print(name,state['grade_centers'],state['inferred'],flush=True)
+    assert sum(v['grade_centers'] for v in d.values())==sum(districts.values())==111515341
+    put('ground',dict(pages=len(pages),owners=len(audit['owners']),grade_centers=districts,zones=d))
+if __name__=='__main__':ground()

@@ -1,0 +1,37 @@
+from head import *
+from collections import Counter
+from datetime import datetime,timezone
+def stats(v):
+    return dict(routes=len(v),stations=sum(x['n'] for x in v),missing=sum(len(x['missing']) for x in v),contacts=sum(len(x['blocked']) for x in v),affected_routes=sum(bool(x['blocked']) for x in v),max_step_m=max(x['max_step'] for x in v))
+def audit():
+    new=read(d/'verifyR3_routes.json')
+    r2=d.parent/'R2'
+    old=read(r2/'verifyRegion_routes.json')
+    assert old.keys()==new.keys()
+    diffs={k:[key for key in rec if rec[key]!=old[k].get(key)] for k,rec in new.items() if rec!=old[k]}
+    def collisions(x):return {(k,i,h[0]) for k,r in x.items() for i,h in r['blocked']}
+    tag=lambda row:row.split('_')[0] if row.startswith(('repair_','walk_','stair_')) else 'road'
+    result=dict(totals=stats(new.values()),groups={group:stats([v for k,v in new.items() if tag(k)==group]) for group in sorted(set(map(tag,new)))},modified=diffs,new=sorted(collisions(new)-collisions(old)),resolved=sorted(collisions(old)-collisions(new)),sampled=len(read(d/'verifyR3_hits.json')),samples_match=read(d/'verifyR3_hits.json')==read(r2/'verifyRegion_hits.json'))
+    write(d/'routes_check.json',result)
+    print('sweeps',str(result)[:620])
+    print('changed',len(diffs),'new',len(result['new']),'resolved',len(result['resolved']),'hits',result['samples_match'])
+def doors():
+    points=read(d/'doors.json')
+    out={};issue=Counter()
+    for i,p in points.items():
+        body=p['body']
+        def hit(x):return x and x['mesh']==body and x['actor']==p['batch']
+        g=[s['probes'] for s in p['sweeps']]
+        cross=[s['probes'] for s in p['crosswalk']]
+        nearest=[s[-1] for s in g]
+        v=dict(leaf=bool(hit(p['leaf'])),jamb_rays=sum(bool(hit(ray)) for t,ray,c in p['facade']),jamb_sweeps=sum(bool(hit(c)) for t,ray,c in p['facade']),center_stop=bool(hit(p['facade'][3][2])),grade=[s.get('z') for s in nearest])
+        for name,rows in [('approach',g),('cross',cross)]:
+            v[name]=dict(n=sum(map(len,rows)),lifts=sum(bool(r.get('lift')) for s in rows for r in s),missing=sum(bool(r.get('missing')) for s in rows for r in s),hits=[r for s in rows for r in s if r.get('blocked')])
+            for r in v[name]['hits']:issue[name+'_'+r['blocked']['mesh']]+=1
+        out[i]=v
+    counts=dict(n=len(points),leaf=sum(v['leaf'] for v in out.values()),center_stop=sum(v['center_stop'] for v in out.values()),rays=sum(v['jamb_rays'] for v in out.values()),stops=sum(v['jamb_sweeps'] for v in out.values()),expected=len(out)*7)
+    for k in ('approach','cross'):
+        counts[k]=dict(n=sum(v[k]['n'] for v in out.values()),hits=sum(len(v[k]['hits']) for v in out.values()),affected=sum(bool(v[k]['hits']) for v in out.values()),missing=sum(v[k]['missing'] for v in out.values()),lifts=sum(v[k]['lifts'] for v in out.values()))
+    print('doors',counts,issue.most_common(5))
+    write(d/'doors_check.json',dict(counts=counts,issues=issue,sites=out))
+if __name__=='__main__':doors();audit()

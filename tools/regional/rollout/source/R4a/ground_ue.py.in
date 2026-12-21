@@ -1,0 +1,201 @@
+"""R4a-only ground master. Never author or load a production project for this task."""
+from pathlib import Path
+import unreal as u
+import sys,json,os,hashlib,math,struct
+here=Path(__file__).resolve().parent
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region' and __debug__
+mode=os.environ['ROAD_MODE']
+verify=mode=='verify'
+assert verify or mode=='install'
+def read(p):return json.loads(p.read_bytes())
+def write(p,d):p.write_text(json.dumps(d,indent=1,sort_keys=True))
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def log(s):u.log('R4a '+str(s))
+M,E=u.MaterialEditingLibrary,u.EditorAssetLibrary
+T=u.AssetToolsHelpers.get_asset_tools()
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+W=u.WorldPartitionBlueprintLibrary
+ground=here/'ground'
+info=read(ground/'textures.json')
+topo=read(ground/'topology.json')
+for key in ['bounds','owners']:assert info[key]==topo[key]
+dest='/Game/RegionalGround'
+def path(s):return dest+'/'+s
+def exists(s):return E.does_asset_exist(path(s))
+def get(s):
+    v=u.load_asset(path(s))
+    assert v,s
+    return v
+def save(v):
+    assert not verify and v.get_path_name().startswith(dest+'/')
+    assert E.save_loaded_asset(v,False),v.get_path_name()
+def met(v,key,val):
+    if not verify:E.set_metadata_tag(v,key,str(val))
+    assert E.get_metadata_tag(v,key)==str(val),(v,key,val)
+texlog={}
+def tex(key,shape=None):
+    name='T_Ground_'+key; source=ground/(name+'.png')
+    sig=digest(source)
+    assert info['hashes'][source.name]==sig
+    if exists(name):t=get(name)
+    else:
+        assert not verify
+        task=u.AssetImportTask()
+        for k,v in dict(filename=str(source),destination_path=dest,automated=True,replace_existing=False,save=False).items():task.set_editor_property(k,v)
+        T.import_asset_tasks([task])
+        t,=task.get_objects()
+    assert isinstance(t,u.Texture2D)
+    props=dict(srgb=True,compression_settings=u.TextureCompressionSettings.TC_DEFAULT,virtual_texture_streaming=False,compression_no_alpha=True,never_stream=True,lod_bias=0,mip_gen_settings=u.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE)
+    if shape:props.update(address_x=u.TextureAddress.TA_CLAMP,address_y=u.TextureAddress.TA_CLAMP)
+    if not verify:
+        for k,v in props.items():t.set_editor_property(k,v)
+    met(t,'R4aSource',sig)
+    if not verify:save(t)
+    size=(t.blueprint_get_size_x(),t.blueprint_get_size_y())
+    if shape:assert size==shape,(size,shape)
+    for k,v in props.items():assert t.get_editor_property(k)==v,(key,k,v)
+    texlog[key]=dict(path=path(name),size=list(size),sha256=sig,mips='simple average',streaming=False)
+    return t
+def create_master(sample,grain):
+    name='M_GroundPage'
+    master=get(name) if exists(name) else T.create_asset(name,dest,u.Material,u.MaterialFactoryNew()) if not verify else None
+    assert master
+    if verify:return master
+    M.delete_all_material_expressions(master)
+    def node(typ,x,y,**opts):
+        expr=M.create_material_expression(master,getattr(u,'MaterialExpression'+typ),x,y)
+        for k,v in opts.items():expr.set_editor_property(k,v)
+        return expr
+    def pin(a,b,slot='',prop=''):
+        assert M.connect_material_expressions(a,prop,b,slot),(a,b,slot,prop)
+        return b
+    def op(typ,x,y,v1,v2=None,**props):
+        t=node(typ,x,y,**props)
+        pin(v1,t,'A' if v2 is not None or 'const_b' in props else '')
+        if v2 is not None:pin(v2,t,'B')
+        return t
+    def xy(a,x,y):return op('ComponentMask',x,y,a,r=True,g=True,b=False,a=False)
+    def vector(label,x,y,v):return node('VectorParameter',x,y,parameter_name=label,default_value=u.LinearColor(*v))
+    world=xy(node('WorldPosition',-3300,20),-3100,20)
+    shift=xy(vector('TranslateCM',-3300,-200,(0,0,0,1)),-3100,-200)
+    inv=xy(vector('InvExtent',-2530,-330,(1/1024,1/1024,0,1)),-2350,-330)
+    meters=op('Multiply',-2650,-40,op('Add',-2850,-40,world,shift),const_b=.01)
+    uv=op('Multiply',-2100,-200,meters,inv)
+    def page(label,coords,x,y):
+        n=node('TextureSampleParameter2D',x,y,parameter_name=label,texture=sample,mip_value_mode=u.TextureMipValueMode.TMVM_MIP_LEVEL,const_mip_value=0)
+        return pin(coords,n,'UVs')
+    # Select the projected mip from metre-space derivatives. Guard texels
+    # are identical through every sampled level, even at four-way corners.
+    dx=op('DDX',-2450,130,meters);dy=op('DDY',-2450,290,meters)
+    width=op('Max',-2000,200,op('DotProduct',-2220,130,dx,dx),op('DotProduct',-2220,290,dy,dy))
+    near=op('Max',-1800,200,width,const_b=1.)
+    lod=op('Min',-1180,200,op('Multiply',-1390,200,op('Logarithm2',-1580,200,near),const_b=.5),const_b=3.)
+    sample_page=page('Page',uv,-900,-200)
+    pin(lod,sample_page,'MipLevel')
+    fine=op('Multiply',-1300,550,world,const_b=1/360.)
+    grain_tex=node('TextureSample',-1030,550,texture=grain)
+    pin(fine,grain_tex,'UVs')
+    gain=node('Multiply',-780,530,const_b=2.);pin(grain_tex,gain,'A','RGB')
+    color=node('Multiply',-570,-100);pin(gain,color,'A');pin(sample_page,color,'B','RGB')
+    rough=node('Constant',-260,140,r=.87)
+    metal=node('Constant',-260,400,r=0.)
+    for n,k in [(color,u.MaterialProperty.MP_BASE_COLOR),(rough,u.MaterialProperty.MP_ROUGHNESS),(metal,u.MaterialProperty.MP_METALLIC)]:
+        assert M.connect_material_property(n,'',k)
+    save(master)
+    return master
+
+def params(original):
+    col=M.get_material_instance_vector_parameter_value(original,'Color')
+    rough=M.get_material_instance_scalar_parameter_value(original,'Rough')
+    metal=M.get_material_instance_scalar_parameter_value(original,'Metal')
+    return [col.r,col.g,col.b,rough,metal]
+def instance(master,page,texture,original,far):
+    name='MI_Ground_'+page
+    existing=exists(name)
+    mi=get(name) if existing else T.create_asset(name,dest,u.MaterialInstanceConstant,u.MaterialInstanceConstantFactoryNew()) if not verify else None
+    assert mi
+    l,b,r,t=info['bounds'][page]
+    rr,gg,bb,rough,metal=params(original)
+    assert all(abs(a-z)<.002 for a,z in zip((rr,gg,bb),(.36,.38,.30) if far else (.32,.36,.26))),(rr,gg,bb,far)
+    v={'TranslateCM':(-100*l,100*t,0,1),'InvExtent':(1/(r-l),1/(t-b),0,1)}
+
+    if not existing and not verify:
+        M.set_material_instance_parent(mi,master)
+        for k,z in v.items():assert M.set_material_instance_vector_parameter_value(mi,k,u.LinearColor(*z)),k
+        for k in ('Page',):assert M.set_material_instance_texture_parameter_value(mi,k,texture),k
+        M.update_material_instance(mi)
+        save(mi)
+    assert mi.get_editor_property('parent')==master
+    for k,z in v.items():
+        a=M.get_material_instance_vector_parameter_value(mi,k)
+        assert all(abs(o-p)<1e-7 for o,p in zip((a.r,a.g,a.b,a.a),z)),(k,a,z)
+    for k in ('Page',):assert M.get_material_instance_texture_parameter_value(mi,k)==texture
+    return mi
+def bind():
+    assert len(info['owners'])==49
+    assert len(info['bounds'])==37
+    pages={}
+    for key,(l,b,r,t) in info['bounds'].items():
+        log('texture '+key)
+        pages[key]=tex(key,(r-l,t-b))
+    grain=tex('Grain')
+    master=create_master(pages['Core'],grain)
+    log('master ready')
+    assert L.load_level('/Game/World/Regional/L_RegionalStream')
+    descs={str(x.label):x for x in W.get_actor_descs()}
+    before=read(here.parent/'R1/actors.json')
+    W.load_actors([descs[label].guid for label in info['owners']])
+    actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+    report={}
+    packages={}
+    for key,page in sorted(info['owners'].items()):
+        log('instance '+key)
+        a=actors[key]
+        c=a.root_component
+        sm=c.static_mesh
+        p=before[key]
+        n=sm.get_num_triangles(0)
+        assert n>0 and sm.get_path_name()==p['mesh'],(key,p['mesh'],sm.get_path_name())
+        assert str(c.get_collision_profile_name())==p['profile']=='BlockAll'
+        assert a.get_actor_enable_collision() and c.is_visible() and not c.get_editor_property('hidden_in_game')
+        body=sm.get_editor_property('body_setup')
+        assert body.get_editor_property('collision_trace_flag')==u.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE
+        assert body.get_editor_property('double_sided_geometry')
+        assert math.dist(a.get_actor_location().to_tuple(),p['pos'])<.001
+        assert all(abs(s-1)<1e-6 for s in a.get_actor_scale3d().to_tuple())
+        assert a.get_actor_rotation().is_near_equal(u.Rotator(),.001)
+        assert not descs[key].is_spatially_loaded
+        original=sm.get_material(0)
+        assert original.get_path_name()==p['materials'][0],(key,original,p['materials'])
+        extras=[v.get_path_name() for v in c.get_materials()[1:]]
+        assert extras==[sm.get_material(j+1).get_path_name() for j in range(len(extras))],key
+        mi=instance(master,page,pages[page],original,'terrain_far' in key)
+        if not verify:
+            assert c.get_material(0) in (original,mi),key
+            a.modify();c.modify()
+            c.set_material(0,mi)
+        assert c.get_material(0)==mi and sm.get_material(0)==original and n==sm.get_num_triangles(0)
+        assert [v.get_path_name() for v in c.get_materials()[1:]]==extras
+        pkg=a.get_package()
+        assert pkg.get_name()==str(descs[key].actor_package)
+        packages[pkg.get_name()]=pkg
+        report[key]=dict(page=page,bounds=info['bounds'][page],triangles=n,profile='BlockAll',collision='complex double-sided',pivot=p['pos'],mesh=sm.get_path_name(),package=pkg.get_name(),base=original.get_path_name(),fallback=params(original),override=mi.get_path_name(),untouched_slots=extras)
+    assert len(packages)==49
+    receipt=dict(textures=texlog,owners=report,source=digest(ground/'textures.json'),master=master.get_path_name(),shader=digest(Path(__file__)))
+    if not verify:
+        assert u.EditorLoadingAndSavingUtils.save_packages(list(packages.values()),False)
+    else:
+        prev=read(here/'install.json')
+        for k in ('textures','owners','source','master'):assert prev[k]==receipt[k],k
+    write(here/(mode+'.json'),receipt)
+    if verify:
+        from r4probe import probe
+        probe(A,W,descs)
+    write(here/(mode+'_complete.json'),dict(owners=len(report),textures=len(texlog)))
+sys.path.insert(0,str(here))
+log(str([x for x in dir(u.TextureMipGenSettings) if 'SIMPLE' in x]))
+log(str([x for x in dir(u.TextureMipValueMode) if 'LEVEL' in x]))
+bind()
+
+

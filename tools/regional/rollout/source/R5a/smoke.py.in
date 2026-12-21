@@ -1,0 +1,15 @@
+from pathlib import Path
+import sys,unreal as u
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+from art import *
+sys.path.insert(0,str(repo/'tools/phase4roads'))
+import landscape7_tree_handoff as switch
+switch.BASE='/Game/RegionalVegetation'
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region'
+visuals=[switch.material(k,True) for k in ('Bark','Leaf')]
+distant=switch.material('Far',True)
+for key,rec in read('assets/meshes').items():
+    near_asset(key,visuals,True)
+    switch.asset(here/'assets',key,rec|dict(threshold_cm=75000),distant,True)
+write('prototype_ready',True)

@@ -1,0 +1,114 @@
+"""Bind installed packages to ENU triangles, transfer precision, loaded actors and gap files."""
+from verify_install import O,R,W,ROOT,sha,read
+from collections import Counter
+import sys
+sys.path.insert(0,str(ROOT/'Saved/research/lidar/packages'))
+import numpy as np, re, json
+assert __debug__
+D=R/'R2'
+P=W.parent/'plan'
+G=W.parent/'geo/region'
+T=W/'region/transfer'
+R2=read(D/'manifest.json')
+assert R2['build_id']==read(O/'install.json')['R2']=='R2-8dc3528e7a613419'
+assert sha(G/'manifest.json')==R2['approved_roads06_geo']==read(W/'packed.json')['source']
+plan=read(P/'region.json')
+assert sha(P/'region.json')=='3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7'
+assert sha(ROOT/'Saved/roads5/evidence/sides.json')==plan['side_sha256']
+def clean(v):return re.sub(r'0x[A-Fa-f0-9]+','PTR',json.dumps(v,sort_keys=True))
+def pin(p):return dict(path=p.relative_to(ROOT).as_posix(),sha256=sha(p))
+def save(name,data):
+    (O/name).write_text(json.dumps(data,indent=1,sort_keys=True,allow_nan=False)+'\n',encoding='utf8')
+def verified(name):
+    p=D/('verifyRegion'+name+'.json')
+    v=read(p)
+    assert clean(v)==clean(read(W/p.name)),p
+    return v
+actors=verified('')
+assert len(verified('_descs'))==875
+hits=verified('_hits')
+assert len(hits)==15533 and all(h[-1] and h[-1][0]==h[0] and abs(h[-1][1]-h[4])<.002 for h in hits)
+catalog=read(T/'catalog.json')
+reuse=read(W/'reuse.json')
+assert reuse==read(D/'reuse.json')
+package_map={}
+counts=Counter()
+maximum_error_m=0.
+degenerate=[]
+for entry in read(G/'manifest.json'):
+    key=entry['area']
+    path=G/(key+'.json')
+    assert sha(path)==entry['sha256']
+    payload=read(path)
+    for k in entry['meshes']:
+        actor=actors[k]
+        package='Content/'+actor['path'][6:].split('.')[0]+'.uasset'
+        assert sha(R/'world/region'/package)==R2['changed'][package]
+        spec=catalog[k]
+        n=actor['tri']
+        kind=k.split('_')[3]
+        geo=payload[kind]
+        origin=np.array(actor['origin'])
+        xyz=np.array(geo['vertices'],dtype=np.float64)[np.array(geo['faces'])]
+        loc=(origin/[100,-100,100])+[0,0,10]
+        cm=np.round(xyz-loc,8)*[100,-100,100]
+        uv=np.float32(np.asarray(geo['uv'])*[1,-1]+[0,1])
+        ids=np.int32([spec['slots'].index(v) for v in geo['material']])
+        f=T/spec['file']
+        assert sha(f)==spec['sha'],k
+        packed=f.read_bytes()
+        rounded=cm.astype('f4')
+        bad=(rounded==np.roll(rounded,1,axis=1)).all(axis=2).any(axis=1)
+        drop=np.flatnonzero(bad).tolist()
+        assert drop==[i['index'] for i in read(W/'joins.json') if i['tile']==k]
+        if drop:
+            degenerate.extend((k,int(i)) for i in drop)
+            xyz,cm,uv,ids=(a[~bad] for a in (xyz,cm,uv,ids))
+        assert packed==cm.tobytes()+uv.tobytes()+ids.tobytes(),k
+        assert actor['slots']==['Material_0' if v in ('Road','Terrain') else v for v in spec['slots']]
+        archived=T/(k+'.read')
+        rd=archived if k in reuse else D/'region/transfer'/(k+'.read')
+        if k in reuse:assert reuse[k]['new']==R2['changed'][package]
+        assert sha(rd)==sha(archived)
+        arr=np.fromfile(rd,dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+        assert n==len(arr)==spec['n'] and np.array_equal(arr['xyz'],cm.astype('f4'))
+        assert np.array_equal(arr['uv'],uv) and np.array_equal(arr['slot'],ids)
+        world=arr['xyz']/np.array([100.,-100.,100.])+loc
+        err=float(np.abs(world-xyz).max())
+        maximum_error_m=max(maximum_error_m,err)
+        z=np.cross(world[:,1]-world[:,0],world[:,2]-world[:,0])
+        assert z.any(axis=1).all(), k
+        counts.update(spec['counts'])
+        package_map[k]=dict(area=key,kind=kind,prepack_drop_indices=drop,geo=pin(path),component=actor['actor'],mesh=actor['path'],package=package,installed_sha256=R2['changed'][package],actor_origin_ue_cm=actor['origin'],materials=actor['mats'],labels=spec['slots'],face_counts=spec['counts'],transfer=pin(f),readback=pin(rd),fresh=k not in reuse,max_world_component_error_m=err)
+        del xyz,cm,world,arr,uv,ids
+    del payload
+assert set(package_map)==set(catalog)
+assert len(catalog)==33 and len(reuse)==28 and sum(counts.values())==1921856
+assert set(degenerate)=={(x['tile'],x['index']) for x in read(W/'joins.json') if x['opposite']}
+print('LOD0 OK',counts,maximum_error_m,degenerate,flush=True)
+save('mesh_map.json',package_map)
+def routes():
+    old=read(W/'verifyRegion_routes.json')
+    fresh=read(D/'verifyRegion_routes.json')
+    assert len(old)==len(fresh)==1024
+    changed=[k for k in old if old[k]!=fresh[k]]
+    stats={}
+    obstacles=[]
+    for name in ['walk','stair','repair','control']:
+        group={k:v for k,v in fresh.items() if (k.split('_')[0] if k.startswith(('walk_','stair_','repair_')) else 'control')==name}
+        stats[name]=dict(routes=len(group),samples=sum(r['n'] for r in group.values()),missing=sum(len(r['missing']) for r in group.values()),blocked=sum(len(r['blocked']) for r in group.values()))
+        for k,r in group.items():
+            for i,hit in r['blocked']:
+                obstacles.append(dict(route=k,index=i,actor=hit[0],sample=r['hits'][i][:3]))
+    save('blocked.json',obstacles)
+    print('Routes',stats,'mismatches',len(changed),changed[:5],flush=True)
+    assert not changed
+    return stats,Counter(v['actor'] for v in obstacles)
+stats,blocked=routes()
+holds={i:{k:v[k] for k in ('name','reason','owners','treatment')} for i,v in plan['links'].items() if v['reason']!='outside transfer' and (v['treatment']=='original' or v['reason']=='adjacent Cambridge Street deck')}
+save('holds.json',holds)
+pins=[P/f'region{s}.json' for s in ['','_protection','_coverage','_sides','_continuity','_gaps']]+[G/'manifest.json',G/'audit.json',T/'catalog.json',W/'filesRegion.json',W/'joins.json',W/'repairs_verified.json',D/'manifest.json',ROOT/'Saved/phase4c/builds/geo_b4/protect/ownership_local.geojson',ROOT/'Saved/roads2/world/SM_RoadExtension.json',ROOT/'tools/phase4roads/frontage_controls.json',ROOT/'Saved/roads5/evidence/sides.json',ROOT/'Saved/roads5/evidence/report.json']+[D/('verifyRegion'+q+'.json') for q in ('','_hits','_routes','_descs')]+[O/f for f in ['mesh_map.json','holds.json','coverage.json','gaps.json','blocked.json','install.json']]
+save('handoff.json',dict(status='PASS',build_id=R2['build_id'],sources=plan['sources'],reference_files=[pin(p) for p in pins],areas=27,roads=27,terrain=6,mesh_actors=len(actors),archived_readbacks=len(reuse),fresh_readbacks=len(catalog)-len(reuse),triangles=sum(counts.values()),material_faces=counts,max_component_error_m=maximum_error_m,collapsed_faces=degenerate,routes=stats,blocked_actors=blocked,face_hits=len(hits),map='/Game/World/Regional/L_RegionalStream',coordinates='geo vertices and road plan in local east, north, NAVD88 metres. World UE cm = (100E, -100N, 100(Z-10)). .read records <i15f slot, 3 xyz triples local UE cm, 3 uv pairs. Add actor origin before world conversion.',instructions='See README.md for scopes, fixed approaches, known gaps and commands. All paths relative to project root.'))
+print('PASS handoff',flush=True)
+
+

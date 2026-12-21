@@ -1,0 +1,14 @@
+import sys,json
+from pathlib import Path
+d=Path(__file__).resolve().parent
+base=d.parent
+repo=d.parents[2]
+sys.path.insert(0,str(base/'R1'))
+import checkpoint as cp
+s=json.loads((base/'R2/manifest.json').read_bytes())['files']
+assert cp.inventory(cp.world)==s
+for dest in (d/'snapshot',d/'preview'/'region'):
+ if not dest.exists():cp.copy(cp.world,dest,s)
+ assert cp.inventory(dest)==s
+cp.independent(cp.world,d/'snapshot',d/'preview'/'region',files=s)
+print('R2 independent recovery, baseline and candidate confirmed',cp.digest(s),len(s))

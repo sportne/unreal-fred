@@ -1,0 +1,30 @@
+from head import *
+from collections import Counter
+p=read(d/'verify.json')
+i=read(d/'install.json')
+q=read(HERE/'prepared.json')
+site=read(d/'buildings/selected.json')
+prev=read(d.parent/'R1/actors.json')
+assert p['packages']==i['packages']
+assert {r['label']:r for r in p['groups']}=={r['label']:r for r in i['groups']}
+assert set(p['batches'])==set(i['batches'])
+out={}
+for no,j in p['batches'].items():
+    k='SM_Regional02_'+no
+    assert set(j['removed'])==set(q[k]['removed'])
+    assert all(j[key]==i['batches'][no][key] for key in ['near','far','meshes','pivot'])
+    assert j['slots']==prev[k]['materials']
+    c,r=map(np.array,j['bounds'])
+    pc,pr=map(np.array,[prev[k]['center'],prev[k]['radius']])
+    if np.any(np.floor(c[:2]/60000)!=np.floor(pc[:2]/60000)) or np.any(r[:2]>=30000) or np.max(abs(c[:2]-pc[:2]))>100:
+        print(k,pc[:2],c[:2],r[:2],pr[:2])
+    out[k]=dict(current=c.tolist(),radius=r.tolist(),delta=(c-pc).tolist(),cell=np.floor(c[:2]/60000).tolist(),prior=np.floor(pc[:2]/60000).tolist(),maxradius=max(r[:2]))
+assert all(v['cell']==v['prior'] and v['maxradius']<30000 for v in out.values())
+stats=dict(count=len(out),groups=len(p['groups']),instances=sum(len(g['ids']) for g in p['groups']),cell_changes=0,max_xy_radius_m=max(v['maxradius'] for v in out.values())*.01,max_center_shift_xy_m=max(np.linalg.norm(v['delta'][:2]) for v in out.values())*.01,retained=sum(len(v['ids'])-len(v['removed']) for v in q.values()),new_houses=Counter(x['zone'] for x in site.values()))
+for key in ['near','far']:
+    rows=[x[key+'_check'] for x in p['batches'].values()]
+    stats[key]=dict(n=sum(v['n'] for v in rows),readback_faces=sum(v['sampled'] for v in rows),max_error_cm=max(v['maxerr'] for v in rows))
+stats['far_new_in_readback']=sum(v['far_new'] for v in q.values())
+stats['collision']=dict(n=sum(x['collision']['triangles'] for x in p['batches'].values()),max_error_cm=max(x['collision']['max_vertex_error_cm'] for x in p['batches'].values()))
+write(d/'actor_check.json',dict(summary=stats,batches=out))
+print(stats)

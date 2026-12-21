@@ -1,0 +1,68 @@
+"""Stage immutable world-space kit triangles from the published transfer before install verification."""
+from pathlib import Path
+from collections import defaultdict
+import hashlib,json,os,sys
+HERE=Path(__file__).resolve().parent
+R3A=HERE.parent
+ROOT=HERE.parents[3]
+R3=R3A.parent/'R3'
+# The frozen R3 writer packs original face indices, ENZ doubles and a 1 mm degenerate guard.
+sys.path.insert(0,str(R3/'mask'))
+import generate as writer
+import numpy as np
+def read(p):return json.loads(p.read_bytes())
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def write(p,obj):
+    tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False),encoding='utf8');os.replace(tmp,p)
+def run():
+    kit=R3A/'buildings/transfer.json'
+    selected=read(R3A/'buildings/selected.json')
+    transfer=read(kit);revision=sha(kit)
+    folder=HERE/'mask'
+    name='placed-'+revision[:20]
+    ready=folder/(name+'.json')
+    if ready.exists():
+        previous=read(ready)
+        if previous['selected_sha256']!=sha(R3A/'buildings/selected.json'):raise ValueError('Cached selection changed')
+        if previous['transfer_sha256']!=revision or previous['sites'].keys()!=selected.keys():raise ValueError('Cached membership changed')
+        if sha(folder/previous['placements_file'])!=previous['placements_sha256']:raise ValueError('Invalid cached placement mapping')
+        if sha(folder/previous['file'])!=previous['sha256']:raise ValueError('Invalid cached geometry')
+        return previous
+    writer.TEMP=folder/(name+'.tmp.db')
+    output=writer.Output()
+    meshes={k:np.asarray([v[1:] for v in m['tri']],dtype='f8').reshape(-1,3,5)[:,:,:3] for k,m in transfer['meshes'].items()}
+    groups=defaultdict(list);ids=set()
+    for scene in transfer['scenes']:
+        for o in scene['placements']:
+            site=o['site']
+            if o['id'] in ids or site not in selected:raise ValueError((o['id'],site))
+            ids.add(o['id']);groups[site].append(o)
+    assert groups.keys()==selected.keys() and groups
+    parts={};site_extents={}
+    for site,placements in sorted(groups.items()):
+        triangles=[];start=0
+        for o in sorted(placements,key=lambda p:p['id']):
+            angle=np.deg2rad(o.get('yaw',0))
+            c=np.cos(angle);s=np.sin(angle)
+            scale=np.asarray(o.get('scale',[1,1,1]))
+            origin=np.asarray(o['loc'])
+            assert origin.shape==(3,) and scale.shape==(3,) and np.all(np.isfinite(scale))
+            xyz=(meshes[o['mesh']]*scale)@np.array([[c,s,0],[-s,c,0],[0,0,1]])+origin
+            parts[o['id']]=[site,start,len(xyz),o['mesh']]
+            start+=len(xyz)
+            triangles.append(xyz)
+        owner='r3a:'+site
+        output.tri('building',owner,kit,np.concatenate(triangles),placements=len(placements),batch=selected[site]['batch'])
+        site_extents[site]=output.sources['building/'+owner]
+    output.close()
+    final=folder/(name+'.db')
+    os.replace(writer.TEMP,final)
+    pp=folder/(name+'-placements.json')
+    write(pp,parts)
+    doc=dict(transfer_sha256=revision,selected_sha256=sha(R3A/'buildings/selected.json'),file=final.name,sha256=sha(final),sites=site_extents,placements_file=pp.name,placements_sha256=sha(pp))
+    write(ready,doc)
+    print(len(site_extents),'sites',len(ids),'placements',sum(v['count'] for v in site_extents.values()),'near LOD0 faces')
+    return doc
+if __name__=='__main__':run()
+

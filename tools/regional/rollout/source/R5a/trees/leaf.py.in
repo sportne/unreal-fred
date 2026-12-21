@@ -1,0 +1,51 @@
+from fit5a import *
+def main():
+    model=read(R/'R5-test/leaf_outlines.json')
+    for tag in MESH[2:]:
+        src=ASSET/(tag+'.json');item=read(src)['meshes'][0]
+        f=np.array(item['faces'])[np.array(item['slots'])==1];v=np.array(item['vertices'])
+        triangles=sh.polygons(v[f,:2]);triangles=triangles[sh.area(triangles)>1e-10]
+        geom=sh.union_all(triangles,grid_size=.001)
+        rings=[]
+        for a in sh.get_parts(geom):
+            if a.geom_type=='Polygon':
+                rings.extend(np.asarray(b.coords)[:,:2].tolist() for b in [a.exterior]+list(a.interiors))
+        model['SM_Fred_'+tag]=dict(rings=rings,area=float(geom.area),source=sha(src),extent=geom.bounds)
+    write('leaf_outlines.json',model)
+    call=ct.CDLL(str(OUT/'crowns.dll')).crowns
+    call.argtypes=[p,i,i,ct.c_double,ct.c_double,p,i,p,i,ct.c_ubyte];call.restype=None
+    raster=np.zeros(c.SHAPE,'u1')
+    d=dict(np.load(OUT/'fit.npz'));pick=np.where(new('reason')==0)[0]
+    for j,name in enumerate(MESH):
+        rings=model['SM_Fred_'+name]['rings']
+        edge=[]
+        for ring in rings:
+            pol=np.asarray(ring);edge.extend(np.column_stack((pol[:-1],pol[1:])))
+        e=np.ascontiguousarray(edge,dtype='f8')
+        for added in (0,1):
+            q=pick[(d['mesh'][pick]==j)&((pick>=len(arr('all')))==bool(added))]
+            poses=np.column_stack((d['x'][q],d['y'][q],d['sx'][q],d['sy'][q],-np.deg2rad(d['yaw'][q])))
+            if len(q):call(ptr(raster),c.W,c.H,L,B,ptr(e),len(e),ptr(poses),len(q),1<<(j+4*added))
+            print(name,len(q),len(e),flush=True)
+    np.save(OUT/'projection.npy',raster)
+    hist=np.zeros((3,2,8,256),'i8')
+    prior=np.load(R/'R5-test/projection.npy',mmap_mode='r')
+    g=surface.prior.arrays()
+    for lo in range(0,c.H,256):
+        s=slice(lo,lo+256);target=np.isin(g['codes'][s],CROWN)
+        code=(((g['zone'][s].astype('i4')*2+target)*8+prior[s])*256+raster[s])
+        hist+=np.bincount(code.ravel(),minlength=hist.size).reshape(hist.shape)
+    old=np.arange(8)[:,None];fresh=np.arange(256)[None,:]
+    summary={}
+    for j,name in enumerate(zones):
+        q=hist[j]
+        def count(mask):
+            n=q[:,np.broadcast_to(mask,(8,256))].sum(1)
+            return dict(mapped=int(n[1]),spill=int(n[0]),total=int(n.sum()))
+        summary[name]=dict(target=int(q[1].sum()),r5=count((old&5)>0),r5_without_stock=count((old&1)>0),r5a=count(fresh>0),
+            lost=count(((old&5)>0)&(fresh==0)),gained=count(((old&5)==0)&(fresh>0)),
+            retained_proxy_only_lost=count(((old&4)>0)&(fresh==0)),extra_only=count(((fresh&15)==0)&(fresh>0)),
+            new_shape_only=count(((fresh&51)==0)&(fresh>0)),per_mesh={m:count((fresh&(17<<k))>0) for k,m in enumerate(MESH)})
+        print(name,summary[name],flush=True)
+    write('projection.json',summary)
+if __name__=='__main__':main()

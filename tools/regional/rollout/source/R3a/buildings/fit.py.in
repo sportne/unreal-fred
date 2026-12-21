@@ -1,0 +1,220 @@
+"""Regional stage-2 D fits. Candidate identity and construction readiness evaluated separately."""
+import json,sys,math,hashlib
+from pathlib import Path
+from collections import Counter,defaultdict
+O=Path(__file__).resolve().parent
+ROOT=O.parents[3]; S=ROOT/'Saved'; R=S/'regional-rollout/R3'; AD=S/'elm/adoption'
+sys.path[:0]=[str(R/'mask'),str(R),str(ROOT/'tools/phase4b/residential')]
+from mask import np,sh,read,sha,validate,records
+from layout import layout,SIDES
+from finishes import TILE
+import grade
+PC=S/'phase4b/procedural/regional02'
+def write(name,d):
+    (O/name).write_bytes(json.dumps(d,separators=(',',':'),sort_keys=True,allow_nan=False).encode())
+def frozen(p):
+    pins[p.relative_to(ROOT).as_posix()]=sha(p)
+    return read(p)
+pins={}
+class Hold(Exception):pass
+def require(ok,msg):
+    if not ok:raise Hold(msg)
+def sample(points):
+    a=np.asarray(points)
+    low=np.full(len(a),np.inf)
+    high=np.full(len(a),-np.inf)
+    owners=[]
+    for owner in grade.owners:
+        l,b,r,t=grade.owners[owner]['xy']
+        if a[:,0].min()>r or a[:,1].min()>t or a[:,0].max()<l or a[:,1].max()<b:continue
+        pairs=grade.tree(owner).query(sh.points(a),predicate='intersects')
+        if not len(pairs[0]):continue
+        i,j=pairs
+        tr=grade.triangles(owner)[j]
+        nm=np.cross(tr[:,1]-tr[:,0],tr[:,2]-tr[:,0]);ok=np.abs(nm[:,2])>1e-12
+        i=i[ok];nm=nm[ok];tr=tr[ok]
+        z=tr[:,0,2]-np.sum((a[i]-tr[:,0,:2])*nm[:,:2],axis=1)/nm[:,2]
+        np.minimum.at(low,i,z); np.maximum.at(high,i,z)
+        owners.append(owner)
+    require(np.isfinite(low).all(),'terrain gap')
+    require((high-low).max()<=.002,'ambiguous terrain')
+    return low,owners
+def shape(c):
+    if 'footprint' in c:return sh.Polygon(c['footprint'])
+    a=np.asarray(c['seed_triangles'])[:,:,:2].reshape(-1,2)
+    return sh.MultiPoint(a).convex_hull
+def proposed(c,id,meta,objects,idx,old,links):
+    require(c['tier']!='minimum' and old['tier']!='minimum','no modeled facade')
+    require(c['access']['mode']=='road','yard entrance only')
+    require(len(c['footprint'])==4,'non-rectangular footprint')
+    require(c['model'] in ('flat','gable'),'unsupported roof')
+    require(45<=meta['area_m2']<=250,'out of ordinary house size range')
+    require(c['access']['distance']<=36,'distant street')
+    road=c['access']['road_id'].split(':')[-1]
+    require(road in links and links[road]['profile']!='divided','divided or unresolved access')
+    f=c['front'];a=np.roll(np.array(c['footprint']),-f,axis=0)
+    t=a[1]-a[0];t/=np.linalg.norm(t);normal=np.array([-t[1],t[0]])
+    frame=np.stack([t,normal]);yaw=math.degrees(math.atan2(t[1],t[0]))
+    xy=(a-a[0])@frame.T
+    w=xy[1,0];d=xy[2:,1].mean()
+    require(4.7<=w<=17 and 4.7<=d<=22 and max(w,d)/min(w,d)<3.2,'atypical house proportions')
+    v=np.array([[0.,0.],[w,0.],[w,d],[0.,d]])
+    err=np.linalg.norm(v-xy,axis=1).max()
+    require(err<=.10,'corner displacement over 10 cm')
+    rect=sh.Polygon(v@frame+a[0])
+    require(rect.symmetric_difference(objects[idx]).area/rect.area<=.015,'footprint mismatch above 1.5 percent')
+    edge=np.asarray(c['access']['door']); door=(edge-a[0])@frame.T
+    require(abs(door[1])<.01 and min(door[0],w-door[0])>1,'entrance mismatch')
+    env=rect.buffer(.34 if c['model']=='gable' else .16,join_style=2)
+    path=sh.LineString([edge,edge-normal*1.15]).buffer(.74,cap_style=2)
+    guard=sh.union_all([env,path])
+    require(all(i==idx for i in tree.query(guard.buffer(.40),predicate='intersects')),'neighbor or shared wall')
+    top=max(v[2] for tri in c['roof'] for v in tri)
+    roof='flat';rise=0
+    if c['model']=='gable':
+        ends=[(j-f)%4 for j,e in enumerate(c['eaves']) if len(e)==3]
+        require(set(ends) in ({0,2},{1,3}),'asymmetric gable')
+        roof='gable_y' if 0 in ends else 'gable_x'
+        rise=c['pitch']*(w if 0 in ends else d)/2
+        require(.22<=c['pitch']<=1 and min(w,d)>.1,'unusable ridge')
+        require(max(abs(top-rise-p[2]) for e in c['eaves'] for p in (e[0],e[-1]))<=.15,'ridge offset over 15 cm')
+    require(2.84<=top-rise-c['ground']<=10.5,'atypical eaves')
+    return dict(id=id,w=w,d=d,t=t,n=normal,front=f,edge=edge,u=door[0],origin=a[0],guard=guard,rect=rect,yaw=yaw,roof=roof,rise=rise,top=top,error=err,road=road)
+def gradefit(f,c):
+    e,t,n=f['edge'],f['t'],f['n']
+    per=np.asarray(sh.segmentize(f['rect'].exterior,1.).coords)
+    z,owners=sample([*(e+t*s-n*q for q in (.03,.16,.31,.60) for s in (-.57,0,.57)),*per])
+    require(np.ptp(z[:9])<.165,'door grade spread')
+    require(np.ptp(z[:12])<.245,'approach grade spread')
+    require(np.ptp(z)<1.28,'steep site')
+    # The fitted threshold extends 66 mm below the opening origin.
+    ground=float(z[:9].max())
+    require(abs(ground-c['ground'])<=.58,'threshold shift above 58 cm')
+    H=f['top']-f['rise']-ground
+    require(H>=2.84,'insufficient grade-adjusted height')
+    base=min(z)-.18-ground
+    h=f['top']-f['rise']-ground-base
+    f.update(loc=[*f['origin'],ground],ground=ground,base=base,height=h,
+             grade=z[:12].tolist(),perimeter_z=[z.min(),z.max()],grade_meshes=owners)
+def recipe(f,c,old):
+    w,d=f['w'],f['d'];id=f['id'];g=f['ground'];height=f['height']+f['base']
+    tones={'Blue':['navy','sage','white'],'Clay':['brick','cream','taupe'],'Plum':['brick','taupe','navy']}
+    seed=int(hashlib.sha256(id.encode()).hexdigest()[:8],16)
+    tone=tones[c['finish']][seed%3]
+    openings=[]
+    for j in range(4):
+        side=SIDES[j];length=[w,d,w,d][j];i=(f['front']+j)%4
+        items=[(bay,level,k) for s,bay,level,k in old['layout'] if s==i]
+        if not items:continue
+        bays=max(b for b,_,_ in items)+1;levels=max(l for _,l,_ in items)+1
+        for b,l,k in items:
+            u=(b+.5)*length/bays
+            if j>=2:u=length-u
+            door=k=='door'
+            if door:
+                require(j==0 and abs(f['u']-u)<.04,'different source door')
+                u=f['u']
+            z=.066 if door else height*l/levels+(.82 if c['style']=='cottage' else .71)
+            width=1.0 if door else min(1.22 if c['style']=='cottage' else 1.04,length/bays-.65)
+            wh=2.2 if door else min(1.66,height*(l+1)/levels-z-.37)
+            require(min(width,wh)>.72 and z+wh<height-.24,'opening clearance')
+            if not door and l==0:require(g+z>f['perimeter_z'][1]+.14,'low sill')
+            openings.append(dict(id=f'bay{b}_level{l}',side=side,u=u,z=z,type=k,w=width,h=wh))
+    require(sum(o['type']=='door' for o in openings)==1 and len(openings)>=3,'missing residential bays')
+    vol=dict(id='body',x=0,y=0,z=f['base'],w=w,d=d,h=f['height'],rise=f['rise'],roof=f['roof'],material=tone,openings=openings)
+    if tone=='brick' and seed%2:vol['sides']={'back':'taupe'}
+    site=dict(id=id,name=id,method='D',loc=f['loc'],yaw=f['yaw'],volumes=[vol])
+    objects=layout(site,TILE)
+    assert len(objects)==len(set(x['id'] for x in objects))
+    return site
+def run():
+    global tree
+    version=validate(True)
+    assert version=='R3-mask-4d73b87b1f38b164'
+    stream=frozen(ROOT/'tools/phase4b/streaming/source/batches.json')['rows']
+    bound={i:k for k,b in stream.items() for i in b['ids']}
+    refs=frozen(S/'phase4c/references/inventory/buildings.json')['units']
+    units={u['source_feature']:u for u in refs if u.get('source_feature') and u['kind'] in ('building','part')}
+    zones={f['properties']['zone']:sh.geometry.shape(f['geometry']) for f in frozen(R/'zones.geojson')['features']}
+    for poly in zones.values():sh.prepare(poly)
+    saved=frozen(PC/'preview/stats.json')['buildings']
+    plans=frozen(PC/'plan.json')['buildings']
+    cases={c['id']:c for c in plans}
+    assert len(cases)==23066
+    links=frozen(S/'roads6/plan/region.json')['links']
+    kit={k.split(':',1)[1]:v['batch'] for k,v in frozen(R/'mask/sources.json').items() if k.startswith(('building/elm:','building/germania:'))}
+    parts={u['source_feature']:u['parent'].removeprefix('B:') for u in frozen(S/'elm/scope.json') if u['kind']=='part' and u.get('batch')}
+    retired={u['source_feature'] for u in frozen(AD/'retired.json')}
+    held=set(k for k in stream if k[-4:] in ('0122','0123','0149'))
+    print('input',len(bound),len(units),len(kit),len(parts),len(retired),flush=True)
+    geoms=[shape(c) for c in plans]
+    tree=sh.STRtree(geoms)
+    inventory={};fits={}
+    def meta(id,p):
+        center=p.representative_point();xy=[center.x,center.y]
+        zone=next((z for z,v in zones.items() if v.covers(center)),None)
+        touches=[z for z,v in zones.items() if v.intersects(p)]
+        return dict(batch=bound[id],zone=zone,zones=touches,center=xy,area_m2=round(p.area,3))
+    for idx,c in enumerate(plans):
+        id=c['id'];p=geoms[idx];k=bound[id]
+        row=inventory[id]=meta(id,p)
+        unit=units.get(id,{})
+        minor=p.area<40 or unit.get('kind')=='part'
+        possible=c['style'] in ('cottage','sash') and not minor
+        row.update(candidate=possible,status='fallback',tier=c['tier'],style=c['style'],source=c['context']['source'])
+        if id in kit:row.update(status='existing D/B',parent=id,batch=kit[id],reason='adopted kit',candidate=True);continue
+        if id in parts:row.update(status='absorbed',parent=parts[id],reason='existing adopted part',candidate=False);continue
+        if id in retired:row.update(status='retired',reason='previous retirement',candidate=False);continue
+        if id=='VGIN:2317466':row.update(status='authored',reason='Sophia revision');continue
+        try:
+            require(k not in held,'protected mixed batch')
+            require(possible,'small or ancillary' if minor else 'workshop proxy')
+            require(row['zone'] is not None,'outside world')
+            fits[id]=proposed(c,id,row,geoms,idx,saved[id],links)
+        except Hold as err:row['reason']=str(err)
+    for id,k in bound.items():
+        if k.startswith('SM_Keep_'):
+            if id in units:p=sh.Polygon(units[id]['footprint_local'])
+            else:
+                p=sh.Point(*np.mean(np.asarray([stream[k]['pivot'][:2]])/[100,-100],axis=0))
+            inventory[id]=dict(**meta(id,p),candidate=False,status='retained',reason='retained authored batch',zone_method='reference' if id in units else 'batch anchor')
+    print('plan geometry',len(fits),Counter(v.get('reason') for v in inventory.values()).most_common(15),flush=True)
+    ids=sorted(fits,key=lambda i:(cases[i]['context']['tile'],i));recipes={}
+    for id in ids:
+        f=fits[id]
+        try:
+            gradefit(f,cases[id])
+            recipes[id]=recipe(f,cases[id],saved[id])
+        except (Hold,ValueError) as e:inventory[id]['reason']=str(e)
+    print('grade-ready',len(recipes),Counter(v.get('reason') for v in inventory.values()).most_common(20),flush=True)
+    spans=frozen(R.parent/'R3a/index.json')
+    hits=Counter()
+    for id in list(recipes):
+        g=fits[id]['guard'];batch=inventory[id]['batch']
+        sh.prepare(g)
+        for kind,owner,ii,xyz,geom in records(g.bounds):
+            if kind=='building' and owner==batch:
+                # Exclude this exact replaced shell, never its batch neighbors.
+                ranges=spans[id]['near']
+                geom=geom[~np.logical_or.reduce([(ii>=a)&(ii<b) for a,b in ranges])]
+            if sh.intersects(g,geom).any():
+                hits[kind]+=1;inventory[id]['reason']='R3 '+kind
+                recipes.pop(id);break
+    print('veto',hits,'remain',len(recipes),flush=True)
+    for k,v in stream.items():
+        if set(v['ids'])<=recipes.keys():
+            id=v['ids'][-1];recipes.pop(id);inventory[id]['reason']='retain batch anchor'
+    selected={}
+    for id in sorted(recipes):
+        f=fits[id]
+        row=inventory[id]
+        row.update(status='selected',reason='street and grade fit',parent=id)
+        selected[id]=dict(**row,**{k:f[k] for k in ('loc','yaw','roof','rise','top','height','base','error','road','grade','grade_meshes','perimeter_z','front')},
+                          door=[*f['edge'],f['ground']+.066],normal=(-f['n']).tolist(),pitch=cases[id]['pitch'],street=cases[id]['access']['road'],threshold_shift_m=f['ground']-cases[id]['ground'],model=cases[id]['model'],footprint=cases[id]['footprint'])
+    assert len(inventory)==len(bound) and all('reason' in r for r in inventory.values())
+    previous=read(O/'first/selected.json')
+    write('diff.json',dict(removed=sorted(previous.keys()-selected.keys()),added=sorted(selected.keys()-previous.keys())))
+    write('inventory.json',inventory);write('recipes.json',recipes);write('selected.json',selected);write('evidence.json',dict(pins=pins,mask=version))
+    print('Selected',len(selected),len(set(r['batch'] for r in selected.values())),Counter((r['zone'],r['roof']) for r in selected.values()))
+if __name__=='__main__':run()
+

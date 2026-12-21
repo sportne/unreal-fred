@@ -1,0 +1,110 @@
+from source import *
+from grade import owners,sample
+SIZE=128
+X,Y,R,T=read(pc/'c3/geo/final/manifest.json')['bounds']
+def bins(x,X,s):return range(math.floor(x/s),math.ceil(X/s))
+def cid(i,j):return f'E{i:+d}_N{j:+d}'
+def links(bb,s,ue=False):
+ x,y,X,Y=bb
+ if ue:y,Y=-Y,-y
+ return [(i,j) for i in bins(x,X,s) for j in bins(y,Y,s)]
+def frame(i,j):
+ return [max(X,i*SIZE),max(Y,j*SIZE),min(R,(i+1)*SIZE),min(T,(j+1)*SIZE)]
+def cellrows():
+ return [(cid(i,j),frame(i,j)) for i,j in links((X,Y,R,T),SIZE)]
+def zones():
+ domain=sh.box(X,Y,R,T)
+ play=areas()
+ apron=play.buffer(200,quad_segs=128)
+ z=dict(playable=play,scenery200=apron.difference(play),remaining=domain.difference(apron))
+ assert abs(sum(g.area for g in z.values())-domain.area)<.001
+ geojson(out/'zones.geojson',[feature(g,zone=k,area_m2=g.area) for k,g in z.items()])
+ return z
+def tiles(g,bb):
+ l,b,r,t=bb
+ if l>=r or b>=t or g.is_empty or g.area==0:return
+ if r-l==1 and t-b==1:
+  yield cid(l,b),g
+  return
+ if r-l>t-b:
+  x=(l+r)//2
+  children=((l,b,x,t),(x,b,r,t))
+ else:
+  y=(b+t)//2
+  children=((l,b,r,y),(l,y,r,t))
+ for x,y,X1,Y1 in children:
+  a=sh.clip_by_rect(g,x*SIZE,y*SIZE,X1*SIZE,Y1*SIZE)
+  if not a.is_valid:a=a.buffer(0)
+  yield from tiles(a,(x,y,X1,Y1))
+def partition(g):
+ x,y,m,n=g.bounds
+ return dict(tiles(g,(math.floor(x/SIZE),math.floor(y/SIZE),math.ceil(m/SIZE),math.ceil(n/SIZE))))
+def main():
+ z=zones()
+ cells={k:dict(bounds=b,zones={},parts=[],overlap_m2=0) for k,b in cellrows()}
+ clips={}
+ for name,geom in z.items():
+  clipped=partition(geom)
+  assert abs(sum(t.area for t in clipped.values())-geom.area)<.001
+  for key,t in clipped.items():
+   cells[key]['zones'][name]=dict(area_m2=t.area,terrain_m2=0)
+   clips[key,name]=t
+ owners_meta=[]
+ for name,d in owners.items():
+  g=sh.from_wkb((out/'grade'/(name+'.wkb')).read_bytes())
+  owners_meta.append(feature(g,id=name,area=d['area'],far=d['far'],area_m2=g.area))
+  polygons=partition(g)
+  exposure=sum(a.area for a in polygons.values())
+  assert abs(exposure-g.area)<.002,(name,exposure-g.area)
+  zz=Counter()
+  for k,a in polygons.items():
+   row=cells[k]
+   for label,zr in row['zones'].items():
+    t=a if len(row['zones'])==1 else clips[k,label].intersection(a)
+    if t.area<=0:continue
+    pt=t.representative_point()
+    q=sample(pt.x,pt.y,name)
+    if not q:
+     # For a thin sliver or degenerate line in an intersection choose the broadest polygon.
+     pt=max(sh.get_parts(t),key=lambda x:x.area).representative_point()
+     q=sample(pt.x,pt.y,name)
+    rec=dict(owner=name,zone=label,area_m2=t.area)
+    if q:rec.update(x=pt.x,y=pt.y,z=q[0]['z'],face=q[0]['face'],slope=q[0]['slope'])
+    else:rec.update(hold='no_grade_sample')
+    row['parts'].append(rec)
+    zz[label]+=t.area
+    zr['terrain_m2']+=t.area
+  assert abs(sum(zz.values())-g.area)<.002
+  d['zones']=zz
+  print(name,len(polygons),round(sum(zz.values())),flush=True)
+ # Deduct the exact overlap at joints from the union totals only. Keep the raw registry geometry for queries.
+ intersections=[]
+ for i,aa in enumerate(owners):
+  g=sh.from_wkb((out/'grade'/(aa+'.wkb')).read_bytes())
+  for bb in list(owners)[i+1:]:
+   x,y,r,t=owners[bb]['xy']
+   if g.bounds[2]<=x or g.bounds[3]<=y or g.bounds[0]>=r or g.bounds[1]>=t:continue
+   h=sh.from_wkb((out/'grade'/(bb+'.wkb')).read_bytes())
+   overlap=g.intersection(h)
+   if overlap.area>0:intersections.append((aa,bb,overlap))
+ print('area overlaps',len(intersections),sum(g.area for _,_,g in intersections),flush=True)
+ # If three owners meet over a nonzero area, use true union geometry in the affected cell.
+ affected=set()
+ for _,_,g in intersections:affected.update(partition(g))
+ for k in affected:
+  row=cells[k]
+  geoms=[sh.clip_by_rect(sh.from_wkb((out/'grade'/(name+'.wkb')).read_bytes()),*row['bounds']).buffer(0) for name in {p['owner'] for p in row['parts']}]
+  merged=sh.union_all(geoms)
+  for label,r in row['zones'].items():
+   exact=merged.intersection(clips[k,label]).area
+   row['overlap_m2']+=r['terrain_m2']-exact
+   r['terrain_m2']=exact
+ for k,row in cells.items():
+  assert abs(sum(r['area_m2'] for r in row['zones'].values())-sh.box(*row['bounds']).area)<.0001
+  assert all(r['terrain_m2']-r['area_m2']<.0001 for r in row['zones'].values())
+ geojson(out/'owners.geojson',owners_meta)
+ geojson(out/'overlaps.geojson',[feature(g,owner_a=a,owner_b=b,area_m2=g.area) for a,b,g in intersections])
+ save(out/'owners.json',owners)
+ save(out/'grid.json',cells)
+ print(len(cells),len(owners),len(affected),sum('hold' in q for v in cells.values() for q in v['parts']))
+if __name__=='__main__':main()

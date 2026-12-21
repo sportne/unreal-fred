@@ -1,0 +1,25 @@
+"""Per-zone presence of actual exclusion shapes including any boundary contacts."""
+from grid import *
+sys.path.insert(0,str(out/'mask'))
+import mask
+def parts():
+ boxes=cellrows()
+ shapes={r['properties']['zone']:sh.geometry.shape(r['geometry']) for r in read(out/'zones.geojson')['features']}
+ return {(key,name):g for name,geom in shapes.items() for key,g in partition(geom).items()}
+def scan():
+ uid=mask.validate()
+ sections=parts(); names=list(sections);tree=sh.STRtree(list(sections.values()))
+ found=defaultdict(set)
+ seen=Counter()
+ timer=time.perf_counter()
+ # Stream verified records, testing membership against actual geometry rather than extent.
+ for cat,owner,ids,_,polys in mask.records((X,Y,R,T)):
+  seen[cat]+=len(polys)
+  pairs=tree.query(polys,predicate='intersects')
+  found[cat].update(np.unique(pairs[1]).tolist())
+ print(round(time.perf_counter()-timer,1),uid,{k:len(v) for k,v in found.items()},seen,flush=True)
+ if uid!=mask.validate():raise ValueError('Mask changed while scanning')
+ result={k:sorted(names[i] for i in v) for k,v in found.items()}
+ assert set(result)==set(mask.KINDS)
+ save(out/'touches.json',dict(id=uid,rule='Any intersection including boundary contact across positive-area clipped cell-zone sections. A veto is not evidence of clear ground elsewhere.',classes=result))
+if __name__=='__main__':scan()

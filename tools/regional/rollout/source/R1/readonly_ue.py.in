@@ -1,0 +1,66 @@
+"""Read-only UE 5.9 verification of the staged candidate. No saved level or package changes."""
+import ast,hashlib,json,math,os,sys,types
+from pathlib import Path
+import unreal as u
+here=Path(__file__).resolve().parent
+repo=here.parents[2]
+world=here.parent/'world/region'
+assert __debug__ and Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==world
+assert not os.environ.get('FRED_STREAM_HISTORICAL')
+assert not (world/'Content/Review').exists()
+sys.dont_write_bytecode=True
+src=repo/'tools/phase4b/streaming'
+sys.path.insert(0,str(src))
+from regional import CUSTOM,DISTANT,ELM_KIT,GERMANIA_KIT,NEIGHBORS,ACTORS,BASE,MAP,SOURCE,cell,read,sha
+def disk(package,extension='.uasset'):
+ assert package.startswith('/Game/')
+ return world/'Content'/(package[6:]+extension)
+def write(name,value):
+ (here/(name+'.json')).write_text(json.dumps(value,indent=2),encoding='utf8')
+E=u.EditorAssetLibrary
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+ED=u.get_editor_subsystem(u.UnrealEditorSubsystem)
+W=u.WorldPartitionBlueprintLibrary
+def extract(path,methods):
+ tree=ast.parse(path.read_text(encoding='utf8'))
+ tree.body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in methods]
+ assert len(tree.body)==len(methods)
+ exec(compile(tree,str(path),'exec'),globals())
+extract(repo/'tools/phase4handoff/ue_pilot.py',['package','actors','component','sequences'])
+wp=types.SimpleNamespace(package=package,actors=actors,component=component,sequences=sequences)
+extract(src/'ue_stream.py',['catalog','compare','check_transform','check_body','group_record','check_blocks','proxies'])
+textures={}
+def check_textures(kit,names):
+ # Staged content-only project intentionally lacks Art. Compare metadata using original files.
+ for name in names:
+  path=repo/'Art/World'/(kit.split('/')[-1]+'Pilot')/(name+'.png')
+  tex=u.load_asset(kit+'/'+name)
+  expected=hashlib.sha256(path.relative_to(repo).as_posix().encode()+path.read_bytes()).hexdigest()
+  assert E.get_metadata_tag(tex,'KitSource')==expected
+  textures[kit+'/'+name]=expected
+proxies(save=False)
+result=catalog()
+write('actors',result)
+original=read('prepared')['actors']
+assert result.keys()-original.keys()=={'WorldPartitionMiniMap0'} and result['WorldPartitionMiniMap0']['kind']=='WorldPartitionMiniMap'
+assert original.keys()-result.keys()==set()
+assert {k for k in original if original[k]!=result[k]}==set(CUSTOM)
+live=actors()
+revision=json.loads((src/'source/batches.json').read_bytes())['revision']
+sophia=E.get_metadata_tag(live[revision['batch']].static_mesh_component.static_mesh,'Regional02')
+assert sophia==revision['digest'],sophia
+far=json.loads((here/'reload.json').read_bytes())
+adopted=repo/'Saved/elm/adoption/stream/Saved/stream03/map/reload.json'
+assert far==json.loads(adopted.read_bytes())
+older=read('reload')
+assert {k for k in older if older[k]!=far[k]}==set(CUSTOM)
+assert json.loads((here/'runtime_ids.json').read_bytes())==read('runtime_ids')
+detail={}
+for k,spec in CUSTOM.items():
+ a=live[k]
+ groups=sorted(group_record(c) for c in a.get_components_by_class(u.InstancedStaticMeshComponent))
+ detail[k]=dict(group_count=len(groups),instance_count=sum(len(g[3]) for g in groups),digest=hashlib.sha256(json.dumps(groups).encode()).hexdigest(),near=result[k]['tri'],far=far[k]['tri'],bodies={c.static_mesh.get_path_name():c.static_mesh.get_num_triangles(0) for c in a.get_components_by_class(u.StaticMeshComponent) if '/SM_Collision_' in c.static_mesh.get_path_name()})
+assert not any('/Game/Review/' in json.dumps(x) for x in [far,result])
+write('ue_report',dict(status='PASS',build_id=json.loads((here/'manifest.json').read_bytes())['build_id'],engine=u.SystemLibrary.get_engine_version(),level=wp.package(),descriptors=len(W.get_actor_descs()),actors=len(result),spatial_batches=len(far),hlod_packages=len({r['package'] for r in far.values()}),far_triangles=sum(r['tri'] for r in far.values()),sophia=revision,blocks=detail,sky=sequences(),kit_sources=textures,reload_matches_installed=True,runtime_ids_match_installed=True,reference='Saved/stream03/map receipts, Saved/elm/adoption/stream/Saved/stream03/map/reload.json, tools/phase4b/streaming/regional.py',extra_editor_actor='WorldPartitionMiniMap0',adopted_updates=sorted(CUSTOM),limits='Commandlet only. No play, benchmark, live editor, reimport or save. Kit texture source hashes verified from production Art by read-only access, not from staged import paths.'))
+

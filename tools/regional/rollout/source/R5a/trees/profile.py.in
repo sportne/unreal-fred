@@ -1,0 +1,63 @@
+from size import *
+def run():
+    q=dict(np.load(OUT/'peak_support.npz'))
+    x=q['px']-L;y=q['py']-B
+    z=surface.prior.arrays()['z']
+    labels=surface.prior.arrays()['codes']
+    # Re-read the raw class-1 heights. Do not impose R5's 4-36 m cutoff,
+    # neighborhood, footprint or crown-size requirements on this control.
+    raw=np.full(len(x),-np.inf,'f4')
+    area=np.zeros(c.SHAPE,dtype='f4')
+    for file,tag in [('d8_7',0),('d9_0_play',2),('d0_9_play',3)]:
+        data=np.load(W/('ept_'+file+'.npy'),mmap_mode='r')
+        for j in range(0,len(data),500000):
+            a=data[j:j+500000];a=a[(a[:,3]==1)&((tag==0)|(a[:,4]==tag))]
+            i1=np.floor(a[:,0]).astype('i4')-L;j1=np.floor(a[:,1]).astype('i4')-B
+            h=a[:,2]-z[j1,i1];ok=np.isfinite(h)
+            np.maximum.at(area,(j1[ok],i1[ok]),h[ok])
+    result={}
+    for key,group in [('forest',[40]),('other',[26,41])]:
+        rows=area[np.isin(labels,group)&(area>0)]
+        result[key]=dict(positive_class1_cells=len(rows),quantiles=pct(rows),above36=int((rows>36).sum()),above45=int((rows>45).sum()),below4=int((rows<4).sum()))
+    forest=q['robust']&(labels[y,x]==40)
+    pts=np.stack((x,y),1)
+    data=cKDTree(pts)
+    selected=pts[forest]
+    h=q['height'][forest]
+    # Estimate stand-scale separation from peak bisectors and an independent
+    # 30% height decline. Split at ANY nearby sampled peak even if it is lower.
+    d,n=data.query(selected,40)
+    dv=pts[n[:,1:]]-selected[:,None]
+    dirs=np.arange(16)*np.pi/8
+    spans=[];stops=[]
+    x,y=selected.T
+    for t in dirs:
+        along=dv[:,:,0]*np.cos(t)+dv[:,:,1]*np.sin(t)
+        split=(d[:,1:]**2/np.where(along>0,2*along,1e-8)).min(axis=1)
+        # Adjacent 3x3 samples in 2 m steps reduce individual gaps.
+        # Missing samples are censored rather than read as open ground.
+        stop=np.zeros(len(x),'u1');span=np.zeros(len(x),'f4')
+        for rad in range(2,17,2):
+            active=stop==0
+            i=x+int(np.rint(rad*np.cos(t)));j=y+int(np.rint(rad*np.sin(t)))
+            win=np.maximum.reduce([area[j+dy,i+dx] for dx in [-1,0,1] for dy in [-1,0,1]])
+            hit=active&(split<=rad)
+            span[hit]=split[hit];stop[hit]=1
+            miss=(stop==0)&(win==0)
+            stop[miss]=3
+            drop=(stop==0)&(win<.70*h)
+            span[drop]=rad-1;stop[drop]=2
+        spans.append(span);stops.append(stop)
+    width=np.array(spans);f=np.array(stops)
+    both=(width[:8]>0)&(width[8:]>0)
+    pairs=np.where(both,width[:8]+width[8:],np.nan)
+    valid=both.sum(0)>=5
+    overall=np.nanmedian(pairs[:,valid],axis=0)
+    result['woodland_profile']=dict(peak_n=len(x),valid_n=int(valid.sum()),valid_quantiles=pct(overall),
+        censors_or_missing=int(((f==0)|(f==3)).sum()),split=int((f==1).sum()),height_drop=int((f==2).sum()),
+        peak_heights=pct(h),tall_quantiles=pct(overall[(h[valid]>=25)&(h[valid]<=35)]),
+        narrow=int((overall<10).sum()),broad=int((overall>=16).sum()),middle=int(((overall>=10)&(overall<16)).sum()))
+    print(result,flush=True)
+    write('profile.json',result)
+    np.savez(OUT/'widths.npz',px=x[valid]+L,py=y[valid]+B,profile=overall)
+if __name__=='__main__':run()

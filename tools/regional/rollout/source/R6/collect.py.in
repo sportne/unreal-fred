@@ -1,0 +1,37 @@
+from stage import *
+import csv
+pack=root/'package/Windows'
+exe=pack/'Fredericksburg.exe'
+toc=pack/'Fredericksburg/Content/Paks/Fredericksburg-Windows.utoc'
+def package_files():
+ return {f.relative_to(pack).as_posix():dict(bytes=f.stat().st_size,sha256=sha(f)) for f in sorted(pack.rglob('*')) if f.is_file()}
+def capture():
+ assert read(root/'cook_rc.json')==0
+ assert toc.is_file() and exe.is_file()
+ with (root/'utoc.log').open('wb') as out:
+    subprocess.run([engine/'Binaries/Win64/UnrealPak.exe',toc,'-List','-Csv='+str(root/'contents.csv')],cwd=root,check=True,stdout=out,stderr=subprocess.STDOUT)
+ files=package_files()
+ digest=cp.digest({k:v['sha256'] for k,v in files.items()})
+ assert len(files)>5 and all(any(k.endswith(e) for k in files) for e in ('.pak','.utoc','.ucas','UnrealGame.exe'))
+ assert 'Fredericksburg.exe' in files
+ write(root/'package_files.json',files)
+ info=dict(build='R6-'+digest[:16],sha256=digest,source=m['build_id'],files=len(files),bytes=sum(t['bytes'] for t in files.values()),launch=str(root/'Launch.cmd'),launch_sha=sha(root/'Launch.cmd'),exe=str(exe),inner=str(next(pack.glob('Engine/Binaries/Win64/UnrealGame.exe'))),files_sha=sha(root/'package_files.json'),utoc_index_sha=sha(root/'contents.csv'),cook=read(root/'uat.json'))
+ write(root/'package.json',info);print(info['build'],info['files'],info['bytes'],flush=True)
+def runtime():
+ # Bootstrap starts UnrealGame. No map argument, no runtime setting or graphics override beyond headless rendering.
+ log=root/'startup.log'
+ args=[exe,'-nullRHI','-nosplash','-NoSound','-unattended','-nosaveconfig','-nop4','-UserDir='+str(root/'startup_user'),'-abslog='+str(log),'-ExecCmds=csvprofile START,csvprofile FRAMES=105','-csvExecCmds=50:wp.Runtime.DumpStreamingSources,65:GetAll PlayerController Pawn,92:quit','-ExitAfterCsvProfiling']
+ write(root/'startup_command.json',list(map(str,args)))
+ rc=subprocess.run(args,cwd=pack,timeout=400)
+ rc.check_returncode()
+ text=log.read_text(errors='ignore')
+ assert 'Log file closed' in text
+ assert level in text
+ print('startup done',flush=True)
+def content():
+ with (root/'contents.csv').open(encoding='utf-8-sig') as f: rows=list(csv.DictReader(f,skipinitialspace=True))
+ prefix='../../../Fredericksburg/'
+ return {r['Filename'][len(prefix):].lower() for r in rows if r['Filename'].startswith(prefix)}
+if __name__=='__main__':
+ for mode in sys.argv[1:]:{'capture':capture,'runtime':runtime}[mode]()
+

@@ -1,0 +1,38 @@
+"""Hash installed runtime files and compare against R1 plus approved Roads 06 only."""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import json, hashlib
+O=Path(__file__).resolve().parent
+ROOT=O.parents[2]
+R=O.parent
+W=ROOT/'Saved/roads6/world'
+def read(p):return json.loads(p.read_bytes())
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def inventory(target,exclude_review=False):
+    paths=[target/'Fredericksburg.uproject']+[p for d in ['Config','Content'] for p in (target/d).rglob('*') if p.is_file() and not(exclude_review and p.is_relative_to(target/'Content/Review'))]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return {p.relative_to(target).as_posix():h for p,h in zip(paths,pool.map(sha,paths))}
+def verify():
+    assert __debug__
+    r1=read(R/'R1/manifest.json')
+    r2=read(R/'R2/manifest.json')
+    snap=R/'R1/snapshot'
+    deploy=R/'world/region'
+    prev=W/'region'
+    a=inventory(snap)
+    b=inventory(deploy)
+    c=inventory(prev,True)
+    assert a==r1['files']=={n:h for n,h in read(W/'original.json').items() if not n.startswith('Content/Review/')}
+    approved=read(W/'filesRegion.json')['changed']
+    assert len(approved)==33 and b==c==r2['files']==a|approved and set(a)==set(b)
+    delta={k:h for k,h in b.items() if a[k]!=h}
+    assert delta==r2['changed']==approved
+    assert len(a)==3327
+    assert all(not (snap/k).samefile(deploy/k) and not (prev/k).samefile(deploy/k) for k in a)
+    assert r2['parent']==r1['build_id']=='R1-5c3b3f61f7dbc99b'
+    digest=hashlib.sha256(json.dumps(b,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    assert digest==r2['sha256'] and 'R2-'+digest[:16]==r2['build_id']=='R2-8dc3528e7a613419'
+    summary=dict(status='PASS',R1=r1['build_id'],R2=r2['build_id'],R2_sha256=digest,independent_files=len(b),verified_runtime_scope='Content excluding Review + Config + Fredericksburg.uproject',matches_approved_preview=len(c),market_square_unchanged=sum(k.startswith('Content/MarketSquare/') and k not in delta for k in a),unchanged=len(b)-len(delta),changed=len(delta),approved_changes=delta)
+    (O/'install.json').write_text(json.dumps(summary,sort_keys=True,indent=1)+'\n',encoding='utf8')
+    print('PASS',summary['R2'],len(delta),len(b))
+if __name__=='__main__':verify()

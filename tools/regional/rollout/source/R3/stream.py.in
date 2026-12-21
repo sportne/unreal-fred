@@ -1,0 +1,29 @@
+"""Independent crosswalk at the Unreal partition grid. Index placement only, not actor residency."""
+from grid import *
+def run():
+ names=read(out/'stream_links.json')
+ zones={r['properties']['zone']:sh.geometry.shape(r['geometry']) for r in read(out/'zones.geojson')['features']}
+ grid={}
+ totals=Counter()
+ for i,j in links((X,Y,R,T),600,True):
+  key=f'X{i:+d}_Y{j:+d}'
+  b=sh.box(max(X,i*600),max(Y,-(j+1)*600),min(R,(i+1)*600),min(T,-j*600))
+  u={name:g.intersection(b).area for name,g in zones.items()}
+  grid[key]=dict(bounds=list(b.bounds),indices=[i,j],zones={k:v for k,v in u.items() if v>0},cells=sorted(names[key]),owners={})
+  for k,v in u.items():totals[k]+=v
+ assert all(abs(v.area-totals[k])<.001 for k,v in zones.items())
+ for name,d in owners.items():
+  g=sh.from_wkb((out/'grade'/(name+'.wkb')).read_bytes())
+  mass=0
+  for i,j in links(g.bounds,600,True):
+   key=f'X{i:+d}_Y{j:+d}'
+   if key not in grid:continue
+   t=sh.clip_by_rect(g,*grid[key]['bounds'])
+   if not t.is_valid:t=t.buffer(0)
+   if t.area<=0:continue
+   mass+=t.area
+   grid[key]['owners'][name]=t.area
+  assert abs(mass-g.area)<.001,(name,mass-g.area)
+ save(out/'stream.json',grid)
+ print(len(grid),len([k for k,r in grid.items() if len(r['zones'])>1]),Counter(z for v in grid.values() for z in v['zones']))
+if __name__=='__main__':run()

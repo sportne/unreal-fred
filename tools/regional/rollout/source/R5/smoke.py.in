@@ -1,0 +1,27 @@
+from pathlib import Path
+import unreal as u,sys
+here=Path(__file__).resolve().parent
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region'
+sys.path.insert(0,str(here))
+from components import add
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+assert u.get_editor_subsystem(u.LevelEditorSubsystem).load_level('/Game/World/Regional/L_RegionalStream')
+V=u.Vector
+pt=V(-30000,-150000,0)
+actor=A.spawn_actor_from_class(u.Actor,pt,u.Rotator())
+actor.set_actor_label('R5Scratch')
+actor.set_editor_property('enable_auto_lod_generation',False)
+actor.set_editor_property('is_spatially_loaded',True)
+label='R5Tree_W001_N002_Core_'
+pairs=[u.Transform(location=pt+V(i*900,0,0),rotation=u.Rotator(yaw=i*30),scale=V(1,1,1)) for i in range(12)]
+for m in ('SM_Fred_BroadTree','SM_Fred_StreetTree','Cylinder'):
+    hidden=m=='Cylinder'
+    sm=u.load_asset(('/Engine/BasicShapes/' if hidden else '/Game/Streetscape/')+m)
+    c=add(label+m,actor,sm,pairs,hidden,[],pt,False)
+    u.log('R5 scratch '+str([m,sm.get_num_triangles(0),sm.get_bounding_box(),c.get_path_name(),str(c.get_editor_property('component_tags')[0]),actor.get_actor_location(),c.get_world_location(),c.get_instance_transform(0,True).translation]))
+components=actor.get_components_by_class(u.InstancedStaticMeshComponent)
+assert len(components)==3
+assert not components[-1].is_visible()
+assert all(v.get_instance_count()==12 for v in components)
+assert A.destroy_actor(actor)
+u.log('R5 smoke pass')

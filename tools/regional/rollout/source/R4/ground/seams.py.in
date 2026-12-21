@@ -1,0 +1,38 @@
+"""Source RGBA and every protected footprint, including padding and diagonal pairs."""
+from common import *
+from collections import Counter
+def main():
+    t=read(OUT/'textures.json');bounds=t['bounds']; cores=t['cores']
+    raw=np.load(OUT/'finish.npy',mmap_mode='r')
+    shared={};types=Counter();texels=0;min_guard=1e5;pixels=0
+    for key,a in bounds.items():
+        l,b,r,n=a
+        assert all(q%32==0 for q in a)
+        u,v,w,y=cores[key];min_guard=min(min_guard,u-l,v-b,r-w,n-y)
+        rgba=np.asarray(Image.open(OUT/('T_Ground_'+key+'.png')))
+        assert rgba.shape==(n-b,r-l,4)
+        expected=np.zeros((n-b,r-l),'u1')
+        x0,y0=max(L,l),max(B,b)
+        x1,y1=min(U,r),min(T,n)
+        expected[n-y1:n-y0,x0-l:x1-l]=(raw[y0-B:y1-B,x0-L:x1-L][::-1]>0)*255
+        assert np.array_equal(expected,rgba[:,:,3]),key
+        pixels+=expected.size
+        for other,(l2,b2,r2,n2) in bounds.items():
+            if key==other:continue
+            x0,y0=max(l,l2),max(b,b2)
+            x1,y1=min(r,r2),min(n,n2)
+            if x0>=x1 or y0>=y1:continue
+            d=hashlib.sha256(rgba[n-y1:n-y0,x0-l:x1-l].tobytes()).hexdigest()
+            if key<other:shared[key,other]=d;continue
+            assert shared.pop((other,key))==d
+            texels+=(x1-x0)*(y1-y0)
+            u2,v2,w2,y2=cores[other]
+            dims=(min(w,w2)-max(u,u2),min(y,y2)-max(v,v2))
+            k='core' if 'Core' in (key,other) else ('diagonal' if dims==(0,0) else 'edge')
+            types[k]+=1
+    assert not shared and types=={'edge':60,'diagonal':50,'core':4} and min_guard>=12
+    out=dict(textures_sha256=sha(OUT/'textures.json'),pixels=pixels,compared_overlap_pixels=texels,
+        all_alpha_pixels_exact=True,matching_intersections=types,minimum_guard_m=min_guard,
+        mip='Identical aligned RGBA input blocks at every physical overlap, origins divisible by 32. Covers matched 1, 2, 4 and 8 pixel box-filter footprints. No GPU compression or runtime measurement.')
+    print(out);save('seams.json',out)
+if __name__=='__main__':main()

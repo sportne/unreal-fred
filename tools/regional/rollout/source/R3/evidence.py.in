@@ -1,0 +1,78 @@
+"""R3 source layers and geometric cell registry. No prediction. Preserve unsupported entries."""
+from grid import *
+import csv
+def histogram(a):
+ vals=np.bincount(a.ravel(),minlength=1)
+ return {int(k):int(vals[k]) for k in np.flatnonzero(vals)}
+def cellref(bb):
+ x,y,r,t=bb
+ return dict(source=[f'{i:+03d}_{j:+03d}' for i,j in links(bb,500)],stream=[f'X{i:+d}_Y{j:+d}' for i,j in links(bb,600,True)])
+def run():
+ codes,source_bits=[np.load(out/f,mmap_mode='r') for f in ['codes.npy','sources.npy']]
+ cells=read(out/'grid.json')
+ valid_tiles={n[2:-5] for n in read(frozen/'greybox/manifest.json')['tiles'] if n[2] in '+-'}
+ assert len(valid_tiles)==462
+ grid=read(frozen/'coverage/grid.json')
+ refs={(r['x']//100,r['y']//100):i for i,r in enumerate(grid)}
+ assert len(refs)==len(grid)==5556 and all(r['x']%100==r['y']%100==0 for r in grid)
+ zones={r['properties']['zone']:sh.geometry.shape(r['geometry']) for r in read(out/'zones.geojson')['features']}
+ for g in zones.values():sh.prepare(g)
+ layers={key:dict(codes=Counter(),source=Counter(),terrain_m2=0,area_m2=g.area,cells=0,owners=set(),parts=0,positive_area_without_center=0) for key,g in zones.items()}
+ stream=defaultdict(list)
+ grade_check=Counter()
+ for key,row in cells.items():
+  bb=row['bounds'];l,b,r,t=bb
+  links1=cellref(bb)
+  assert set(links1['source'])<=valid_tiles
+  row.update(links1)
+  for q in links1['stream']:stream[q].append(key)
+  ids=[refs[i] for i in links(bb,100) if i in refs]
+  row['audit100']=ids
+  relevant=[grid[i] for i in ids]
+  row['lidar_work_units']=sorted(set(s for i in relevant for s in i['lidar']))
+  audit_m2=sum(max(0,min(r,i['x']+100)-max(l,i['x']))*max(0,min(t,i['y']+100)-max(b,i['y'])) for i in relevant)
+  row['audit100_m2']=audit_m2
+  holds=[]
+  if audit_m2<(r-l)*(t-b):holds.append('partial_or_no_100m_audit')
+  if not row['lidar_work_units']:holds.append('no_100m_lidar_record')
+  if any(t['cls'] in ('missing_buildings','built_partial_gap') for t in relevant):holds.append('building_evidence_gap')
+  if row['overlap_m2']>1e-7:holds.append('terrain_overlap')
+  if not row['parts']:holds.append('no_terrain')
+  row['evidence_flags']=holds
+  grade_check.update(holds)
+  cs=codes[b-Y:t-Y,l-X:r-X];stamp=source_bits[b-Y:t-Y,l-X:r-X]
+  mask=[True]
+  if len(row['zones'])>1:
+   xx,yy=np.meshgrid(np.arange(l,r)+.5,np.arange(b,t)+.5)
+   mask=[sh.intersects_xy(zones['playable'],xx,yy),sh.intersects_xy(zones['scenery200'],xx,yy)]
+   mask[1]&=~mask[0];mask.append(~(mask[0]|mask[1]))
+  counts=0
+  for label,part in row['zones'].items():
+   z=layers[label]
+   where=mask[list(zones).index(label)] if len(mask)>1 else True
+   xs=cs[where];ss=stamp[where]
+   counts+=xs.size
+   h=histogram(xs);sources=histogram(ss)
+   part.update(codes=h,source=sources,samples=xs.size)
+   z['codes'].update(h);z['source'].update(sources)
+   z['cells']+=1
+   z['terrain_m2']+=part['terrain_m2']
+   z['positive_area_without_center']+=int(xs.size==0)
+  assert counts==cs.size
+  for p in row['parts']:
+   z=layers[p['zone']]
+   z['owners'].add(p['owner']);z['parts']+=1
+ assert len(stream)==342
+ for name,z in layers.items():
+  z['owners']=sorted(z['owners']);z['centers']=sum(z['codes'].values())
+  z['water_centers']=sum(z['codes'][i] for i in range(10,15))
+  z['no_terrain_m2']=z['area_m2']-z['terrain_m2']
+  print(name,z['cells'],len(z['owners']),z['parts'],round(z['area_m2'],2),round(z['terrain_m2'],2),z['centers'],z['water_centers'],z['positive_area_without_center'],flush=True)
+ assert sum(z['centers'] for z in layers.values())==(T-Y)*(R-X)
+ print('flagged',grade_check)
+ print('recorded',len({j for v in cells.values() for j in v['audit100']}))
+ save(out/'legacy100.json',[dict(id=i,**{k:v[k] for k in ('x','y','dem_valid','lidar','cls','bldg_src')})for i,v in enumerate(grid)])
+ save(out/'source_cells.json',cells)
+ save(out/'stream_links.json',stream)
+ save(out/'source_counts.json',dict(zones=layers,flags=grade_check))
+if __name__=='__main__':run()

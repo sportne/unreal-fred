@@ -1,0 +1,55 @@
+from size import *
+import ctypes as ct
+lib=ct.CDLL(str(OUT/'trees.dll'))
+ptr=lambda a:a.ctypes.data
+def run():
+    assert surface.validate()=='R4a-ground-b139919066c4b2d8'
+    g=surface.window((L,B,U,T));top=arr('tops');bits=arr('evidence')
+    f=g['finish'];valid=(f>=1)&(f<=3)&(g['extra_path']==0)&(g['extra_bare']==0)
+    cover=np.isin(g['codes'],CROWN)
+    can_overhang=(g['reason']==18)&np.isin(g['appearance'],[1,2,3])
+    dry=valid|can_overhang
+    light=nd.maximum_filter(arr('seen'),size=5,mode='constant')
+    rng=np.random.default_rng(50031)
+    candidates=[arr('all')]
+    for y0 in range(0,c.H,500):
+        # 4 m grid in lidar coverage and second 9 m grid away from it.
+        for k,step in [(3,4),(4,9)]:
+            u,v=np.meshgrid(np.arange(0,c.W,step),np.arange(y0,min(c.H,y0+500),step))
+            x=u.ravel()+rng.integers(step,size=u.size);y=v.ravel()+rng.integers(step,size=v.size)
+            q=(x>=6)&(x<c.W-6)&(y>=6)&(y<c.H-6)&(y<y0+500)
+            x=x[q];y=y[q]
+            seen=light[y//5,x//5]>0
+            use=(np.isin(g['codes'][y,x],DRY)&seen) if k==3 else ((g['codes'][y,x]==40)&~seen&(g['zone'][y,x]!=0))
+            x=x[use];y=y[use]
+            if not len(x):continue
+            h=np.zeros(len(x),'i4');src=np.zeros(len(x),'i4');hits=np.zeros(len(x),'i4');reason=np.zeros(len(x),'i4')
+            if k==3:
+                v=[]
+                for dx in range(-3,4):
+                    for dy in range(-3,4):
+                        if dx*dx+dy*dy>10:continue
+                        v.append(top[y+dy,x+dx]);src|=bits[y+dy,x+dx]
+                vals=np.sort(np.stack(v,1),axis=1)
+                hits=(vals>0).sum(1)
+                h=vals[np.arange(len(x)),vals.shape[1]-1-np.floor(.20*hits).astype('i4')]
+                reason[(hits<5)|(h<510)]=1
+            else:
+                wood=np.zeros(len(x),'u1')
+                for dx in range(-3,4):
+                    for dy in range(-3,4):wood+=g['codes'][y+dy,x+dx]==40
+                reason[wood<43]=4
+                h=rng.integers(1330,2080,len(x))
+            candidates.append(np.column_stack([x+L,y+B,x+L,y+B,h,hits,hits*0,g['codes'][y,x],g['zone'][y,x],src,reason,hits*0+k]).astype('i2'))
+    data=np.vstack(candidates)
+    xy=np.ascontiguousarray(data[:,2:4],'i4')
+    metrics=np.empty((len(data),5),'f4')
+    lib.disks.argtypes=[ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_void_p,ct.c_void_p]
+    lib.disks.restype=None
+    lib.disks(ptr(xy),len(xy),ptr(valid),ptr(dry),ptr(cover),ptr(metrics))
+    reason=data[:,10]
+    reason[(reason==0)&((metrics[:,0]<=1.5)|(metrics[:,1]<1.95)|((data[:,11]==4)&(metrics[:,0]<5.5)))]=2
+    reason[(reason==0)&(data[:,11]==3)&(metrics[:,2]<.62)]=4
+    np.save(OUT/'all.npy',data);np.save(OUT/'disks.npy',metrics)
+    print('candidate',len(data),np.bincount(reason),np.bincount(data[reason==0,11]),flush=True)
+if __name__=='__main__':run()

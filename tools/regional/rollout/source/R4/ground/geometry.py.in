@@ -1,0 +1,85 @@
+"""Conservative R3a cell scan. Every projected shape uses all owners before any page crop."""
+from common import *
+import ctypes as ct,sqlite3
+from contextlib import closing
+from collections import Counter
+dll=ct.CDLL(str(OUT/'grid.dll'))
+ptr=ct.c_void_p;i32=ct.c_int
+dll.tri.argtypes=[ptr,ptr,i32,ptr,i32]
+dll.polygon.argtypes=[ptr,ptr,i32,ptr,i32,i32]
+dll.surface.argtypes=[ptr,ptr,ptr,i32]
+dll.tri.restype=dll.polygon.restype=dll.surface.restype=None
+def file(name,dtype,reverse):
+    return np.lib.format.open_memmap(OUT/(('check_' if reverse else '')+name+'.npy'),mode='w+',dtype=dtype,shape=SHAPE)
+def pin():
+    hand=read(INV/'handoff.json')
+    assert (L,B,U,T)==(-6500,-4500,4500,6000)
+    for p,h in hand['pins'].items():assert sha(ROOT/p)==h,p
+    assert mask.validate(True)==hand['mask']=='R3a-mask-1ca9cde6c50c50e7'
+    assert sha(INV/'inventory.json')==hand['inventory_sha256']
+    print('Validated',hand['id'],flush=True)
+def ring_segments(g):
+    # Preserve holes and disconnects. Each boundary ring closes on itself.
+    geom=sh.get_parts(sh.boundary(g))
+    a,i=sh.get_coordinates(geom,return_index=True)
+    ok=i[:-1]==i[1:]
+    line=np.zeros((int(ok.sum()),2,3),'f8')
+    line[:,0,:2]=a[:-1][ok];line[:,1,:2]=a[1:][ok]
+    return line
+def run(reverse=False):
+    pin()
+    m=mask.current()
+    veto=file('veto','u1',reverse);veto[:]=0
+    centroid=file('center','u1',reverse);centroid[:]=0
+    z=file('z','f4',reverse);z[:]=np.nan
+    counts=Counter();sites=set()
+    databases=[mask.base.DB,INV/'mask'/m['additions']]
+    runs=mask.exclusions(m['retired_ranges'])
+    for db in databases[::-1] if reverse else databases:
+        print('Loading',db.name,flush=True)
+        with closing(sqlite3.connect(db.as_uri()+'?mode=ro&immutable=1',uri=True)) as conn:
+            for kind,owner,encoding,payload in conn.execute('select kind,owner,encoding,payload from chunks order by id '+('desc' if reverse else 'asc')):
+                rank=REASONS.index(kind)
+                if encoding=='wkb':
+                    g=sh.from_wkb(payload)
+                    assert g.geom_type in ['MultiPolygon','Polygon'] and g.is_valid
+                    line=ring_segments(g)
+                    dll.polygon(veto.ctypes.data,centroid.ctypes.data,rank,line.ctypes.data,len(line),1)
+                    counts[kind]+=1
+                    continue
+                assert encoding=='tri'
+                rows=np.frombuffer(payload,mask.base.DT)
+                if kind=='building' and owner in runs:
+                    f=rows['face'];a=runs[owner];ii=np.searchsorted(a[:,0],f,side='right')-1
+                    rows=rows[(ii<0)|(f>=a[np.maximum(ii,0),1])]
+                if owner.startswith('r3a:'):sites.add(owner)
+                tri=np.ascontiguousarray(rows['xyz'],dtype='f8')
+                dll.tri(veto.ctypes.data,centroid.ctypes.data,rank,tri.ctypes.data,len(tri))
+                counts[kind]+=len(tri)
+    assert len(sites)==240,len(sites)
+    print('Projected',counts,flush=True)
+    grade=read(G/'grade/index.json')
+    footprints=[]
+    for name,d in sorted(grade.items(),reverse=reverse):
+        p=ROOT/d['xyz']['path']
+        assert sha(p)==d['xyz']['sha256']
+        raw=np.load(p,mmap_mode='r')
+        assert raw.dtype=='f8' and raw.flags.c_contiguous
+        dll.surface(veto.ctypes.data,z.ctypes.data,raw.ctypes.data,len(raw))
+        geom=sh.from_wkb((G/'grade'/(name+'.wkb')).read_bytes())
+        assert geom.is_valid and abs(geom.area-d['area_m2'])<1e-4
+        footprints.append(geom)
+    print('Projected grades. Checking exterior terrain edges.',flush=True)
+    terrain=sh.union_all(footprints)
+    assert terrain.is_valid
+    edge=ring_segments(terrain)
+    dll.polygon(veto.ctypes.data,centroid.ctypes.data,11,edge.ctypes.data,len(edge),0)
+    for a in [veto,z,centroid]:a.flush()
+    files={}
+    for n in ('veto','center','z'):
+        x=sha(OUT/(('check_' if reverse else '')+n+'.npy'));files[n+'.npy']=x
+        if reverse:assert x==sha(OUT/(n+'.npy')),n
+    save('repeat_geometry.json' if reverse else 'geometry.json',dict(mask=m['id'],counts=counts,new_sites=len(sites),owners=len(grade),terrain_area_m2=terrain.area,hashes=files))
+    print('DONE',files,flush=True)
+if __name__=='__main__':run('--reverse' in sys.argv)
+

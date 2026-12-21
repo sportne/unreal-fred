@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,sys,os,hashlib
+here=Path(__file__).resolve().parent
+base=here.parent
+repo=base.parents[1]
+world=here/'region'
+def read(p):return json.loads(p.read_bytes())
+def write(p,x):p.write_text(json.dumps(x,indent=2))
+def sha(p):return hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+s=read(base/'R4a/manifest.json')['files']
+assert len(s)==3640
+if __name__=='__main__':
+ sys.path.insert(0,str(base/'R1'));import checkpoint as cp
+ old=base/'R4a/region'
+ assert cp.inventory(old)==s
+ if not world.exists():cp.copy(old,world,s)
+ assert cp.inventory(world)==s
+ cp.independent(world,old,files=s)
+ print('independent',len(s),'verified')

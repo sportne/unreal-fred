@@ -1,0 +1,27 @@
+from limits import *
+def audit():
+    base=read(O/'limits.json'); sel={a[0]:a[1] for a in base['eligible_missing']}
+    lines={str(r['id']):r['geom'] for r in layers.roads() if str(r['id']) in sel}
+    boxes=read(R/'R4a/ground/topology.json')['cores']
+    counts=read(O/'road_centers.json')['districts']['road']
+    terrain=sh.box(-6500,-4500,4500,6000)
+    inside={k:terrain.intersection(v) for k,v in lines.items()}
+    polys={k:[] for k in sel}
+    for key,rec in read(R/'R2-test/mesh_map.json').items():
+        if rec['kind']!='road':continue
+        rows=np.fromfile(ROOT/rec['readback']['path'],dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+        v=(rows['xyz']+np.array(rec['actor_origin_ue_cm']))/[100,-100,100]+[0,0,10]
+        low=np.min(v,axis=1);hi=np.max(v,axis=1)
+        for k,g in inside.items():
+            l,b,r,t=g.bounds
+            q=v[(hi[:,0]>=l)&(low[:,0]<=r)&(low[:,1]<=t)&(hi[:,1]>=b),:,:2]
+            if len(q):polys[k].append(sh.union_all(sh.polygons(q)))
+    issues={}
+    for k,g in inside.items():
+        mid=lines[k].interpolate(.5,normalized=True)
+        length={d:g.intersection(sh.box(*boxes[d])).length for d in counts}
+        assert abs(sum(length.values())-g.length)<.001
+        issues[k]=dict(name=sel[k],inside_midpoint=bool(terrain.contains(mid)),midpoint=[mid.x,mid.y],in_domain_m=g.length,road_contact_m=g.intersection(sh.union_all(polys[k])).length,by_district_m={d:v for d,v in length.items() if v>0},in_empty_m=sum(v for d,v in length.items() if not counts[d]))
+    print(issues)
+    put('endpoints',issues)
+if __name__=='__main__':audit()

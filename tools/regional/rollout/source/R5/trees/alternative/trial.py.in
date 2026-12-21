@@ -1,0 +1,100 @@
+import sys, pathlib
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+from fit import *
+ALT=HERE/'alternative'
+from collections import Counter
+def outlines(d,ids,j):
+    rows=ids[d['mesh'][ids]==j]
+    return rows,polygons(*(d[k][rows] for k in ['x','y','yaw','sx','sy']),MESH[j])
+def crownfield(d,ids):
+    q=np.zeros(c.SHAPE,'u1')
+    for i in range(0,len(ids),30000):
+        for j in range(2):
+            rows,p=outlines(d,ids[i:i+30000],j)
+            if len(rows):paint(q,p)
+    return q
+def run():
+    priors=read(HERE/'legacy.json')
+    legacy=[o for v in priors['owners'].values() for o in v['objects']]
+    poly=np.asarray([o['outline'] for o in legacy])
+    shapes=sh.polygons(poly)
+    px,py=sh.get_x(sh.centroid(shapes)),sh.get_y(sh.centroid(shapes))
+    index=sh.STRtree(shapes)
+    d=dict(np.load(HERE/'fit.npz'))
+    reason=d['reasons']
+    ids=np.where(reason==0)[0]
+    # Restrict to stems close enough to possibly affect a historic actor.
+    distance=cKDTree(np.stack([px,py],axis=1)).query(np.stack([d['x'][ids],d['y'][ids]],axis=1))[0]
+    local=ids[distance<=18]
+    pairs=[]
+    for j in range(2):
+        r,p=outlines(d,local,j)
+        i,k=index.query(sh.polygons(p),predicate='intersects')
+        pairs.append(np.column_stack([r[i],k]))
+    tree,old=np.vstack(pairs).T
+    print('proxy pairs',len(old),flush=True)
+    grid=surface.prior.arrays();target=np.isin(grid['codes'],CROWN)
+    # Every old proxy gets its own exact convex 1m footprint.
+    mapped=[];cell=[];parent=[]
+    u,v=np.meshgrid(np.arange(-11,12),np.arange(-11,12))
+    median=grid['veto']==8
+    # Veto grid may shadow a median. Query the exact median geometry as well.
+    fixed=surface.mask.query((L,B,U,T),['median','authored'])
+    locked=np.zeros(len(legacy),bool)
+    for kind in fixed:
+        g=fixed[kind]['geometry']
+        if len(g):
+            a0,b0=index.query(g,predicate='intersects')
+            locked[b0]=True
+    for b in range(0,len(legacy),500):
+        q=np.arange(b,min(len(legacy),b+500))
+        ii=np.floor(px[q]).astype('i4')[:,None]+u.ravel()
+        jj=np.floor(py[q]).astype('i4')[:,None]+v.ravel()
+        a,o=np.where(sh.intersects_xy(shapes[q,None],ii+.5,jj+.5))
+        cell.append((jj[a,o]-B)*c.W+ii[a,o]-L)
+        parent.append(q[a])
+    keys=np.concatenate(cell);pid=np.concatenate(parent)
+    used=target.ravel()[keys]
+    counts=np.bincount(pid[used],minlength=len(legacy))
+
+    sources=arr('all')
+    z=grid['zone']
+    roi=(slice(1400,7700),slice(2800,8800))
+    def zone_total(ground,live):
+        placed=np.bincount(sources[live==0,8],minlength=3).tolist()
+        on=np.bincount(z[ground&target],minlength=3).tolist()
+        off=np.bincount(z[ground&~target],minlength=3).tolist()
+        return dict(placed=placed,on=on,off=off)
+    baseline=arr('reason')
+    ref=(arr('new')|arr('retained')).astype(bool)
+    metrics={'old':zone_total(arr('old')>0,baseline),'current':zone_total(ref,baseline)}
+    print(metrics,flush=True)
+    changed=np.where(reason==0)[0]
+    distant=changed[distance>18]
+    fixed_new=crownfield(d,distant)
+    # Reconcile to a minimum ratio, always requiring mapped overlap and keeping
+    # any unsupported or locked proxy. Local high returns only.
+    for percent in [42,35]:
+        r=reason.copy()
+        r[(sources[:,11]==2)&(baseline==8)]=8
+        rounds=[]
+        while True:
+            now=crownfield(d,local[r[local]==0])
+            hits=np.bincount(pid[used&(now.ravel()[keys]>0)],minlength=len(legacy))
+            conflict=r[tree]==0
+            bad=locked|(hits*100<percent*counts)|(hits==0)
+            drop=np.unique(tree[bad[old]&conflict]);rounds.append(len(drop))
+            if not len(drop):break
+            r[drop]=8
+        retired=np.zeros(len(legacy),bool);retired[old[r[tree]==0]]=True
+        kept=np.zeros(c.SHAPE,'u1')
+        kept.ravel()[keys[~retired[pid]]]=1
+        assert not (now&kept).any()
+        new=(fixed_new|now|kept)>0
+        out=zone_total(new,r)
+        out.update(retired=int(retired.sum()),rounds=rounds,extra=np.bincount(sources[(r==0)&(baseline==8),11],minlength=3).tolist(),weighted=float(hits[retired].sum()/counts[retired].sum()))
+        metrics[str(percent)]=out
+        print(percent,out,flush=True)
+        np.save(ALT/('alt_'+str(percent)+'.npy'),r)
+        put('alternative/summary.json',metrics)
+if __name__=='__main__':run()

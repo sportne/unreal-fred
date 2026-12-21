@@ -1,0 +1,58 @@
+import math,json,sys
+from pathlib import Path
+import unreal as u
+from run import *
+V=u.Vector
+sys.path.insert(0,str(repo/'tools/phase4handoff'))
+import ue_c3_walk as old
+def check(mode,actors):
+    world=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+    args=[u.TraceTypeQuery.ECC_VISIBILITY,False,[actors['MS_Walker']],u.DrawDebugTrace.NONE]
+    def query(x,y,cap=False):
+        h=u.SystemLibrary.capsule_trace_single(world,x,y,35.,88.,*args) if cap else u.SystemLibrary.line_trace_single(world,x,y,*args)
+        if not h:return None
+        d=h.to_dict()
+        n=d['impact_normal']
+        return [d['hit_actor'].get_actor_label(),d['impact_point'].z/100+10,math.hypot(n.x,n.y)/max(.00001,abs(n.z)),d['distance']/100]
+    def pos(x,y,z):return V(x*100,-y*100,(z-10)*100)
+    for a in actors.values():
+        for m in a.get_components_by_class(u.StaticMeshComponent):
+            if m.static_mesh:m.static_mesh.get_num_triangles(0)
+    def route(key,stations,expected=False,walk=False):
+        hits=[];missing=[];blocks=[]
+        for i,(x,y,top) in enumerate(stations):
+            h=query(pos(x,y,top+(.45 if walk else 0)),pos(x,y,top-1.2 if walk else -20))
+            if not h:
+                missing.append([i,x,y,top]);hits.append(None);continue
+            hits.append([x,y,h[1],h[0],h[1]-top if walk else None])
+        dz=[];p=None
+        for i,h in enumerate(hits):
+            if not h:p=None;continue
+            z=max(t[2] for t in hits[max(0,i-2):i+3] if t) if expected else h[2]
+            c=pos(h[0],h[1],z+(.95 if expected else 1))
+            if p:
+                dz.append(abs(hits[i-1][2]-h[2]))
+                block=query(p,c,True)
+                if block:blocks.append((i,block))
+            p=c
+        return dict(n=len(hits),missing=missing,blocked=blocks,max_step=max(dz,default=None),errors=[(i,h[-1]) for i,h in enumerate(hits) if expected and h and abs(h[-1])>.025],hits=hits)
+    data={}
+    for key,pts in old.ROUTES.items():
+        data[key]=route(key,[(x,y,37+2*i/96 if key=='William_lower' else 150) for i,(x,y) in enumerate(old.interpolate(pts))])
+    for key,pts in read('../R2/paths').items():
+        data[key]=route(key,[(x,y,60) for x,y in pts])
+    write(mode+'_routes',data)
+    if mode.startswith(('verify','controlRegion')):
+        samples=read('../R2/'+os.environ['ROAD_STAGE']+'/transfer/samples')
+        hits=[]
+        for label,mat,x,y,z in samples:
+            h=query(pos(x,y,z+.18),pos(x,y,z-.24))
+            hits.append([label,mat,x,y,z,h])
+        write(mode+'_hits',hits)
+        for key,pts in read('../R2/'+os.environ['ROAD_STAGE']+'/transfer/walks').items():
+            if key.startswith(('walk_','repair_')):
+                data[key]=route(key,[(x,y,z) for x,y,z,style in pts],walk=True)
+            else:
+                data[key]=route(key,[(x,y,150) for x,y in pts])
+        (here/(mode+'_routes.json')).write_text(json.dumps(data,separators=(',',':')))
+

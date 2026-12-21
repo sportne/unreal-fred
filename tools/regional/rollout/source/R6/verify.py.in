@@ -1,0 +1,59 @@
+from collect import *
+p=read(root/'package.json')
+acct=read(root/'coverage/chain.json')
+assert acct['package']==p['build']
+assert p['files_sha']==sha(root/'package_files.json') and p['utoc_index_sha']==sha(root/'contents.csv')
+assert p['launch_sha']==read(root/'launch_test.json')['sha256']==sha(root/'Launch.cmd')
+assert package_files()==read(root/'package_files.json')
+assert cp.inventory(prev/'region')==files
+assert cp.inventory(cp.world)==read(base/'R3a/manifest.json')['files']
+assert cp.inventory(base.parents[1])==read(base/'R1/manifest.json')['files']|read(base/'R1/excluded_review.json')
+cooked=cp.inventory(dest)
+adj=read(root/'packaged.json')
+assert cooked.keys()==adj.keys()==files.keys() and len(adj)==acct['cook_inputs']
+d={k for k in files if files[k]!=adj[k]}
+assert d==set(acct['cook_only_edits'])=={'Config/DefaultEngine.ini','Fredericksburg.uproject'}
+config='Config/DefaultEngine.ini'
+post={k for k in cooked if cooked[k]!=adj[k]}
+assert post==set(acct['postcook_appended_android'])=={config}
+raw=(dest/config).read_bytes()
+before,rest=raw.split(b'\r\n[/Script/AndroidFileServerEditor.AndroidFileServerRuntimeSettings]\r\n')
+assert hashlib.sha256(before).hexdigest()==adj[config] and b'[' not in rest
+assert before.count((level+'.L_RegionalStream').encode())==2
+assert b'!D3D12TargetedShaderFormats=ClearArray' in before
+assert b'PCD3D_SM5' in before
+write(root/'postcook.json',dict(sha256=cp.digest(cooked),files=len(cooked),changed={config:cooked[config]},prior={config:adj[config]},only_extra_android_editor_section=True,coverage_chain_agrees=True))
+cook=(root/'cook.log').read_text(errors='ignore')
+start=(root/'startup.log').read_text(errors='ignore')
+reopened=(root/'reload.log').read_text(errors='ignore')
+assert 'BUILD SUCCESSFUL' in cook and 'AutomationTool exiting with ExitCode=0' in cook
+for txt in [cook,reopened]:
+ assert 'Success - 0 error(s), 0 warning(s)' in txt
+for txt in [cook,reopened,start]:
+ assert not re.search(r'Error:|could not find package|missing package|default material will be used|failed to compile material|/Game/Review/|/Game/FlightStream/',txt,re.I)
+assert 'Build Configuration: Development' in start and ('Load map complete '+level) in start and 'BP_MarketWalker_C_0' in start and 'Local | Activated | Blocking | Pos:' in start
+assert all(level not in arg for arg in read(root/'startup_command.json'))
+warnings=[q.split(']')[-1] for q in start.splitlines() if 'Warning:' in q]
+names=content()
+assert names and not any(any(token in x for token in ('_trees_pass','/review/','/flightstream/')) for x in names)
+main=[x for x in names if x.endswith('.umap') and '/_generated_/' not in x]
+assert main==['content/world/regional/l_regionalstream.umap']
+generated=sum('/_generated_/' in x and x.endswith('.umap') for x in names)
+assert generated>0
+assert 'content/marketsquare/greybox/bp_marketwalker.uasset' in names
+shader=[x for x in names if x.endswith('ushaderbytecode')]
+assert shader and all('pcd3d_sm5' in x for x in shader)
+ue=read(root/'reload.json')
+refs={'content/'+s[6:].lower()+'.uasset' for s in ue['shapes']}
+assert refs<=names
+counts={}
+for stage in ['R2','R3a','R4a','R5a']:
+ req={k.lower() for k in read(base/stage/'manifest.json')['changed'] if k.startswith('Content/') and '/__External' not in k}
+ assert req<=names
+ counts[stage]=len(req)
+assert counts==dict(R2=33,R3a=237,R4a=76,R5a=9)
+assert ue['instances']==dict(collision=337813,near=337813,far=337813)
+keys=['package_files.json','package.json','packaged.json','postcook.json','coverage/chain.json','stage.json','uat.json','cook.log','startup.log','startup_command.json','reload.log','reload.json','launch_test.json','contents.csv','Launch.cmd','stage.py','cook.py','reload.py','reload_ue.py','collect.py','verify.py','launcher_check.py']
+out=dict(build=p['build'],source=m['build_id'],bytes=p['bytes'],files=p['files'],level=level,launch=str(root/'Launch.cmd'),local_only=True,development=True,config='DX11 SM5, both defaults point to L_RegionalStream. Windows copy omits ModelContextProtocol and AndroidFileServer descriptor overrides following stream03. UAT appended only the Android editor defaults section. Active plugin registration is engine default.',package_names=len(names),main_maps=main,generated_cells=generated,shader=shader,changed_cooked=counts,matched_project_refs=len(refs),staged={k:v for k,v in ue.items() if k!='shapes'},startup='Bootstrap, no map argument. World Partition activation and possessed BP_MarketWalker at X -286 Y 925 Z 378.',startup_warnings=warnings,production_unchanged=True,R3a_unchanged=True,R5a_unchanged=True,receipts={k:sha(root/k) for k in keys},scope='IoStore index and package hash check. The read-only commandlet loaded the staged source. The bootstrap check loaded the packaged game without drawing. Separate independent runtime checks and visual review cover rendered aspects. No performance claims.')
+write(root/'delivery.json',out)
+print(out['build'],len(refs),generated,counts)

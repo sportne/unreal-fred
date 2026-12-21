@@ -1,0 +1,34 @@
+from common6 import *
+import os
+os.environ['PHASE4C_OFFLINE']='1'
+sys.path.insert(0,str(ROOT/'tools/phase4c'))
+import layers,shapely as sh,numpy as np
+def main():
+    plan=read(S/'roads6/plan/region.json')['links']
+    old={}
+    for f in ['boundary','scenery']:
+        old.update({r['properties']['name']:sh.geometry.shape(r['geometry']) for r in read(S/f'phase4c/builds/geo_b4/boundary/{f}_local.geojson')['features']})
+    play,near,far=[old[k] for k in ['playable_draft','scenery_near','scenery_far']]
+    src=layers.roads(); g=geo(sh)
+    counts=Counter(); conflicts=[];omissions=[];unclassified=[];records=[]
+    for r in src:
+        line=r['geom'];mid=line.interpolate(.5,normalized=True);k=str(r['id'])
+        z='play' if play.contains(mid) else 'near' if near.contains(mid) else 'far' if far.contains(mid) else None
+        if z is None and r['mtfcc'] in ('S1100','S1100HOV','S1200PRI') and line.intersects(far):z='far'
+        allowed=z is not None and (z!='far' or r['mtfcc'] in ('S1100','S1100HOV','S1200PRI','S1200LOC','S1630'))
+        staged=k in plan and plan[k]['reason']!='outside transfer'
+        if allowed and not staged:conflicts.append((k,r['name'],r['mtfcc'],z))
+        if not allowed and staged:unclassified.append((k,r['name'],r['mtfcc'],z))
+        counts[(str(z),allowed,staged)]+=1
+        if not staged:
+            records.append((k,r['name'],line,r['mtfcc'],z))
+    print('class',counts,'conflicts',len(conflicts),conflicts[:4],unclassified[:4],flush=True)
+    results={}
+    for name,poly in g.items():
+        m=sh.length(sh.intersection([it[2] for it in records],poly))
+        selected=np.flatnonzero(m>1e-6).tolist()
+        examples=[dict(id=records[j][0],name=records[j][1],length_m=m[j]) for j in sorted(selected,key=lambda j:-m[j])[:8]]
+        results[name]=dict(length_m=float(np.sum(m)),links=len(selected),class_count=Counter(records[j][3] for j in selected),longest=examples)
+        print(name,results[name],flush=True)
+    put('limits',dict(source=len(src),plan=len(plan),classes={str(k):v for k,v in counts.items()},eligible_missing=conflicts,extra=unclassified,outside_transfer=results))
+if __name__=='__main__':main()

@@ -1,0 +1,16 @@
+from run import *
+def table(mode):return 'cameras'+mode.removeprefix('before').removeprefix('after')
+def commands(mode):
+    out=here/mode
+    out.mkdir(exist_ok=True)
+    tl=['60:FOV 78']
+    for i,(key,cam) in enumerate(read(table(mode)).items()):
+        frame=120+33*read('offsets')[key]
+        tl.extend([f'{frame-29}:BugItGo '+ ' '.join(map(str,cam)),str(frame-28)+':FOV '+str(read('viewinfo')[key]['fov']),f'{frame}:wp.Runtime.DumpStreamingSources',f'{frame+1}:shot -nosuffix filename={out.as_posix()}/{key}.png'])
+    if mode.startswith('after'):
+        for key,cam in read('transition').items():
+            frame+=90
+            tl.extend([f'{frame-80}:BugItGo '+ ' '.join(map(str,cam)),f'{frame-79}:FOV 3.8',f'{frame}:wp.Runtime.DumpStreamingSources',f'{frame}:GetAll StaticMeshComponent StaticMesh',f'{frame+1}:shot -nosuffix filename={out.as_posix()}/{key}.png'])
+    last=frame+15
+    tl.append(f'{last}:quit')
+    return [level,'-game','-RenderOffscreen','-windowed','-ResX=1600','-ResY=900','-ForceRes','-NoScreenMessages','-NoVSync','-UseFixedTimeStep','-fps=30','-ExitAfterCsvProfiling','-csvExecCmds='+','.join(tl),'-ExecCmds=t.MaxFPS 60,t.IdleWhenNotForeground 0,r.ScreenPercentage 100,csvprofile START,csvprofile FRAMES='+str(last)]

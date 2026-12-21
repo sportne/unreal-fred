@@ -1,0 +1,83 @@
+"""Assign every one-metre centre one finish or primary fallback reason."""
+from common import *
+from scipy import ndimage as nd
+def disk(p):return np.load(p,mmap_mode='r')
+def make(n):
+    p=OUT/(n+'.npy')
+    return np.lib.format.open_memmap(p,mode='r+' if p.exists() and p.stat().st_size>W*H else 'w+',dtype='u1',shape=SHAPE)
+def classes(code,src):
+    # Ambiguous historical structures and roads remain held. Require a local
+    # three by three firm core before interpreting other impervious as paving.
+    lut=np.zeros(256,'u1')
+    for i,group in enumerate(([26,27],[40,41],[37,38,43,44,46,81,83,84,86,93],[22,25],[28,36,42,45,80,82,85]),1):
+        lut[group]=i
+    val=lut[code]
+    why=np.zeros_like(code)
+    why[val==0]=17
+    why[(code>=10)&(code<=15)|(code>=50)&(code<=75)]=14
+    why[np.isin(code,[20,21,23,24,90,94])]=15
+    hard=val==4
+    core=nd.minimum_filter(hard,size=3,mode='constant')
+    why[hard&~nd.maximum_filter(core,size=5,mode='constant')]=16
+    why[(src==0)|(src>=128)|(code==0)]=13
+    # Forested-other alone may be a single crown. Require both a connected
+    # 3x3 core and a 5x5 wooded majority on the local label grid.
+    wood=(code==40)|(code==41)
+    clump=nd.minimum_filter(wood,size=3,mode='constant')
+    mass=nd.uniform_filter(wood.astype('f4'),size=5,mode='constant')
+    why[(code==41)&((mass<.55)|~nd.maximum_filter(clump,size=3,mode='constant'))&(why==0)]=18
+    val[why>0]=0
+    return val,why
+def main():
+    for name,h in read(OUT/'geometry.json')['hashes'].items():assert sha(OUT/name)==h
+    for name,h in read(G/'raster.json')['files'].items():assert sha(G/name)==h
+    zone_shapes=read(G/'zones.geojson')['features']
+    zones={f['properties']['zone']:sh.geometry.shape(f['geometry']) for f in zone_shapes}
+    for g in zones.values():sh.prepare(g)
+    got=read(G/'source_counts.json')['zones']
+    names=list(zones)
+    assert names==['playable','scenery200','remaining']
+    reuse_zone='--use-zone' in sys.argv
+    if reuse_zone:
+        assert sha(OUT/'zone.npy')==read(OUT/'totals.json')['hashes']['zone.npy']
+    reason=make('reason');finish=make('finish');zone=disk(OUT/'zone.npy') if reuse_zone else make('zone')
+    codes=disk(G/'codes.npy');src=disk(G/'sources.npy')
+    veto=disk(OUT/'veto.npy');center=disk(OUT/'center.npy');z=disk(OUT/'z.npy')
+    hist=np.zeros((3,len(CLASSES),len(REASONS)),dtype='i8')
+    fringe=np.zeros((3,len(REASONS)),dtype='i8')
+    grade_n=np.zeros(3,dtype='i8')
+    for b in range(0,H,192):
+        t=min(b+192,H);lo=max(b-3,0);hi=min(H,t+3)
+        val,why=classes(codes[lo:hi],src[lo:hi]);val=val[b-lo:t-lo];why=why[b-lo:t-lo]
+        x=np.arange(L,U)[None,:]+.5;y=np.arange(B+b,B+t)[:,None]+.5
+        m=zone[b:t]
+        if not reuse_zone:
+            m[:]=2
+            for i in (1,0):m[sh.intersects_xy(zones[names[i]],x,y)]=i
+        has=np.isfinite(z[b:t]);v=veto[b:t]
+        extra=(val>0)&has&(v>0)&(v<=9)&(center[b:t]==0)
+        fringe+=np.bincount((m[extra]*len(REASONS)+v[extra]),minlength=3*len(REASONS)).reshape(fringe.shape)
+        grade_n+=np.bincount(m[has],minlength=3)
+        why[~has]=12
+        why[v>0]=v[v>0]
+        val[why>0]=0
+        assert np.array_equal(why==0,val!=0)
+        reason[b:t]=why;finish[b:t]=val
+        combo=(m.astype('i4')*len(CLASSES)+val)*len(REASONS)+why
+        hist+=np.bincount(combo.ravel(),minlength=hist.size).reshape(hist.shape)
+    for a in (reason,finish,zone):a.flush()
+    stats={}
+    for k,name in enumerate(names):
+        v=hist[k];n=int(v.sum());assigned=int(v[:,0].sum())
+        assert n==got[name]['centers'],(n,got[name]['centers'])
+        assert assigned<=grade_n[k]
+        stats[name]=dict(domain_centers=n,grade_centers=int(grade_n[k]),terrain_m2=got[name]['terrain_m2'],assigned=assigned,
+            held_grade=int(grade_n[k])-assigned,finish=dict(zip(CLASSES,v.sum(1).tolist())),
+            reasons=dict(zip(REASONS,v.sum(0).tolist())),fringe_extra_centers=int(fringe[k].sum()),fringe_reasons=dict(zip(REASONS,fringe[k].tolist())))
+        print(name,n,assigned,'fringe',fringe[k].sum(),flush=True)
+    assert hist.sum()==W*H
+    save('totals.json',dict(zones=stats,classes=CLASSES,reasons=REASONS,centers=int(hist.sum()),
+          units='One centre per square metre. Each cell has one mutually exclusive finish or fallback reason. Terrain area is the independent R3 vector measurement.',
+          fringe='Proxy only. Valid grade and class at 1 m centre, centre outside protected projections, cell touching projected exclusion (+2 mm numerical guard).',
+          hashes={n:sha(OUT/n) for n in ('zone.npy','finish.npy','reason.npy')}))
+if __name__=='__main__':main()

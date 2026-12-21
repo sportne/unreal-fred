@@ -1,0 +1,32 @@
+"""Offline R2 triangular grade lookup. Source face indices refer to each installed readback or publish."""
+from source import *
+owners=read(out/'grade/index.json')
+def entries(x,y):
+ return [k for k,d in owners.items() if d['xy'][0]<=x<=d['xy'][2] and d['xy'][1]<=y<=d['xy'][3]]
+@lru_cache(None)
+def triangles(mesh_id):
+ return np.load(root/owners[mesh_id]['xyz']['path'],mmap_mode='r')
+@lru_cache(None)
+def source_faces(mesh_id):
+ return np.load(root/owners[mesh_id]['faces']['path'],mmap_mode='r')
+@lru_cache(4)
+def tree(mesh_id):
+ return sh.STRtree(sh.polygons(triangles(mesh_id)[:,:,:2]))
+def sample(x,y,mesh_id):
+ xy=np.asarray((x,y))
+ ids=tree(mesh_id).query(sh.Point(x,y),predicate='intersects')
+ result=[]
+ for j in sorted(ids):
+  t=triangles(mesh_id)[j];a,b,c=t
+  n=np.cross(b-a,c-a)
+  if abs(n[2])<1e-14:continue
+  dz=-n[:2]/n[2]
+  z=float(a[2]+(xy-a[:2])@dz)
+  result.append(dict(owner=mesh_id,face=int(source_faces(mesh_id)[j]),z=z,slope=float(np.linalg.norm(dz))))
+ return result
+def query(x,y):
+ """Returns grade or None. Does not imply walkability, exposed soil or clearance."""
+ rows=[v for k in entries(x,y) for v in sample(x,y,k)]
+ if not rows:return None
+ z=[v['z'] for v in rows]
+ return dict(x=x,y=y,**rows[0],matches=len(rows),spread_m=max(z)-min(z),ambiguous=max(z)-min(z)>.002)

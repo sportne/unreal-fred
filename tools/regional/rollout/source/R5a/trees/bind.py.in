@@ -1,0 +1,54 @@
+from fit5a import *
+def run():
+    assert surface.validate()=='R4a-ground-b139919066c4b2d8'
+    ground=read(G/'handoff.json');current=read(OUT/'audit.json')
+    prior=read(BASE/'handoff.json')
+    original=read(BASE/'legacy.json')
+    assert current['input_ground']==ground['id'] and current['placement']==ground['placement_id']
+    assert prior['id']=='R5-trees-2feee820b37a522d'
+    pins={}
+    def add(p,h=None):
+        actual=sha(p)
+        assert h is None or actual==h,p
+        pins[pin(p)]=actual
+    add(G/'handoff.json')
+    add(BASE/'handoff.json');add(BASE/'r5.py',prior['pins'][pin(BASE/'r5.py')])
+    for key in ['all.npy','fit.npz','legacy.json','tops.npy','seen.npy','evidence.npy','peak.npy','reason.npy','audit.json','evidence.json']:
+        p=BASE/key;add(p,prior['pins'][pin(p)])
+    for v in read(BASE/'evidence.json')['sources'].values():add(ROOT/v['file'],v['sha'])
+    for key in ['leaf_outlines.json','projection.npy']:add(R/'R5-test'/key)
+    for key in ['compile.ps1','trees.cpp','leafcompile.ps1','crowns.cpp','size.py','profile.py','seeds.py','fit5a.py','export.py','metrics.py','leaf.py','loss.py','bind.py',
+        'size.json','profile.json','peak_support.npz','widths.npz','leaf_outlines.json','projection.npy','projection.json','attribution.json','metrics.json','audit.json']:
+        add(OUT/key)
+    for key,digest in current['inputs'].items():add(OUT/key,digest)
+    add(OUT/'placements.json',current['placements_sha'])
+    add(ASSET/'meshes.json')
+    for name,mesh in current['far'].items():
+        tag=name[8:]
+        assert mesh['placements']==current['placements_sha']
+        add(OUT/(name+'.far'),mesh['sha'])
+        if tag in MESH[2:]:
+            add(ASSET/(tag+'.blend'),mesh['editable_sha'])
+            add(ASSET/(tag+'.json'),mesh['source'])
+            add(ASSET/(name+'.near'),mesh['near_sha'])
+        else:add(meshfile(tag),mesh['source'])
+    n=current['placements'];m=read(OUT/'metrics.json')
+    assert n==m['installed']==sum(current['groups'].values())==sum(v['instances'] for v in current['far'].values())
+    all_ids=set()
+    for k,v in original['owners'].items():
+        row=current['proxies'][k]
+        assert row['retained']==0 and row['retired']==[q['id'] for q in v['objects']]
+        assert row['original']==len(row['retired'])*24
+        all_ids.update(row['retired'])
+    assert len(all_ids)==23599 and len(original['authored'])==8
+    for k,v in read(OUT/'projection.json').items():
+        assert v['r5a']['mapped']-v['r5']['mapped']==v['gained']['mapped']-v['lost']['mapped']
+        assert v['lost']['mapped']==read(OUT/'attribution.json')[k]['lost']
+    report=dict(id='R5a-trees-'+hashlib.sha256(json.dumps(pins,sort_keys=True).encode()).hexdigest()[:16],ground=ground['id'],placement=ground['placement_id'],mask=ground['mask'],baseline=prior['id'],
+        pins=pins,placements='placements.json',near='R5Tree_ + owner',far='R5Far_ + owner',cell='Local east and north metres floored by 600, 12 m edge zone.',threshold_m=750,
+        groups=len(current['groups']),near_instances=n,distant_instances=n,collision_instances=n,stock_removed=len(all_ids),stock_retained=0,
+        preserved_MSG=sorted(original['authored']),counts='metrics.json',leaf_area='projection.json',loss_breakdown='attribution.json',
+        bytes_transforms_custom_only=n*160,bytes_assumption='Three 12-float matrices and two pairs of float custom coordinates per base. No engine, storage, mesh, GPU alignment or physics overhead.')
+    write('handoff.json',report)
+    print(report['id'],report['bytes_transforms_custom_only'])
+if __name__=='__main__':run()

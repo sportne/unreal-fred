@@ -1,0 +1,46 @@
+"""Verify selected face ranges and exact retained near geometry against published R3a trim."""
+from prepare_additions import HERE,R3A,ROOT,R3,read,sha,write
+from collections import defaultdict
+import numpy as np
+def streams(path):
+    n,rem=divmod(path.stat().st_size,64)
+    if rem:raise ValueError(path)
+    return (np.memmap(path,'<f4','r',shape=(n,9)),np.memmap(path,'<f4','r',offset=36*n,shape=(n,6)),np.memmap(path,'<i4','r',offset=60*n,shape=(n,)))
+def run():
+    sources=read(R3/'mask/sources.json')
+    index=read(R3A/'index.json');selected=read(R3A/'buildings/selected.json')
+    batches=read(R3A/'work/prepared.json')
+    retire=defaultdict(list)
+    for id,building in selected.items():
+        r=index[id]
+        assert building['batch']==r['batch'] and r['near']
+        retire[r['batch']].extend(r['near'])
+    assert retire.keys()==batches.keys()
+    out={};audit={};pins={}
+    for k,raw in sorted(retire.items()):
+        b=batches[k]
+        original=ROOT/sources['building/'+k]['source']
+        new=R3A/'work'/k[-4:]/'neighbor.bin'
+        assert set(b['removed'])=={i for i,r in selected.items() if r['batch']==k}
+        assert new.stat().st_size%64==0 and sha(new)==b['new_near_sha']
+        orig_arrays=streams(original)
+        n=len(orig_arrays[0]);keep=np.ones(n,dtype=bool);total=0
+        for first,end in sorted(raw):
+            assert 0<=first<end<=n and keep[first:end].all()
+            keep[first:end]=False;total+=end-first
+        assert len(keep)-total==new.stat().st_size//64
+        if keep.any():
+            new_arrays=streams(new)
+            assert np.array_equal(orig_arrays[0][keep],new_arrays[0]),k
+            assert np.array_equal(orig_arrays[1][keep],new_arrays[1]),k
+            # Material slot remapping, if present, is separately checked at installation.
+            assert len(np.unique(np.stack((orig_arrays[2][keep],new_arrays[2]),axis=1),axis=0))==len(np.unique(orig_arrays[2][keep])),k
+        boundaries=np.where(np.diff(np.r_[True,keep,True]))[0]
+        out[k]=boundaries.reshape(-1,2).tolist()
+        audit[k]=dict(before=n,after=int(keep.sum()),removed=total,ids=sorted(b['removed']))
+        pins[str(new.relative_to(ROOT).as_posix())]=sha(new)
+    for path in [R3A/'index.json',R3A/'work/prepared.json',R3A/'buildings/selected.json']:
+        pins[path.relative_to(ROOT).as_posix()]=sha(path)
+    write(HERE/'retained-neighbors.json',audit)
+    return out,pins
+if __name__=='__main__':print(len(run()[0]),'trimmed batches')

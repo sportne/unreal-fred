@@ -1,0 +1,186 @@
+"""R5 staged-only WP actor import. One near actor owns both trunk and visual meshes."""
+import os, sys, collections, hashlib, json, math, time
+from pathlib import Path
+import unreal as u
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+from run import level,read,write,sha,repo
+sys.path.insert(0,str(repo/'tools/phase4roads'))
+from components import add,check_mask
+import landscape_tree_ue as lib
+import landscape7_tree_handoff as switch
+switch.BASE='/Game/RegionalVegetation'
+OUT=here/'trees'
+A,E=lib.A,lib.E
+V=u.Vector
+W=u.WorldPartitionBlueprintLibrary
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region' and __debug__
+mode=os.environ['ROAD_MODE']
+assert mode in ('install','verify')
+install=(mode=='install')
+scope='installed' if install else 'verified'
+def log(s):u.log('R5 '+str(s))
+def name(c):
+    a,b=map(int,c.split('_'))
+    return f'{"E" if a>=0 else "W"}{abs(a):03}_{"N" if b>=0 else "S"}{abs(b):03}'
+def bucket(row):
+    x,y=row['x'],row['y']
+    a,b=math.floor(x/600),math.floor(y/600)
+    assert row['cell']==f'{a}_{b}'
+    edge=min(x%600,600-x%600,y%600,600-y%600)<12
+    return row['cell'],'Edge' if edge else 'Core'
+def collect():
+    groups=collections.defaultdict(list)
+    ids=set()
+    for r in read('trees/placements')['placements']:
+        assert r['id'] not in ids
+        ids.add(r['id'])
+        assert r['mesh'] in ['SM_Fred_BroadTree','SM_Fred_StreetTree','SM_Fred_MatureShade','SM_Fred_TallWood']
+        row={k:r[k] for k in ('id','x','y','z','mesh','yaw_deg','scale','sink_m','trunk_m')}
+        row['area']='group'
+        cell,part=bucket(r)
+        assert r['owner']==name(cell)+'_'+part
+        groups[cell,part].append(row)
+    log(f'{len(ids)} placements, {len(groups)} streaming groups')
+    return groups
+def retirement(check,descs):
+    assert not any(k.endswith('_trees_pass') for k in descs)
+    report={}
+    for area,item in sorted(check['proxies'].items()):
+        label=item['mesh']
+        expected=original[label]
+        assert expected['tri']==item['original'] and item['retained']==0
+        assert len(item['retired'])*24==item['original']
+        assert label not in descs
+        report[area]=dict(label=label,triangles=item['original'],absent=True,count=len(item['retired']))
+    assert sum(r['count'] for r in report.values())==23599
+    return report
+def handle(cell,part,rows,actors,far):
+    label=('R5Far_' if far else 'R5Tree_')+name(cell)+'_'+part
+    x,n=map(int,cell.split('_'))
+    pivot=V((600*x+300)*100,-(600*n+300)*100,0)
+    if install:
+        a=A.spawn_actor_from_class(u.Actor,pivot,u.Rotator())
+        a.set_actor_label(label)
+        a.set_editor_property('tags',[u.Name('R5Forest')])
+        a.set_editor_property('enable_auto_lod_generation',False)
+        a.set_editor_property('is_spatially_loaded',not far)
+        a.set_actor_enable_collision(not far)
+        packages.append(a.get_package())
+    else:a=actors[label]
+    assert a.actor_has_tag('R5Forest') and a.get_actor_label()==label
+    assert not a.get_editor_property('enable_auto_lod_generation')
+    assert a.get_editor_property('is_spatially_loaded')!=far
+    assert a.get_actor_enable_collision()!=far
+    groups=lib.groups([dict(r,z=r['z']-r['sink_m']) for r in rows])
+    if far:del groups['group','Cylinder']
+    else:groups['group','Cylinder']=lib.groups(rows)['group','Cylinder']
+    assigned={str(q.get_editor_property('component_tags')[0]):q for q in a.get_components_by_class(u.InstancedStaticMeshComponent)}
+    out=far_groups if far else near_groups
+    for (_,mesh),pairs in sorted(groups.items()):
+        hidden=mesh=='Cylinder'
+        k=label+'_'+mesh
+        sm=prototypes[mesh] if far else stock[mesh]
+        mats=[distant] if far else visuals
+        if install:c=add(k,a,sm,[t for _,t in pairs],hidden,mats,pivot,far)
+        else:c=assigned[k]
+        assert c.get_attach_parent()==a.root_component and c.get_editor_property('mobility')==u.ComponentMobility.STATIC
+        assert (a.get_actor_location()-pivot).length()<.001 and (c.get_world_location()-pivot).length()<.001
+        assert c.static_mesh==sm and c.get_instance_count()==len(pairs)
+        assert c.is_visible()!=hidden and c.get_editor_property('hidden_in_game')==hidden
+        assert c.get_editor_property('cast_shadow')==(not hidden and not far)
+        assert str(c.get_collision_profile_name())==('BlockAll' if hidden else 'NoCollision')
+        if not hidden:
+            assert c.get_collision_enabled()==u.CollisionEnabled.NO_COLLISION
+            assert [c.get_material(i) for i in range(len(mats))]==mats
+            check_mask(c,pairs)
+        for i,(id,t) in enumerate(pairs):
+            v=c.get_instance_transform(i,True)
+            assert (t.translation-v.translation).length()<.05,(k,id,t.translation,v.translation)
+            assert (t.scale3d-v.scale3d).length()<.0001,(k,id)
+            assert t.rotation.rotator().is_near_equal(v.rotation.rotator(),.01),(k,id)
+        out[k]=dict(ids=[id for id,_ in pairs],count=len(pairs),actor=label,component=c.get_name(),source=a.get_path_name(),
+            cell=cell,part=part,mesh=sm.get_path_name(),triangles=sm.get_num_triangles(0),pivot=pivot.to_tuple(),collision=hidden,
+            package=a.get_package().get_name(),spatial=not far,shadow=not hidden and not far,threshold_cm=None if hidden else switch.CUT)
+    assert len(a.get_components_by_class(u.InstancedStaticMeshComponent))==len(groups)
+    return label
+def contacts(actors):
+    # 3 sampled trunk strikes/ground checks per group after reload.
+    args=[u.TraceTypeQuery.ECC_VISIBILITY,False,[actors['MS_Walker']],u.DrawDebugTrace.NONE]
+    world=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+    def q(a,b):
+        h=u.SystemLibrary.line_trace_single(world,a,b,*args)
+        if not h:return None
+        d=h.to_dict()
+        return d['hit_actor'].get_actor_label(),d['impact_point'].z/100+10
+    results=[]
+    for label,g in near_groups.items():
+        if not g['collision']:continue
+        owner=g['actor']
+        for i in sorted({0,len(g['ids'])//2,len(g['ids'])-1}):
+            row=lookup[g['ids'][i]]
+            x,y,z=[row[t] for t in 'xyz']
+            center=V(x*100,-y*100,100*(z-10))
+            top=center+V(0,0,100)
+            h=q(top-V(85,0,0),top+V(85,0,0))
+            args[2].append(actors[owner])
+            p=q(center+V(0,0,50),center-V(0,0,50))
+            args[2].pop()
+            results.append(dict(id=row['id'],actor=owner,hit=h[0] if h else None,ground=p[0] if p else None,offset_m=round(p[1]-z,5) if p else None))
+    write('contacts',results)
+    log('verified contacts '+str(len(results)))
+audit=read('trees/audit')
+assert sha(OUT/'placements.json')==audit['placements_sha']
+original=read('../R1/actors')
+assert {r['mesh'] for r in audit['proxies'].values()}=={k for k in original if k.endswith('_trees_pass')}
+assert L.load_level(level)
+descs={str(x.label):x for x in W.get_actor_descs()}
+def tree(k):return k.startswith(('R5Tree_','R5Far_'))
+targets=[x for x in descs if tree(x) or x.endswith('_trees_pass')]
+if install:assert not any(map(tree,targets))
+assert not any(k.endswith('_trees_pass') for k in descs)
+W.load_actors([descs[k].guid for k in targets])
+actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+assert set(targets)<=actors.keys()
+packages=[]
+visuals=[switch.material(k,install) for k in ('Bark','Leaf')]
+distant=switch.material('Far',install)
+prototypes={key:switch.asset(OUT,key,row,distant,install) for key,row in audit['far'].items()}
+from art import near_asset
+stock={m:(near_asset(m,visuals,install) if m.endswith(('MatureShade','TallWood')) else u.load_asset('/Game/Streetscape/'+m)) for m in prototypes}
+assert len(stock)==4
+assert len([k for k in stock if k.endswith(('MatureShade','TallWood'))])==2
+stock['Cylinder']=u.load_asset('/Engine/BasicShapes/Cylinder')
+grouped=collect()
+near_groups={}; far_groups={}
+labels=set()
+for i,((cell,part),rows) in enumerate(sorted(grouped.items())):
+    if i%20==0:log(f'group {i}/{len(grouped)}')
+    for far in (False,True):
+        label=handle(cell,part,rows,actors,far)
+        assert label not in labels;labels.add(label)
+live=[a.get_actor_label() for a in A.get_all_level_actors() if tree(a.get_actor_label())]
+assert sorted(live)==sorted(labels)
+proxies=retirement(audit,descs)
+if install:
+    log(f'saving {len(packages)} packages')
+    assert len(packages)>=len(labels)
+    assert u.EditorLoadingAndSavingUtils.save_packages(packages,False)
+for suffix,items in [('',near_groups),('_far',far_groups),('_proxies',proxies)]:
+    write(scope+suffix,items)
+    if not install:assert read(scope+suffix)==read('installed'+suffix),suffix
+if not install:
+    lookup={r['id']:r for rows in grouped.values() for r in rows}
+    W.load_actors([descs[k].guid for k in read('../R4a/verify')['owners']])
+    actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+    for key in read('../R4a/verify')['owners']:
+        assert actors[key].root_component.static_mesh.get_num_triangles(0)>0
+    contacts(actors)
+    targets=[k for k in descs if k.startswith(('SM_Regional02','SM_Keep_'))]
+    W.load_actors([descs[k].guid for k in targets])
+    actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+    assert set(targets)<=actors.keys()
+    import traces
+    traces.check('verifyR5',actors)
+write(mode+'_ok',dict(groups=len(grouped),actors=len(labels),proxies=len(proxies),source=sha(OUT/'placements.json')))

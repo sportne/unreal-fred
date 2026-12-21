@@ -1,0 +1,89 @@
+// Closed 1 m footprint intersection. World grid addressing uses southern origin.
+#include <cmath>
+#include <algorithm>
+#include <vector>
+#include <stdint.h>
+using namespace std;
+using B=unsigned char;
+struct V { double x,y,z; };
+static const int L=-6500,S=-4500,W=11000,H=10500;
+static const double P=.002; // includes 1 mm vertical projection fallback and float alignment
+#define API extern "C" __declspec(dllexport) void
+inline void hold(B *h,int x,int y,int reason){
+  B&v=h[(y-S)*W+x-L];
+  if(!v || reason<v)v=B(reason);
+}
+inline void mark(B*h,int r,double x,double X,int y){
+    const int l=max(L,int(floor(x-P))),u=min(L+W-1,int(floor(X+P)));
+    for(int i=l;i<=u;i++)hold(h,i,y,r);
+}
+inline void segment(const V&a,const V&b,double y,double Y,double& l,double& r){
+   if(max(a.y,b.y)<y || min(a.y,b.y)>Y)return;
+   double lo=a.x,hi=b.x;
+   if(a.y!=b.y){
+      double k=(b.x-a.x)/(b.y-a.y);
+      if(a.y<y)lo=a.x+(y-a.y)*k;
+      if(a.y>Y)lo=a.x+(Y-a.y)*k;
+      if(b.y<y)hi=b.x+(y-b.y)*k;
+      if(b.y>Y)hi=b.x+(Y-b.y)*k;
+   }
+   l=min(l,min(lo,hi));r=max(r,max(lo,hi));
+}
+API tri(B*h,B*centers,int r,const V*p,int n){
+ for(int i=0;i<n;i++,p+=3){
+   const V&a=p[0],&b=p[1],&c=p[2];
+   int low=max(S,int(floor(min(a.y,min(b.y,c.y))-P)));
+   int top=min(S+H-1,int(floor(max(a.y,max(b.y,c.y))+P)));
+   for(int y=low;y<=top;y++){
+     double l=1e10,u=-1e10;
+     segment(a,b,y-P,y+1+P,l,u);segment(b,c,y-P,y+1+P,l,u);segment(c,a,y-P,y+1+P,l,u);
+     if(l<=u)mark(h,r,l,u,y);
+     l=1e10;u=-1e10;
+     segment(a,b,y+.5,y+.5,l,u);segment(b,c,y+.5,y+.5,l,u);segment(c,a,y+.5,y+.5,l,u);
+     if(l<=u)for(int i=max(L,int(ceil(l-.50000001)));i<=min(L+W-1,int(floor(u-.49999999)));i++)hold(centers,i,y,r);
+   }
+ }
+}
+// Input is a sequence of segments. Even/odd centre containment handles interior rings.
+API polygon(B*h,B*centers,int r,const V*p,int n,int fill){
+ vector<vector<double>> rows(fill?H:0);
+ for(int i=0;i<n;i++,p+=2){
+   const V&a=p[0],&b=p[1];
+   int low=max(S,int(floor(min(a.y,b.y)-P)));
+   int top=min(S+H-1,int(floor(max(a.y,b.y)+P)));
+   for(int y=low;y<=top;y++){
+      double l=1e10,u=-1e10;
+      segment(a,b,y-P,y+1+P,l,u);if(l<=u)mark(h,r,l,u,y);
+      if(fill && ((a.y>y+.5)!=(b.y>y+.5)))rows[y-S].push_back(a.x+(b.x-a.x)*((y+.5-a.y)/(b.y-a.y)));
+   }
+ }
+ if(fill)for(int j=0;j<H;j++){
+   auto& row=rows[j];sort(row.begin(),row.end());
+   for(size_t i=1;i<row.size();i+=2){
+      mark(h,r,row[i-1],row[i],j+S);
+      for(int x=max(L,int(ceil(row[i-1]-.5)));x<=min(L+W-1,int(floor(row[i]-.5)));x++)hold(centers,x,j+S,r);
+   }
+ }
+}
+API surface(B*h,float*z,const V*p,int n){
+ for(int i=0;i<n;i++,p+=3){
+   const V&a=p[0],&b=p[1],&c=p[2];
+   double D=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+   if(abs(D)<1e-14)continue;
+   int low=max(S,int(floor(min(a.y,min(b.y,c.y)))));
+   int top=min(S+H-1,int(floor(max(a.y,max(b.y,c.y)))));
+   int west=max(L,int(floor(min(a.x,min(b.x,c.x)))));
+   int east=min(L+W-1,int(floor(max(a.x,max(b.x,c.x)))));
+   for(int y=low;y<=top;y++)for(int x=west;x<=east;x++){
+       double dx=x+.5-a.x,dy=y+.5-a.y;
+       double u=((c.y-a.y)*dx-(c.x-a.x)*dy)/D;
+       double v=((b.x-a.x)*dy-(b.y-a.y)*dx)/D;
+       if(u< -1e-10 || v< -1e-10 || u+v>1.0000000001)continue;
+       float &q=z[(y-S)*W+x-L];
+       double f=a.z+u*(b.z-a.z)+v*(c.z-a.z);
+       if(isfinite(q) && abs(q-f)>.00198)hold(h,x,y,10);
+       if(!isfinite(q)||f<q)q=float(f);
+   }
+ }
+}
+

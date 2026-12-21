@@ -1,0 +1,29 @@
+{
+  "source": "C1 published Blender threshold faces selected by wall owner, material and approximate station. Original project models, estimated. William SM_RoadExtension plan read back 2026-12-19, ENU metres, simplified below 1 mm.",
+  "extension_readback": "d65e08e9d97ac7abfc4e9e0a55c01f964678e7be0e32e96986bd8d6c6d3c49e8",
+  "extension": [[12.410179,-0.223610],[7.043620,10.509510],[50.870552,32.422981],[56.237109,21.689861]],
+  "lip": {
+    "link": 353509,
+    "owner": "RCL:353509",
+    "extent": [12, 38.4],
+    "terrain_end": 42.6,
+    "description": "William only. Measure from the eastern end midpoint of the 12 m wide fixed extension. The residuals in C1 extend back up to 0.47 m, occupying 4.606 to 6.027 m either side. Include the single intact left triangle by exact XYZ. For other faces search only trimmed terrain within 0.55 m back and outside 4.5 m. Candidates must touch the inner 6.02 m, extending no farther than the concrete return edge in the 6.05 m envelope. Cut tips at the existing walk end. Recheck these limits if the approach changes.",
+    "untrimmed_left_xyz": [[56.055,22.054001,11.872256],[56.237,21.690002,11.8585],[56.364998,22.208,11.843701]],
+    "min_station": -0.55,
+    "min_offset": 4.5,
+    "touch": 6.02,
+    "max_offset": 6.05,
+    "area_m2": {"left": 0.277805, "right": 0.756509},
+    "overlap_m2": {"left": 0.000668, "right": 0.000117}
+  },
+  "thresholds": [
+    ["VGIN:2317372/C0001", "M_WP_RvIvory", 14.0],
+    ["VGIN:2317372/C0001", "M_WP_RvJet", 23.1],
+    ["VGIN:2317372/C0002", "M_WP_RvJet", 29.9],
+    ["VGIN:2317372/C0002", "M_WP_RvJet", 33.4],
+    ["VGIN:2317372/C0002", "M_WP_RvJet", 40.0],
+    ["VGIN:2317350/C0001", "M_WP_EaDark", 28.6],
+    ["VGIN:2317350/C0001", "M_WP_EaDark", 37.4],
+    ["VGIN:2317372/C0001", "M_WP_RvIvory", 21.4]
+  ]
+}

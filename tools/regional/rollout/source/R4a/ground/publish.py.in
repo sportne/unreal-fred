@@ -1,0 +1,37 @@
+"""Version both the visual transfer and the stricter independent query."""
+from helper import *
+import surface
+def main():
+    source=read(R4/'handoff.json')
+    pins={}
+    def pin(p,sig=None):
+        h=sha(p)
+        if sig is not None:assert h==sig,p
+        pins[p.relative_to(c.ROOT).as_posix()]=h
+    for key in ['paint.py','handoff.json','surface.py','common.py','topology.json']:pin(R4/key)
+    for key in ['helper.py','infer.py','bake.py','reserve.py','surface.py','checks.py','seams.py','publish.py','topology.json','totals.json','repeat_grid.json','textures.json','repeat_textures.json','placement_checks.json','seams.json','extra_bare.json','extra_path.json']:pin(HERE/key)
+    counts=read(HERE/'totals.json')
+    assert counts==read(HERE/'repeat_grid.json')
+    pages=read(HERE/'textures.json')
+    assert pages==read(HERE/'repeat_textures.json')
+    assert sha(HERE/'textures.json')==read(HERE/'seams.json')['textures_sha256']
+    for k,h in counts['hashes'].items():pin(HERE/k,h)
+    hold={}
+    for key in ['extra_path','extra_bare']:
+        info=read(HERE/(key+'.json'))
+        pin(HERE/(key+'.npy'),info[key+'_sha256'])
+        hold[key]=info['new_holds']
+    ids={k:sum(q[k] for q in counts['zones'].values()) for k in ['domain_centers','grade_centers','carried','inferred','covered','no_grade','unassigned']}
+    assert ids['covered']==ids['grade_centers']==ids['carried']+ids['inferred']
+    assert ids['covered']+ids['no_grade']==c.W*c.H and not ids['unassigned']
+    query=hashlib.sha256(''.join(sha(p) for p in [R4/'handoff.json',HERE/'surface.py',HERE/'extra_path.npy',HERE/'extra_bare.npy']).encode()).hexdigest()[:16]
+    doc=dict(id='R4a-ground-'+hashlib.sha256(json.dumps(pins,sort_keys=True).encode()).hexdigest()[:16],
+        placement_id='R4a-placement-'+query,placement_baseline=source['id'],inventory=source['inventory'],mask=source['mask'],
+        installed_baseline=read(R4.parent/'manifest.json')['build_id'],bounds=pages['world'],origin=source['origin'],
+        pins=pins,counts=ids,extra_holds=hold,added_permissions=0,zones=prior.ZONES,
+        total_detail='totals.json',pages='textures.json',classes=counts['classes'],methods=counts['methods'],confidence=counts['confidence'],
+        png_bytes_with_grain=pages['png_bytes'],pages_n=len(pages['bounds']),owners_n=len(pages['owners']),
+        use='Generic terrain only. Validate then use surface.blocked on the full footprint, require compatible evidence and exact grade. R4a colors alone never authorize planting. See README.md.')
+    save('handoff.json',doc)
+    print(surface.validate(True),doc['placement_id'],ids)
+if __name__=='__main__':main()

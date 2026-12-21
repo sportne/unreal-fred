@@ -1,0 +1,11 @@
+from collect import *
+demo=(root/'Launch.cmd').read_text()
+shell=root/'resolve.cmd'
+assert demo.count('start "Fredericksburg"')==1
+shell.write_text(demo.replace('start "Fredericksburg"', 'echo start "Fredericksburg"'))
+cmd=subprocess.run(['cmd.exe','/d','/c',shell],cwd=dest,check=True,capture_output=True,text=True)
+line=cmd.stdout.strip()
+expected=f'start "Fredericksburg" /D "{pack}" "{exe}" -windowed -ResX=1600 -ResY=900 -NoSplash "-UserDir={root / "play"}"'
+assert line==expected and exe.is_file() and sha(exe)==read(root/'package_files.json')['Fredericksburg.exe']['sha256']
+write(root/'launch_test.json',dict(path=str(root/'Launch.cmd'),sha256=sha(root/'Launch.cmd'),expanded=line,checked='Dry run of sibling script with echo before start from a different working directory. Verified resolved bootstrap hash and no map argument. Executable separately launched headless with no map or settings overrides.'))
+print(line)

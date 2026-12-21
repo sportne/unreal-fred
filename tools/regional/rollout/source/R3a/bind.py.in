@@ -1,0 +1,36 @@
+from head import *
+import sys,datetime
+sys.path.insert(0,str(d.parent/'R1'));import checkpoint as cp
+prev=read(d.parent/'R2/manifest.json')
+r1=read(cp.here/'manifest.json')
+def verify():
+    installed=read(d/'install.json')
+    plans=read(HERE/'prepared.json')
+    assert read(d/'install_complete.json')['count']==len(plans)
+    stage=cp.inventory(cp.world);ref=prev['files']
+    added=set(stage)-set(ref)
+    changed={k for k in ref if ref[k]!=stage[k]}
+    actors=set()
+    expected=set()
+    for key,p in plans.items():
+        no=key[-4:]
+        rec=installed['batches'][no]
+        assert rec['far']==p['hlod']['package']
+        for asset in rec['meshes']:expected.add('Content/'+asset.split('.')[0][6:]+'.uasset')
+        for a in ['near','far']:
+            asset=rec[a]
+            assert asset.startswith('/Game/__ExternalActors__/World/Regional/L_RegionalStream/')
+            actors.add('Content/'+asset[6:]+'.uasset')
+    assert actors==changed,(sorted(changed-actors)[:5],sorted(actors-changed)[:5])
+    assert added==expected and len(added)==3*len(plans) and all(k.startswith('Content/R3a/') for k in expected)
+    assert cp.inventory(d/'snapshot')==cp.inventory(d/'preview/region')==ref
+    assert cp.inventory(cp.snapshot)==r1['files']
+    assert cp.inventory(cp.repo)==r1['files']|read(cp.here/'excluded_review.json')
+    cp.independent(cp.world,d/'preview/region',d/'snapshot',cp.repo,cp.snapshot,files=ref)
+    assert cp.digest(ref)==prev['sha256']
+    assert cp.digest(stage)!=prev['sha256']
+    updated=dict(build_id='R3a-'+cp.digest(stage)[:16],sha256=cp.digest(stage),parent=prev['build_id'],parent_digest=prev['sha256'],utc=datetime.datetime.now(datetime.UTC).isoformat(),files=stage,changed={k:stage[k] for k in sorted(changed|added)},added=len(added),external=len(changed),untouched=len(stage)-len(changed|added),candidate=str(cp.world),source=cp.sha(HERE/'inputs.json'))
+    if not (d/'manifest.json').is_file():write(d/'manifest.json',updated)
+    else:assert read(d/'manifest.json')['sha256']==updated['sha256']
+    print('EXACT',updated['build_id'],len(added),len(changed),updated['untouched'])
+if __name__=='__main__':verify()

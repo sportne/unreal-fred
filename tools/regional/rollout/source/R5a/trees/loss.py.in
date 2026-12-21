@@ -1,0 +1,45 @@
+from fit5a import *
+def run():
+    old=np.load(R/'R5-test/projection.npy',mmap_mode='r')
+    f=new('projection')
+    g=surface.window((L,B,U,T))
+    protected=(g['finish']==0)|(g['finish']>=4)|(g['extra_path']>0)|(g['extra_bare']>0)
+    target=np.isin(g['codes'],CROWN)
+    old_p=(old&5)>0
+    lost=old_p&(f==0)&target
+    d=dict(np.load(OUT/'fit.npz'));rows=new('all');r=new('reason')
+    live=np.where(r==0)[0]
+    local=np.column_stack((rows[:,2],rows[:,3]))
+    nearest=cKDTree(local[live])
+    possible=cKDTree(local)
+    radius=props('radius')[d['mesh']]*d['sx']
+    clear=new('disks')[:,1]
+    result={}
+    for i,name in enumerate(zones):
+        loss=lost&(g['zone']==i)
+        wet=loss&np.isin(g['codes'],[53,54,63,64,73,74]);hard=loss&np.isin(g['codes'],[23,24,25])
+        withheld=loss&protected
+        reasons={int(k):int(v) for k,v in zip(*np.unique(g['reason'][withheld],return_counts=True))}
+        j,x=np.where(loss&~protected)
+        # Additional reach of a closed radius-1.5 disk beyond centre veto.
+        disk=np.zeros(len(x),bool)
+        for i0 in range(-2,3):
+            for j0 in range(-2,3):
+                if np.hypot(max(0,abs(i0)-.5),max(0,abs(j0)-.5))<=1.5:
+                    disk|=protected[j+j0,x+i0]
+        xy=np.stack((x+L,j+B),axis=1)
+        dn,idx=nearest.query(xy)
+        idx=live[idx]
+        dp,p=possible.query(xy)
+        flag=np.where(dp<=6,r[p]+10,9)
+        flag[(dn<=6)&(radius[idx]<dn)]=2
+        flag[(dn<=6)&(radius[idx]<dn)&((clear[idx]-radius[idx])<.62)]=3
+        flag[(dn<=radius[idx])]=1
+        result[name]=dict(lost=int(loss.sum()),nonplantable=int(withheld.sum()),nonplantable_reasons=reasons,
+            opportunity=len(x),mapped_over_hard=int(hard.sum()),mapped_wet=int(wet.sum()),access_hold=int((loss&(g['extra_path']>0)).sum()),other_bare_hold=int((loss&(g['extra_bare']>0)).sum()),
+            blocked_by_disk_only=int(disk.sum()),clear_centers_and_disk=int((~disk).sum()),
+            neighborhood_after_disk={int(k):int(v) for k,v in zip(*np.unique(flag[~disk],return_counts=True))},
+            neighborhood={int(k):int(v) for k,v in zip(*np.unique(flag,return_counts=True))})
+        print(name,result[name],flush=True)
+    write('attribution.json',result)
+if __name__=='__main__':run()

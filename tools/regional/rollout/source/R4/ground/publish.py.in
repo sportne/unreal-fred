@@ -1,0 +1,42 @@
+"""Pin ground evidence for read-only downstream queries."""
+from common import *
+import surface
+def main():
+    hand=read(INV/'handoff.json')
+    save_names=('geometry.json','totals.json','textures.json','repeat_geometry.json','repeat_textures.json',
+                'grid_checks.json','seams.json','grid.cpp','compile.ps1','common.py','geometry.py','classify.py',
+                'paint.py','checks.py','seams.py','surface.py','publish.py')
+    pins={}
+    def add(p,h=None):
+        path=p.relative_to(ROOT).as_posix()
+        assert not h or sha(p)==h,path
+        pins[path]=h or sha(p)
+    for name in save_names:add(OUT/name)
+    for p in (INV/'handoff.json',INV/'mask/manifest.json',G/'grade/index.json',G/'grade.py',G/'raster.json',G/'sources/sources.json',G/'zones.geojson'):
+        add(p)
+    for name,fields in read(G/'grade/index.json').items():
+        add(G/'grade'/(name+'.wkb'))
+        for key in ['xyz','faces']:add(ROOT/fields[key]['path'],fields[key]['sha256'])
+    for name,digest in read(G/'raster.json')['files'].items():add(G/name,digest)
+    for title in ['geometry','totals']:
+        for name,digest in read(OUT/(title+'.json'))['hashes'].items():add(OUT/name,digest)
+    for k in ['textures','geometry']:assert read(OUT/(k+'.json'))==read(OUT/('repeat_'+k+'.json'))
+    t=read(OUT/'textures.json');s=read(OUT/'seams.json');stats=read(OUT/'totals.json')
+    assert s['textures_sha256']==sha(OUT/'textures.json')
+    assert t['classes']==CLASSES==stats['classes'] and t['reasons']==REASONS==stats['reasons']
+    assert t['world']==[L,B,U,T]
+    count={k:sum(v[k] for v in stats['zones'].values()) for k in ['domain_centers','grade_centers','assigned','held_grade','fringe_extra_centers']}
+    count['outside_grade']=count['domain_centers']-count['grade_centers']
+    assert count['assigned']+count['held_grade']==count['grade_centers']
+    assert sum(sum(d.values()) for d in read(OUT/'grid_checks.json')['no_grade'].values())==count['outside_grade']
+    record=dict(parent=hand['parent'],inventory=hand['id'],mask=hand['mask'],
+        id='R4-ground-'+hashlib.sha256(json.dumps(pins,sort_keys=True).encode()).hexdigest()[:16],
+        bounds=t['world'],origin='southwest metre corner. floor x and y. rows northward, columns eastward.',
+        pages='textures.json',totals='totals.json',zones=surface.ZONES,classes=CLASSES,reasons=REASONS,
+        counts=count,owns='Ground source transfer and data only. Check installed R4 evidence separately.',
+        use='surface.validate() then surface.window(bounds), lookup(x,y), blocked(x,y,radius_m). Verify exact grade, compatible vegetation evidence and R3a clearance independently.',
+        pages_n=len(t['bounds']),owners_n=len(t['owners']),png_bytes_with_grain=t['png_bytes'],raw_rgba8_page_level0_bytes=s['pixels']*4,
+        pins=pins)
+    save('handoff.json',record)
+    print(surface.validate(True),count,flush=True)
+if __name__=='__main__':main()

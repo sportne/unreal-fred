@@ -1,0 +1,55 @@
+"""Read-only R4 evidence for later stages. Local EN metres and NAVD88 elevations."""
+import math
+from pathlib import Path
+from importlib.util import module_from_spec,spec_from_file_location
+from functools import lru_cache
+spec=spec_from_file_location('_r4_common',Path(__file__).with_name('common.py'))
+c=module_from_spec(spec)
+spec.loader.exec_module(c)
+import grade
+mask=c.mask
+if not hasattr(mask,'current') or mask.current()['id']!=c.read(c.INV/'handoff.json')['mask']:
+    raise ImportError('Wrong mask. Use a fresh process with the R3a overlay.')
+np=c.np
+L,B,U,T=c.L,c.B,c.U,c.T
+ZONES=['playable','scenery200','remaining']
+def validate(check_pages=False):
+    h=c.read(c.OUT/'handoff.json')
+    if mask.validate()!=h['mask']:raise ValueError('Stale upstream mask')
+    for name,digest in h['pins'].items():
+        if c.sha(c.ROOT/name)!=digest:raise ValueError(('Stale surface evidence',name))
+    if check_pages:
+        for name,digest in c.read(c.OUT/'textures.json')['hashes'].items():
+            if c.sha(c.OUT/name)!=digest:raise ValueError(('Stale color page',name))
+    return h['id']
+@lru_cache(None)
+def arrays():
+    return {k:np.load((c.G if k in ['codes','sources'] else c.OUT)/(k+'.npy'),mmap_mode='r')
+            for k in ['finish','reason','veto','zone','z','codes','sources']}
+def window(bounds):
+    """Read-only south-first views. Half-open integer EN bounds, no extrapolation."""
+    l,b,r,t=map(int,bounds)
+    if (l,b,r,t)!=tuple(bounds) or not (L<=l<r<=U and B<=b<t<=T):raise ValueError(bounds)
+    return {k:v[b-B:t-B,l-L:r-L] for k,v in arrays().items()}
+def lookup(x,y,exact=True):
+    """Point query, optional exact grade on installed terrain. None outside data."""
+    if not (L<=x<U and B<=y<T):return None
+    e,n=math.floor(x),math.floor(y)
+    a={k:v[n-B,e-L].item() for k,v in arrays().items()}
+    a['cell']=[e,n];a['zone_name']=ZONES[a['zone']]
+    a['finish_name']=c.CLASSES[a['finish']]
+    a['reason_name']=c.REASONS[a['reason']]
+    if not math.isfinite(a['z']):a['z']=None
+    if exact:a['grade']=grade.query(float(x),float(y))
+    return a
+def blocked(x,y,radius_m=0):
+    """Touches any held, hard, bare or outside cell. False alone is never placement approval."""
+    r=float(radius_m)
+    if not math.isfinite(r) or r<0:raise ValueError(radius_m)
+    if not (L<x-r<=x+r<U and B<y-r<=y+r<T):return True
+    l,b=math.ceil(x-r)-1,math.ceil(y-r)-1
+    u,t=math.floor(x+r)+1,math.floor(y+r)+1
+    f=arrays()['finish'][b-B:t-B,l-L:u-L]
+    dx=np.maximum(np.abs(np.arange(l,u)+.5-x)-.5,0)
+    dy=np.maximum(np.abs(np.arange(b,t)+.5-y)-.5,0)
+    return bool((((f<1)|(f>3))&(dx**2+dy[:,None]**2<=r*r+1e-10)).any())

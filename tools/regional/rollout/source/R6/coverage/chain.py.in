@@ -1,0 +1,57 @@
+from common6 import *
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface
+def main():
+    prior=None
+    series={}
+    for step in ('R1','R2','R3a','R4a','R5a'):
+        m=read(R/step/'manifest.json')
+        f=m['files']
+        assert hashlib.sha256(json.dumps(f,sort_keys=True,separators=(',',':')).encode()).hexdigest()==m['sha256']
+        record=series[step]=dict(id=m['build_id'],sha256=m['sha256'],files=len(f))
+        if prior:
+            assert m['parent']==prior['build_id']
+            old=prior['files']
+            changed=[k for k in old.keys()&f.keys() if old[k]!=f[k]]
+            for k in changed:assert old[k]==first[k],k
+            assert (old.keys()-f.keys())==set(m.get('removed',{}))
+            record.update(changed=len(changed),added=len(f.keys()-old.keys()),removed=len(old.keys()-f.keys()))
+        else:first=f
+        prior=m
+    stage=read(R/'R6/stage.json')
+    assert stage['sha']==m['sha256'] and stage['source']==m['build_id']
+    packed=read(R/'R6/packaged.json')
+    assert set(packed)==set(f)
+    delta=sorted(k for k,v in packed.items() if f[k]!=v)
+    assert delta==['Config/DefaultEngine.ini','Fredericksburg.uproject']
+    protected={}
+    for sub in ['Content/MarketSquare/','Content/Elm/','Content/Germania/','Config/','Fredericksburg.uproject']:
+        keys=[p for p in first if p.startswith(sub)]
+        assert keys and all(f[p]==first[p] for p in keys),sub
+        protected[sub]=len(keys)
+    print(series,protected,flush=True)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        mismatches=[k for k,v in zip(packed,pool.map(sha,[R/'R6/region'/p for p in packed])) if v!=packed[k]]
+    if mismatches:
+        assert mismatches==[delta[0]],mismatches[:3]
+        cfg=(R/'R6/region'/delta[0]).read_bytes()
+        before,section,after=cfg.partition(b'[/Script/AndroidFileServerEditor.AndroidFileServerRuntimeSettings]')
+        assert section and b'[' not in after
+        candidates=[before.rstrip()+nl for nl in (b'',b'\r\n',b'\r\n\r\n',b'\n',b'\n\n')]
+        assert any(hashlib.sha256(x).hexdigest()==packed[delta[0]] for x in candidates),'prefix differs'
+    package=read(R/'R6/package.json');assert package['source']==stage['source']
+    assert package['files_sha']==sha(R/'R6/package_files.json')
+    print('Inputs verified',len(packed),flush=True)
+    ground=surface.validate(True);mask=surface.mask.validate(True)
+    tree=read(R/'R5a/trees/handoff.json')
+    inv=read(R/'R3a/inventory/handoff.json')
+    assert tree['ground']==ground and tree['mask']==inv['mask']==mask and inv['parent']==series['R3a']['id']
+    assert sha(R/'R3a/inventory/inventory.json')==inv['inventory_sha256']
+    for h in [tree,inv]:
+        for p,digest in h['pins'].items():assert sha(ROOT/p)==digest,p
+    checks=read(R/'R5a/route_check.json')
+    assert not checks['changed'] and not checks['new_contacts'] and checks['hits_identical']
+    put('chain',dict(builds=series,package=package["build"],postcook_appended_android=mismatches,stage=stage,protected_files=protected,cook_inputs=len(packed),cook_only_edits=delta,ground=ground,trees=tree['id'],inventory=inv['id'],mask=mask,checks=checks))
+    print('Verified')
+if __name__=='__main__':main()

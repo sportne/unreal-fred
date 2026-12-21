@@ -1,0 +1,27 @@
+#include <algorithm>
+#include <cmath>
+#include <vector>
+#include <cstdint>
+using std::vector;
+extern "C" __declspec(dllexport) void crowns(uint8_t* raster,int width,int height,double left,double south,const double* edges,int segments,const double* pose,int count,uint8_t bit){
+    vector<double> x1(segments),y1(segments),x2(segments),y2(segments),cross(segments);
+    for(int n=0;n<count;n++,pose+=5){
+        double co=std::cos(pose[4]),si=std::sin(pose[4]),ymin=1e10,ymax=-1e10;
+        for(int k=0;k<segments;k++){
+            auto e=edges+4*k;
+            x1[k]=pose[0]-left+co*pose[2]*e[0]-si*pose[3]*e[1]; y1[k]=pose[1]-south+si*pose[2]*e[0]+co*pose[3]*e[1];
+            x2[k]=pose[0]-left+co*pose[2]*e[2]-si*pose[3]*e[3]; y2[k]=pose[1]-south+si*pose[2]*e[2]+co*pose[3]*e[3];
+            ymin=std::min(ymin,y1[k]);ymax=std::max(ymax,y1[k]);
+        }
+        auto lo=std::max(0,int(std::ceil(ymin-.5))), hi=std::min(height-1,int(std::floor(ymax-.5)));
+        for(int j=lo;j<=hi;j++){
+            auto yy=j+.5;int m=0;
+            for(int k=0;k<segments;k++)if((yy>=y1[k])!=(yy>=y2[k]))cross[m++]=x1[k]+(yy-y1[k])*(x2[k]-x1[k])/(y2[k]-y1[k]);
+            std::sort(cross.begin(),cross.begin()+m);
+            for(int k=0;k+1<m;k+=2){
+                int a=std::max(0,int(std::ceil(cross[k]-.5))),b=std::min(width-1,int(std::floor(cross[k+1]-.5)));
+                for(int i=a;i<=b;i++)raster[j*width+i]|=bit;
+            }
+        }
+    }
+}

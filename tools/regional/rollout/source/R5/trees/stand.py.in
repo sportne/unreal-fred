@@ -1,0 +1,59 @@
+from r5 import *
+def run():
+    g=surface.window((L,B,U,T))
+    top=arr('tops'); bits=arr('evidence')
+    witnessed=np.zeros((c.H//5,c.W//5),'u1')
+    for k in ['d8_7','d9_0_play','d0_9_play']:
+        v=np.load(W/('ept_'+k+'.npy'),mmap_mode='r')
+        for b in range(0,len(v),600000):
+            a=v[b:b+600000]
+            x=(np.floor(a[:,0]).astype('i4')-L)//5;y=(np.floor(a[:,1]).astype('i4')-B)//5
+            assert x.min()>=0 and y.min()>=0 and x.max()<c.W//5 and y.max()<c.H//5
+            witnessed[y,x]=1
+    np.save(HERE/'seen.npy',witnessed)
+    seen=nd.maximum_filter(witnessed,size=5,mode='constant')
+    # World jittered sites. Same lattice through and beyond sensor coverage.
+    rng=np.random.default_rng(501)
+    x,y=np.meshgrid(np.arange(L,U,9),np.arange(B,T,9))
+    i=x.ravel()-L+rng.integers(0,9,x.size)
+    j=y.ravel()-B+rng.integers(0,9,x.size)
+    good=(i>5)&(i<c.W-6)&(j>5)&(j<c.H-6)
+    i,j=i[good],j[good]
+    ok=g['codes'][j,i]==40
+    i,j=i[ok],j[ok]
+    out=[]
+    for b in range(0,c.H,512):
+        lo=max(0,b-15);hi=min(c.H,b+527)
+        k=slice(lo,hi)
+        f=g['finish'][k]
+        safe=(f>=1)&(f<=3)&(g['extra_path'][k]==0)&(g['extra_bare'][k]==0)
+        dist=nd.distance_transform_cdt(np.pad(safe,1),metric='chessboard')[1:-1,1:-1]
+        ii,jj=i[(j>=b)&(j<b+512)], j[(j>=b)&(j<b+512)]
+        gap=dist[jj-lo,ii].clip(0,12)
+        zone=g['zone'][jj,ii]
+        local=[];source=np.zeros(len(ii),'u1');wood=np.zeros(len(ii),'u1')
+        for dx in range(-4,5):
+            for dy in range(-4,5):
+                if dx*dx+dy*dy<=20:
+                    local.append(top[jj+dy,ii+dx])
+                    source|=bits[jj+dy,ii+dx]
+                if max(abs(dx),abs(dy))<=3:wood+=(g['codes'][jj+dy,ii+dx]==40)
+        vals=np.sort(np.stack(local,1),axis=1)
+        hits=(vals>0).sum(1)
+        height=vals[np.arange(len(ii)),vals.shape[1]-1-np.floor(.20*hits).astype('i4')].astype('i4')
+        measured=seen[jj//5,ii//5]>0
+        # No returns of any class within a 25 m square, outside playable,
+        # supports only a generic woodland stand estimate. No height claim.
+        approx=~measured&(zone!=0)
+        height[approx]=rng.integers(1330,2080,approx.sum())
+        reason=np.zeros(len(ii),'i2')
+        reason[gap<6]=2
+        reason[(~approx)&((hits<3)|(height<510))]=1
+        reason[wood<43]=4
+        kind=np.where(approx,2,1)
+        out.append(np.column_stack([ii+L,jj+B,ii+L,jj+B,height,hits,gap,wood*0+40,zone,source,reason,kind]).astype('i2'))
+    result=np.vstack(out)
+    print('stand',len(result),np.bincount(result[:,-2]),np.bincount(result[result[:,-2]==0,-1]),flush=True)
+    p=arr('peak');all_rows=np.vstack([np.column_stack((p,np.zeros(len(p),'i2'))),result])
+    np.save(HERE/'all.npy',all_rows)
+if __name__=='__main__':run()

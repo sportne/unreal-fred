@@ -1,0 +1,40 @@
+"""Additional data gate for queries. Geometry alone does not authorize placement."""
+from mask import *
+from functools import lru_cache
+@lru_cache(maxsize=1)
+def read_maps():
+    root=HERE.parent
+    meta=read(root/'raster.json')
+    for name,digest in meta['files'].items():
+        if sha(root/name)!=digest:raise ValueError(('R3 coverage changed',name))
+    x,y,X,Y=meta['bounds']
+    codes,flags=(np.load(root/f,mmap_mode='r') for f in ('codes.npy','sources.npy'))
+    assert codes.shape==flags.shape==(Y-y,X-x) and meta['cell_m']==1 and meta['rows']=='south to north'
+    return (x,y,X,Y),codes,flags
+def withheld(x,y,grades_ok):
+    """True on unavailable/ambiguous grades, missing, disputed, out-of-grid or mapped wet evidence.
+    grades_ok must come from the matching inventory. A False value returned grants no permission.
+    """
+    (l,b,r,t),codes,flags=read_maps()
+    x,y,z=np.broadcast_arrays(x,y,grades_ok)
+    hold=~((l<=x)&(x<r)&(b<=y)&(y<t)&(z==True))
+    ix=np.floor(np.where(hold,l,x)-l).astype(int)
+    iy=np.floor(np.where(hold,b,y)-b).astype(int)
+    c=codes[iy,ix];f=flags[iy,ix]
+    return hold|(f==0)|((f&128)!=0)|(c==0)|((c>=10)&(c<=15))|((c>=50)&(c<=75))
+if __name__=='__main__':
+    (l,b,r,t),codes,flags=read_maps()
+    assert withheld(l-1,b,True) and withheld(l,t,True) and withheld(np.nan,0,True)
+    assert withheld(0,0,False)
+    held={}
+    for y in range(b,t,200):
+        hi=min(y+200,t)
+        c=codes[y-b:hi-b];f=flags[y-b:hi-b]
+        v=withheld(np.arange(l,r)[None,:]+.5,np.arange(y,hi)[:,None]+.5,True)
+        assert np.all(v[(c==0)|(f==0)|((f&128)!=0)|((c>=10)&(c<=15))|((c>=50)&(c<=75))])
+        for k,n in [('missing_or_conflict',((c==0)|(f==0)|((f&128)!=0)).sum()),('veto_if_all_grades_known',v.sum()),('total_samples',v.size)]:
+            held[k]=held.get(k,0)+int(n)
+    held['raster_sha256']=sha(HERE.parent/'raster.json')
+    held['scope']='All 1 m inventory centres. Hypothetical valid grade solely to isolate historical wet/shore and missing evidence counts.'
+    print(held)
+    (HERE/'evidence.json').write_text(json.dumps(held,indent=1)+'\n',encoding='utf8')

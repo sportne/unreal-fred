@@ -1,0 +1,25 @@
+from pathlib import Path
+import json,sys,os,hashlib
+here=Path(__file__).resolve().parent
+base=here.parent
+repo=base.parents[1]
+world=here/'region'
+def read(p):return json.loads(p.read_bytes())
+def write(p,x):p.write_text(json.dumps(x,indent=2))
+def sha(p):return hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+def package(n):return 'Content/'+n.split('.')[0][6:]+'.uasset'
+s=read(base/'R4a/manifest.json')['files']
+legacy=read(base/'R5/verified_proxies.json')
+retire={package(x['package']):x['label'] for x in legacy.values()}
+assert len(s)==3640 and len(retire)==15 and all(k in s and k.startswith('Content/__ExternalActors__/World/Regional/L_RegionalStream/') for k in retire)
+stock={k:v for k,v in s.items() if k not in retire}
+if __name__=='__main__':
+ sys.path.insert(0,str(base/'R1'));import checkpoint as cp
+ old=base/'R4a/region'
+ assert cp.inventory(old)==s
+ assert not world.exists()
+ cp.copy(old,world,stock)
+ assert cp.inventory(world)==stock
+ cp.independent(world,old,files=stock)
+ write(here/'removed.json',retire)
+ print('independent',len(stock),'verified')

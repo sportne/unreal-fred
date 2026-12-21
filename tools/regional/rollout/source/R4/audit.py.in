@@ -1,0 +1,10 @@
+from stage import *
+from collections import Counter
+q=read(here/'probe_results.json')
+summ=dict(count=len(q),owners=len(set(v[0] for v in q)),shots=Counter(v[1] for v in q),wrong_labels=[v for v in q if v[2]!=v[0]],max_error_cm=max(v[3] for v in q if v[3] is not None),missing=sum(v[3] is None for v in q))
+a=read(here/'verifyR4_routes.json');b=read(base/'R3a/verifyR3_routes.json')
+assert set(a)==set(b)
+summ.update(routes=len(a),stations=sum(v['n'] for v in a.values()),contacts=sum(len(v['blocked']) for v in a.values()),changed=[k for k in a if a[k]!=b[k]],hits_match=read(here/'verifyR4_hits.json')==read(base/'R3a/verifyR3_hits.json'))
+print(str(summ)[:480])
+write(here/'route_check.json',summ)
+assert not summ['changed'] and summ['hits_match'] and summ['missing']==0 and summ['max_error_cm']<.2 and not summ['wrong_labels']

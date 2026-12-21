@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,sys,hashlib,pickle,itertools
+d=Path(__file__).resolve().parent
+ROOT=d.parents[2]
+sys.path.insert(0,str(ROOT/'Saved/research/lidar/packages'))
+import numpy as np
+read=lambda p:json.loads(p.read_bytes())
+write=lambda p,x:p.write_text(json.dumps(x))
+sha=lambda b:hashlib.sha256(b).hexdigest()
+source=ROOT/'Saved/phase4b/procedural'
+ex=source/'ue02/export'
+old=ROOT/'Saved/stream03/map'
+HERE=d/'work'
+HERE.mkdir(exist_ok=True)

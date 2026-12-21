@@ -1,0 +1,48 @@
+from common6 import *
+import ctypes as ct
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface
+np=surface.np
+def main():
+    inv=read(R/'R3a/inventory/inventory.json')
+    g=surface.window(inv['bounds']); z=g['zone']
+    core=read(R/'R4a/ground/topology.json')['cores']
+    def district(a):
+        return {k:int(a[b+4500:t+4500,l+6500:r+6500].sum()) for k,(l,b,r,t) in core.items() if k!='Core'}
+    cd=ct.CDLL(str(R/'R4/ground/grid.dll')); fn=cd.tri; fn.restype=None
+    fn.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_int]
+    hits=np.zeros(z.shape,'u1');pix=np.zeros_like(hits)
+    tags={'Road':1,'Asphalt':1,'SiteSlab':2,'SiteBrick':2,'Gutter':3,'Curb':3}
+    for key,rec in read(R/'R2-test/mesh_map.json').items():
+        path=ROOT/rec['readback']['path']
+        assert sha(path)==rec['readback']['sha256']
+        rows=np.fromfile(path,dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+        for si,name in enumerate(rec['labels']):
+            if name not in tags:continue
+            v=(rows['xyz'][rows['slot']==si]+np.array(rec['actor_origin_ue_cm']))/[100,-100,100]+[0,0,10]
+            v=np.ascontiguousarray(v,'f8')
+            fn(hits.ctypes.data,pix.ctypes.data,tags[name],v.ctypes.data,len(v))
+    src=(g['codes']==20)|(g['codes']==23)
+    labels=['','road','walk','curb_and_gutter']
+    allzones={}
+    for i,name in enumerate(NAMES):
+        zone=inv['summary']['zones'][name]
+        d=allzones[name]={}; holes={}; misses=[]; present=0
+        for key,cell in inv['cells'].items():
+            if name not in cell['zones']:continue
+            piece=cell['zones'][name]
+            l,b,r,t=cell['bounds'];idx=np.s_[b+4500:t+4500,l+6500:r+6500]
+            inside=z[idx]==i
+            q=int(np.sum(src[idx]&inside)); assert q==sum(piece['codes'].get(str(c),0) for c in (20,23))
+            actual=bool(np.any((pix[idx]==1)&inside)); present+=actual
+            if 'road' not in piece['veto']:
+                if actual:misses.append(key)
+                if q:holes[key]=q
+        scr=zone['screen']['road']
+        assert len(holes)==scr['source_only_sections'] and sum(holes.values())==scr['source_only_centers']
+        print(name,'misses',misses[:10],'source_only',len(holes),sum(holes.values()),'center sample',present,flush=True)
+        d.update(screen=scr,center_sections=present,sections_missing_veto=misses,source_only_locations=holes if i<2 else dict(Counter(holes).most_common(12)))
+        d['area_center_m2']={labels[j]:int(((pix==j)&(z==i)).sum()) for j in [1,2,3]}
+        d['coincident_centers']=int(((pix==1)&(z==i)&src).sum())
+    put('road_centers',dict(zones=allzones,districts={'source':district(src),'road':district(pix==1),'walk':district(pix==2)}))
+if __name__=='__main__':main()

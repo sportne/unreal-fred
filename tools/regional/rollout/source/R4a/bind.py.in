@@ -1,0 +1,41 @@
+from stage import *
+import datetime
+sys.path.insert(0,str(base/'R1'));import checkpoint as cp
+r1=read(base/'R1/manifest.json')['files']
+r2=read(base/'R2/manifest.json')['files']
+def run():
+    assert read(here/'install_complete.json')==dict(owners=49,textures=38)
+    scope=read(here/'install.json')
+    assert digest_bind(scope)
+    owners=scope['owners']
+    active=cp.inventory(world)
+    expected={'Content/'+v['package'][6:]+'.uasset' for v in owners.values()}
+    def pkg(i):return 'Content/'+i[6:].split('.')[0]+'.uasset'
+    new={pkg(x['path']) for x in scope['textures'].values()}|{pkg(scope['master'])}|{pkg(x['override']) for x in owners.values()}
+    added=set(active)-set(s)
+    assert added==new,(added-new,new-added)
+    assert all(k.startswith('Content/RegionalGround/') for k in added)
+    changed={k for k in s if s[k]!=active[k]}
+    assert changed==expected,(changed-expected,expected-changed)
+    assert all(k.startswith('Content/__ExternalActors__/World/Regional/L_RegionalStream/') for k in changed)
+    assert all(active[pkg(q['mesh'])]==s[pkg(q['mesh'])] for q in owners.values())
+    before=read(here/'preflight.json')
+    for k,v in owners.items():
+        assert v['mesh']==before[k]['path'] and v['pivot']==before[k]['position'] and v['fallback']==before[k]['base'] and v['base']==read(base/'R1/actors.json')[k]['materials'][0] and v['triangles']==before[k]['n'] and v['untouched_slots']==before[k]['others']
+    assert cp.inventory(cp.world)==s
+    cp.independent(cp.world,world,files=s)
+    assert cp.inventory(base/'R3a/snapshot')==r2
+    assert cp.inventory(cp.snapshot)==r1
+    assert cp.inventory(repo)==r1|read(base/'R1/excluded_review.json')
+    assert cp.inventory(base/"R4/region")==read(base/"R4/manifest.json")["files"]
+    diff={k:active[k] for k in sorted(added|changed)}
+    entry=dict(build_id='R4a-'+cp.digest(active)[:16],parent=read(base/'R3a/manifest.json')['build_id'],sha256=cp.digest(active),parent_sha256=cp.digest(s),candidate=str(world),files=active,changed=diff,added=len(added),external=len(changed),unchanged=len(s)-len(changed),actor_packages=sorted(changed),new_assets=sorted(added),bytes_new=sum((world/k).stat().st_size for k in added),texture_source=scope['source'],graph=scope['shader'])
+    assert len(diff)==49+len(new)
+    if (here/'manifest.json').exists():assert read(here/'manifest.json')==entry
+    else:write(here/'manifest.json',entry)
+    print(entry['build_id'],len(active),len(changed),len(added),entry['bytes_new'])
+def digest_bind(m):
+    info=read(here/'ground/textures.json')
+    return m['source']==sha(here/'ground/textures.json') and all(v['sha256']==info['hashes']['T_Ground_'+k+'.png']==sha(here/'ground'/('T_Ground_'+k+'.png')) for k,v in m['textures'].items())
+if __name__=='__main__':run()
+

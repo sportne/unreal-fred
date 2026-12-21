@@ -1,0 +1,190 @@
+from pathlib import Path
+import os,time,json,math,re,hashlib
+from collections import defaultdict
+import unreal as u
+T0=time.perf_counter()
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent/'world/region'
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==ROOT
+TASK=os.environ['MODKIT_TASK']
+VERIFY='verify' in TASK
+CONTROL='control' in TASK
+OUT=HERE
+BASE='/Game/R3a'
+MAP=BASE+'/L_Controls'
+E=u.EditorAssetLibrary
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+S=u.get_engine_subsystem(u.SubobjectDataSubsystem)
+B=u.SubobjectDataBlueprintFunctionLibrary
+V=u.Vector
+R=u.Rotator
+M=u.MaterialEditingLibrary
+TOOLS=u.AssetToolsHelpers.get_asset_tools()
+
+def tf(x,y,z,s=(1,1,1),yaw=0):
+    return u.Transform(location=V(x,y,z),rotation=R(yaw=yaw),scale=V(*s))
+
+def save(a):
+    assert a.get_path_name().startswith(BASE+'/')
+    assert E.save_loaded_asset(a,False)
+    return a
+
+def fetch(name):
+    assert re.fullmatch(r'\w+',name) and name.isascii()
+    path=BASE+'/'+name
+    return u.load_asset(path) if E.does_asset_exist(path) else None
+
+textures={}
+def tex(name,normal):
+    if name in textures:return textures[name]
+    src=HERE.parents[2]/name
+    old=HERE.parents[1]/'germania/geo'/src.name
+    if old.is_file() and old.read_bytes()==src.read_bytes() and E.does_asset_exist('/Game/Germania/'+src.stem):
+        return u.load_asset('/Game/Germania/'+src.stem)
+    sig=hashlib.sha256(name.encode()+src.read_bytes()).hexdigest()
+    img=fetch(src.stem)
+    if not img or E.get_metadata_tag(img,'KitSource')!=sig:
+        task=u.AssetImportTask()
+        for key,v in dict(filename=str(src),destination_path=BASE,automated=True,replace_existing=True,save=False).items():task.set_editor_property(key,v)
+        TOOLS.import_asset_tasks([task])
+        img,=task.get_objects()
+        assert img==fetch(src.stem)
+        img.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_NORMALMAP if normal else u.TextureCompressionSettings.TC_DEFAULT)
+        img.set_editor_property('srgb',not normal)
+        img.set_editor_property('never_stream',True)
+        E.set_metadata_tag(img,'KitSource',sig)
+        save(img)
+    textures[name]=img
+    return img
+
+def master(t,n,grade=False,panel=False):
+    name='M_Relief' if n else 'M_ColorTexture' if t else 'M_Color'
+    if grade:name="M_Ground"
+    if panel:name="M_Panel"
+    if E.does_asset_exist('/Game/Germania/'+name): return u.load_asset('/Game/Germania/'+name)
+    mat=fetch(name)
+    if mat:return mat
+    mat=TOOLS.create_asset(name,BASE,u.Material,u.MaterialFactoryNew())
+    def node(cls,y,**values):
+        e=M.create_material_expression(mat,cls,-500,y)
+        for k,v in values.items():e.set_editor_property(k,v)
+        return e
+    mat.set_editor_property('used_with_instanced_static_meshes',True)
+    st,mp=u.MaterialSamplerType,u.MaterialProperty
+    if t:
+        c=node(u.MaterialExpressionTextureSampleParameter2D,-300,parameter_name='Image',texture=t,sampler_type=st.SAMPLERTYPE_COLOR)
+    else:
+        c=node(u.MaterialExpressionVectorParameter,-300,parameter_name='Pigment',default_value=u.LinearColor(.4,.4,.4,1))
+    if grade:
+        tint=node(u.MaterialExpressionVectorParameter,-520,parameter_name='Tint',default_value=u.LinearColor(1,1,1,1))
+        combine=M.create_material_expression(mat,u.MaterialExpressionMultiply,-182,-158)
+        assert M.connect_material_expressions(c,'RGB',combine,'A')
+        assert M.connect_material_expressions(tint,'',combine,'B')
+        assert M.connect_material_property(combine,'',mp.MP_BASE_COLOR)
+    else:assert M.connect_material_property(c,'RGB' if t else '',mp.MP_BASE_COLOR)
+    r=node(u.MaterialExpressionScalarParameter,90,parameter_name='Rough',default_value=.7)
+    assert M.connect_material_property(r,'',mp.MP_ROUGHNESS)
+    if n:
+        nn=node(u.MaterialExpressionTextureSampleParameter2D,280,parameter_name='Normal',texture=n,sampler_type=st.SAMPLERTYPE_NORMAL)
+        assert M.connect_material_property(nn,'RGB',mp.MP_NORMAL)
+    if panel:
+        def expr(cls,x,y,**kwargs):
+            e=M.create_material_expression(mat,getattr(u,'MaterialExpression'+cls),x,y)
+            for k,v in kwargs.items():e.set_editor_property(k,v)
+            return e
+        def op(cls,x,y,a,b):
+            e=expr(cls,x,y)
+            assert M.connect_material_expressions(a,'',e,'A')
+            assert M.connect_material_expressions(b,'',e,'B')
+            return e
+        uv=expr('TextureCoordinate',-1600,-450)
+        props=[expr('PerInstanceCustomData',-2050,-200+150*i,data_index=i,const_default_value=float(i<2)) for i in range(4)]
+        scale=op('AppendVector',-1700,-170,*props[:2])
+        offset=op('AppendVector',-1700,170,*props[2:])
+        size=op('Multiply',-1410,-320,scale,uv)
+        shift=op('Add',-1200,-250,size,offset)
+        inter=expr('VertexInterpolator',-950,-200)
+        assert M.connect_material_expressions(shift,'',inter,'')
+        for sample in (c,nn):
+            assert M.connect_material_expressions(inter,'',sample,'UVs')
+    return save(mat)
+
+def finish(k,d):
+    name='MI_'+k
+    mi=fetch(name)
+    if VERIFY:
+        assert mi
+        return mi
+    t=tex(d['texture'],False) if d.get('texture') else None
+    n=tex(d['normal'],True) if d.get('normal') else None
+    tones={'GradeLawn':(.19,.245,.125),'GradeRoad':(.125,.15,.175),'GradeWalk':(.52,.52,.49),'GradeCurb':(.42,.42,.42)}
+    mat=master(t,n,k in tones,k.startswith('d_'))
+    if not mi:mi=TOOLS.create_asset(name,BASE,u.MaterialInstanceConstant,u.MaterialInstanceConstantFactoryNew())
+    M.set_material_instance_parent(mi,mat)
+    if k in tones:assert M.set_material_instance_vector_parameter_value(mi,'Tint',u.LinearColor(*tones[k],1.))
+    if t:assert M.set_material_instance_texture_parameter_value(mi,'Image',t)
+    else:
+        def linear(c):return ((c/255+.055)/1.055)**2.4 if c>10 else c/3294.6
+        color=u.LinearColor(*map(linear,d['color']),1.)
+        assert M.set_material_instance_vector_parameter_value(mi,'Pigment',color)
+    if n:assert M.set_material_instance_texture_parameter_value(mi,'Normal',n)
+    assert M.set_material_instance_scalar_parameter_value(mi,'Rough',float(d.get('rough',.7)))
+    if TASK=='import':M.update_material_instance(mi)
+    return save(mi)
+def mesh(key,tris,mats,slots):
+    name='SM_'+key
+    sm=fetch(name)
+    material_list=[mats[k] for k in slots]
+    start=time.perf_counter()
+    sig=hashlib.sha256(json.dumps(tris,separators=(',',':')).encode()).hexdigest()
+    if VERIFY:assert sm and E.get_metadata_tag(sm,'KitSig')==sig,key
+    if not VERIFY and (not sm or E.get_metadata_tag(sm,'KitSig')!=sig):
+        vs=[p[i:i+5] for p in tris for i in (1,6,11)]
+        b=u.GeometryScriptSimpleMeshBuffers()
+        b.vertices=[V(x*100,-y*100,z*100) for x,y,z,_,_ in vs]
+        b.uv0=[u.Vector2D(x,1-z) if key=='wall_unit' else u.Vector2D(s,1-t) for x,_,z,s,t in vs]
+        b.triangles=[u.IntVector(i,i+1,i+2) for i in range(0,len(vs),3)]
+        dyn=u.DynamicMesh()
+        dyn.append_buffers_to_mesh(b)
+        assert dyn.get_triangle_count()==len(tris)
+        dyn.enable_material_i_ds()
+        idx=[slots.index(p[0]) for p in tris]
+        if hasattr(dyn,'set_all_triangle_material_i_ds'):
+            dyn.set_all_triangle_material_i_ds(u.GeometryScript_List.convert_array_to_index_list(idx))
+        else:
+            for i,m in enumerate(idx):
+                if m:assert dyn.set_triangle_material_id(i,m,True)[1]
+        dyn.set_per_face_normals()
+        opts=u.GeometryScriptCopyMeshToAssetOptions() if sm else u.GeometryScriptCreateNewStaticMeshAssetOptions()
+        opts.enable_recompute_normals=False
+        opts.enable_recompute_tangents=True
+        if sm:
+            opts.replace_materials=True
+            opts.new_materials=material_list
+            opts.new_material_slot_names=[u.Name(k) for k in slots]
+            _,status=u.GeometryScript_AssetUtils.copy_mesh_to_static_mesh(dyn,sm,opts,u.GeometryScriptMeshWriteLOD())
+        else:
+            opts.enable_collision=False
+            sm,status=u.GeometryScript_NewAssetUtils.create_new_static_mesh_asset_from_mesh(dyn,BASE+'/'+name,opts)
+            static_mats=[]
+            for item,mat in zip(slots,material_list):
+                m=u.StaticMaterial()
+                m.set_editor_property('material_interface',mat)
+                m.set_editor_property('material_slot_name',u.Name(item))
+                static_mats.append(m)
+            sm.set_editor_property('static_materials',static_mats)
+        assert status==u.GeometryScriptOutcomePins.SUCCESS
+        body=sm.get_editor_property('body_setup')
+        body.set_editor_property('double_sided_geometry',True)
+        body.set_editor_property('collision_trace_flag',u.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+        E.set_metadata_tag(sm,'KitSig',sig)
+        save(sm)
+    assert sm and sm.get_num_triangles(0)==len(tris),(key,len(tris),sm.get_num_triangles(0))
+    assert sm.get_num_sections(0)==len(material_list),(key,sm.get_num_sections(0),slots)
+    assert all(sm.get_material(i)==m for i,m in enumerate(material_list))
+    size=(ROOT/'Content'/BASE[6:]/(name+'.uasset')).stat().st_size
+    return sm,dict(mesh=key,triangles=sm.get_num_triangles(0),sections=sm.get_num_sections(0),bytes=size,seconds=round(time.perf_counter()-start,5),slots=slots)
+
+
+

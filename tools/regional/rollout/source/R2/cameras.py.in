@@ -1,0 +1,33 @@
+from run import *
+import math
+import numpy as np
+def ground(c):
+    d=read('../../phase4c/'+(c.lower() if len(c)==2 else 'c3')+'/blender/publish/'+('' if len(c)==2 else c+'/')+'current')
+    m=next(m for m in d['meshes'] if m['kind']=='road')
+    origin=np.array(read('probe')['SM_WP_'+c+'_road_block']['origin'])/[100,-100,100]+[0,0,10]
+    pts=np.array(m['vertices'])[m['faces']]+origin
+    def z(x,y):
+        a,b,q=pts[:,0],pts[:,1],pts[:,2]
+        def cross(a,b):return a[:,0]*b[:,1]-a[:,1]*b[:,0]
+        with np.errstate(divide='ignore',invalid='ignore'):
+            e,f=b-a,q-a
+            vec=[x,y,0]-a
+            u,v=cross(vec,f)/cross(e,f),cross(e,vec)/cross(e,f)
+            inside=(u>=0)&(v>=0)&(u+v<=1)
+            if inside.any():return float((a[:,2]+u*e[:,2]+v*f[:,2])[inside].max())
+        print('off road',x,y)
+        return None
+    return z
+def pose(x,y,z,yaw,pitch=-8):
+    return [round(float(v),3) for v in (x*100,-y*100,(z-10)*100-64,pitch,yaw,0)]
+def table(mode):return 'cameras'+mode.removeprefix('before').removeprefix('after')
+def commands(mode):
+    out=here/mode
+    out.mkdir(exist_ok=True)
+    tl=['60:FOV 78']
+    for i,(key,cam) in enumerate(read(table(mode)).items()):
+        frame=120+33*read('offsets')[key]
+        tl.extend([f'{frame-29}:BugItGo '+ ' '.join(map(str,cam)),f'{frame}:wp.Runtime.DumpStreamingSources',f'{frame+1}:shot -nosuffix filename={out.as_posix()}/{key}.png'])
+    last=frame+15
+    tl.append(f'{last}:quit')
+    return [level,'-game','-RenderOffscreen','-windowed','-ResX=1600','-ResY=900','-ForceRes','-NoScreenMessages','-NoVSync','-UseFixedTimeStep','-fps=30','-ExitAfterCsvProfiling','-csvExecCmds='+','.join(tl),'-ExecCmds=t.MaxFPS 60,t.IdleWhenNotForeground 0,r.ScreenPercentage 100,csvprofile START,csvprofile FRAMES='+str(last)]

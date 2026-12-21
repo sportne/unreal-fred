@@ -1,0 +1,40 @@
+from common6 import *
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface,shapely as sh
+def main():
+    d=read(R/'R3a/buildings/inventory.json');idx=read(R/'R3a/index.json')
+    verify=read(R/'R3a/verify.json')
+    files=pins()
+    selected={k for k,v in d.items() if v['status']=='selected'}
+    imported={k.split('/')[0] for g in verify['groups'] for k in g['ids']}
+    removed=[k for b in verify['batches'].values() for k in b['removed']]
+    assert selected==imported==set(removed) and len(removed)==len(selected)
+    assert all(idx[k]['near'] and idx[k]['far'] for k in selected)
+    for k,v in idx.items():assert d[k]['batch']==v['batch']
+    for k,v in verify['batches'].items():
+        assert all(pkg(p) in files for p in v['meshes'])
+        assert all(d[key]['batch'].endswith(k) for key in v['removed'])
+    for g in verify['groups']:assert pkg(g['asset']) in files
+    assert all(pkg(p) in files for p in verify['packages'])
+    previous=read(R/'R1/ue_report.json')
+    orig=read(R/'R1/manifest.json')['files']
+    actors=read(R/'R1/actors.json')
+    retained=[k for k,r in d.items() if r['status']=='authored']
+    assert previous['sophia']['edited_ids']==retained
+    for key in [previous['sophia']['batch'],*previous['blocks'],*read(R/'R5a/trees/handoff.json')['preserved_MSG']]:
+        path=pkg(actors[key]['mesh'])
+        assert files[path]==orig[path] and key.split('_')[-1] not in verify['batches']
+    zones=geo(sh);stats={};outside=[]
+    for k,v in d.items():
+        if not zones[v['zone']].covers(sh.Point(v['center'])):outside.append(k)
+    print(len(outside),outside[:4])
+    for name in NAMES:
+        group=[r for r in d.values() if r['zone']==name]
+        counts=Counter(r['status'] for r in group)
+        fb=[r for r in group if r['status']=='fallback']
+        stats[name]=dict(active=len(group)-counts['absorbed']-counts['retired'],status=counts,fallback_tier=Counter(v['tier'] for v in fb),candidate_fallback=sum(v['candidate'] for v in fb),reason=Counter(v['reason'] for v in fb),sources=Counter(v.get('source','retained') for v in group))
+    assert sum(i['active'] for i in stats.values())==23140
+    print([(k,v['active']) for k,v in stats.items()])
+    put('buildings',dict(registered=len(d),multiple_zone_records=sum(len(v['zones'])>1 for v in d.values()),batch_index=len(idx),outside_assigned=outside,adopted=read(R/'R3a/buildings/audit.json')['existing'],new=len(selected),new_batches=len(verify['batches']),component_instances=sum(len(g['ids']) for g in verify['groups']),groups=len(verify['groups']),zones=stats))
+if __name__=='__main__':main()
+

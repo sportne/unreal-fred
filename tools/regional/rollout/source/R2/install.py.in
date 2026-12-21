@@ -1,0 +1,52 @@
+from pathlib import Path
+import sys,shutil,os,hashlib,json,datetime,re
+out=Path(__file__).resolve().parent
+sys.path.insert(0,str(out.parent/'R1'))
+import checkpoint as cp
+from checkpoint import repo,snapshot,world,inventory,sha,digest,independent
+old=repo/'Saved/roads6/world'
+ref=old/'region'
+read=lambda path:json.loads(path.read_bytes())
+prev=read(cp.here/'manifest.json')
+files=prev['files']
+review=read(cp.here/'excluded_review.json')
+changes=read(old/'filesRegion.json')['changed']
+updated=files|changes
+def write(name,v):
+ (out/(name+'.json')).write_text(json.dumps(v,indent=2,sort_keys=True))
+def protected():
+ assert inventory(repo)==files|review and inventory(snapshot)==files
+ assert inventory(ref)==updated|review
+ assert inventory(world)==updated
+ independent(repo,snapshot,world,ref,files=files)
+ print('Verified R1, production, reference and candidate + file IDs')
+def stage():
+ assert sys.flags.optimize==0 and world==repo/'Saved/regional-rollout/world/region'
+ assert prev['build_id']=='R1-5c3b3f61f7dbc99b'
+ cp.check()
+ assert read(old/'original.json')==files|review
+ assert set(changes)<=set(files) and all(changes[x]!=files[x] for x in changes)
+ assert inventory(ref)==updated|review
+ assert len(changes)==33
+ installed=read(old/'installRegion_changes.json')
+ actors=read(old/'verifyRegion.json')
+ assert len(installed)==len(changes)
+ for label,spec in installed.items():
+  name='Content/'+actors[label]['path'].split('.')[0][6:]+'.uasset'
+  assert re.fullmatch(r'SM_WP_C[0-9]+_(road|terrain)_block',label)
+  assert name.startswith('Content/World/') and '/Meshes/'+label+'_' in name
+  assert changes[name]==spec['new'] and sha(ref/name)==spec['new']
+ independent(repo,snapshot,world,ref,files=files)
+ write('preflight',dict(parent_id=prev['build_id'],parent_hash=prev['sha256'],runtime=len(files),approved_changed_packages=changes,ue_report=sha(cp.here/'ue_report.json'),region_manifest=sha(old.parent/'geo/region/manifest.json'),original_06_sha256=sha(old/'original.json'),review_excluded=len(review)))
+ for name,h in changes.items():
+  dest=world/name
+  tmp=dest.with_suffix('.r2-new')
+  assert not tmp.exists() and dest.resolve().is_relative_to(world)
+  assert sha(dest)==files[name] and dest.stat().st_nlink==1
+  shutil.copyfile(ref/name,tmp)
+  assert sha(tmp)==h
+  os.replace(tmp,dest)
+ assert inventory(world)==updated
+ write('manifest',dict(build_id='R2-'+digest(updated)[:16],sha256=digest(updated),parent=prev['build_id'],utc=datetime.datetime.now(datetime.UTC).isoformat(),files=updated,changed=changes,approved_roads06_geo=sha(old.parent/'geo/region/manifest.json'),candidate=str(world)))
+ print('R2-'+digest(updated)[:16],len(updated),len(changes),flush=True)
+if __name__=='__main__':stage()

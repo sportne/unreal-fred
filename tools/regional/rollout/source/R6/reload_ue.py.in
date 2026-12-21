@@ -1,0 +1,106 @@
+"""Reopen isolated staged R6; direct UE readback without saving assets."""
+import sys,os,json,collections
+from pathlib import Path
+import unreal as u
+here=Path(__file__).resolve().parent
+src=here.parent
+def read(k):return json.loads((src/k).read_bytes())
+level='/Game/World/Regional/L_RegionalStream'
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==here/'region'
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+W=u.WorldPartitionBlueprintLibrary
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+assert L.load_level(level) and __debug__
+assert u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world().get_path_name().split('.')[0]==level
+descs=W.get_actor_descs()
+d={str(q.label):q for q in descs}
+original=read('R1/actors.json')
+absent={q['label'] for q in read('R5a/verified_proxies.json').values()}
+adopted=read('R3a/verify.json')
+terrain=read('R4a/verify.json')['owners']
+near=read('R5a/verified.json')
+far=read('R5a/verified_far.json')
+veg=near|far
+labels={r['actor'] for r in veg.values()}
+assert len(absent)==15 and len(labels)==1342
+assert len(descs)==read('R1/ue_report.json')['descriptors']-len(absent)+len(labels)
+assert not any('trees_pass' in k for k in d)
+assert original['WorldPartitionMiniMap0']['kind']=='WorldPartitionMiniMap'
+required=(set(original)-absent-{'WorldPartitionMiniMap0'})|labels
+assert required<=set(d),sorted(required-set(d))[:12]
+assert set(read('R5a/trees/handoff.json')['preserved_MSG'])<=required
+assert set(k for k in d if k.startswith(('R5Tree_','R5Far_')))==labels
+W.load_actors([d[k].guid for k in required])
+actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+assert required<=set(actors),sorted(required-set(actors))[:12]
+u.log(f'R6 live actors {len(actors)} descriptors {len(descs)}')
+references=set()
+def remember(full):
+ if full.startswith('/Game/'):references.add(full.split('.')[0])
+ return full
+for label in required:
+ a=actors[label]
+ for c in a.get_components_by_class(u.StaticMeshComponent):
+    if c.static_mesh:
+        remember(c.static_mesh.get_path_name())
+        for m in c.get_materials():
+            if m:remember(m.get_path_name())
+for k,t in terrain.items():
+ c=actors[k].root_component
+ assert c.static_mesh.get_path_name()==t['mesh'] and str(c.get_collision_profile_name())==t['profile']
+ assert c.get_material(0).get_path_name()==t['override']
+ assert [c.get_material(j+1).get_path_name() for j in range(len(t['untouched_slots']))]==t['untouched_slots']
+ assert c.static_mesh.get_num_triangles(0)==t['triangles']
+for k,row in original.items():
+ if k in absent or 'mesh' not in row: continue
+ sm=actors[k].root_component.static_mesh
+ test=adopted['batches'].get(k.removeprefix('SM_Regional02_'))
+ expected=test['near_check']['mesh'] if test else row['mesh']
+ assert sm.get_path_name()==expected,(k,sm.get_path_name(),expected)
+for r in adopted['groups']:
+ a=actors[r['batch']]
+ c,=[c for c in a.get_components_by_class(u.InstancedStaticMeshComponent) if c.component_has_tag(r['label'])]
+ assert c.get_instance_count()==len(r['ids']) and c.static_mesh.get_path_name()==r['asset']
+for n,r in adopted['batches'].items():
+ c,=[c for c in actors['SM_Regional02_'+n].get_components_by_class(u.StaticMeshComponent) if c.component_has_tag('R3A_Collision_'+n)]
+ assert c.static_mesh.get_path_name()==r['meshes'][2] and str(c.get_collision_profile_name())=='BlockAll'
+inst=collections.Counter();component_count=0
+for k in labels:
+ a=actors[k]
+ for c in a.get_components_by_class(u.InstancedStaticMeshComponent):
+    tag=str(c.get_editor_property('component_tags')[0]);r=veg[tag]
+    assert r['actor']==k and r['package']==a.get_package().get_name()
+    assert c.static_mesh.get_path_name()==r['mesh']
+    assert c.get_instance_count()==r['count']
+    assert str(c.get_collision_profile_name())==('BlockAll' if r['collision'] else 'NoCollision')
+    assert c.is_visible()!=r['collision']
+    assert a.get_editor_property('is_spatially_loaded')==r['spatial']
+    inst['collision' if r['collision'] else 'near' if r['spatial'] else 'far']+=r['count']
+    component_count+=1
+assert inst=={'near':337813,'far':337813,'collision':337813} and len(veg)==component_count
+refs=read('R1/reload.json')
+hlods=[q for q in descs if str(q.label).startswith('HLOD_Proxy/')]
+assert len(hlods)==178
+pkgs=[u.load_package(str(q.actor_package)) for q in hlods]
+found=set()
+for hd,pkg in zip(hlods,pkgs):
+ a=u.find_object(None,str(hd.actor_path))
+ assert isinstance(a,u.WorldPartitionHLOD)
+ for c in a.get_components_by_class(u.StaticMeshComponent):
+    sm=c.static_mesh
+    n=sm.get_name().removeprefix('SM_Far_')
+    k='SM_Regional02_'+n
+    assert k in refs and k not in found,(k,sm.get_name())
+    desired=adopted['batches'][n]['far_check']['mesh'].split('.')[0] if n in adopted['batches'] else refs[k]['proxy']
+    assert remember(sm.get_path_name()).split('.')[0]==desired and pkg.get_name()==refs[k]['package']
+    assert c.get_instance_count()==1 and c.get_collision_enabled()==u.CollisionEnabled.NO_COLLISION
+    found.add(k)
+assert found==refs.keys()
+for k in ('Day','Weather'):
+ a=actors['MS_'+k]
+ assert remember(a.get_sequence().get_path_name())==read('R1/ue_report.json')['sky'][k]['sequence']
+assert len(terrain)==49
+report=dict(engine=u.SystemLibrary.get_engine_version(),level=level,descriptors=len(descs),bound=len(required),generated_absent=len(absent),terrain=len(terrain),modular_batches=len(adopted['batches']),modular_instances=sum(len(q['ids']) for q in adopted['groups']),hlod=len(hlods),distant=len(found),vegetation_actors=len(labels),vegetation_components=component_count,instances=inst,shapes=sorted(references))
+(here/'reload.json').write_text(json.dumps(report,indent=2))
+u.log('R6 fresh readback passed')
+

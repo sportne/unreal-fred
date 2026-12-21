@@ -1,0 +1,18 @@
+from run import *
+def table(mode):return 'cameras'+mode.removeprefix('before').removeprefix('after')
+def commands(mode):
+    out=here/mode
+    out.mkdir(exist_ok=True)
+    tl=['25:Editor.AsyncTextureCompilationFinishAll','60:FOV 78','80:Editor.AsyncTextureCompilationFinishAll'] 
+    for i,(key,cam) in enumerate(read(table(mode)).items()):
+        frame=120+33*read('offsets')[key] if mode=='afterRegion' else 120+66*i
+        lead=29 if mode=='afterRegion' else 57
+        if key=='Warfield' and mode=='afterTest':tl.extend([f'{frame-38}:Editor.AsyncTextureCompilationFinishAll',f'{frame-9}:Editor.AsyncTextureCompilationFinishAll'])
+        tl.extend([f'{frame-lead}:BugItGo '+ ' '.join(map(str,cam)),str(frame-lead+1)+':FOV '+str(read('viewinfo')[key]['fov']),f'{frame}:wp.Runtime.DumpStreamingSources',f'{frame+1}:shot -nosuffix filename={out.as_posix()}/{key}.png'])
+    if mode=='afterRegion':
+        for key,cam in read('extra').items():
+            frame+=65
+            tl.extend([f'{frame-60}:BugItGo '+ ' '.join(map(str,cam)),f'{frame}:wp.Runtime.DumpStreamingSources',f'{frame+1}:shot -nosuffix filename={out.as_posix()}/{key}.png'])
+    last=frame+15
+    tl.append(f'{last}:quit')
+    return [level,'-game','-RenderOffscreen','-windowed','-ResX=1600','-ResY=900','-ForceRes','-NoScreenMessages','-NoVSync','-UseFixedTimeStep','-fps=30','-ExitAfterCsvProfiling','-csvExecCmds='+','.join(tl),'-ExecCmds=t.MaxFPS 60,t.IdleWhenNotForeground 0,r.ScreenPercentage 100,csvprofile START,csvprofile FRAMES='+str(last)]

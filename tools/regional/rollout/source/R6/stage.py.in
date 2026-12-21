@@ -1,0 +1,25 @@
+from pathlib import Path
+import json,sys,subprocess,time,os,re,shutil,hashlib
+root=Path(__file__).resolve().parent
+prev=root.parent/'R5a'
+base=root.parent
+dest=root/'region'
+world=dest/'Fredericksburg.uproject'
+level='/Game/World/Regional/L_RegionalStream'
+engine=Path('C:/Program Files/Epic Games/UE_5.9/Engine')
+def read(f):return json.loads(f.read_bytes())
+def write(f,o):f.write_text(json.dumps(o,indent=2))
+def sha(f):return hashlib.file_digest(f.open('rb'),'sha256').hexdigest()
+m=read(prev/'manifest.json')
+files=m['files']
+assert m['build_id']=='R5a-542b193fdc8c338f'
+sys.path.insert(0,str(base/'R1'))
+import checkpoint as cp
+if __name__=='__main__':
+ assert not dest.exists()
+ assert cp.digest(files)==m['sha256']
+ cp.copy(prev/'region',dest,files)
+ assert cp.inventory(dest)==files
+ cp.independent(dest,prev/'region',files=files)
+ write(root/'stage.json',dict(source=m['build_id'],sha=m['sha256'],count=len(files),independent=True))
+ print('R6 copy ready')

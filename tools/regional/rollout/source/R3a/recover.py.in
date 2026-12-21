@@ -1,0 +1,19 @@
+"""Materialize a new independent R2 copy. Never replace or modify a live candidate."""
+import sys,json
+from pathlib import Path
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent/'R1'))
+import checkpoint as cp
+assert __debug__
+receipt=json.loads((here.parent/'R2/manifest.json').read_bytes())
+assert receipt['build_id']=='R2-8dc3528e7a613419'
+f=receipt['files']
+assert cp.digest(f)==receipt['sha256'] and cp.inventory(here/'snapshot')==f
+if sys.argv[1:]==['--recover']:
+    dest=here/'recovery'/'region'
+    assert not dest.exists() and dest.resolve()==dest
+    cp.copy(here/'snapshot',dest,f)
+    print('Restored independent R2',dest)
+elif sys.argv[1:]==['--check']:
+    print('Verified R2 recovery source',len(f),receipt['sha256'])
+else:raise SystemExit('Use --check to verify the snapshot or --recover for a fresh copy.')

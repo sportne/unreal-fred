@@ -1,0 +1,59 @@
+from pathlib import Path
+import unreal as u,sys,os,json,hashlib,time,re,struct
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+from run import level,read,write,sha
+mode=os.environ['ROAD_MODE']
+stage=os.environ['ROAD_STAGE']
+root=Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()
+assert root==here.parent/'world/region' and mode=='verifyRegion' and stage=='region' and __debug__
+E=u.EditorAssetLibrary
+A=u.get_editor_subsystem(u.EditorActorSubsystem)
+L=u.get_editor_subsystem(u.LevelEditorSubsystem)
+W=u.WorldPartitionBlueprintLibrary
+assert L.load_level(level)
+descs={str(x.label):x for x in W.get_actor_descs()}
+write(mode+'_descs',{k:str(v.bounds) for k,v in descs.items()})
+targets=sorted(k for k in descs if re.fullmatch(r'SM_WP_C\d+_(road|terrain)_block',k))
+W.load_actors([descs[k].guid for k in targets])
+actors={x.get_actor_label():x for x in A.get_all_level_actors()}
+report={}
+for k in targets:
+    a=actors[k]
+    c=a.root_component
+    sm=c.static_mesh
+    body=sm.get_editor_property('body_setup')
+    pos=list(c.get_world_location().to_tuple())
+    assert c.get_collision_enabled()==u.CollisionEnabled.QUERY_AND_PHYSICS and a.get_actor_enable_collision(),k
+    report[k]=dict(path=sm.get_path_name(),origin=pos,rot=str(c.get_world_rotation()),scale=str(c.get_world_scale()),actor=a.get_path_name(),spatial=a.get_editor_property('is_spatially_loaded'),tri=sm.get_num_triangles(0),slots=[str(s) for s in c.get_material_slot_names()],mats=[c.get_material(i).get_path_name() for i in range(c.get_num_materials())],overrides=[str(s) for s in c.get_editor_property('override_materials')],collision=str(c.get_collision_profile_name()),body=str(body.get_editor_property('collision_trace_flag')),two=body.get_editor_property('double_sided_geometry'),bounds=str(a.get_actor_bounds(False)),desc=str(descs[k].bounds))
+write(mode,report)
+if mode.startswith(('control','verify')):
+    import traces
+    W.load_actors([d.guid for k,d in descs.items() if k.startswith(('SM_Regional02','SM_Keep_'))])
+    actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+    traces.check(mode,actors)
+def readback(k,sm,spec):
+    mesh,status=u.GeometryScript_AssetUtils.copy_mesh_from_static_mesh(sm,u.DynamicMesh(),u.GeometryScriptCopyMeshFromAssetOptions(),u.GeometryScriptMeshReadLOD())
+    assert status==u.GeometryScriptOutcomePins.SUCCESS
+    n=mesh.get_triangle_count()
+    assert n==spec['n']
+    output=here/stage/'transfer'/(k+'.read')
+    put=struct.Struct('<i15f').pack
+    with output.open('wb') as out:
+        for i in range(n):
+            ok,a,b,c=mesh.get_triangle_positions(i)
+            d,e,f,valid=mesh.get_triangle_u_vs(0,i)
+            m,_=mesh.get_triangle_material_id(i)
+            assert ok and valid
+            out.write(put(m,*a.to_tuple(),*b.to_tuple(),*c.to_tuple(),*d.to_tuple(),*e.to_tuple(),*f.to_tuple()))
+if mode.startswith(('verify','audit')):
+    reuse=read('reuse')
+    for k,spec in read(stage+'/transfer/catalog').items():
+        # Hash-identical packages were already read back in Roads 05. Recheck
+        # loaded slot/actor data now and compare the archived vertex stream in audit.py.
+        if k in reuse:
+            asset=root/'Content'/(report[k]['path'][6:].split('.')[0]+'.uasset')
+            assert sha(asset)==reuse[k]['new']
+            assert report[k]['tri']==spec['n']
+        else:
+            readback(k,actors[k].root_component.static_mesh,spec)

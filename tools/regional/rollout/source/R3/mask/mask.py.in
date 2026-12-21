@@ -1,0 +1,62 @@
+"""Read-only spatial query of geometric vetoes in local east/north metres."""
+from pathlib import Path
+import hashlib, json, sqlite3, sys
+from contextlib import closing
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[3]
+sys.path.insert(0,str(ROOT/'Saved/research/lidar/packages'))
+import numpy as np
+import shapely as sh
+KINDS=('road','walk','building','deck','rail','water','authored','held','median')
+DT=np.dtype([('face','<i4'),('xyz','<f8',(3,3))])
+PAD=.001
+DB=HERE/'geometry.db'
+def sha(path):
+    with Path(path).open('rb') as fp:return hashlib.file_digest(fp,'sha256').hexdigest()
+def read(p):return json.loads(Path(p).read_bytes())
+def validate(with_sources=False):
+    doc=read(HERE/'manifest.json')
+    if doc['database_sha256']!=sha(DB):raise ValueError('Mask database digest mismatch')
+    if doc['sources_sha256']!=sha(HERE/'sources.json'):raise ValueError('Mask source map digest mismatch')
+    if with_sources:
+        failed=[s for s,h in doc['pins'].items() if not (ROOT/s).is_file() or sha(ROOT/s)!=h]
+        if failed:raise ValueError(('Stale R3 sources',failed))
+    return doc['id']
+def records(bounds,kinds=None,db=DB):
+    """Yield (class, source, face indices, ENZ triangles or None, projected polygons).
+    Only the last array is buffered on degenerate projections. No clipping or grade test.
+    """
+    if not np.isfinite(bounds).all() or len(bounds)!=4:raise ValueError(bounds)
+    x,y,X,Y=map(float,bounds)
+    if x>=X or y>=Y:raise ValueError(bounds)
+    wanted=set(KINDS if kinds is None else kinds)
+    if not wanted.issubset(KINDS):raise ValueError(wanted-set(KINDS))
+    b=sh.box(x,y,X,Y);sh.prepare(b)
+    with closing(sqlite3.connect(Path(db).as_uri()+'?mode=ro&immutable=1',uri=True)) as con:
+        q="""SELECT h.kind,h.owner,h.payload,h.encoding FROM idx AS s CROSS JOIN chunks h
+             ON s.id=h.id WHERE s.xmin<=? AND s.xmax>=? AND s.ymin<=? AND s.ymax>=? ORDER BY s.id"""
+        for kind,owner,data,encoding in con.execute(q,(X,x,Y,y)):
+            if kind not in wanted:continue
+            if encoding=='wkb':
+                g=sh.from_wkb(data)
+                if b.intersects(g):yield kind,owner,np.array([0]),None,np.array([g],dtype=object)
+                continue
+            rr=np.frombuffer(data,DT)
+            xy=rr['xyz'][:,:,:2]
+            select=(xy[:,:,0].max(1)>=x-PAD)&(xy[:,:,1].max(1)>=y-PAD)&(xy[:,:,0].min(1)<=X+PAD)&(xy[:,:,1].min(1)<=Y+PAD)
+            if not select.any():continue
+            rr=rr[select];xy=rr['xyz'][:,:,:2]
+            g=sh.polygons(xy)
+            deg=(sh.area(g)==0)|(~sh.is_valid(g))
+            if deg.any():g[deg]=sh.buffer(sh.convex_hull(g[deg]),PAD,quad_segs=2)
+            take=sh.intersects(b,g)
+            if take.any():yield kind,owner,rr['face'][take],rr['xyz'][take],g[take]
+def query(bounds,kinds=None,db=DB):
+    """Unclipped polygons touching a closed EN box. Every class is a veto."""
+    out={k:dict(ids=[],owners=[],geometry=[]) for k in KINDS if kinds is None or k in kinds}
+    for k,owner,face,xyz,g in records(bounds,kinds,db):
+        r=out[k]
+        r['ids'].extend(f'{k}/{owner}/{i}' for i in face)
+        r['owners'].extend([owner]*len(g));r['geometry'].extend(g)
+    return {k:{a:np.asarray(v,dtype=object) for a,v in d.items()} for k,d in out.items()}
+

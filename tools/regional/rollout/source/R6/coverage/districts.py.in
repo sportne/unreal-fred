@@ -1,0 +1,31 @@
+from common6 import *
+import sys
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface,shapely as sh
+def main():
+    t=read(O/'trees.json')['by_district'];g=read(O/'ground.json')['grade_centers']
+    w=read(O/'road_centers.json')['districts']
+    core=read(R/'R4a/ground/topology.json')['cores']
+    inv=read(R/'R3a/buildings/inventory.json')
+    plan=read(S/'roads6/plan/region.json')['links']
+    st=read(S/'roads6/plan/region_coverage.json')['links']
+    assert set(st)=={k for k,v in plan.items() if v['owners'] or v['reason']=='Market Square perimeter'}
+    keys=[k for k,v in plan.items() if v['owners']]
+    lines=[sh.LineString(plan[k]['xy']) for k in keys]
+    tree=sh.STRtree(lines)
+    districts={}
+    for k,(l,b,r,y) in core.items():
+        if k=='Core':continue
+        bounds=sh.box(l,b,r,y)
+        cross=[keys[i] for i in tree.query(bounds,'intersects') if bounds.intersection(lines[i]).length>.001]
+        full=[e for e in cross if plan[e]['treatment']=='full']
+        items=[rec for rec in inv.values() if rec['status'] not in ('retired','absorbed') and l<=rec['center'][0]<r and b<=rec['center'][1]<y]
+        houses=Counter(rec['status'] for rec in items)
+        districts[k]=dict(terrain_centers=g[k],trees=t[k],buildings=houses,provisional=sum(rec['candidate'] and rec['status'] in ('selected','fallback') for rec in items),source_road=w['source'][k],road=w['road'][k],walk=w['walk'][k],transferred_crossings=len(cross),walk_link_crossings=len(full),walk_reasons=Counter(st[q]['reason'] for q in full))
+    print('Missing',[(k,v['transferred_crossings']) for k,v in districts.items() if v['road']==0],[(k,v['walk_link_crossings']) for k,v in districts.items() if v['walk']==0 and v['walk_link_crossings']])
+    print('Houses',sum(sum(d['buildings'].values()) for d in districts.values()),[(k,v['provisional']) for k,v in districts.items() if not v['buildings'].get('selected')])
+    print('plan',Counter((p['treatment'],bool(a['edge_m'])) for k,a in st.items() for p in [plan[k]]))
+    print('zero homes',[k for k,d in districts.items() if not d['buildings']])
+    print('Walk districts',sum(v['walk']>0 for v in districts.values()),sum(v['walk_link_crossings']>0 for v in districts.values()))
+    put('districts',districts)
+if __name__=='__main__':main()

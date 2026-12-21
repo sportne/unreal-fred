@@ -1,0 +1,46 @@
+import unreal as u
+def add(label,source,sm,transforms,hidden,mats,pivot,far=False):
+    # Explicit attachment and relative identity are required at nonzero pivots.
+    V=u.Vector
+    a=source
+    s=u.get_engine_subsystem(u.SubobjectDataSubsystem)
+    helper=u.SubobjectDataBlueprintFunctionLibrary
+    handle=s.k2_gather_subobject_data_for_instance(a)[0]
+    h,err=s.add_new_subobject(u.AddNewSubobjectParams(parent_handle=handle,new_class=u.InstancedStaticMeshComponent))
+    assert not str(err),str(err)
+    c=helper.get_associated_object(helper.get_data(h))
+    if c.get_attach_parent()!=a.root_component:
+        rule=u.AttachmentRule.SNAP_TO_TARGET
+        c.attach_to_component(a.root_component,'None',rule,rule,rule,False)
+    assert c.get_attach_parent()==a.root_component
+    c.set_relative_location(V(0,0,0),False,True)
+    a.root_component.set_mobility(u.ComponentMobility.STATIC)
+    c.set_mobility(u.ComponentMobility.STATIC)
+    if not hidden:
+        for i,m in enumerate(mats):
+            c.set_material(i,m)
+    c.set_static_mesh(sm)
+    c.set_editor_property('component_tags',[u.Name(label)])
+    c.set_collision_profile_name('BlockAll' if hidden else 'NoCollision')
+    c.set_cast_shadow(not hidden and not far)
+    c.set_visibility(not hidden,True)
+    c.set_hidden_in_game(hidden,True)
+
+    assert (a.get_actor_location()-pivot).length()<.001 and (c.get_world_location()-pivot).length()<.001
+    local=[u.Transform(location=t.translation-pivot,rotation=t.rotation.rotator(),scale=t.scale3d) for t in transforms]
+    c.add_instances(local,True,False,False)
+    assert c.get_instance_count()==len(transforms)
+    if not hidden:
+        c.set_num_custom_data_floats(2)
+        for i,t in enumerate(transforms):
+            assert c.set_custom_data_value(i,0,t.translation.x,False)
+            assert c.set_custom_data_value(i,1,t.translation.y,i==len(transforms)-1)
+    return c
+
+
+def check_mask(c,pairs):
+    assert c.get_editor_property('num_custom_data_floats')==2
+    data=list(c.get_editor_property('per_instance_sm_custom_data'))
+    assert data==[coord for _,t in pairs for coord in (t.translation.x,t.translation.y)]
+
+

@@ -1,0 +1,87 @@
+#include <cmath>
+#include <algorithm>
+#include <vector>
+using namespace std;
+#define API extern "C" __declspec(dllexport) void
+struct P{double x,y;};
+struct V{double x,y,z;};
+struct F{V a,b,c;double D;int owner;};
+const int l=-6500,b=-4500,w=11000,h=10500,g=8,W=1+w/g,H=1+h/g;
+inline int bound(int v,int n){return max(0,min(v,n-1));}
+inline int u(double x){return bound(int((x-l)/g),W);}
+inline int v(double y){return bound(int((y-b)/g),H);}
+static vector<vector<int>> buckets(W*H);
+static vector<F> faces;
+API add(int owner,const V* p,int size){
+ for(int i=0;i<size;i++,p+=3){
+    V a=p[0],c=p[1],d=p[2];
+    const double D=(c.x-a.x)*(d.y-a.y)-(c.y-a.y)*(d.x-a.x);
+    if(abs(D)<1e-14)continue;
+    int idx=(int)faces.size();faces.push_back({a,c,d,D,owner});
+    for(int y=v(min({a.y,c.y,d.y}));y<=v(max({a.y,c.y,d.y}));y++)
+    for(int x=u(min({a.x,c.x,d.x}));x<=u(max({a.x,c.x,d.x}));x++)buckets[y*W+x].push_back(idx);
+ }
+}
+inline int sample(double x,double y,double& z,double& slope){
+ int found=-1;
+ for(int idx:buckets[v(y)*W+u(x)]){
+    const F&f=faces[idx];double dx=x-f.a.x,dy=y-f.a.y;
+    double U=((f.c.y-f.a.y)*dx-(f.c.x-f.a.x)*dy)/f.D;
+    double V=((f.b.x-f.a.x)*dy-(f.b.y-f.a.y)*dx)/f.D;
+    if(U< -1e-10||V< -1e-10||U+V>1.0000000001)continue;
+    double dz1=f.b.z-f.a.z,dz2=f.c.z-f.a.z;
+    double q=f.a.z+dz1*U+dz2*V;
+    if(found>=0 && abs(z-q)>.002)return -2;
+    if(found==-1 || q<z){z=q;found=f.owner;}
+    double gx=dz1*(f.c.y-f.a.y)-dz2*(f.b.y-f.a.y);
+    double gy=dz2*(f.b.x-f.a.x)-dz1*(f.c.x-f.a.x);
+    slope=max(slope,sqrt(gx*gx+gy*gy)/abs(f.D));
+ }
+ return found;
+}
+// row = x,y,sx,sy,sz,cos,sin. Evaluate all lower mesh vertices against
+// true triangles, including frames on either side of a tile boundary.
+API seat(const double* rows,int n,const V*ring,int m,double*out){
+ for(int i=0;i<n;i++,rows+=7,out+=4){
+    double z=0,slope=0,sink=-100;
+    int owner=sample(rows[0],rows[1],z,slope);
+    if(owner>=0)for(int j=0;j<m;j++){
+        double X=ring[j].x*rows[2],Y=ring[j].y*rows[3];
+        double gx=rows[0]+X*rows[5]+Y*rows[6];
+        double gy=rows[1]-X*rows[6]+Y*rows[5],f=0;
+        if(sample(gx,gy,f,slope)<0){owner=-3;break;}
+        sink=max(sink,z+ring[j].z*rows[4]-f);
+    }
+    out[0]=z;out[1]=owner;out[2]=slope;out[3]=sink;
+ }
+}
+// Convex hulls. Include 1 m centers on their boundary.
+API paint(unsigned char*q,const P*p,int n,int m){
+ for(int i=0;i<n;i++,p+=m){
+    double y0=1e9,y1=-1e9;
+    for(int a=0;a<m;a++){y0=min(y0,p[a].y);y1=max(y1,p[a].y);}
+    for(int j=max(b,int(floor(y0)));j<=min(b+h-1,int(floor(y1)));j++){
+        double y=j+.5,x0=1e9,x1=-1e9;
+        for(int k=1;k<m;k++){
+           auto a=p[k-1],d=p[k];
+           if(y<min(a.y,d.y)||y>max(a.y,d.y))continue;
+           if(a.y==d.y){x0=min(x0,min(a.x,d.x));x1=max(x1,max(a.x,d.x));continue;}
+           double x=a.x+(d.x-a.x)*(y-a.y)/(d.y-a.y);
+           x0=min(x0,x);x1=max(x1,x);
+        }
+        for(int x=max(l,int(ceil(x0-.5)));x<=min(l+w-1,int(floor(x1-.5)));x++)q[(j-b)*w+x-l]=1;
+    }
+ }
+}
+// Greedy, deterministic spacing in sorted score order.
+API spaces(const int*p,int n,unsigned char*active){
+ vector<unsigned char>field(w*h);
+ for(int i=0;i<n;i++,p+=3){
+   int x=p[0]-l,y=p[1]-b;
+   if(!active[i])continue;
+   unsigned char hit=field[y*w+x];
+   if(hit){active[i]=0;continue;}
+   int limit=p[2]==0?32:43;
+   for(int j=-6;j<=6;j++)for(int k=-6;k<=6;k++)if(j*j+k*k<limit&&x+k>=0&&x+k<w&&y+j>=0&&y+j<h)field[(y+j)*w+x+k]=1;
+ }
+}

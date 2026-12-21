@@ -1,0 +1,56 @@
+"""Current R3a exclusion queries in project EN metres; base geometry is stored separately."""
+from pathlib import Path
+from importlib.util import module_from_spec, spec_from_file_location
+from functools import lru_cache
+import json,hashlib
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[4]
+BASE=HERE.parents[2]/'R3/mask'
+spec=spec_from_file_location('_regional_r3_mask',BASE/'mask.py')
+base=module_from_spec(spec)
+spec.loader.exec_module(base)
+np=base.np
+KINDS=base.KINDS
+def sha(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(path):return json.loads(path.read_bytes())
+def current():
+    return read(HERE/'manifest.json')
+@lru_cache(maxsize=1)
+def exclusions(name):
+    # Versioned file: a refresh cannot silently reuse a cached face list.
+    data=read(HERE/name)
+    return {owner:np.asarray(ranges,dtype='i8').reshape(-1,2) for owner,ranges in data.items()}
+def validate(with_sources=False):
+    m=current()
+    assert base.validate(with_sources)==m['base_id']
+    for name,h in m['files'].items():
+        if sha(HERE/name)!=h:raise ValueError(('Stale R3a mask file',name))
+    if with_sources:
+        for name,h in m['pins'].items():
+            if sha(ROOT/name)!=h:raise ValueError(('Stale R3a input',name))
+    return m['id']
+def records(bounds,kinds=None):
+    yield from records_for(current(),bounds,kinds)
+def records_for(m,bounds,kinds=None):
+    ranges=exclusions(m['retired_ranges'])
+    for kind,owner,ids,xyz,g in base.records(bounds,kinds):
+        if kind=='building' and owner in ranges:
+            runs=ranges[owner]
+            ix=np.searchsorted(runs[:,0],ids,side='right')-1
+            keep=(ix<0)|(ids>=runs[np.maximum(ix,0),1])
+            if keep.any():yield kind,owner,ids[keep],xyz[keep],g[keep]
+        else:yield kind,owner,ids,xyz,g
+    if kinds is None or 'building' in kinds:
+        yield from base.records(bounds,['building'],db=HERE/m['additions'])
+def query(bounds,kinds=None):
+    wanted=KINDS if kinds is None else tuple(kinds)
+    out={k:dict(ids=[],owners=[],geometry=[]) for k in wanted}
+    for k,owner,faces,xyz,g in records(bounds,wanted):
+        row=out[k]
+        row['ids'].extend(f'{k}/{owner}/{i}' for i in faces)
+        row['owners'].extend([owner]*len(g))
+        row['geometry'].extend(g)
+    return {k:{key:np.asarray(a,dtype=object) for key,a in row.items()} for k,row in out.items()}
+
+

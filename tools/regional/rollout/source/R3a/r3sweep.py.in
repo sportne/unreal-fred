@@ -1,0 +1,55 @@
+from r3lib import *
+import json
+def run(actors,descs,plans):
+    # Check against same loaded actors as in R2. Never include far stand-ins in trace tests.
+    targets={k:d for k,d in descs.items() if k.startswith(('SM_Regional02','SM_Keep_')) or re.fullmatch('SM_WP_C[0-9]+_(road|terrain)_block',k)}
+    W=u.WorldPartitionBlueprintLibrary
+    W.load_actors([d.guid for k,d in targets.items() if k not in actors])
+    actors={a.get_actor_label():a for a in A.get_all_level_actors()}
+    assert set(targets)<=actors.keys()
+    for a in actors.values():
+        for c in a.get_components_by_class(u.StaticMeshComponent):
+            if c.static_mesh:c.static_mesh.get_num_triangles(0)
+    world=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+    args=[u.TraceTypeQuery.ECC_VISIBILITY,False,[actors['MS_Walker']],u.DrawDebugTrace.NONE]
+    def query(x,y,cap=False):
+        h=u.SystemLibrary.capsule_trace_single(world,x,y,35.,88.,*args) if cap else u.SystemLibrary.line_trace_single(world,x,y,*args)
+        if not h:return None
+        d=h.to_dict(); c=d['hit_component']
+        return dict(actor=d['hit_actor'].get_actor_label(),mesh=c.static_mesh.get_name() if isinstance(c,u.StaticMeshComponent) and c.static_mesh else c.get_name(),xyz=list(d['impact_point'].to_tuple()),distance=d['distance'])
+    out={}
+    for site,row in json.loads((HERE/'buildings/selected.json').read_bytes()).items():
+        x,y,z=row['door'];ux,uy=row['normal']
+        def pos(d,h,t=0):return V(x*100+ux*d-uy*t,-(y*100+uy*d+ux*t),(z-10)*100+h)
+        expected='SM_Collision_'+row['batch'][-4:]
+        check=out[site]=dict(batch=row['batch'],body=expected,leaf=query(pos(55,120),pos(-80,120)),sweeps=[],facade=[],crosswalk=[])
+        for t in [-75,-51,-37,0,37,51,75]:
+            check['facade'].append([t,query(pos(55,120,t),pos(-80,120,t)),query(pos(75,98,t),pos(-70,98,t),True)])
+        def sweep(path):
+            floor=[];probes=[];prev=None
+            for dist,shift in path:
+                # Find supporting grade without probing roofs.
+                hit=query(pos(dist,50,shift),pos(dist,-240,shift))
+                if not hit:hit=query(pos(dist,130,shift),pos(dist,-500,shift))
+                if hit:floor.append((hit['xyz'][2]-(z-10)*100,hit['mesh']))
+                else:floor.append((None,None))
+            for j,(dist,shift) in enumerate(path):
+                h,m=floor[j]
+                if h is None:
+                    probes.append(dict(d=dist,t=shift,missing=True));prev=None;continue
+                foot=max(v[0] for v in floor[max(0,j-3):j+4] if v[0] is not None)
+                pt=pos(dist,foot+95,shift)
+                block=query(prev,pt,True) if prev else None
+                step=False
+                if block and pt.z-prev.z<=30:
+                    lift=V(0,0,20)
+                    if not query(prev,prev+lift,True) and not query(prev+lift,pt+lift,True) and not query(pt+lift,pt,True):step=True;block=None
+                probes.append(dict(d=dist,t=shift,z=round(h,2),surface=m,blocked=block,lift=step));prev=pt
+            return probes
+        for side in (-12,0,12):
+            check['sweeps'].append(dict(side=side,probes=sweep([(dist,side) for dist in range(400,49,-10)])))
+        for s in (-1,1):
+            check['crosswalk'].append(dict(sign=s,probes=sweep([(75,s*t) for t in range(-180,181,10)])))
+    (HERE/'doors.json').write_text(json.dumps(out,separators=(',',':')))
+    import traces
+    traces.check('verifyR3',actors)

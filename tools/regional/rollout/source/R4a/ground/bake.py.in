@@ -1,0 +1,58 @@
+"""World-aligned color pages only. Actual surface materials remain separate."""
+from helper import *
+from infer import CLASSES
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image
+import shutil
+NAMES=read(R4/'topology.json')
+PALETTE=base.PALETTE.copy()
+def bake(tag,write=True):
+    raw=np.load(HERE/'finish.npy',mmap_mode='r')
+    method=np.load(HERE/'method.npy',mmap_mode='r')
+    l,b,r,t=NAMES['bounds'][tag]
+    result=np.empty((t-b,r-l,4),'u1')
+    x=np.arange(l-3,r+3)
+    for y0 in range(b,t,256):
+        y1=min(t,y0+256)
+        y=np.arange(y0-3,y1+3)
+        # Extend world-edge texels over external padding. Retain the same global
+        # texel address for every actual sample, including the filter guard.
+        row=np.clip(y-B,0,T-B-1)[:,None];col=np.clip(x-L,0,U-L-1)[None,:]
+        f=raw[row,col];m=method[row,col]
+        rgba=result[t-y1:t-y0][::-1];rgba[:,:,3]=255
+        delta=np.zeros((y1-y0,r-l),'f4')
+        for j,(freq,k) in enumerate([(1,3.5),(3,3.),(12,4.),(39,6.),(94,4.)]):
+            delta+=base.field(x[3:-3],y[3:-3],freq,201+j)*k
+        hard=f[3:-3,3:-3]==4
+        thin=(m==3)|(m==4)
+        for c in range(3):
+            color=PALETTE[:,c][f]
+            # Lighter stone-like tone for possible footpaths, still uncertain.
+            color[thin]+=(12,11,8)[c]
+            tone=nd.gaussian_filter(color,.61,radius=3,mode='nearest')[3:-3,3:-3]
+            tone+=np.where(hard,.74,[1.,.9,.73][c])*delta
+            rgba[:,:,c]=np.clip(tone,0,255).astype('u1')
+    key='T_Ground_'+tag+'.png';target=HERE/key
+    if write:Image.fromarray(result).save(target,compress_level=2)
+    else:
+        with Image.open(target) as existing:assert np.array_equal(result,np.asarray(existing)),tag
+    print(tag,flush=True)
+    return key,sha(target)
+def run(reverse=False):
+    for p,h in read(HERE/'totals.json')['hashes'].items():assert sha(HERE/p)==h
+    tags=['Core','C320']+sorted(set(NAMES['bounds'])-{'Core','C320'})
+    grain='T_Ground_Grain.png'
+    if not reverse:
+        shutil.copyfile(R4/grain,HERE/grain)
+        save('topology.json',NAMES)
+    hashes={grain:sha(HERE/grain)}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        hashes.update(pool.map(lambda k:bake(k,not reverse),tags[::-1] if reverse else tags))
+    costs={k:(HERE/k).stat().st_size for k in hashes}
+    data=dict(**NAMES,hashes=hashes,bytes=costs,png_bytes=sum(costs.values()),palette=PALETTE.tolist(),pitch=1,
+              source='R4a continuous substrate. Project procedural palette and Landscape 07 grain. Chesapeake Bay LULC 2021 CC0.',
+              uv='(E-left,top-N)/[width,height]',gate='Opaque on generic terrain only. R4 geometry veto remains independent.')
+    data['classes']=CLASSES
+    if reverse:assert data==read(HERE/'textures.json')
+    save('repeat_textures.json' if reverse else 'textures.json',data)
+if __name__=='__main__':run('--verify' in sys.argv)

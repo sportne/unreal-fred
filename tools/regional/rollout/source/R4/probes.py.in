@@ -1,0 +1,17 @@
+from stage import *
+sys.path.insert(0,str(base/'R3'))
+import grade, numpy as np
+points=[]
+for owner in grade.owners:
+    xy=grade.triangles(owner)
+    m=np.abs((xy[:,1,0]-xy[:,0,0])*(xy[:,2,1]-xy[:,0,1])-(xy[:,1,1]-xy[:,0,1])*(xy[:,2,0]-xy[:,0,0]))
+    subset=np.where(m>.25)[0]
+    for i in np.linspace(0,len(subset)-1,min(64,len(subset)),dtype=int):
+        points.append([owner, *xy[subset[i]].mean(axis=0).tolist(), 'surface'])
+for x,y,n in [(-2000,2000,'Four'),(2000,2000,'Far'),(-34,-250,'Lawn'),(500,-284,'Wood'),(-200,500,'Mix')]:
+    for u in [-1.5,-.125,.125,1.5]:
+        for v in [-1.5,-.125,.125,1.5]:
+            q=grade.query(x+u,y+v)
+            if q and not q['ambiguous']:points.append([q['owner'],q['x'],q['y'],q['z'],n])
+write(here/'probe.json',points)
+print(len(points))

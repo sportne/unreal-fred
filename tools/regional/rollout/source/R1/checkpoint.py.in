@@ -1,0 +1,105 @@
+"""Immutable checkpoint and recovery for production L_RegionalStream. No updates in-place."""
+import hashlib,json,os,shutil,sys,subprocess,stat,re,datetime
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+here=Path(__file__).resolve().parent
+repo=here.parents[2]
+snapshot=here/'snapshot'
+world=here.parent/'world'/'region'
+roots=['Content','Config','Fredericksburg.uproject']
+def ensure(b,msg):
+ if not b: raise RuntimeError(msg)
+def git(*args):return subprocess.check_output(['git',*args],cwd=repo,encoding='utf8').strip()
+def write(name,data):
+ with (here/name).open('x',encoding='utf8') as f:json.dump(data,f,indent=2,sort_keys=True)
+def sha(path):
+ with path.open('rb') as f:
+  ensure(not f.read(64).startswith(b'version https://git-lfs.github.com/spec/v1'),str(path))
+  f.seek(0)
+  return hashlib.file_digest(f,'sha256').hexdigest()
+def ordinary(p):
+ ensure(not (p.lstat().st_file_attributes&stat.FILE_ATTRIBUTE_REPARSE_POINT),str(p))
+ return p
+def paths(base):
+ files=[]
+ for name in roots:
+  p=ordinary(base/name)
+  if name.endswith('.uproject'): files.append(name);continue
+  ensure(p.is_dir(),str(p))
+  def err(e):raise e
+  for d,sub,names in os.walk(p,onerror=err):
+   for s in sub: ordinary(Path(d)/s)
+   for n in names:files.append(ordinary(Path(d)/n).relative_to(base).as_posix())
+ return sorted(files)
+def digest(files):return hashlib.sha256(json.dumps(files,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def inventory(base):
+ with ThreadPoolExecutor(max_workers=4) as pool:
+  return dict(pool.map(lambda name:(name,sha(base/name)),paths(base)))
+def independent(*bases,files):
+ for name in files:
+  ids=set()
+  for base in bases:
+   s=(base/name).stat()
+   if base!=repo:ensure(s.st_nlink==1, str(base/name))
+   ids.add((s.st_dev,s.st_ino))
+  ensure(len(ids)==len(bases),name)
+def copy(src,dst,files):
+ ensure(dst.resolve()==dst and dst.is_relative_to(here.parent),str(dst))
+ dst.mkdir(parents=True,exist_ok=False)
+ def one(name):
+  target=dst/name
+  ensure(target.is_relative_to(dst) and ".." not in Path(name).parts,name)
+  target.parent.mkdir(parents=True,exist_ok=True)
+  ensure(target.parent.resolve()==target.parent,name)
+  shutil.copyfile(src/name,target)
+ with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(one,files))
+ ensure(inventory(dst)==files,'copy mismatch: '+str(dst))
+ independent(src,dst,files=files)
+def create():
+ ensure(not (world.exists() or snapshot.exists()),'already staged')
+ ensure(not git('status','--porcelain=v1','--untracked-files=all','--',*roots),'dirty inputs')
+ head=git('rev-parse','HEAD')
+ paths_git=git('ls-files','-z','--',*roots).rstrip('\0').split('\0')
+ allhash=inventory(repo)
+ excluded={k:v for k,v in allhash.items() if k.startswith('Content/Review/')}
+ files={k:v for k,v in allhash.items() if k not in excluded}
+ ensure(set(paths_git)==set(files),'untracked or missing: '+str(set(paths_git)^set(files))[:400])
+ lfs={}
+ for row in git('lfs','ls-files','--long','-I','Content/**,Config/**,Fredericksburg.uproject').splitlines():
+  oid,flag,name=row.split(' ',2)
+  ensure(flag=='*' and files.get(name)==oid,name)
+  lfs[name]=oid
+ ensure(set(lfs)=={k for k in files if k.startswith('Content/')},'unexpected LFS exclusions')
+ print('OK inputs',len(files),len(excluded),len(lfs),flush=True)
+ n=sum((repo/k).stat().st_size for k in files)
+ ensure(shutil.disk_usage(here).free>n*4+5e9,'not enough free space')
+ copy(repo,snapshot,files)
+ write('excluded_review.json',excluded)
+ write('lfs_oids.json',lfs)
+ m=dict(files=files,build_id='R1-'+digest(files)[:16],sha256=digest(files),git_head=head,utc=datetime.datetime.now(datetime.UTC).isoformat(),runtime_bytes=n,source=str(repo),snapshot=str(snapshot),candidate=str(world),runtime_count=len(files),lfs_count=len(lfs),excluded_review_count=len(excluded),excluded_review_sha256=digest(excluded),excluded='Content/Review (untracked) inventoried separately, Art and other non-runtime inputs, editor cache, Saved, Intermediate, DDC, engine and engine plugins. No project Source, Build, Plugins or Binaries.',digest_format='SHA256 of UTF8 json.dumps(files,sort_keys=True,separators=(",",":")) with default ensure_ascii')
+ write('manifest.json',m)
+ print('OK snapshot',m['build_id'],n,flush=True)
+ copy(snapshot,world,files)
+ check()
+def validated():
+ m=json.loads((here/'manifest.json').read_text())
+ files=m['files']
+ ensure(digest(files)==m['sha256'] and inventory(snapshot)==files,'bad checkpoint')
+ return files
+def check():
+ files=validated()
+ excluded=json.loads((here/'excluded_review.json').read_text())
+ ensure(inventory(repo)==files|excluded,'production changed')
+ ensure(inventory(world)==files,'candidate changed')
+ independent(repo,snapshot,world,files=files)
+ print('OK production, snapshot, candidate hashes and independent file identities')
+if __name__=='__main__':
+ if sys.argv[1:]==['stage']:create()
+ elif sys.argv[1:]==['check']:check()
+ elif len(sys.argv)==3 and sys.argv[1]=='restore' and re.fullmatch('[A-Za-z0-9_-]{1,48}',sys.argv[2]):
+  dst=here.parent/'recovery'/sys.argv[2]
+  files=validated()
+  copy(snapshot,dst,files)
+  print('OK new recovery copy',dst)
+ else:sys.exit('Use stage (once), check (unchanged baseline), or restore NEW_NAME (new recovery directory only).')
+

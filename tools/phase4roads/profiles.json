@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "sources": "VGIN Q3 2026 RCL CC0. Station distances in local metres. Installed C320 and C1 ground and adopted Elm stairs. Profiles, tie lengths, corner drops, finishes and connections are design estimates. No measured paving data.",
+  "profiles": {
+    "residential": {"walk": 1.80, "rise": 0.115, "gutter": 0.35, "cap": 0.16, "tie": 4.5, "crossfall": 0.012, "step": 1.25},
+    "junction": {"walk": 1.75, "rise": 0.11, "gutter": 0.35, "cap": 0.16, "tie": 4.0, "crossfall": 0.012, "step": 0.80},
+    "commercial": {"walk": 2.25, "rise": 0.12, "gutter": 0.35, "cap": 0.16, "tie": 4.5, "crossfall": 0.015, "step": 0.80}
+  },
+  "areas": {
+    "Germania": {
+      "input": "Saved/phase4c/c3/blender/publish/C320/current.json",
+      "patches": [
+        {"id":"RCL:353920", "profile":"residential", "link":353920, "extent":[34,179], "entries":"Germania"},
+        {"id":"T:353835", "profile":"junction", "radius":3.20, "arms":{"353835":22, "353715":22, "353770":21}, "drops":[11,12,12]}
+      ]
+    },
+    "William": {
+      "input": "Saved/phase4c/c1/blender/publish/current.json",
+      "patches": [
+        {"id":"RCL:353509", "profile":"commercial", "link":353509, "extent":[12,38.4], "protect_from":38.83,
+         "frontage":{
+           "terrain_end":42.6, "clear":1.85, "max_cross":0.027,
+           "left":{"setback":true,"walls":["VGIN:2317350/C0001"],"extension_margin":0.43},
+           "right":{"walls":["VGIN:2317372/C0001","VGIN:2317372/C0002"],"extension_margin":1.42}
+         }}
+      ]
+    }
+  }
+}

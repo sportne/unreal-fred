@@ -1,0 +1,62 @@
+from common6 import *
+sys.path.insert(0,str(ROOT/'tools/phase4roads'))
+import regional_plan_coverage as cv
+from regional_plan_coverage import sh,np
+def main():
+    check=read(R/'R2-test/coverage.json')
+    m=read(R/'R2-test/mesh_map.json');files=pins()
+    actors=read(R/'R1/actors.json')
+    assert len(m)==33 and {k for k in actors if k.endswith('_road_block')}=={k for k in m if k.endswith('_road_block')}
+    faces=Counter();byowner={}
+    for key,rec in m.items():
+        assert files[rec['package']]==rec['installed_sha256']
+        path=ROOT/rec['readback']['path'];assert sha(path)==rec['readback']['sha256']
+        rows=np.fromfile(path,dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+        assert np.isfinite(rows['xyz']).all() and np.isfinite(rows['uv']).all()
+        tally=dict(zip(rec['labels'],np.bincount(rows['slot']).tolist()))
+        assert +Counter(tally)==+Counter(rec['face_counts']),(key,tally,rec['face_counts'])
+        faces.update(tally);byowner[key]=tally
+    print('verified',len(m),faces,flush=True)
+    cv.OUT=S/'roads6/plan';cv.GEO=S/'roads6/geo'
+    def guard(event,args):
+        if event=='os.mkdir' or (event=='open' and args[1] and set('wax+')&set(str(args[1])) and not Path(args[0]).resolve().is_relative_to(O)):raise ValueError('Writing outside R6 coverage forbidden')
+    sys.addaudithook(guard)
+    plan=read(cv.OUT/'region.json');report=read(cv.OUT/'region_coverage.json')
+    manifest,edges=cv.output('region',plan)
+    base=cv.footprints(plan)
+    zones=geo(sh);counts={k:Counter() for k in zones}
+    lines=[];outside=0
+    for key,entry in report['links'].items():
+        rec=plan['links'][key]
+        line=sh.LineString(rec['xy']);pieces=[base[o['area']][key] for o in rec['owners']]
+        spans=cv.merged(pair for p in pieces for pair in p['spans'])
+        sides=cv.project(line,edges[key])
+        assert json.loads(json.dumps(sides))==entry['sides']
+        total=0
+        for zone,poly in zones.items():
+            box=sh.box(*line.bounds)
+            if poly.covers(box):mask=[[0.,line.length]]
+            elif poly.intersects(box):mask=cv.ranges(line,poly)
+            else:continue
+            qty=cv.measure(line,spans,sides,mask,entry['kind'])
+            counts[zone].update(qty)
+            total+=sum(qty.values())
+        assert total<=line.length+.001
+        outside+=line.length-total
+        for seg in edges[key]:lines.append([[seg[0],seg[1]],[seg[2],seg[3]]])
+    lines=sh.linestrings(np.array(lines))
+    side={k:float(sh.length(sh.intersection(lines,v)).sum()) for k,v in zones.items()}
+    assert abs(sum(side.values())-check['coverage']['side_m'])<.001
+    print('differences',{k:counts['playable'][k]-v for k,v in check['coverage']['measured_m'].items()},outside,flush=True)
+    print('total difference',sum(map(lambda x:sum(x.values()),counts.values()))+outside-sum(check['coverage']['all_m'].values()))
+    gaps=read(R/'R2-test/gaps.json')['gaps']
+    gapcounts=defaultdict(Counter)
+    for gap in gaps:
+        shape=sh.LineString(gap['chain_EN_m']);assert abs(shape.length-gap['length_m'])<1e-5
+        label=zoneof(gap['midpoint_EN_m'],zones,sh)
+        gapcounts[label].update(dict(gaps=1,up_to_10m=int(shape.length<=10),length_m=shape.length))
+    data={k:dict(centerline_m=counts[k],total_m=sum(counts[k].values()),walk_edges_m=side[k],gap_midpoint=gapcounts[k]) for k in zones}
+    print('street coverage',data,outside,flush=True)
+    put('streets',dict(zones=data,outside_exported_alignment_m=outside,actors=len(m),readback_faces=faces,owners=byowner,hold_reasons=check['coverage']['holds'],source_links=len(report['links']),candidate_edge_m=check['coverage']['candidate_m']))
+if __name__=='__main__':main()
+

@@ -1,0 +1,95 @@
+"""One-time Blender seed per building, grouped by streamed batch, followed by saved scene export."""
+from pathlib import Path
+import sys,json,math,hashlib
+import bpy
+sys.dont_write_bytecode=True
+O=Path(__file__).resolve().parent
+ROOT=O.parents[3]
+sys.path.insert(0,str(ROOT/'tools/phase4b/residential'))
+import blender as kit
+from layout import layout
+from finishes import TILE
+def read(p):return json.loads(p.read_bytes())
+def write(p,d):p.write_bytes(json.dumps(d,separators=(',',':'),sort_keys=True,allow_nan=False).encode())
+stock=read(ROOT/'Saved/elm/adoption/frozen/transfer.json')
+pal=stock['materials'];stockmesh=stock['meshes']
+recipes=read(O/'recipes.json'); selected=read(O/'selected.json')
+def seed(path,ids):
+    if path.exists():raise FileExistsError(path)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    cache={}
+    for i in ids:
+        site=recipes[i];row=selected[i]
+        col=bpy.data.collections.new(i);bpy.context.scene.collection.children.link(col)
+        root=bpy.data.objects.new(i,None);col.objects.link(root)
+        root['building_id']=i;root['batch']=row['batch'];root['method']='D'
+        root['source']='regional02/'+i+' provisional stage 2'
+        root['roof']=row['roof'];root['pitch']=row['pitch'];root['front']=row['front']
+        root.location=site['loc'];root.rotation_euler.z=math.radians(site['yaw'])
+        for p in layout(site,TILE):
+            name=p['mesh']
+            if name not in cache:
+                g=[(t[0],[t[j:j+3] for j in (1,6,11)],[t[j+3:j+5] for j in (1,6,11)]) for t in stockmesh[name]['tri']]
+                cache[name]=kit.mesh(name,g,pal)
+            ob=bpy.data.objects.new(p['id'],cache[name]);col.objects.link(ob)
+            ob.parent=root;ob['placement_id']=p['id']
+            ob.location=p['loc'];ob.scale=p['scale'];ob.rotation_euler.z=math.radians(p['yaw'])
+            for slot in ob.material_slots:
+                if slot.name in p['overrides']:
+                    key=p['overrides'][slot.name]
+                    slot.link='OBJECT';slot.material=kit.material(key,pal)
+    kit.refresh()
+    bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True,relative_remap=True)
+def export(path,ids,rows):
+    bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False)
+    panels=kit.refresh()
+    roots={o['building_id']:o for o in bpy.context.scene.objects if 'building_id' in o}
+    assert sorted(roots)==sorted(ids)
+    for mesh in bpy.data.meshes:
+        if not mesh.users:continue
+        assert kit.tri(mesh)==stockmesh[mesh.name],mesh.name
+    for o in bpy.context.scene.objects:
+        if o.type=='EMPTY':continue
+        assert o.type=='MESH' and not o.modifiers and not o.constraints and not o.hide_render
+        key=o['placement_id'];id=o.parent['building_id'];name=o.data.name
+        assert key.startswith(id+'/') and key not in rows
+        w=o.matrix_world
+        assert w.determinant()>0 and w.to_scale().z>0 and w.to_scale().x>0 and w.to_scale().y>0
+        assert max(abs(w[i][j]) for i,j in ((0,2),(1,2),(2,0),(2,1)))<1e-5
+        data=dict(site=id,id=key,mesh=name,loc=list(map(kit.q,w.translation)),yaw=kit.angle(w),
+                scale=list(map(kit.q,w.to_scale())),overrides={a.name:b.name for a,b in zip(o.data.materials,o.material_slots,strict=True) if a.name!=b.name})
+        if name in ('wall_unit','gable'):data['wall_uv']=panels[o.name]
+        rows[key]=data
+def main():
+    command=sys.argv[sys.argv.index('--')+1]
+    assert command in ('seed','export','supplement','verify')
+    groups={}
+    first=read(O/'first/selected.json')
+    for id,row in selected.items():
+        suffix='' if id in first else '_extra'
+        if command=='supplement' and id in first:continue
+        groups.setdefault(row['batch'][-4:]+suffix,[]).append(id)
+    folder=O/'scenes';folder.mkdir(exist_ok=True)
+    index={};items={}
+    if command=='supplement':
+        index=read(O/'first/scenes.json')
+        for row in index.values():
+            assert hashlib.sha256((ROOT/row['scene']).read_bytes()).hexdigest()==row['sha256']
+        items={v['id']:v for v in read(O/'first/transfer.json')['scenes'][0]['placements']}
+    for batch,ids in sorted(groups.items(),key=lambda q:-len(q[1])):
+        path=folder/(batch+'.blend')
+        if command in ('seed','supplement') and not path.exists():seed(path,ids)
+        export(path,ids,items)
+        index[batch]=dict(ids=ids,scene=path.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        print('SAVED',batch,len(ids),len(items),flush=True)
+    names={o['mesh'] for o in items.values()};used={v for o in items.values() for v in o['overrides'].values()}|{t[0] for k in names for t in stockmesh[k]['tri']}
+    transfer=dict(meshes={k:stockmesh[k] for k in sorted(names)},materials={k:pal[k] for k in sorted(used)},scenes=[dict(id='block_D',placements=[items[k] for k in sorted(items)])])
+    if command=='verify':
+        assert index==read(O/'scenes.json')
+        assert transfer==read(O/'transfer.json')
+        print('REPEAT MATCH',len(items),flush=True)
+        return
+    write(O/'scenes.json',index)
+    write(O/'transfer.json',transfer)
+    print('PASS',len(index),len(selected),len(names),len(items),flush=True)
+main()

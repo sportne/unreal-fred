@@ -1,0 +1,76 @@
+"""World-indexed bounded transfer. Every page evaluates its own 3 m filter guard."""
+from common import *
+from scipy import ndimage as nd
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+import shutil
+NAMES=topology()
+PALETTE=np.asarray([[97,103,82],[80,106,74],[87,83,61],[109,115,79],[98,98,98],[137,119,94]],'f4')
+def field(x,y,w,seed):
+    # Smooth world-aligned value noise. No rescaling to a local page.
+    x1,rx=np.divmod(x,w);y1,ry=np.divmod(y,w)
+    def noise(x,y):
+        v=(x*1619+y*31337+seed*1013)&0x7fffffff
+        v=((v>>13)^v)*1274126177&0x7fffffff
+        v=((v>>17)^v)*1103515245&0x7fffffff
+        return v.astype('f')/1073741824.-1
+    a=x1.min();b=y1.min()
+    sample=noise(np.arange(a,x1.max()+2)[None,:],np.arange(b,y1.max()+2)[:,None])
+    tx=rx.astype('f')/w;ty=ry.astype('f')/w
+    tx=tx*tx*(3-2*tx);ty=ty*ty*(3-2*ty)
+    q=sample[:,x1-a]*(1-tx)+sample[:,x1-a+1]*tx
+    return q[y1-b]*(1-ty[:,None])+q[y1-b+1]*ty[:,None]
+def bake(tag,write=True):
+    raw=np.load(OUT/'finish.npy',mmap_mode='r')
+    l,b,r,t=NAMES['bounds'][tag]
+    result=np.zeros((t-b,r-l,4),np.uint8)
+    lut=np.arange(256,dtype='f')
+    for y0 in range(b,t,256):
+        y1=min(t,y0+256)
+        x=np.arange(l-3,r+3);y=np.arange(y0-3,y1+3)
+        f=np.zeros((len(y),len(x)),'u1')
+        west,east=max(L,l-3),min(U,r+3);so,no=max(B,y0-3),min(T,y1+3)
+        if no>so and east>west:
+            f[so-y0+3:no-y0+3,west-l+3:east-l+3]=raw[so-B:no-B,west-L:east-L]
+        avail=f>0
+        def smooth(a):return nd.gaussian_filter(a.astype('f'),.78,radius=3,mode='constant')[3:-3,3:-3]
+        w=smooth(avail)
+        valid=w>1.e-6
+        weight=np.maximum(1.e-6,w)
+        fg=f[3:-3,3:-3]
+        rgba=result[t-y1:t-y0][::-1]
+        rgba[:,:,3]=np.where(fg,255,0)
+        delta=np.zeros_like(w)
+        for j,(freq,k) in enumerate([(1,3.5),(3,3.),(12,4.),(39,6.),(94,4.)]):
+            delta+=field(x[3:-3],y[3:-3],freq,201+j)*k
+        hard=fg==4
+        for c in range(3):
+            base=PALETTE[:,c][f]
+            tone=np.where(valid,smooth(base*avail)/weight,PALETTE[0,c])
+            tone[hard]=PALETTE[4,c]*.67+tone[hard]*.33
+            tone+=np.where(hard,.74,[1.,.9,.73][c])*delta
+            rgba[:,:,c]=np.clip(tone,0,255).astype('u1')
+    key='T_Ground_'+tag+'.png';target=OUT/key
+    img=Image.fromarray(result)
+    if write:img.save(target,compress_level=2)
+    else:
+        with Image.open(target) as existing:
+            assert np.array_equal(result,np.asarray(existing)),tag
+    print(tag,int((result[:,:,3]>0).sum()),flush=True)
+    return key,sha(target)
+def run(reverse=False):
+    for p,h in read(OUT/'totals.json')['hashes'].items():assert sha(OUT/p)==h,p
+    tags=['Core']+sorted(set(NAMES['bounds'])-{'Core'})
+    grain='T_Ground_Grain.png'
+    if not reverse:shutil.copyfile(S/'landscape7/ground'/grain,OUT/grain)
+    hashes={grain:sha(OUT/grain)}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        hashes.update(pool.map(lambda k:bake(k,not reverse),tags[::-1] if reverse else tags))
+    costs={k:(OUT/k).stat().st_size for k in hashes}
+    data=dict(**NAMES,hashes=hashes,bytes=costs,png_bytes=sum(costs.values()),palette=PALETTE.tolist(),pitch=1,
+              source='Project procedural palette, Landscape 07 grain and world-aligned noise. 2021 Chesapeake Bay land cover CC0. See README.md.',
+              uv='(E-left,top-N)/[width,height]',gate='Explicit nearest alpha at mip 0. Filtered alpha alone is insufficient.')
+    if reverse:assert data==read(OUT/'textures.json')
+    save('repeat_textures.json' if reverse else 'textures.json',data)
+if __name__=='__main__':run('--verify' in sys.argv)
+

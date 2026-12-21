@@ -1,0 +1,194 @@
+"""Build deterministic local ENZ triangle chunks plus authored and inferred reserves. No UE."""
+from mask import *
+from collections import Counter,defaultdict
+import re, math
+assert __debug__
+S=ROOT/'Saved'
+R=S/'regional-rollout'
+P=R/'R2-test'
+TEMP=HERE/'new.db'
+def save(name,value):
+    (HERE/name).write_bytes((json.dumps(value,sort_keys=True,indent=1,allow_nan=False)+'\n').encode())
+class Output:
+    def __init__(self):
+        if TEMP.exists():TEMP.unlink()
+        self.con=sqlite3.connect(TEMP)
+        self.con.executescript("""PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
+        CREATE VIRTUAL TABLE idx USING rtree(id,xmin,xmax,ymin,ymax);
+        CREATE TABLE chunks(id INTEGER PRIMARY KEY, kind TEXT NOT NULL,owner TEXT NOT NULL,encoding TEXT NOT NULL,payload BLOB NOT NULL);""")
+        self.pins={};self.sources={};self.count=0;self.stats=Counter()
+    def pin(self,p,expected=None):
+        h=sha(p);rel=p.relative_to(ROOT).as_posix()
+        assert not expected or expected==h,(rel,h,expected)
+        self.pins[rel]=h
+        return rel
+    def load(self,p,expected=None):
+        self.pin(p,expected)
+        return read(p)
+    def block(self,kind,name,encoding,data,bounds):
+        x,y,X,Y=bounds;self.count+=1
+        self.con.execute('INSERT INTO chunks VALUES(?,?,?,?,?)',(self.count,kind,name,encoding,data))
+        self.con.execute('INSERT INTO idx VALUES(?,?,?,?,?)',(self.count,x-PAD,X+PAD,y-PAD,Y+PAD))
+    def describe(self,kind,name,source,n,bounds,**kw):
+        assert kind in KINDS and (key:=kind+'/'+name) not in self.sources
+        self.sources[key]=dict(count=n,bounds_EN_m=list(bounds),source=source.relative_to(ROOT).as_posix(),**kw)
+        self.stats[kind]+=n
+    def poly(self,kind,name,p,g,**kw):
+        assert g.is_valid and not g.is_empty and g.area>0,(name,g)
+        self.describe(kind,name,p,1,g.bounds,**kw)
+        self.block(kind,name,'wkb',g.wkb,g.bounds)
+    def tri(self,kind,name,p,xyz,ids=None,**kw):
+        n=len(xyz)
+        if not n:return
+        assert xyz.shape==(n,3,3) and np.isfinite(xyz).all()
+        lo,hi=xyz.min(axis=1),xyz.max(axis=1)
+        self.describe(kind,name,p,n,np.r_[lo.min(0)[:2],hi.max(0)[:2]],z_m=[lo[:,2].min(),hi[:,2].max()],**kw)
+        tile=np.floor((lo[:,:2]+hi[:,:2])/128).astype('i4')
+        order=np.argsort(tile[:,0]*10000+tile[:,1],kind='stable')
+        data=np.empty(n,dtype=DT)
+        data['face']=np.arange(n) if ids is None else ids
+        data['xyz']=xyz
+        for i in range(0,n,256):
+            t=order[i:i+256]
+            self.block(kind,name,'tri',data[t].tobytes(),(*lo[t,:2].min(0),*hi[t,:2].max(0)))
+    def bounds(self):
+        return {k:dict(count=n,extent=self.con.execute("SELECT min(xmin),min(ymin),max(xmax),max(ymax) FROM idx JOIN chunks USING(id) WHERE kind=?",(k,)).fetchone()) for k,n in self.stats.items()}
+    def close(self):
+        self.con.commit()
+        assert self.con.execute('PRAGMA integrity_check').fetchone()==('ok',)
+        self.con.close()
+def from_cm(a,pivot):
+    return (a+np.array(pivot,dtype='f8'))/[100,-100,100]+[0,0,10]
+def bounds(desc):
+    x,y,z,X,Y,Z=map(float,re.findall(r'[xyz]: ([-0-9.]+)',desc))
+    return np.array([x,-Y,X,-y])/100.
+def batches(out,descs):
+    from regional import CUSTOM
+    out.pin(ROOT/'tools/phase4b/streaming/regional.py')
+    rows=out.load(ROOT/'tools/phase4b/streaming/source/batches.json')['rows']
+    prep=out.load(S/'elm/adoption/prepared.json')
+    assert set(rows)=={k for k in descs if k.startswith(('SM_Regional02_','SM_Keep_'))}
+    for k,b in sorted(rows.items()):
+        d=S/'phase4b/procedural/ue02'/('keep' if k.startswith('SM_Keep') else 'export')
+        if k.endswith('_0201'):d=S/'stream03/buildings/published/export'
+        p=d/b['file'];n=b['count'];h=b['digest']
+        if k in CUSTOM:
+            p=S/'elm/adoption'/k[-4:]/'neighbor.bin'
+            n=CUSTOM[k]['near'];h=CUSTOM[k]['near_sha']
+            assert b['pivot']==prep[k]['pivot'] and prep[k]['new_near_sha']==h
+        out.pin(p,h)
+        assert p.stat().st_size==64*n
+        a=np.fromfile(p,'<f4',count=n*9).reshape(-1,3,3)
+        out.tri('building',k,p,from_cm(a,b['pivot']),pivot_ue_cm=b['pivot'])
+    print('Verified 337 current building batches',out.count,flush=True)
+def kits(out):
+    for family,p,count,placements in [('germania',S/'germania/geo/transfer.json',11,715),('elm',S/'elm/adoption/frozen/transfer.json',26,2177)]:
+        verify=out.load(S/family/'adoption/verify.json')
+        h=verify['transfer'] if family=='germania' else verify['source']['transfer']
+        t=out.load(p,h)
+        mesh={k:np.array([a[1:] for a in m['tri']],dtype='f8').reshape(-1,3,5)[:,:,:3] for k,m in t['meshes'].items()}
+        groups={i:g for g in verify['groups'] for i in g['ids']}
+        sites=defaultdict(list); seen=set();actors={}
+        for scene in t['scenes']:
+            for o in scene['placements']:
+                id=o['id'];site=o['site'];g=groups[id]
+                assert g['mesh']==o['mesh'] and id not in seen
+                actors[site]=g.get('batch','SM_Regional02_0149')
+                seen.add(id)
+                a=np.deg2rad(o.get('yaw',0));c,s=np.cos(a),np.sin(a)
+                v=(mesh[o['mesh']]*o.get('scale',[1.,1.,1.])) @ [[c,s,0.],[-s,c,0.],[0.,0.,1.]] + o['loc']
+                sites[site].append(v)
+        assert seen==set(groups) and len(seen)==placements and len(sites)==count
+        assert sum(len(g) for v in sites.values() for g in v)==sum(x['triangles'] for x in verify['groups'])
+        for site,items in sorted(sites.items()):
+            out.tri('building',family+':'+site,p,np.concatenate(items),batch=actors[site],placements=len(items))
+        print('Verified kit',family,placements,flush=True)
+def roads(out,meshes):
+    dtype=np.dtype([('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+    holds=out.load(P/'holds.json')
+    for k,v in sorted(meshes.items()):
+        p=ROOT/v['readback']['path']
+        out.pin(p,v['readback']['sha256'])
+        out.pin(R/'world/region'/v['package'],v['installed_sha256'])
+        f=np.fromfile(p,dtype=dtype)
+        assert len(f)==sum(v['face_counts'].values())
+        labels=np.array(v['labels'])[f['slot']]
+        for link,info in sorted(holds.items()):
+            for owner in info['owners']:
+                if owner['mesh']!=k:continue
+                start=owner['start']
+                ids=np.arange(start,start+owner['count'])
+                assert set(labels[ids])==({'Road'} if info['treatment']=='original' else {'Asphalt'})
+                out.tri('held','R2:'+link+':'+k,p,from_cm(f['xyz'][ids],v['actor_origin_ue_cm']),ids,
+                        batch=k,policy=info['reason'],link=link)
+        for kind,tags in [('road',['Road','Asphalt']),('walk',['Curb','Gutter','SiteBrick','SiteSlab'])]:
+            ids=np.flatnonzero(np.isin(labels,tags))
+            out.tri(kind,k,p,from_cm(f['xyz'][ids],v['actor_origin_ue_cm']),ids,package=v['package'],area=v['area'])
+    assert out.stats['road']==376584 and out.stats['walk']==1011023
+    print('Verified Road and walk surfaces',out.stats,flush=True)
+def published(out,descs,meshes):
+    base=S/'phase4c';pub=base/'c3/blender/publish'
+    paths={k:(pub/k/'current.json',d['transfer_sha256']) for k,d in out.load(pub/'manifest.json')['groups'].items()}
+    for k in ['C1','C2']:
+        folder=base/k.lower()/'blender/publish'
+        paths[k]=(folder/'current.json',out.load(folder/'index/dependencies.json')['transfer_sha256'])
+    labels=dict(rail='rail',water='water',riverbed='water',bridge_structure='deck',barrier='held')
+    seen=set()
+    for k,(p,h) in sorted(paths.items()):
+        data=out.load(p,h)
+        pos={i['mesh']:i for i in data['instances']}
+        for m in data['meshes']:
+            tag=m['kind'];name=m['name']
+            if tag=='road':
+                spec=meshes[name]; file=ROOT/spec['readback']['path']
+                a=np.fromfile(file,dtype=[('slot','<i4'),('xyz','<f4',(3,3)),('uv','<f4',(3,2))])
+                deck=[]
+                for obj in m['objects']:
+                    stop=obj['start']+obj['count']
+                    ct=obj['count'] if obj.get('bridge') else obj.get('elevated_faces_at_end',0)
+                    if ct:deck.extend(range(stop-ct,stop))
+                out.tri('deck',name,file,from_cm(a['xyz'][deck],spec['actor_origin_ue_cm']),deck,area=k,policy='all bridge and elevated tail triangles')
+                continue
+            if tag not in labels:continue
+            assert name in descs and name not in seen and pos[name]['yaw']==0
+            seen.add(name)
+            xyz=np.asarray(m['vertices'],dtype='f8')[np.asarray(m['faces'])]+pos[name]['position']
+            out.tri(labels[tag],name,p,xyz,area=k,source_kind=tag)
+        del data
+    expect={k for k in descs if re.match(r'SM_WP_C\d+_(water|riverbed|rail|barrier|bridge_structure)_',k)}
+    assert expect==seen,expect^seen
+    print('Verified cross-owner non-road batches',len(seen),out.stats,flush=True)
+def main():
+    sys.path.insert(0,str(ROOT/'tools/phase4b/streaming'))
+    out=Output()
+    stage=out.load(R/'R2/manifest.json')
+    assert stage['build_id']=='R2-8dc3528e7a613419'
+    hand=out.load(P/'handoff.json')
+    assert hand['build_id']==stage['build_id']
+    for f in hand['reference_files']:out.pin(ROOT/f['path'],f['sha256'])
+    descs=read(R/'R2/verifyRegion_descs.json')
+    meshes=read(P/'mesh_map.json')
+    batches(out,descs);kits(out);roads(out,meshes);published(out,descs,meshes)
+    from reserves import reserve
+    reserve(out,descs)
+    for fam in ('germania','elm'):
+        out.pin(S/fam/'adoption/verify.py')
+    source=out.sources
+    for k,d in source.items():
+        owner=d.get('batch',k.split('/',1)[1])
+        if owner not in descs:continue
+        b=bounds(descs[owner]);a=np.array(d['bounds_EN_m'])
+        err=float(max(*(b[:2]-a[:2]),*(a[2:]-b[2:])))
+        assert err<=.05, ('Check descriptor',k,err,a,b)
+        d['beyond_descriptor_m']=max(err,0)
+    for f in ('generate.py','reserves.py','mask.py'):out.pin(HERE/f)
+    ext=out.bounds()
+    out.close()
+    if DB.exists() and sha(TEMP)==sha(DB):TEMP.unlink()
+    else:TEMP.replace(DB)
+    save('sources.json',source)
+    h=sha(DB)
+    save('manifest.json',dict(id='R3-mask-'+h[:16],stage=stage['build_id'],database_sha256=h,sources_sha256=sha(HERE/'sources.json'),classes=ext,chunks=out.count,pins=out.pins))
+    print('DONE',h,ext,flush=True)
+if __name__=='__main__':main()
+

@@ -1,0 +1,33 @@
+"""Derive additional holds for path conflicts, independently from permission."""
+from helper import *
+def run(name,finish,label):
+    prior_grid=prior.arrays()
+    verify="--verify" in sys.argv
+    f=np.load(HERE/'finish.npy',mmap_mode='r')
+    m=np.load(HERE/'method.npy',mmap_mode='r')
+    path=HERE/(name+'.npy')
+    extra=np.load(path,mmap_mode='r') if verify else np.lib.format.open_memmap(path,mode='w+',dtype='u1',shape=c.SHAPE)
+    counts=np.zeros((3,256),dtype='i8')
+    methods=np.zeros((3,8),dtype='i8')
+    wet_count=0
+    for j in range(0,T-B,256):
+        k=slice(j,j+256)
+        g=prior_grid['finish'][k];zone=prior_grid['zone'][k]
+        h=(g>=1)&(g<=3)&(f[k]==finish)
+        if verify:assert np.array_equal(extra[k],h)
+        else:extra[k]=h
+        counts+=np.bincount((zone[h].astype('i4')*256+prior_grid['codes'][k][h]),minlength=3*256).reshape(3,256)
+        methods+=np.bincount((zone[h]*8+m[k][h]),minlength=24).reshape(3,8)
+        wet_count+=int((h&((prior_grid['veto'][k]!=0)|~np.isfinite(prior_grid['z'][k]))).sum())
+    extra.flush()
+    assert wet_count==0
+    by={k:dict(total=int(counts[i].sum()),by_code={v:int(q) for v,q in enumerate(counts[i]) if q},by_method={v:int(q) for v,q in enumerate(methods[i]) if q}) for i,k in enumerate(prior.ZONES)}
+    out=dict(new_holds=int(counts.sum()),by_zone=by,added_permissions=0,rule=f'R4 veto OR closed disk touches any additional inferred {label} centre cell formerly class 1,2,3.')
+    out[name+'_sha256']=sha(path)
+    record=name+'.json'
+    if verify:assert json.loads(json.dumps(out))==read(HERE/record)
+    else:save(record,out)
+    print(name,out['new_holds'])
+if __name__=='__main__':
+    run('extra_path',4,'paving')
+    run('extra_bare',5,'bare surface')

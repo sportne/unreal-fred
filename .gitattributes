@@ -15,6 +15,14 @@ tools/phase4c/c[23]_*.py -text
 tools/phase4handoff/c[23]*.py -text
 tools/phase4handoff/ue_c[23]*.py -text
 tools/phase4handoff/*c[23]_registry.json -text
+tools/phase4roads/*.py -text
+tools/phase4roads/*.json -text
+tools/regional/**/*.py -text
+tools/regional/**/*.json -text
+tools/regional/**/*.cpp -text
+tools/regional/**/*.ps1 -text
+tools/phase4b/streaming/regional.py text eol=crlf
+tools/phase4b/streaming/source/batches.json -text
 
 # Blender scenes reference their original texture maps by relative path.
 *.png binary

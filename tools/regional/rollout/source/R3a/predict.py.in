@@ -1,0 +1,26 @@
+from head import *
+import math
+plans=read(HERE/'prepared.json')
+scene=read(d/'buildings/transfer.json')
+s=read(d/'buildings/selected.json')
+actors=read(d.parent/'R1/actors.json')
+corners={}
+for o in scene['scenes'][0]['placements']:
+    k=o['mesh']
+    if k not in corners:
+        points=np.array([t[1:] for t in scene['meshes'][k]['tri']]).reshape((-1,5))[:,:3]
+        corners[k]=np.array(list(itertools.product(*zip(points.min(axis=0),points.max(axis=0)))))
+for k,p in plans.items():
+    pivot=np.array(p['pivot'])
+    pts=(np.array(p['bounds'])+pivot).tolist()
+    for o in scene['scenes'][0]['placements']:
+        if s[o['site']]['batch']!=k:continue
+        a=np.deg2rad(o['yaw']); c,h=math.cos(a),math.sin(a)
+        pts.extend(((corners[o['mesh']]*np.array(o['scale']))@np.array([[c,h,0],[-h,c,0],[0,0,1]])+o['loc'])*[100,-100,100]-[0,0,1000])
+    pts=np.array(pts)
+    c=.5*(pts.max(axis=0)+pts.min(axis=0));r=.5*(pts.max(axis=0)-pts.min(axis=0))
+    old=np.array(actors[k]['center'])
+    oldr=np.array(actors[k]['radius'])
+    if np.any(np.floor(c[:2]/60000)!=np.floor(old[:2]/60000)) or np.any(r[:2]>=30000) or np.max(abs(c[:2]-old[:2]))>100:
+        print(k,old[:2],c[:2],r[:2],oldr[:2])
+print('checked',len(plans))

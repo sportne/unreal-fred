@@ -1,0 +1,68 @@
+"""Recompute building contact on every section touched by a removed or newly installed face."""
+import json,os,sys,hashlib
+from importlib.util import spec_from_file_location,module_from_spec
+from collections import Counter
+import prepare_additions as prep
+from prepare_additions import HERE,R3A,ROOT,R3,read,write,sha
+import retire
+import numpy as np,shapely as sh
+spec=spec_from_file_location('mask_r3a_overlay',HERE/'mask/mask.py')
+overlay=module_from_spec(spec);spec.loader.exec_module(overlay)
+def fingerprint(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def staged():
+    doc=prep.run()
+    removed,pins=retire.run()
+    rid=fingerprint(removed)[:20]
+    folder=HERE/'mask';ranges_name='retired-'+rid+'.json';write(folder/ranges_name,removed)
+    g=read(R3A/'buildings/selected.json')
+    predecessor=read(R3/'inventory.json')
+    swaps=read(R3A/'index.json');sources=read(R3/'mask/sources.json')
+    files={n:sha(folder/n) for n in [ranges_name,doc['file'],doc['placements_file']]}
+    mask=dict(schema=1,base_id=predecessor['mask'],retired_ranges=ranges_name,additions=doc['file'],files=files,pins=pins)
+    p=R3A/'buildings/transfer.json';mask['pins'][p.relative_to(ROOT).as_posix()]=sha(p)
+    mask['id']='R3a-mask-'+fingerprint(mask)[:16]
+    zones={r['properties']['zone']:sh.geometry.shape(r['geometry']) for r in read(R3/'zones.geojson')['features']}
+    cells=predecessor['cells']
+    sections={};bounds={};ledger={}
+    arrays={}
+    for id,row in g.items():
+        owner=row['batch'];src=sources['building/'+owner]
+        a,offset=arrays.setdefault(owner,(None,None))
+        if a is None:
+            a=retire.streams(ROOT/src['source'])[0];offset=src['pivot_ue_cm'];arrays[owner]=(a,offset)
+        xy=np.concatenate([a[l:r] for l,r in swaps[id]['near']]).reshape(-1,3).astype(float)
+        xy=(xy[:,:2]+offset[:2])/[100,-100]
+        was=[*xy.min(0),*xy.max(0)];now=doc['sites'][id]['bounds_EN_m']
+        bb=[min(was[0],now[0])-.002,min(was[1],now[1])-.002,max(was[2],now[2])+.002,max(was[3],now[3])+.002]
+        bounds[id]=bb
+        local=[]
+        for e in range(int(np.floor(bb[0]/128)),int(np.floor(bb[2]/128))+1):
+            for n in range(int(np.floor(bb[1]/128)),int(np.floor(bb[3]/128))+1):
+                key=f'E{e:+d}_N{n:+d}'
+                if key not in cells:continue
+                local.append(key)
+                for z in cells[key]['zones']:
+                    if (key,z) not in sections:sections[key,z]=sh.box(*cells[key]['bounds']).intersection(zones[z])
+        ledger[id]=dict(batch=owner,mask_owner='r3a:'+id,primary_zone=row['zone'],source_footprint_zones=row['zones'],old_bounds=was,new_bounds=now,possible_cells=local,faces=doc['sites'][id]['count'])
+    changed=[]
+    for (key,z),area in sections.items():
+        row=cells[key]['zones'][z];old='building' in row['veto'];present=False
+        for _,_,_,_,shapes in overlay.records_for(mask,area.bounds,['building']):
+            if sh.intersects(area,shapes).any():present=True;break
+        if present!=old:
+            changed.append([key,z,old,present])
+            if present:row['veto'].append('building')
+            else:row['veto'].remove('building')
+    for z,stats in predecessor['summary']['zones'].items():
+        rows=[r['zones'][z] for r in cells.values() if z in r['zones']]
+        presence=sum('building' in r['veto'] for r in rows)
+        stats['presence']['building']=presence
+        sc=stats['screen']['building'];sc['modeled_cells']=presence
+        eligible=[r for r in rows if any(r['codes'].get(k,0) for k in ['21','24']) and 'building' not in r['veto']]
+        sc['source_only_sections']=len(eligible);sc['source_only_centers']=sum(r['codes'].get(k,0) for r in eligible for k in ['21','24'])
+    write(HERE/'installed-sites-input.json',ledger)
+    write(HERE/'contact-changes.json',dict(sections_checked=len(sections),changed=changed))
+    write(HERE/'mask-input.json',mask)
+    write(HERE/'inventory-input.json',predecessor)
+    print(mask['id'],len(g),'sites',len(sections),'affected cell sections',len(changed),'changed contact flags')
+if __name__=='__main__':staged()

@@ -1,0 +1,9 @@
+@echo off
+setlocal
+set "APP=%~dp0package\Windows\Fredericksburg.exe"
+if not exist "%APP%" (
+    echo R6 package is missing. Keep Launch.cmd alongside the package folder.
+    pause
+    exit /b 1
+)
+start "Fredericksburg" /D "%~dp0package\Windows" "%APP%" -windowed -ResX=1600 -ResY=900 -NoSplash "-UserDir=%~dp0play"

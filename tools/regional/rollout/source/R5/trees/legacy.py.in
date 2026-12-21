@@ -1,0 +1,35 @@
+from r5 import *
+def run():
+    d=read(R/'R3/grade/index.json')
+    actors=read(R/'R1/actors.json')
+    owners={};keys=[];poly=[];pins={}
+    for q in d.values():
+        k=q['area'];name='SM_WP_'+k+'_trees_pass'
+        if k in owners or name not in actors:continue
+        p=ROOT/q['publish']
+        assert sha(p)==q['publish_sha256'];pins[q['publish']]=sha(p)
+        obj=read(p)
+        m,=[s for s in obj['meshes'] if s['kind']=='trees']
+        instance,=[s for s in obj['instances'] if s['mesh']==m['name']]
+        off=np.array(instance['position'])
+        a=actors[name]
+        assert m['name']==name and np.allclose((off-[0,0,10])*[100,-100,100],a['pos'])
+        assert instance['yaw']==0 and not a['collision'] and a['visible']
+        v=np.array(m['vertices'])[m['faces']]
+        assert len(v)==a['tri'] and len(v)==24*len(m['objects'])
+        np.save(HERE/(k+'.npy'),v)
+        info=[]
+        for i,o in enumerate(m['objects']):
+            lo=o['start'];hi=lo+o['count']
+            assert lo==24*i and hi==lo+24
+            keys.append(o['id'])
+            g=sh.MultiPoint(v[lo:hi,:,:2].reshape(-1,2)+off[:2]).convex_hull
+            poly.append(g)
+            info.append(dict(id=o['id'],lo=lo,hi=hi,outline=sh.get_coordinates(g).round(7).tolist(),bounds=list(g.bounds)))
+        owners[k]=dict(mesh=name,original=len(v),offset=off.tolist(),objects=info,sha=sha(HERE/(k+'.npy')))
+        print(k,len(info),flush=True)
+    lock={k:v for k,v in actors.items() if k.startswith('MSG_Tree')}
+    assert len(keys)==len(set(keys)) and len(owners)==15
+    print('total',len(keys),len(lock),flush=True)
+    put('legacy.json',dict(owners=owners,pins=pins,authored=lock))
+if __name__=='__main__':run()

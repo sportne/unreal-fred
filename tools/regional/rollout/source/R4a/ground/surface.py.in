@@ -1,0 +1,64 @@
+"""R4a. Appearance has no granting power. Check R4 protection and path reserve independently."""
+from pathlib import Path
+from functools import lru_cache
+from importlib.util import module_from_spec,spec_from_file_location
+import math
+HERE=Path(__file__).resolve().parent
+R4=HERE.parents[1]/'R4/ground'
+sp=spec_from_file_location('_r4_surface',R4/'surface.py')
+prior=module_from_spec(sp)
+sp.loader.exec_module(prior)
+np,c,mask,grade=prior.np,prior.c,prior.mask,prior.grade
+L,B,U,T=prior.L,prior.B,prior.U,prior.T
+ZONES=prior.ZONES
+baseline_blocked=prior.blocked
+def validate(check_pages=False):
+    record=c.read(HERE/'handoff.json')
+    if prior.validate()!=record['placement_baseline']:raise ValueError('R4 baseline changed')
+    for name,digest in record['pins'].items():
+        if c.sha(c.ROOT/name)!=digest:raise ValueError(('Stale R4a input',name))
+    if check_pages:
+        for name,digest in c.read(HERE/'textures.json')['hashes'].items():
+            if c.sha(HERE/name)!=digest:raise ValueError(('Stale R4a page',name))
+    return record['id']
+@lru_cache(None)
+def data():
+    return {key:np.load(HERE/(key+'.npy'),mmap_mode='r') for key in ['finish','method','confidence','extra_path','extra_bare']}
+@lru_cache(None)
+def enums():return c.read(HERE/'totals.json')
+def window(bounds):
+    """Half-open integer EN. Original fields incl finish are R4. New appearance and extra_path are separate."""
+    result=prior.window(bounds)
+    l,b,r,t=map(int,bounds)
+    for key,v in data().items():
+        result['appearance' if key=='finish' else key]=v[b-B:t-B,l-L:r-L]
+    return result
+def appearance(x,y):
+    """Visible color class, method and confidence, independent of R4 and planting permission."""
+    if not (L<=x<U and B<=y<T):return None
+    i,j=math.floor(x)-L,math.floor(y)-B
+    a={k:int(v[j,i]) for k,v in data().items() if k not in ('extra_path','extra_bare')}
+    for key,label in [('finish','classes'),('method','methods'),('confidence','confidence')]:
+        a[key+'_name']=enums()[label][a[key]]
+    return a
+def lookup(x,y,exact=True):
+    """Top-level finish and reason are R4 baseline. See appearance for R4a."""
+    a=prior.lookup(x,y,exact)
+    if a is None:return None
+    e,n=a['cell']
+    a['extra_path']=bool(data()['extra_path'][n-B,e-L])
+    a['extra_bare']=bool(data()['extra_bare'][n-B,e-L])
+    a['appearance']=appearance(x,y)
+    return a
+def blocked(x,y,radius_m=0):
+    """R4 disk veto OR touches a new access or bare-ground reserve. No relaxed cells."""
+    if baseline_blocked(x,y,radius_m):return True
+    r=float(radius_m)
+    l,b=math.ceil(x-r)-1,math.ceil(y-r)-1
+    u,t=math.floor(x+r)+1,math.floor(y+r)+1
+    path=data()['extra_path'][b-B:t-B,l-L:u-L]
+    path=path|data()['extra_bare'][b-B:t-B,l-L:u-L]
+    if not path.any():return False
+    dx=np.maximum(np.abs(np.arange(l,u)+.5-x)-.5,0)
+    dy=np.maximum(np.abs(np.arange(b,t)+.5-y)-.5,0)
+    return bool(((path>0)&(dx**2+dy[:,None]**2<=r*r+1e-10)).any())

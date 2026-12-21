@@ -1,0 +1,35 @@
+"""Offline R5. Work in EN / NAVD88 metres, with position-stable IDs."""
+from pathlib import Path
+import sys,hashlib,json,math,time,os
+HERE=Path(__file__).resolve().parent
+R=HERE.parents[1];ROOT=R.parents[1];S=ROOT/'Saved';W=S/'phase4c/work'
+G=R/'R4a/ground'; sys.path.insert(0,str(G))
+import surface
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+import shapely as sh
+np=surface.np; c=surface.c
+read=c.read; sha=c.sha
+L,B,U,T=c.L,c.B,c.U,c.T
+CROWN=[23,24,25,26,40,41,53,54,63,64,73,74]
+DRY=[26,40,41]
+zones=surface.ZONES
+def arr(k):return np.load(HERE/(k+'.npy'),mmap_mode='r')
+def put(k,v):
+    f=HERE/k;f.write_bytes((json.dumps(v,separators=(',',':'),allow_nan=False)+'\n').encode())
+    return sha(f)
+def pin(p):return p.resolve().relative_to(ROOT).as_posix()
+def angles(deg):
+    a=np.deg2rad(deg)
+    return np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]]).transpose(2,0,1)
+def meshfile(mesh):return S/'phase4a1/transfer'/(mesh+'.json')
+def vertices(mesh):return np.array(read(meshfile(mesh))['meshes'][0]['vertices'])
+def shape(mesh):return sh.get_coordinates(sh.MultiPoint(vertices(mesh)[:,:2]).convex_hull)
+if __name__=='__main__':
+    print(HERE,R,ROOT)
+    for k in ('StreetTree','BroadTree'):
+        v=vertices(k)
+        print(k,len(shape(k)),v.min(0),v.max(0),np.linalg.norm(v[:,:2],axis=1).max(),len(v[v[:,2]<-.058]))
+    for k in ('d8_7','d0_9_play','d9_0_play'):
+        a=np.load(W/('ept_'+k+'.npy'),mmap_mode='r')
+        print(k,a.shape,a[0],np.unique(a[::20,3],return_counts=True),np.unique(a[::20,4],return_counts=True))

@@ -1,0 +1,82 @@
+"""R3 fixed authored exclusions and explicitly inferred divided-road reserves."""
+from mask import *
+import re
+def tangent(g,s):
+    a=sh.get_coordinates(sh.line_interpolate_point(g,np.maximum(0,s-2)))
+    b=sh.get_coordinates(sh.line_interpolate_point(g,s+2))
+    v=b-a
+    return v/np.maximum(1e-9,np.linalg.norm(v,axis=1,keepdims=True))
+def medians(out,p):
+    links={i:v for i,v in out.load(p)['links'].items() if v['owners'] and v['profile']=='divided'}
+    axes={i:sh.LineString(v['xy']) for i,v in links.items()}
+    for i,g in axes.items():
+        n=max(1,int(np.ceil(g.length/2)))
+        s=np.linspace(0,g.length,n+1)
+        a=sh.line_interpolate_point(g,s)
+        xy=sh.get_coordinates(a); t=tangent(g,s)
+        pairs=[];covered=np.zeros(len(s),dtype=bool)
+        others=[]
+        for j,q in axes.items():
+            if i==j or not links[i]['name'] or links[i]['name']!=links[j]['name'] or g.distance(q)>48:continue
+            u=sh.line_locate_point(q,a)
+            b=sh.get_coordinates(sh.line_interpolate_point(q,u))
+            v=b-xy
+            d=np.linalg.norm(v,axis=1)
+            match=(d>=3)&(d<=48)&(abs((v*t).sum(1))<=4)&(abs((t*tangent(q,u)).sum(1))>=.9)
+            if not match.any():continue
+            others.append(j)
+            covered|=match
+            pairs.extend(sh.buffer(sh.linestrings(np.stack((xy[match],b[match]),axis=1)),1.6,quad_segs=2))
+        if pairs:
+            reserve=sh.union_all(pairs)
+            out.poly('median',i,p,reserve,paired_with=sorted(others),samples=n+1,matched=int(covered.sum()),policy='inferred divided reserve')
+        if not covered.all():
+            # Bound the missing side within half of the pairing search radius.
+            uncertain=sh.union_all(sh.buffer(a[~covered],24.2,quad_segs=12))
+            out.poly('held','divided:'+i,p,uncertain,samples=int((~covered).sum()),policy='unpaired divided, 24.2 m conservative review halo')
+def reserve(out,descs):
+    s=ROOT/'Saved';r=s/'regional-rollout'
+    p=s/'phase4c/builds/geo_b4/protect/ownership_local.geojson'
+    for record in out.load(p)['features']:
+        key=record['properties']['name']
+        if key in ('visible_ground_authored','collision_ground_authored','legacy_street_2B_kept','pilot_ring','visible_buildings_authored','collision_buildings_authored'):
+            out.poly('authored',key,p,sh.geometry.shape(record['geometry']),policy='protected original')
+    p=s/'roads2/world/SM_RoadExtension.json'
+    pins=out.load(ROOT/'tools/phase4roads/frontage_controls.json')
+    tri=np.array([v[1:] for v in out.load(p,pins['extension_readback'])])
+    out.tri('authored','SM_RoadExtension',p,tri,policy='fixed extension')
+    p=r/'R2/verifyRegion_descs.json'
+    for name,desc in sorted(descs.items()):
+        if not name.startswith(('SM_','MSG_','MSI_','M_','BP_','L_')):continue
+        if name.startswith(('SM_WP_C','SM_Regional02_','SM_Keep_')) or name=='SM_RoadExtension':continue
+        a=list(map(float,re.findall(r'[xyz]: ([-0-9.]+)',desc)))
+        if len(a)!=6 or 'is_valid: True' not in desc:raise ValueError((name,desc))
+        x,y,z,X,Y,Z=a
+        box=sh.box(x/100,-Y/100,X/100,-y/100)
+        if box.area<=0:box=box.buffer(.01)
+        out.poly('authored','bounds:'+name,p,box,policy='R2 actor bounds, conservative')
+    p=r/'R2-test/blocked.json'
+    hits=out.load(p)
+    out.poly('held','C399-contacts',p,sh.union_all(sh.buffer(sh.points([v['sample'][:2] for v in hits]),.36)),policy='perimeter contacts')
+    medians(out,s/'roads6/plan/region.json')
+    route_holds(out,r,s)
+
+
+def route_holds(out,r,s):
+    # Keep uncertain alignment and walk corridors separate from verified pavement.
+    p=r/'R2-test/gaps.json'
+    gaps=out.load(p)['gaps']
+    assert len(gaps)==662
+    for i,record in enumerate(gaps):
+        edge=sh.LineString(record['chain_EN_m'])
+        assert abs(edge.length-record['length_m'])<1e-5
+        out.poly('held',f'gap:{i:04d}',p,edge.buffer(2.25),length_m=edge.length,
+                 links=record['VGIN_ids'],policy='gap edge +/-2.25 m, not surveyed hardscape')
+    p=ROOT/'tools/phase4roads/regional_geo.py'
+    out.pin(p)
+    assert 'sh.Point(-502.6,-324.1)' in p.read_text('utf8')
+    out.poly('held','Day:736947',p,sh.Point(-502.6,-324.1).buffer(2.37),policy='Day Street contact')
+    p=s/'roads6/world/repairs_verified.json'
+    unresolved=[v for v in out.load(p)['items'].values() if v['status']!='bridged']
+    assert len(unresolved)==1 and unresolved[0]['id']=='353325'
+    out.poly('held','Willis:353325',p,sh.LineString(unresolved[0]['edge']).buffer(2.25),policy='Willis Street pinched route')

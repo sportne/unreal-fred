@@ -1,0 +1,78 @@
+from common6 import *
+sys.path.insert(0,str(R/'R4a/ground'))
+import surface
+np=surface.np
+def main():
+    tree=R/'R5a/trees'
+    a=np.load(tree/'all.npy',mmap_mode='r')
+    status=np.load(tree/'reason.npy')
+    selected=np.flatnonzero(status==0)
+    g=surface.window((-6500,-4500,4500,6000))
+    x,y=a[selected,2]+6500,a[selected,3]+4500
+    assert np.array_equal(g['zone'][y,x],a[selected,8])
+    assert np.all(np.isfinite(g['z'][y,x]))
+    for i in range(-2,3):
+        for j in range(-2,3):
+            if max(0,abs(i)-.5)**2+max(0,abs(j)-.5)**2>2.25:continue
+            ix=(y+i,x+j)
+            assert np.isin(g['finish'][ix],(1,2,3)).all()
+            assert not (g['extra_path'][ix]|g['extra_bare'][ix]).any()
+    print('passed disk cells',len(selected),flush=True)
+    variants=[Counter() for _ in NAMES]
+    sites=read(tree/'placements.json')['placements'];lookup={}
+    assert len(sites)==len(selected)
+    for r,k in zip(sites,selected.tolist()):
+        px,py,e,n,_,_,_,_,z,_,_,kind=a[k].tolist()
+        assert r['candidate']==k and r['x']==e+.5 and r['y']==n+.5 and r['id']==f'T5_{kind}_{px}_{py}'
+        assert r['zone']==z and r['kind']==kind
+        mesh=r['mesh'].removeprefix('SM_Fred_')
+        lookup[r['id']]=(r['owner'],mesh)
+        variants[z][mesh]+=1
+    del sites
+    assert len(lookup)==len(selected)
+    files=pins()
+    for far in (False,True):
+        got=set();collision=set();owners=set()
+        for r in read(R/('R5a/verified_far.json' if far else 'R5a/verified.json')).values():
+            assert pkg(r['package']) in files and r['spatial']!=far and len(r['ids'])==r['count']
+            if not r['collision']:assert r['threshold_cm']==75000
+            expected=collision if r['collision'] else got
+            owners.add(r['actor'])
+            for k in r['ids']:
+                owner,mesh=lookup[k]
+                assert ('R5Far_' if far else 'R5Tree_')+owner==r['actor']
+                assert r['collision'] or r['mesh'].endswith('_'+mesh)
+                assert k not in expected
+                expected.add(k)
+        assert got==lookup.keys() and (not collision if far else collision==got)
+        print('actors',len(owners),'far',far,flush=True)
+    proxies=read(R/'R5a/verified_proxies.json')
+    assert set(read(R/'R5a/manifest.json')['removed'].values())=={r['label'] for r in proxies.values()}
+    assert all(r['absent'] and r['triangles']==24*r['count'] for r in proxies.values())
+    assert sum(r['count'] for r in proxies.values())==23599
+    coverage=read(tree/'projection.json')
+    leaf=np.load(tree/'projection.npy',mmap_mode='r');older=np.load(R/'R5-test/projection.npy',mmap_mode='r')
+    target=np.isin(g['codes'],[23,24,25,26,40,41,53,54,63,64,73,74])
+    out={};dists={}
+    for k,(l,b,r,t) in read(R/'R4a/ground/topology.json')['cores'].items():
+        if k=='Core':continue
+        q=(a[:,2]>=l)&(a[:,2]<r)&(a[:,3]>=b)&(a[:,3]<t)
+        s=np.s_[b+4500:t+4500,l+6500:r+6500]
+        dists[k]=dict(candidates=int(q.sum()),placed=int((q&(status==0)).sum()),canopy_centers=int(target[s].sum()),forest40=int((g['codes'][s]==40).sum()))
+    assert sum(v['placed'] for v in dists.values())==len(lookup)
+    for i,name in enumerate(NAMES):
+        m=read(tree/'metrics.json')['zones'][name]
+        q=a[:,8]==i
+        assert dict(variants[i])==m['variants']
+        reasons={str(k):v for k,v in enumerate(np.bincount(status[q]).tolist()) if v}
+        assert reasons==m['reasons']
+        estimated=int(np.count_nonzero(q&(status==0)&np.isin(a[:,11],[2,4])))
+        zone=g['zone']==i
+        z=target[zone];fresh=leaf[zone]>0;old=(older[zone]&5)>0
+        counts=dict(target=int(z.sum()),mapped=int((z&fresh).sum()),off_map=int((~z&fresh).sum()),lost=int((z&old&~fresh).sum()),gained=int((z&fresh&~old).sum()))
+        p=coverage[name]
+        assert counts==dict(target=p['target'],mapped=p['r5a']['mapped'],off_map=p['r5a']['spill'],lost=p['lost']['mapped'],gained=p['gained']['mapped'])
+        out[name]=dict(placed=reasons['0'],considered=int(q.sum()),variants=variants[i],without_local_height=estimated,held_by_reason={label:reasons.get(k,0) for k,label in {'1':'insufficient elevated samples','2':'clearance','4':'sparse canopy','6':'grade or root','7':'spacing'}.items()},canopy_centers=counts,overhang_fit=m['overhang_exception'])
+        assert sum(out[name]['held_by_reason'].values())+reasons['0']==int(q.sum())
+    put('trees',dict(zones=out,by_district=dists,owners_per_range=len(owners),generated_stems=len(lookup),retired=23599,protected=read(tree/'handoff.json')['preserved_MSG']))
+if __name__=='__main__':main()

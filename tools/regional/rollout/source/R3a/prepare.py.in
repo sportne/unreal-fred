@@ -1,0 +1,55 @@
+from head import *
+b=d/'buildings'; selected=read(b/'selected.json')
+plans={};idx=read(d/'index.json'); original=read(ROOT/'tools/phase4b/streaming/source/batches.json')['rows']
+swap=read(old/'swap.json')
+manifest=read(ex/'manifest.json')['batches']
+tr=read(b/'transfer.json')
+placements=tr['scenes'][0]['placements']
+assert len({o['id'] for o in placements})==len(placements)
+assert {o['site'] for o in placements}==set(selected)
+for i,v in selected.items():assert idx[i]['batch']==v['batch'] and idx[i]['near'] and idx[i]['far']
+pinned={};sc=np.array([100.,-100.,100.])
+def store(p):pinned[str(p.relative_to(d))]=sha(p.read_bytes())
+for p in ['transfer.json','selected.json']:store(b/p)
+def parse(mm,l):
+    size=48 if l else 64
+    assert len(mm)%size==0
+    n=len(mm)//size
+    return [np.frombuffer(mm,dt,count=n*k,offset=o*n).reshape((n,k)) for k,o,dt in ([(9,0,'<f'),(3,36,'<f')] if l else [(9,0,'<f'),(6,36,'<f'),(1,60,'<i')])]
+def flat(arr):return b''.join(a.tobytes() for a in arr)
+def bounds(a):return [f(a.reshape((-1,3)),axis=0).tolist() for f in (np.min,np.max)]
+for k in sorted(set(v['batch'] for v in selected.values())):
+    no=k[-4:];folder=HERE/no
+    rec=original[k]; batch=manifest[int(no)]; assert rec['ids']==batch['ids']
+    pivot=np.array(batch['pivot'])
+    assert np.allclose(swap[k]['pos'],pivot)
+    ids=rec['ids'];removed=[i for i in ids if i in selected]
+    assert 0<len(removed)<len(ids)
+    names=np.load(folder/'owners.npz')
+    mm=(ex/batch['file']).read_bytes(); ff=(old/(k+'.far')).read_bytes()
+    assert sha(mm)==rec['digest']
+    near=parse(mm,False);far=parse(ff,True)
+    cn=np.isin(names['near'],removed,invert=True);cf=np.isin(names['far'],removed,invert=True)
+    neighbor=[a[cn] for a in near];fp=[a[cf] for a in far]
+    def new(typ):
+        path=b/(no+'_'+typ+'.npz')
+        store(path)
+        q=np.load(path,allow_pickle=False)
+        assert set(q['sites'].tolist())==set(removed)
+        v=q['triangles']; assert v.shape==(len(q['sites']),3,3) and np.isfinite(v).all()
+        return q,((v*sc-[0,0,1000]-pivot).astype('<f').reshape((-1,9)))
+    f,x=new('far');c,bodies=new('collision')
+    rgb=f['colors'];assert rgb.shape==(len(x),3) and rgb.dtype==np.uint8
+    proxy=[np.concatenate((a,b)) for a,b in zip(fp,(x,(rgb/255).astype('<f')))]
+    for arr,raw,mask in ((neighbor,near,cn),(proxy,far,cf)):
+        assert all(np.array_equal(a[:mask.sum()],r[mask]) for a,r in zip(arr,raw))
+    for name,arr in [('neighbor',neighbor),('proxy',proxy),('collision',[bodies])]:
+        (folder/(name+'.bin')).write_bytes(flat(arr))
+    for name,mask in [('beforeNear',cn),('afterNear',np.ones(cn.sum())),('beforeFar',cf),('afterFar',np.r_[np.ones(cf.sum()),np.zeros(len(x))])]:
+        (folder/(name+'.mask')).write_bytes(mask.astype('B').tobytes())
+    plans[k]=dict(ids=ids,houses=removed,removed=removed,near_sha=sha(mm),far_sha=sha(ff),new_near_sha=sha(flat(neighbor)),new_far_sha=sha(flat(proxy)),collision_sha=sha(bodies.tobytes()),n=int(cn.sum()),near_before=len(cn),near_after=int(cn.sum()),far_before=len(cf),far_after=len(proxy[0]),far_new=len(x),collision=len(bodies),materials=batch['materials'],bounds=bounds(neighbor[0]),original_bounds=bounds(near[0]),far_bounds=bounds(proxy[0]),original_far_bounds=bounds(far[0]),pivot=pivot.tolist(),hlod=swap[k],lost_slots=sorted(set(map(int,np.unique(near[-1])))-set(map(int,np.unique(neighbor[-1])))))
+write(HERE/'prepared.json',plans)
+write(HERE/'inputs.json',pinned)
+print('prepared',len(plans),'kits',len(selected),'placements',len(placements),'survivors',sum(len(v['ids'])-len(v['removed']) for v in plans.values()))
+print('lost slots',[(k,v['lost_slots']) for k,v in plans.items() if v['lost_slots']])
+print({key:sum(v[key] for v in plans.values()) for key in ['near_before','near_after','far_before','far_after','far_new','collision']})
