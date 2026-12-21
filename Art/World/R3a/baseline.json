@@ -1,0 +1,32 @@
+{
+  "meshes": {
+    "barge": "89a37c48ffee3c30edc83dbf42e8911e215fef4899949aa48dd1ea0de3ebf64e",
+    "fitted_door": "99a5dcf773bdc191e629e1b7caa74f7810a7cd761118bb618b733580f6fe6280",
+    "fitted_window": "26ac20c320d5d13798fe12d95a753d46cf1dc6efd16b02023884af9939640e84",
+    "gable": "4c2098aaf60fae54eef462b700384fef8275e8334990dffcc89bea590f5fefcc",
+    "molding": "c1cec9839f5afe8ef1e192bdf2247f4222f9c647b9ba4acc91eb338a86767a09",
+    "roof_slate": "e7e397f204188d796245930c6847ff172cd467f0c38cb96586c8b74297a07845",
+    "wall_unit": "ce3c60911be6dec840ebf2a53a1ebfc5fe7b37588d918bce4a517b9e66191076"
+  },
+  "original_transfer": "5c28378618df36b413745d4075621023aca54551a08953d2a171295ac729f1f9",
+  "placement_ids": "a0c95500d5b13cf7fe4ed90478660fda8871f299f2a70c57fc55527279f176c9",
+  "sources": {
+    "evidence.json": "1f64b92667ff2e23782b01111bd6b5c6dd48e441b615a664fa73e725bd938d9b",
+    "recipes.json": "d938d7283ae4d07fc033a0962d360cbf45b84a3dfd1307b06fc6c8393165e68b",
+    "scenes.json": "65f2b9bed38caa2c7c5cad19d42a5d3ad3bc4ab92ad1e2342416e8cbe21b1c97",
+    "selected.json": "cebd5ef5881abe13a8dacbb371ff0ea79bca8050f7cb77eafa443e4ca19cfd8b"
+  },
+  "textures": {
+    "brick.png": "6e73adf89579fe3643b628b38ad307ba635f4c77a4e17cc4660cc24f2186cc43",
+    "brick_N.png": "12c5c1acbc4277393f8b8005dab84daa7605b76ed51b193473252cf19e84add2",
+    "cream.png": "1bc7336388746e68a409cb653e5b269b6b84e2ac8de542d5d9e842a82216fbfe",
+    "navy.png": "46a3bd44a532d9bc73ec39af0417929ba38553f489cb4fbcac044f2c885a6b81",
+    "sage.png": "9c09d1480e5a5a20d1458f372243127ca33b9b7736e200a5bdc1955a50a1243c",
+    "siding_N.png": "8a6984759d4ab468132c28e852aa1264a37c14fcb3554899c7a424497e0d83a2",
+    "slate.png": "ccd17dc6bfa737ce9046ffd3b6cc256b4287687c79161e65a21114805b122181",
+    "slate_N.png": "16e169300fa230d046d82592faec1ca10829342b7b2a33c935201b886f4f7c39",
+    "taupe.png": "36f79beb22203aea70f0935eebe085b8ca0e07ccccabb4a398225d73efc0b9bd",
+    "white.png": "7002599e9459cae5ac8624522b3f038ee53136fb9b26f04d56f7dc59aa6b398f"
+  },
+  "transfer": "be70603bad9e95cb9fb125333ce4e3e6d8088aa340af332bdf7b90f8cba86b3a"
+}
