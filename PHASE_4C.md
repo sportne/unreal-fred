@@ -2,7 +2,7 @@
 
 **Goal** — Explore the full area enclosed by Route 1, Route 3 and the far bank of the Rappahannock in Unreal, with visible surroundings and the accepted Market Square block intact.
 
-**Current priority** is the [regional backlog](REGIONAL_BACKLOG.md). Complete and verify regional coverage before the first GTX benchmark of the combined world. Track that work in the backlog. The checklist below records the earlier build sequence and remaining acceptance work.
+**Current priority** is the [regional backlog](REGIONAL_BACKLOG.md). The combined world passed coverage checks and completed its [first GTX benchmark](tools/regional/rollout/R7.md). [R8](tools/regional/rollout/R8.md) isolated the cost of detailed trees. Use [R8i](tools/regional/rollout/R8i.md) as the 60 FPS reference for the R9 building density test. R8a remains available for rollback. The checklist below records the earlier build sequence and remaining acceptance work.
 
 **Installed baseline.** Main is still the default. The [full greybox](README.md#world-expansion) combines the 1 km Downtown square, the approved [William Street pilot](README.md#explore-the-william-street-pilot) and the wider region. The installed [streamed level](tools/phase4b/streaming/README.md) includes the Sophia Street correction and [both Germania blocks](#germania-pilot). Keep `Regional02` locally as the fully loaded procedural comparison.
 

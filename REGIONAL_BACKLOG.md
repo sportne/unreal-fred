@@ -56,14 +56,29 @@
 
   Known exceptions include 662 sidewalk breaks, sparse planting at the river, no eligible tree proposals in C305 and denser distant trees. The earlier road export omits most outer local roads. Four links with midpoints outside the tiles leave about 1.269 km of visible highway approaches without road meshes. I-95 accounts for 608 m northbound and 611 m southbound across C300 and C306. Tidewater Trail and Kings Highway account for 48 m and 2 m. Their fallback is the existing ground finish. No playable alignment was lost. Check full-line intersections before the next geographic expansion.
 
-  See the [rollout sources](tools/regional/rollout/README.md) and [package checks](practices/transfer.md#check-a-packaged-regional-build). The local R6 folder contains `delivery.json`, `coverage/summary.json` and `coverage/edge.json`. The next step is R7.
+  See the [rollout sources](tools/regional/rollout/README.md) and [package checks](practices/transfer.md#check-a-packaged-regional-build). The local R6 folder contains `delivery.json`, `coverage/summary.json` and `coverage/edge.json`.
 
 ## Measure before redesign
 
-- [ ] **R7 · Benchmark the integrated region — performance owner, after R6.** On the GTX 1650 SUPER record driver, resolution, quality, API, time, weather, route and speed. Record first use separately, then repeat each warmed flight three times. Cross downtown, modular blocks, woodland, river, fast cell boundaries and distant views, then return. Verify actual cell changes. Keep screenshots and diagnostic traces separate. Report frame-time median, p95, p99, worst frames, hitches over 33.3 ms, CPU/GPU time, peak RAM, VRAM usage and budget, load time and package size. Mark unavailable counters. For failures, save the stage, last cell, logs and reproduction steps.
-  Include the District overhead view as a separate stress check. It rendered slowly in both R5 and R5a. Report persistent distant instances separately from the count of trees selected for near display. Check the 750 m transition on the way out and back. The distant trees in R5a looked denser than the nearby trees even when every required tree group was loaded.
+- [x] **R7 · Benchmark the integrated region.** [GTX 1650 SUPER results and flight conditions](tools/regional/rollout/R7.md). At 1080p Epic the six warmed flights averaged 4.36–6.60 FPS. A replacement overhead view averaged 14.92 FPS. The woodland GPU median was 241 ms. Streaming changed cells and all necessary tree groups were present in both directions at the 750 m transition. The distant crowns still looked denser.
 
-- [ ] **R8 · Decide from measurements — coordinator, after R7 or a failed regional benchmark.** Report the measured load alongside fallback coverage. Separate memory residency from visible objects. Rank bottlenecks by impact on the route. If the run was underfilled, prioritize missing load before claiming headroom. Otherwise test one change against the worst measured problem and rerun the same flight. If no issue warrants a change, move on.
+- [x] **R8 · Isolate the dominant rendering cost.** [Controlled GTX results](tools/regional/rollout/R8.md). Detailed generated trees dominated the woodland and downtown flights. Moving the switch to 150 m in 3D with a 200 m cutoff raised woodland from 4.44 to 26.16 FPS and downtown from 5.83 to 35.84 FPS. The trial exposed angular crowns too close to the camera.
+
+- [x] **R8a · Adopt intermediate trees.** [Shadowed tree comparison](tools/regional/rollout/R8a.md). The 14-triangle intermediate trees restored leafy silhouettes and shadows at 110–550 m. The GTX averaged 29.77 FPS in woodland and 36.69 downtown. R8a is now the rollback for R8i. Project startup remains Market Square.
+
+- [x] **R8b · Test 60 FPS with TSR.** [GTX trial](tools/regional/rollout/R8b.md) averaged 67.94 FPS in woodland, 67.33 downtown and 66.02 at the riverbank. Native 1080p with tuned TSR history and cascaded shadows. Adopted in R8i.
+
+- [x] **R8c · Audit loaded resources and slow frames.** [GTX audit](tools/regional/rollout/R8c.md). A diagnostic with generated trunk collision disabled reduced excess time over budget by 85% on two flights. Terrain showed the largest rendering cost outside trees among the tested asset groups. R8a was the reference for this test.
+
+- [x] **R8d · Test shorter-range trunk collision.** [GTX results](tools/regional/rollout/R8d.md). All 38 packaged probes passed. Neither sidewalk crossing missed budget. Woodland and downtown excess time fell 85%. R8i uses the 180 m grid.
+
+- [x] **R8e · Test terrain batching.** [GTX results](tools/regional/rollout/R8e.md). The sidewalk join improved from 74.3 to 80.2 FPS and the moderate crossing from 65.0 to 68.7. The riverbank was unchanged. R8i keeps the visual sections with original collision. R8a was the reference for this test.
+
+- [x] **R8f · Simplify curbs and gutters.** [GTX comparison with R8b](tools/regional/rollout/R8f.md). Removing 44.9% of the two meshes’ curb and gutter triangles improved the 15 m/s terrain crossing from 64.68 to 66.03 FPS. Extra memory and close-up shading seams limit the use of this version. Keep experimental.
+- [x] **R8g · Stream 250 m terrain sections.** [GTX results](tools/regional/rollout/R8g.md). All 120 sections unloaded independently. Keeping continuous collision resolved the R8e contact differences. Average FPS rose from 71.21 to 75.15 and late frames fell from 261 to 154. Peak memory increased and distant road edges changed. R8i uses the split on these two tiles only.
+- [x] **R8h · Keep 250 m terrain sections resident.** [Three-way GTX comparison and R8 recommendations](tools/regional/rollout/R8h.md). R8b / R8g / R8h averaged 71.31 / 74.97 / 74.66 FPS. R8h preserved the original views. R8g used less memory than R8h and missed fewer frame deadlines. Keep R8h as a visual fallback.
+
+- [x] **R8i · Combine the recommended changes.** [GTX comparison and movement checks](tools/regional/rollout/R8i.md). Use `Saved/regional-rollout/R8i/Launch.cmd` for regional performance reference `R8i-323d2031c3d3b3c2`. R8b → R8i improved 71.14 → 75.89 FPS and 260 → 53 late frames out of 5,432. Recheck riverbank frame times, the woodland spike and the existing C320 downhill slip. R8a remains available for rollback. Project startup stays on Market Square.
 
 ## After the first measurement
 
@@ -71,6 +86,8 @@
 - [ ] **R10 · Decide adoption — coordinator.** Present results, outstanding coverage gaps, package size and rollback plan for review. Keep adoption and startup changes separate from the test.
 
 ## Follow-up after the regional baseline
+
+- [x] **R8d diagnostic · Check for streaming stalls at 90 m/s.** [Fresh paired flight](tools/regional/rollout/R8h.md#r8d-collision-diagnostic). R8b and R8d peaked at 28.62 and 21.55 ms respectively, with no critical streaming event during the scored flight. The retired 900 m/s pause did not recur in this run.
 
 - [ ] **R11 · Gather façade evidence and improve residential coverage — reference and building owners.** Start with the 2,648 candidates in the playable area and first 200 m of scenery, including 104 new installations. Preserve the full R3a baseline of 9,824 regional candidate IDs and 240 new installations. Keep the first reason each candidate was held and verify residential use where possible.
   1. Gather additional permitted street or oblique views, identify the target and run the [one-shot façade review](practices/references.md#stage-3-image-trial). Record sources, dates, rights, confidence, roof form, wall finishes, openings and entrance orientation. Keep images local and preserve the procedural entrance when evidence is unclear.

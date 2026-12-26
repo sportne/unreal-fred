@@ -14,7 +14,7 @@ For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Gam
 
 ## World expansion
 
-The [regional rollout](REGIONAL_BACKLOG.md) has reached R6. The GTX benchmark is next. The [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md) are in Git. The combined R6 game and its geographic inputs stay local pending the adoption decision.
+The [regional rollout](REGIONAL_BACKLOG.md) uses [R8i](tools/regional/rollout/R8i.md) as its performance reference. On the build machine, run `Saved/regional-rollout/R8i/Launch.cmd` for native 1080p TSR, or `Saved/regional-rollout/R8a/Launch.cmd` for rollback. These packages and the geographic inputs stay local. The [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md) are in Git.
 
 Open **Content → World → Regional → L_RegionalStream** after pulling Git LFS. The [streamed level](tools/phase4b/streaming/README.md) is ready to play. Press **Play** to start at Market Square. The editor may show only the always-loaded parts until you load a region. The game streams nearby buildings and shows simplified silhouettes farther away. Market Square remains the startup level.
 
