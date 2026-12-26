@@ -76,6 +76,8 @@ Compare the exported placements, texture hashes and buffers before retiring the 
 
 ## Check a packaged regional build
 
+**A material appears to have been replaced.** Compare the exact paths in the UnrealPak listings first. In the Windows [R9 trial](../tools/regional/rollout/R9.md), eight shared assets changed case alone, including `MI_Zinc` and `MI_zinc`. Check that each case-insensitive package name is unique on each side and the content hashes match before accepting a spelling difference. Investigate collisions or changed hashes separately. Keep original filenames for source control and case-sensitive targets.
+
 **A profiler event shows zero cost.** Check how many scored frames actually recorded the counter. During [R8i](../tools/regional/rollout/R8i.md), the control had no level-add column at Market Square and 107 blank samples on each sidewalk boundary pass. Compare totals on routes with matching coverage, such as the two stress flights. Use a separate unload probe if the removal counter is absent.
 
 **A character passes through a known blocker.** In UE 5.9 Development, `BugItGo` puts the possessed character in ghost mode. For a walking test, issue `Walk` after positioning, let the capsule settle and sample movement mode throughout the approach and reversal. Check the stopping distance against the sum of the two radii. In the [R8i controls](../tools/regional/rollout/R8i.md) the player flew through both trunks until walking was restored. A slope can still switch the character to falling mid-test. Leave deliberate camera flights and fixed-pose ray tests in ghost mode.

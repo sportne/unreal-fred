@@ -1,6 +1,6 @@
 # R8d · Stream trunk collision independently
 
-**Keep the 180 m trial for gameplay evaluation.** Smaller collision groups substantially shortened the pauses in the woodland and downtown flights. Following owner review, the extreme flight is diagnostic only. The [R8b](R8b.md) native 1080p TSR package is the control. R8a remains the adopted reference. The 180 m trial opens with `Saved/regional-rollout/R8d/Launch.cmd`.
+**Keep the 180 m trial for gameplay evaluation.** Smaller collision groups substantially shortened the pauses in the woodland and downtown flights. Following owner review, the extreme flight is diagnostic only. The [R8b](R8b.md) native 1080p TSR package is the control. R8a was the reference at the time of this trial. The 180 m trial opens with `Saved/regional-rollout/R8d/Launch.cmd`.
 
 ## Change
 

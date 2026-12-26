@@ -68,7 +68,7 @@ The same 90 m/s path also ran on the original 180 m trunk collision trial, with 
 
 ## Recommendations across R8
 
-These are recommendations for the next integrated trial. R8a remains the adopted build and R6 is its rollback. The variants were measured separately. The numbers do not establish what a combined build will achieve.
+These are recommendations for the next integrated trial. At the time, R8a was the reference and R6 was its rollback. The variants were measured separately. The numbers do not establish what a combined build will achieve.
 
 | Experiment | Recommendation | Reason |
 |---|---|---|

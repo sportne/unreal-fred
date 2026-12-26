@@ -1,6 +1,6 @@
 # R8a · Intermediate trees
 
-**The shadowed revision is the adopted regional reference.** Launch `Saved/regional-rollout/R8a/Launch.cmd` for `R8a-92904848b54bc475` or use the adjacent R6 folder's launcher for rollback. The default project still opens Market Square. The manual launcher uses a 1600 × 900 window. Benchmarks run at 1920 × 1080.
+**The shadowed revision is the rollback for [R8i](R8i.md).** Launch `Saved/regional-rollout/R8a/Launch.cmd` for `R8a-92904848b54bc475` or use the adjacent R6 folder's launcher for rollback. The default project still opens Market Square. The manual launcher uses a 1600 × 900 window. Benchmarks run at 1920 × 1080.
 
 The updated canopy restores branching, tonal variation and shadows on the opposite riverbank for a measured 0.47 FPS reduction from the first pass in woodland. The three woodland laps averaged 29.77, 29.84 and 29.70 FPS. Of 318 frames, 135 took longer than 33.3 ms.
 

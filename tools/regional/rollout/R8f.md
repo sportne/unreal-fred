@@ -2,7 +2,7 @@
 
 **Keep the original curb detail near the player.** The strongest repeated improvement was on the terrain crossing, about 1.35 FPS. Sloped faces picked up a shading seam at close range. Test simplified geometry as an option for distant sections if smaller visible terrain pieces still need it.
 
-This experiment changes the two busiest regional terrain meshes, C314 and C320. It starts from [R8b](R8b.md) and keeps the tree collision, streaming grid, camera paths and graphics settings fixed. It excludes the [R8e section split](R8e.md). R8a remains the adopted regional build.
+This experiment changes the two busiest regional terrain meshes, C314 and C320. It starts from [R8b](R8b.md) and keeps the tree collision, streaming grid, camera paths and graphics settings fixed. It excludes the [R8e section split](R8e.md). R8a was the reference at the time of this trial.
 
 ## Geometry
 

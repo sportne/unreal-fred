@@ -2,7 +2,7 @@
 
 **The split saved about 1 ms of GPU time at both joins.** Retain the visual batching for evaluation. Resolve two contact discrepancies before adoption. Launch the corrected local trial with `Saved/regional-rollout/R8e/Launch.cmd`.
 
-The [R8c audit](R8c.md) found that hiding C314 and C320 saved about 0.73 ms of GPU time downtown. This test keeps the surfaces visible. It starts from [R8b](R8b.md), with its original tree rendering and collision. R8a remains the adopted regional reference.
+The [R8c audit](R8c.md) found that hiding C314 and C320 saved about 0.73 ms of GPU time downtown. This test keeps the surfaces visible. It starts from [R8b](R8b.md), with its original tree rendering and collision. R8a was the reference at the time of this trial.
 
 ## What changed
 

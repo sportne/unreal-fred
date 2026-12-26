@@ -1,6 +1,6 @@
 # R8c · GTX resource and frame-time audit
 
-The [R8b trial](R8b.md) is the test subject. R8a remains the adopted reference. No settings, gameplay or artwork changes are included in this audit.
+The [R8b trial](R8b.md) is the test subject. R8a was the reference at the time of this trial. No settings, gameplay or artwork changes are included in this audit.
 
 **Prioritize trunk collision streaming for pauses and terrain batching for GPU headroom.** The GTX completed 35 timing captures, two CPU traces, two memory runs and one street-view check. All five matched collision tests used the same camera instructions and visual settings. Neither problem warrants lowering TSR or reducing the tree population.
 

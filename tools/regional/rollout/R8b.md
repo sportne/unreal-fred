@@ -1,6 +1,6 @@
 # R8b · 60 FPS with TSR on the GTX
 
-The tuned trial averaged more than 60 FPS on all three routes. It still missed the 16.67 ms frame budget on 95 of 876 measured frames. [R8a](R8a.md) remains the adopted regional build. Use `Saved/regional-rollout/R8perf/Launch.cmd` to try R8b locally with the tuned settings and FPS display. The project startup map stays unchanged.
+The tuned trial averaged more than 60 FPS on all three routes. It still missed the 16.67 ms frame budget on 95 of 876 measured frames. R8a was the reference at the time of this trial. Use `Saved/regional-rollout/R8perf/Launch.cmd` to try R8b locally with the tuned settings and FPS display. The project startup map stays unchanged.
 
 ## Matched test results
 

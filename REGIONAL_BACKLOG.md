@@ -82,8 +82,11 @@
 
 ## After the first measurement
 
-- [ ] **R9 · Test future density — buildings and performance owners.** Use the installed counts from R6 to identify the busiest cells. Test additional density only if planned detail work would materially increase their load. Preserve the measured regional baseline.
-- [ ] **R10 · Decide adoption — coordinator.** Present results, outstanding coverage gaps, package size and rollback plan for review. Keep adoption and startup changes separate from the test.
+- [x] **R9a · Identify dense areas and recurring building needs.** [Building study](tools/regional/rollout/R9.md). Charles led the 600 m grid with 865 active records. Include Littlepage and Weedon for comparison.
+- [x] **R9b · Extend the test kit.** Eleven additions to the seven existing shapes cover stepped rear wings, hipped and shed roofs, shop windows and porch treatments.
+- [x] **R9c · Review representative sites.** [20 editable Blender estimates](Art/World/R9/README.md) plus 218 temporary assemblies. The expanded trial flags 280 openings for clearance review. Keep existing façade evidence holds.
+- [x] **R9d · Benchmark 22, 44, 89 and 238 replacements.** [GTX results](tools/regional/rollout/R9.md#results). R8i → expanded averaged 76.18 → 74.89 FPS across five camera routes and 89.80 → 88.57 at street level. The 90 m/s flight accounted for 80 of 85 added late frames. R8i remains the reference.
+- [x] **R10 · Present the regional adoption decision.** [Coverage, costs and recovery](tools/regional/rollout/R10.md). Recommend R8i for continued regional work, R8a for rollback and the R9 kit for prototyping only. Verified both packages and a separate local R8i source backup. Production promotion remains pending owner review. Market Square stays the startup map.
 
 ## Follow-up after the regional baseline
 
