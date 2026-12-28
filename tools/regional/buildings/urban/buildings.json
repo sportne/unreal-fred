@@ -1,0 +1,1700 @@
+{
+  "VGIN:2317330": {
+    "evidence": {
+      "ref": "U22",
+      "id": "VGIN:2317330",
+      "address": "1010 Charles Street",
+      "catalog": "../catalog/urban.json#U22",
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30340959&x=-77.46219286",
+      "looking": {
+        "north": "2026-03-17",
+        "east": "2026-03-26",
+        "south": "2026-03-26",
+        "west": "2026-03-26"
+      },
+      "observed": [
+        "White painted hall, matte red-brown pitched roof, square loft lights. The Charles Street door has twelve panes with divided sidelights. Dark boarded shutters flank the entrance and a single shutter opens to the right of the loft. Painted letters sit directly on the wall.",
+        "The patio elevation has a door between two rows of four small windows. Ten openings line the parking side. A smaller service opening faces the rear."
+      ],
+      "estimates": [
+        "The 2022 ridge and visible eaves place the symmetric hall about a metre to the left of the mapped outline. The study adjusts only the building. Side glazing, steps, shutter wear and exact paint are estimates. The loft does not establish an occupied upper floor."
+      ],
+      "street": "https://media.shelf-awareness.com/theshelf/2025_Edit_Content/tails_and_tales_061025.jpg"
+    },
+    "surround": {
+      "ground": "lot",
+      "brick": [
+        [-1.44, -2.89, 7.33, 0.2],
+        [-1.94, 0.2, 0.2, 16.9]
+      ],
+      "grass": [
+        [-4.3, 3.5, -1.94, 13.2],
+        [-1.12, -2.31, 1.31, 0.2],
+        [4.77, -2.31, 7, 0.2]
+      ],
+      "focus": "shop",
+      "right": "return",
+      "left": "corner",
+      "roof": "front"
+    },
+    "finishes": {
+      "front": "limewash",
+      "left": "limewash",
+      "right": "limewash",
+      "rear": "limewash",
+      "roof": "barn_red",
+      "sash": "espresso",
+      "leaf": "umber",
+      "trim": "warm_white",
+      "cornice": "warm_white"
+    },
+    "patterns": {
+      "shop": {
+        "kind": "door",
+        "width": 2.7,
+        "height": 2.235,
+        "leaves": 1,
+        "sidelites": 0.76,
+        "depth": 0.205,
+        "lights": [3, 4],
+        "sash": "umber",
+        "leaf": "umber",
+        "reveal": "espresso",
+        "landing": {
+          "depth": 0.65,
+          "extra": 0.74,
+          "tread": 0.355,
+          "finish": "fired",
+          "pavers": "brick"
+        }
+      },
+      "side": {
+        "kind": "door",
+        "width": 2.31,
+        "height": 2.47,
+        "leaves": 2,
+        "depth": 0.3,
+        "transom": 0.24,
+        "panes": 3,
+        "landing": {
+          "depth": 0.56,
+          "extra": 0.2
+        }
+      },
+      "service": {
+        "kind": "door",
+        "width": 2.15,
+        "height": 2.46,
+        "leaves": 2,
+        "depth": 0.17,
+        "transom": 0.32,
+        "panes": 3
+      },
+      "light": {
+        "kind": "glass",
+        "width": 0.64,
+        "height": 0.69,
+        "panes": 2,
+        "rows": 2,
+        "sill": "ink",
+        "depth": 0.128,
+        "casing": true,
+        "trim": "ink"
+      }
+    },
+    "volumes": [
+      {
+        "id": "hall",
+        "box": [-0.935, 0, 6.995, 16.75],
+        "z": -0.72,
+        "top": 3.37,
+        "finish": "limewash",
+        "walls": {
+          "front": [
+            {
+              "use": "shop",
+              "z": 0.188,
+              "at": [
+                3.03
+              ]
+            }
+          ],
+          "rear": [
+            {
+              "use": "service",
+              "z": 0.036,
+              "at": [
+                3.03
+              ]
+            }
+          ],
+          "left": [
+            {
+              "use": "light",
+              "z": 1.06,
+              "run": [0.92, 5.68, 4],
+              "id": "street"
+            },
+            {
+              "use": "side",
+              "z": 0.111,
+              "at": [
+                8.375
+              ]
+            },
+            {
+              "use": "light",
+              "z": 1.06,
+              "run": [11.07, 15.83, 4],
+              "id": "rear"
+            }
+          ],
+          "right": [
+            {
+              "use": "light",
+              "z": 1.06,
+              "run": [0.92, 15.83, 10]
+            }
+          ]
+        }
+      }
+    ],
+    "roofs": {
+      "hall": {
+        "box": [-0.935, 0, 6.995, 16.75],
+        "eave": 3.37,
+        "shape": {
+          "kind": "gable",
+          "axis": "y",
+          "rise": 3.53,
+          "ridge": 3.03,
+          "overhang": 0.23,
+          "seam_pitch": 0,
+          "finishes": {
+            "attic": "limewash",
+            "cornice": "barn_fascia",
+            "trim": "espresso",
+            "sash": "espresso",
+            "sill": "espresso"
+          },
+          "loft": [
+            {
+              "side": "front",
+              "centers": [
+                3.03
+              ],
+              "sill": 0.148,
+              "width": 1.29,
+              "height": 1.471,
+              "pattern": "glass",
+              "panes": 5,
+              "rows": 4
+            },
+            {
+              "side": "rear",
+              "centers": [
+                3.03
+              ],
+              "sill": 0.148,
+              "width": 1.29,
+              "height": 1.471,
+              "pattern": "glass",
+              "panes": 5,
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    "lettering": {
+      "shop": {
+        "line": [
+          "TALES & TAILS",
+          "block",
+          560,
+          133
+        ],
+        "width": 3.05,
+        "height": 0.31,
+        "loc": [1.505, -0.002, 2.95],
+        "ink": "ink"
+      }
+    },
+    "courses": {
+      "lintel": {
+        "finish": "umber",
+        "boxes": [
+          [1.579, -0.096, 2.438, 4.481, 0.006, 2.657],
+          [1.825, 16.747, 2.547, 4.235, 16.86, 2.662],
+          [-1.057, 7.12, 2.616, -0.935, 9.63, 2.742]
+        ]
+      },
+      "surround": {
+        "finish": "rut",
+        "boxes": [
+          [1.66, -0.117, 2.422, 4.397, 0, 2.494],
+          [2.304, -0.106, 3.436, 2.385, 0, 5.064],
+          [3.674, -0.106, 3.436, 3.75, 0, 5.064],
+          [2.384, -0.1, 4.988, 3.685, 0.002, 5.065]
+        ]
+      }
+    },
+    "attachments": {
+      "left_board": {
+        "kind": "board_shutter",
+        "at": [0.657, 0],
+        "z": 0.102,
+        "width": 1.023,
+        "height": 2.368,
+        "count": 7,
+        "catch": 0.239
+      },
+      "right_board": {
+        "kind": "board_shutter",
+        "at": [4.38, 0],
+        "z": 0.102,
+        "width": 1.023,
+        "height": 2.368,
+        "count": 7,
+        "catch": 0.24
+      },
+      "loft_board": {
+        "kind": "board_shutter",
+        "at": [3.752, 0],
+        "z": 3.523,
+        "width": 1.11,
+        "height": 1.428,
+        "depth": 0.086,
+        "count": 7
+      }
+    }
+  },
+  "VGIN:2317273": {
+    "evidence": {
+      "ref": "U05",
+      "id": "VGIN:2317273",
+      "address": "410 William Street",
+      "catalog": "../catalog/urban.json#U05",
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30256820&x=-77.46198842",
+      "looking": {
+        "north": "2026-03-17",
+        "east": "2026-03-26",
+        "south": "2026-03-26",
+        "west": "2026-03-26"
+      },
+      "observed": [
+        "Six upper bays and a projecting center course on William. Both corners are open below the upper story, with a pale post and lintel band. The three rear bays are narrower than the front.",
+        "White parapet, roof plant, divided sashes and a canopied rear-facing double door against the inner parking corner. Both the aerial and 2022 heights support a narrower tail than the GIS footprint."
+      ],
+      "estimates": [
+        "The three-part central window and flanking sashes follow a December 2016 photo. Exact recesses and use of the corner doors remain uncertain. The lobby is inferred from the projecting hood and sign survey. The survey does not locate a William Street main door. Side passage door and canopy are estimates."
+      ],
+      "street": "https://patch.com/virginia/fredericksburg/santa-photos-virginia-partners-bank-friday-dec-9-benefit-rappahannock-united"
+    },
+    "surround": {
+      "ground": "lot",
+      "brick": [
+        [-3.22, -2.51, 14.91, 3.17]
+      ],
+      "paving": [
+        [8.5, 17.9, 14.9, 19.84],
+        [9.19, 19.82, 11.4, 23],
+        [-4.32, 2.9, -3.04, 28.12],
+        [-3.25, 28.02, 10.1, 29.12],
+        [14.6, 3, 15.83, 19]
+      ],
+      "focus": "lobby",
+      "right": "rear",
+      "left": "passage",
+      "roof": "rear"
+    },
+    "finishes": {
+      "front": "brick",
+      "left": "brick",
+      "right": "brick",
+      "rear": "brick",
+      "roof": "membrane",
+      "sash": "warm_white",
+      "leaf": "warm_white",
+      "trim": "warm_white",
+      "cornice": "warm_white"
+    },
+    "patterns": {
+      "upper": {
+        "kind": "sash",
+        "width": 1.19,
+        "height": 1.975,
+        "pattern": "six_over_six",
+        "casing": false,
+        "sill": "warm_white"
+      },
+      "main": {
+        "kind": "glass",
+        "width": 1.2,
+        "height": 2.99,
+        "panes": 3,
+        "rows": 6,
+        "sill": "warm_white"
+      },
+      "screen": {
+        "kind": "glass",
+        "width": 1.33,
+        "height": 2.99,
+        "panes": 3,
+        "rows": 6,
+        "sill": "warm_white"
+      },
+      "tall": {
+        "kind": "glass",
+        "width": 1.28,
+        "height": 2.51,
+        "panes": 3,
+        "rows": 4,
+        "sill": "warm_white"
+      },
+      "lobby": {
+        "kind": "door",
+        "width": 2.28,
+        "height": 3.01,
+        "leaves": 2,
+        "depth": 0.39,
+        "transom": 0.686,
+        "panes": 4,
+        "casing": true,
+        "landing": {
+          "depth": 1.12,
+          "extra": 0.53
+        }
+      },
+      "arcade": {
+        "kind": "door",
+        "width": 1.56,
+        "height": 2.91,
+        "leaves": 1,
+        "sidelites": 0.238,
+        "depth": 0.28,
+        "transom": 0.59,
+        "panes": 3
+      },
+      "passage": {
+        "kind": "door",
+        "width": 1.21,
+        "height": 2.34,
+        "leaves": 1,
+        "depth": 0.14,
+        "landing": {
+          "depth": 0.48
+        }
+      }
+    },
+    "volumes": [
+      {
+        "id": "display",
+        "box": [0, 0, 11.55, 3.02],
+        "z": -0.9,
+        "top": 4.17,
+        "finish": "brick",
+        "walls": {
+          "front": [
+            {
+              "use": "main",
+              "z": 0.31,
+              "at": [2.653, 3.949, 5.245]
+            },
+            {
+              "use": "screen",
+              "z": 0.31,
+              "at": [1.015, 6.98]
+            },
+            {
+              "use": "screen",
+              "z": 0.31,
+              "at": [
+                9.96
+              ],
+              "id": "right-light"
+            }
+          ],
+          "left": [
+            {
+              "use": "arcade",
+              "z": 0,
+              "at": [
+                1.62
+              ]
+            }
+          ],
+          "right": [
+            {
+              "use": "tall",
+              "z": 0.71,
+              "at": [
+                1.51
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "offices",
+        "box": [-3.04, 3.02, 14.6, 17.9],
+        "z": -0.9,
+        "top": 4.17,
+        "finish": "brick",
+        "walls": {
+          "front": [
+            {
+              "use": "tall",
+              "z": 0.71,
+              "at": [-1.595, 13.16]
+            }
+          ],
+          "left": [
+            {
+              "use": "upper",
+              "z": 0.82,
+              "at": [4.42, 7.15, 9.88, 12.61]
+            },
+            {
+              "use": "passage",
+              "z": 0.16,
+              "at": [
+                15.34
+              ]
+            }
+          ],
+          "right": [
+            {
+              "use": "upper",
+              "z": 0.82,
+              "run": [4.85, 15.78, 4]
+            }
+          ],
+          "rear": [
+            {
+              "use": "lobby",
+              "z": 0.015,
+              "at": [
+                10.193
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "attic",
+        "box": [-3.04, 0, 14.6, 17.9],
+        "z": 4.17,
+        "top": 8.49,
+        "finish": "brick",
+        "walls": {
+          "front": [
+            {
+              "use": "upper",
+              "z": 5.656,
+              "at": [-1.43, 1.015, 3.7, 7.048, 9.96, 13.06]
+            }
+          ],
+          "left": [
+            {
+              "use": "upper",
+              "z": 5.656,
+              "run": [1.69, 15.34, 6]
+            }
+          ],
+          "right": [
+            {
+              "use": "upper",
+              "z": 5.656,
+              "at": [1.48, 4.85, 8.49, 12.14, 15.78]
+            }
+          ]
+        }
+      },
+      {
+        "id": "rear",
+        "box": [-3.04, 17.9, 8.5, 28.02],
+        "z": -0.91,
+        "top": 8.49,
+        "finish": "brick",
+        "walls": {
+          "left": [
+            {
+              "use": "upper",
+              "z": 0.82,
+              "run": [18.88, 26.63, 4],
+              "repeat": [2, 4.836]
+            }
+          ],
+          "right": [
+            {
+              "use": "upper",
+              "z": 0.82,
+              "run": [20.11, 26.42, 3],
+              "repeat": [2, 4.836]
+            }
+          ],
+          "rear": [
+            {
+              "use": "upper",
+              "z": 0.82,
+              "run": [-1.11, 6.57, 3],
+              "repeat": [2, 4.836]
+            }
+          ]
+        }
+      }
+    ],
+    "roofs": {
+      "office": {
+        "box": [-3.04, 0, 14.6, 28.02],
+        "eave": 8.49,
+        "shape": {
+          "kind": "flat",
+          "parapet": 1.01,
+          "outline": [
+            [-3.04, 0],
+            [14.6, 0],
+            [14.6, 17.9],
+            [8.5, 17.9],
+            [8.5, 28.02],
+            [-3.04, 28.02]
+          ],
+          "cornice": {
+            "depth": 0.39,
+            "height": 0.62,
+            "brackets": 23,
+            "sides": [
+              "front"
+            ]
+          },
+          "equipment": [
+            [1.22, 17.7, 2.27, 3.03, 1.72],
+            [3.83, 18.06, 1.38, 1.48, 0.83],
+            [3.82, 20.06, 1.32, 1.4, 0.73]
+          ]
+        }
+      }
+    },
+    "attachments": {
+      "lobby": {
+        "kind": "canopy",
+        "at": [11.79, 17.9],
+        "yaw": 180,
+        "width": 3.35,
+        "depth": 1.1,
+        "z": 3.16,
+        "rise": 0.02,
+        "skin": "membrane",
+        "fascia": "warm_white"
+      },
+      "side": {
+        "kind": "canopy",
+        "at": [-3.04, 16.74],
+        "yaw": 270,
+        "width": 2.62,
+        "depth": 0.83,
+        "z": 3.08,
+        "rise": 0.03,
+        "skin": "membrane",
+        "fascia": "trim"
+      },
+      "guard": {
+        "kind": "rail",
+        "at": [14.41, 0.285],
+        "yaw": 90,
+        "width": 2.69,
+        "z": 0.012,
+        "finish": "warm_white"
+      }
+    },
+    "courses": {
+      "dividers": {
+        "finish": "warm_white",
+        "boxes": [
+          [3.251, -0.036, 0.313, 3.352, 0.195, 3.3],
+          [4.546, -0.036, 0.313, 4.647, 0.195, 3.3]
+        ]
+      },
+      "ceiling": {
+        "finish": "warm_white",
+        "boxes": [
+          [-3.04, 0, 3.93, 0, 3.02, 4.17],
+          [11.55, 0, 3.93, 14.6, 3.02, 4.17]
+        ]
+      },
+      "posts": {
+        "finish": "warm_white",
+        "boxes": [
+          [-3.04, 0, -0.48, -2.66, 0.38, 4.02],
+          [14.22, 0, -0.58, 14.6, 0.38, 4.02],
+          [8.673, 17.89, -0.29, 9.013, 18.31, 3.225],
+          [11.37, 17.89, -0.36, 11.71, 18.31, 3.225]
+        ],
+        "solid": true
+      },
+      "band": {
+        "finish": "warm_white",
+        "boxes": [
+          [-3.179, -0.205, 3.56, 14.726, 0.02, 4.252],
+          [-3.179, 0.02, 3.56, -3, 3.12, 4.252],
+          [14.47, 0.02, 3.56, 14.726, 4.205, 4.252]
+        ]
+      },
+      "bays": {
+        "finish": "warm_white",
+        "boxes": [
+          [0.11, -0.32, 3.49, 11.479, -0.19, 4.315],
+          [0.08, -0.52, 8.72, 11.498, 0.005, 9.407]
+        ]
+      }
+    },
+    "detail": {
+      "bead": {
+        "finish": "stone",
+        "boxes": [
+          [0.07, -0.39, 3.509, 11.49, -0.291, 3.583],
+          [-3.18, -0.257, 3.58, 14.76, -0.205, 3.65]
+        ]
+      },
+      "trim": {
+        "finish": "warm_white",
+        "boxes": [
+          [-3.11, -0.063, 3.319, -2.59, 0.43, 3.514],
+          [14.146, -0.069, 3.319, 14.661, 0.44, 3.514],
+          [-3.237, -0.286, 4.222, 14.79, 0.04, 4.33],
+          [8.39, 18.96, 3.165, 11.84, 19.04, 3.355]
+        ]
+      }
+    },
+    "lettering": {
+      "name": {
+        "line": [
+          "VIRGINIA PARTNERS BANK",
+          "book",
+          600,
+          30
+        ],
+        "loc": [1.111, -0.334, 3.708],
+        "width": 9.3,
+        "height": 0.387,
+        "ink": "violet"
+      }
+    }
+  },
+  "VGIN:2317233": {
+    "evidence": {
+      "ref": "U06",
+      "id": "VGIN:2317233",
+      "address": "100 Hanover Street",
+      "catalog": "../catalog/urban.json#U06",
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30173694&x=-77.45734155",
+      "looking": {
+        "north": "2026-03-17",
+        "east": "2026-03-26",
+        "south": "2026-03-26",
+        "west": "2026-03-26"
+      },
+      "observed": [
+        "A light bay reaches above the brick shop wings and projects onto Hanover below a wide shed. Smaller flanking dormers. The Sophia elevation pairs a brick gable and a long light wing with two runs of wooden galleries and dark rails.",
+        "Eight single and paired shed dormers face Sophia. The parking elevation has two long sash rows above open bays. The rafters meet above a transverse gable."
+      ],
+      "estimates": [
+        "The street doors below the canopy are partly hidden. The upper walkouts, pier intervals, shop divisions, east recesses and exact siding color are estimates. The deck counts include the ground arcade. Hidden parking stalls and rooftop plant are simplified."
+      ]
+    },
+    "surround": {
+      "ground": "lot",
+      "brick": [
+        [-9.49, -4.34, 12.53, 1.31],
+        [-9.49, 1.21, -5.61, 48.83]
+      ],
+      "paving": [
+        [-9.51, 39.53, 1.3, 46.63],
+        [-5.79, 19.54, 12.48, 48.85]
+      ],
+      "side_finish": "brick",
+      "focus": "retail",
+      "left": "side",
+      "right": "rear",
+      "roof": "front"
+    },
+    "finishes": {
+      "front": "toast_brick",
+      "left": "toast_brick",
+      "right": "toast_brick",
+      "rear": "toast_brick",
+      "roof": "slate",
+      "sash": "ink",
+      "leaf": "ink",
+      "trim": "warm_white",
+      "cornice": "warm_white",
+      "sill": "iron",
+      "lintel": "stone",
+      "glazing": "street_glass"
+    },
+    "patterns": {
+      "sash": {
+        "kind": "sash",
+        "width": 1.126,
+        "height": 1.737,
+        "casing": false
+      },
+      "pair": {
+        "kind": "sash",
+        "width": 1.056,
+        "height": 1.737,
+        "casing": false
+      },
+      "shop": {
+        "kind": "glass",
+        "width": 2.34,
+        "height": 2.195,
+        "panes": 3,
+        "rows": 1,
+        "transom": 0.49
+      },
+      "wall": {
+        "kind": "glass",
+        "width": 1.1,
+        "height": 1.305,
+        "panes": 1,
+        "rows": 2
+      },
+      "retail": {
+        "kind": "door",
+        "width": 2.83,
+        "height": 2.796,
+        "leaves": 2,
+        "sidelites": 0.465,
+        "transom": 0.565,
+        "panes": 4,
+        "landing": {
+          "depth": 0.855,
+          "extra": 0.32
+        }
+      },
+      "unit": {
+        "kind": "door",
+        "width": 1.38,
+        "height": 2.55,
+        "leaves": 1,
+        "sidelites": 0.215,
+        "transom": 0.32,
+        "panes": 3,
+        "landing": {
+          "depth": 0.58,
+          "extra": 0.38
+        }
+      },
+      "stair": {
+        "kind": "door",
+        "width": 1.314,
+        "height": 2.405,
+        "leaves": 1,
+        "transom": 0.29,
+        "depth": 0.158,
+        "landing": {
+          "depth": 0.58,
+          "extra": 0.24
+        }
+      },
+      "terrace": {
+        "kind": "door",
+        "width": 1.154,
+        "height": 2.294,
+        "leaves": 1,
+        "level": 1
+      },
+      "base": {
+        "kind": "glass",
+        "width": 1.884,
+        "height": 1.986,
+        "panes": 2,
+        "rows": 2
+      }
+    },
+    "volumes": [
+      {
+        "id": "shops",
+        "box": [-5.79, 1.22, 12.21, 19.65],
+        "z": -0.86,
+        "top": 3.48,
+        "finish": "cast",
+        "walls": {
+          "front": [
+            {
+              "use": "unit",
+              "z": 0.032,
+              "at": [
+                -3.99
+              ]
+            },
+            {
+              "use": "shop",
+              "z": 0.403,
+              "at": [-1.66, 10.226]
+            }
+          ],
+          "left": [
+            {
+              "use": "base",
+              "z": 0.49,
+              "at": [3.033, 6.035, 9.076, 12.19, 17.33]
+            },
+            {
+              "use": "stair",
+              "z": -0.027,
+              "at": [
+                14.99
+              ]
+            }
+          ],
+          "right": [
+            {
+              "use": "wall",
+              "z": 1.18,
+              "at": [4.446, 7.692]
+            }
+          ]
+        }
+      },
+      {
+        "id": "apartments",
+        "box": [-5.79, 1.22, 12.21, 19.65],
+        "z": 3.48,
+        "top": 10.25,
+        "finish": "toast_brick",
+        "walls": {
+          "front": [
+            {
+              "use": "sash",
+              "z": 4.285,
+              "at": [-3.34, 10.114],
+              "repeat": [2, 3.135]
+            }
+          ],
+          "left": [
+            {
+              "use": "sash",
+              "z": 4.285,
+              "at": [2.76, 8.34, 10.91, 16.95],
+              "repeat": [2, 3.135]
+            },
+            {
+              "use": "terrace",
+              "z": 3.59,
+              "at": [5.716, 12.603],
+              "repeat": [2, 3.135]
+            }
+          ],
+          "right": [
+            {
+              "use": "sash",
+              "z": 4.285,
+              "run": [3.35, 17.45, 5],
+              "repeat": [2, 3.135]
+            }
+          ]
+        }
+      },
+      {
+        "id": "projecting_shop",
+        "box": [0, 0, 8.227, 1.22],
+        "z": -0.81,
+        "top": 3.48,
+        "finish": "cast",
+        "walls": {
+          "front": [
+            {
+              "use": "retail",
+              "z": 0,
+              "at": [
+                3.885
+              ]
+            },
+            {
+              "use": "wall",
+              "z": 1.03,
+              "at": [
+                6.783
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "bay",
+        "box": [0, 0, 8.227, 1.22],
+        "z": 3.48,
+        "top": 13.85,
+        "finish": "white",
+        "walls": {
+          "front": [
+            {
+              "use": "pair",
+              "z": 4.285,
+              "at": [3.273, 4.48, 6.783],
+              "repeat": [3, 3.135]
+            }
+          ]
+        }
+      },
+      {
+        "id": "long_wing",
+        "box": [-5.79, 19.65, 12.21, 48.77],
+        "z": 3.48,
+        "top": 10.25,
+        "finish": "white",
+        "walls": {
+          "left": [
+            {
+              "use": "sash",
+              "z": 4.285,
+              "at": [21.244, 23.283, 26.27, 30.88, 35.82, 40.46, 44.69, 47.49],
+              "repeat": [2, 3.135]
+            },
+            {
+              "use": "terrace",
+              "z": 3.59,
+              "at": [28.606, 33.313, 38.15, 42.526],
+              "repeat": [2, 3.135]
+            }
+          ],
+          "right": [
+            {
+              "use": "sash",
+              "z": 4.285,
+              "run": [21.168, 47.273, 12],
+              "repeat": [2, 3.135]
+            }
+          ],
+          "rear": [
+            {
+              "use": "sash",
+              "z": 4.285,
+              "at": [-4.021, -0.99, 10.326],
+              "repeat": [2, 3.135]
+            }
+          ]
+        }
+      },
+      {
+        "id": "stairwell",
+        "box": [-5.79, 19.65, -2.82, 23.25],
+        "z": -0.91,
+        "top": 3.48,
+        "finish": "cast",
+        "walls": {
+          "left": [
+            {
+              "use": "stair",
+              "z": -0.144,
+              "at": [
+                21.257
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "roofs": {
+      "main": {
+        "box": [-5.79, 1.22, 12.21, 48.77],
+        "eave": 10.25,
+        "shape": {
+          "kind": "gable",
+          "axis": "x",
+          "rise": 7.2,
+          "ridge": 11.5,
+          "rear_start": 19.65,
+          "rear_ridge": 4.15,
+          "bay": [0, 8.227, 0, 13.85, 0.24],
+          "plant_deck": {
+            "box": [10.2, 22, 11.7, 46],
+            "z": 10.41,
+            "count": 14
+          },
+          "overhang": 0.238,
+          "seam_pitch": 0,
+          "finishes": {
+            "rear": "white",
+            "dormer": "white",
+            "trim": "ink",
+            "sash": "ink",
+            "cornice": "warm_white"
+          },
+          "loft": [
+            {
+              "side": "left",
+              "centers": [6.85, 10.52, 14.04, 15.362],
+              "sill": 0.49,
+              "width": 1.052,
+              "height": 1.521,
+              "pattern": "two_over_two",
+              "level": 3
+            },
+            {
+              "side": "right",
+              "centers": [7.36, 10.53, 13.86],
+              "sill": 0.49,
+              "width": 1.052,
+              "height": 1.521,
+              "pattern": "two_over_two",
+              "level": 3
+            },
+            {
+              "side": "rear",
+              "centers": [
+                -0.953
+              ],
+              "sill": 0.48,
+              "width": 1.076,
+              "height": 1.517,
+              "pattern": "two_over_two",
+              "level": 3
+            }
+          ],
+          "dormers": [
+            {
+              "side": "front",
+              "center": -3.3,
+              "count": 1
+            },
+            {
+              "side": "front",
+              "center": 10.112,
+              "count": 1
+            },
+            {
+              "side": "left",
+              "center": 21.6,
+              "count": 1
+            },
+            {
+              "side": "left",
+              "center": 24.9,
+              "count": 2
+            },
+            {
+              "side": "left",
+              "center": 28.2,
+              "count": 1
+            },
+            {
+              "side": "left",
+              "center": 31.5,
+              "count": 1
+            },
+            {
+              "side": "left",
+              "center": 34.8,
+              "count": 1
+            },
+            {
+              "side": "left",
+              "center": 38.1,
+              "count": 2
+            },
+            {
+              "side": "left",
+              "center": 41.4,
+              "count": 2
+            },
+            {
+              "side": "left",
+              "center": 44.7,
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "attachments": {
+      "shop": {
+        "kind": "canopy",
+        "at": [-5.74, 1.22],
+        "yaw": 0,
+        "width": 5.74,
+        "depth": 1.94,
+        "z": 3.166,
+        "rise": 0.257,
+        "brackets": true
+      },
+      "apartment": {
+        "kind": "canopy",
+        "at": [0, 0],
+        "yaw": 0,
+        "width": 8.227,
+        "depth": 1.04,
+        "z": 3.181,
+        "rise": 0.24,
+        "brackets": true
+      },
+      "east": {
+        "kind": "canopy",
+        "at": [8.227, 1.22],
+        "yaw": 0,
+        "width": 3.936,
+        "depth": 1.94,
+        "z": 3.166,
+        "rise": 0.257,
+        "brackets": true
+      },
+      "front_walk": {
+        "kind": "balcony",
+        "yaw": 270,
+        "at": [-5.79, 13.624],
+        "width": 9.148,
+        "depth": 1.524,
+        "z": 9.874,
+        "skin": "lead",
+        "decks": [3.58, 6.715],
+        "bays": 3
+      },
+      "rear_walk": {
+        "kind": "balcony",
+        "yaw": 270,
+        "at": [-5.79, 46.557],
+        "width": 21.645,
+        "depth": 1.524,
+        "z": 9.874,
+        "skin": "lead",
+        "decks": [3.58, 6.715],
+        "bays": 5
+      }
+    },
+    "courses": {
+      "garage_soffit": {
+        "finish": "cast",
+        "boxes": [
+          [-5.789, 19.65, 3.106, 12.209, 48.769, 3.48]
+        ],
+        "solid": true
+      },
+      "supports": {
+        "finish": "cast",
+        "boxes": [
+          [-5.43, 23.581, -1.045, -5.006, 24.005, 3.128],
+          [-5.43, 31.528, -1.045, -5.006, 31.951999999999998, 3.128],
+          [-5.43, 39.077999999999996, -1.045, -5.006, 39.502, 3.128],
+          [-5.43, 47.69799999999999, -1.045, -5.006, 48.122, 3.128],
+          [3.3729999999999998, 23.581, -1.045, 3.797, 24.005, 3.128],
+          [3.3729999999999998, 31.528, -1.045, 3.797, 31.951999999999998, 3.128],
+          [3.3729999999999998, 39.077999999999996, -1.045, 3.797, 39.502, 3.128],
+          [3.3729999999999998, 47.69799999999999, -1.045, 3.797, 48.122, 3.128],
+          [11.469, 23.581, -1.045, 11.892999999999999, 24.005, 3.128],
+          [11.469, 31.528, -1.045, 11.892999999999999, 31.951999999999998, 3.128],
+          [11.469, 39.077999999999996, -1.045, 11.892999999999999, 39.502, 3.128],
+          [11.469, 47.69799999999999, -1.045, 11.892999999999999, 48.122, 3.128]
+        ],
+        "solid": true
+      },
+      "gallery": {
+        "finish": "warm_white",
+        "boxes": [
+          [-5.843, 1.181, 3.374, 0.016, 1.224, 3.506],
+          [8.201, 1.181, 3.374, 12.261, 1.223, 3.506],
+          [-5.85, 1.22, 3.374, -5.787, 19.645, 3.506],
+          [12.205, 1.22, 3.374, 12.263, 19.645, 3.506],
+          [-0.041, -0.057, 3.374, 8.264, 0.005, 3.506]
+        ]
+      }
+    },
+    "detail": {
+      "lintels": {
+        "finish": "lead",
+        "boxes": [
+          [-0.019, -0.106, 13.562, 8.252, 0.015, 13.663],
+          [0, -0.098, 3.504, 8.227, 0.016, 3.578]
+        ]
+      },
+      "pillars": {
+        "finish": "stone",
+        "boxes": [
+          [-5.546, 23.465, 2.81, -4.89, 24.121, 3.108],
+          [-5.546, 31.412, 2.81, -4.89, 32.068, 3.108],
+          [-5.546, 38.961999999999996, 2.81, -4.89, 39.618, 3.108],
+          [-5.546, 47.581999999999994, 2.81, -4.89, 48.238, 3.108],
+          [3.257, 23.465, 2.81, 3.913, 24.121, 3.108],
+          [3.257, 31.412, 2.81, 3.913, 32.068, 3.108],
+          [3.257, 38.961999999999996, 2.81, 3.913, 39.618, 3.108],
+          [3.257, 47.581999999999994, 2.81, 3.913, 48.238, 3.108],
+          [11.353, 23.465, 2.81, 12.008999999999999, 24.121, 3.108],
+          [11.353, 31.412, 2.81, 12.008999999999999, 32.068, 3.108],
+          [11.353, 38.961999999999996, 2.81, 12.008999999999999, 39.618, 3.108],
+          [11.353, 47.581999999999994, 2.81, 12.008999999999999, 48.238, 3.108]
+        ]
+      }
+    }
+  },
+  "VGIN:2316942": {
+    "evidence": {
+      "ref": "U13",
+      "id": "VGIN:2316942",
+      "address": "525 Princess Anne Street",
+      "catalog": "../catalog/urban.json#U13",
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29936307&x=-77.45775941",
+      "looking": {
+        "north": "2026-01-20",
+        "east": "2026-03-26",
+        "south": "2026-03-17",
+        "west": "2026-03-26"
+      },
+      "observed": [
+        "The gable, white-trimmed oculus with inset cross, square lantern and paneled fanlight entrance face Princess Anne. Peaked hoods cap the three tall windows. Wolfe has four tall lights and a lower row. Three lights face Princess Anne in the cross wing.",
+        "The inner return has a second covered door and the front of the wing has two lower sashes and a third door. Standing seams run down the two green pitches. A chimney, lower service addition and equipment sit behind the nave."
+      ],
+      "estimates": [
+        "The tall openings follow the church photographs. The exact stained glass, porch widths, rear stair and service roof levels are estimates. The scan suggests a setback at Wolfe and a lower roof behind the nave. The registered footprints have not moved. Proposed additions are omitted."
+      ],
+      "street": "https://sah-archipedia.org/buildings/VA-01-FR22"
+    },
+    "surround": {
+      "ground": "lawn",
+      "paving": [
+        [6.45, -9.15, 9.43, 0.04],
+        [9.43, -5.19, 26.69, -3.84],
+        [24.54, -3.84, 26.69, 7.12],
+        [13.95, 4.12, 15.99, 6.04],
+        [15.18, -4.13, 16.88, 6.04],
+        [24.43, 22.82, 26.72, 29.45]
+      ],
+      "focus": "sanctuary",
+      "right": "court",
+      "left": "side",
+      "roof": "front"
+    },
+    "finishes": {
+      "front": "old_brick",
+      "left": "old_brick",
+      "right": "old_brick",
+      "rear": "old_brick",
+      "roof": "weathered",
+      "sash": "warm_white",
+      "leaf": "warm_white",
+      "trim": "warm_white",
+      "cornice": "warm_white",
+      "sill": "warm_white",
+      "lintel": "warm_white",
+      "glazing": "violet"
+    },
+    "patterns": {
+      "nave": {
+        "kind": "round",
+        "width": 1.54,
+        "height": 4.82,
+        "panes": 3,
+        "rows": 3,
+        "stained": [
+          "deep_blue",
+          "mulberry",
+          "honey",
+          "blue_green",
+          "clouded",
+          "mulberry",
+          "deep_blue"
+        ],
+        "hood": "pediment",
+        "depth": 0.19,
+        "sash": "mullion",
+        "casing": true
+      },
+      "aisle": {
+        "kind": "round",
+        "width": 1.525,
+        "height": 4.81,
+        "panes": 3,
+        "rows": 3,
+        "stained": [
+          "deep_blue",
+          "mulberry",
+          "honey",
+          "blue_green",
+          "clouded",
+          "mulberry",
+          "deep_blue"
+        ],
+        "hood": "pediment",
+        "depth": 0.185,
+        "sash": "mullion"
+      },
+      "basement": {
+        "kind": "glass",
+        "width": 1.36,
+        "height": 1.395,
+        "panes": 4,
+        "rows": 3,
+        "depth": 0.14,
+        "casing": true,
+        "glazing": "reflect"
+      },
+      "sanctuary": {
+        "kind": "fanlight",
+        "width": 2.36,
+        "height": 3.32,
+        "rise": 0.915,
+        "hood": "pediment",
+        "leaves": 2,
+        "stained": [
+          "clouded",
+          "blue_green",
+          "clouded",
+          "deep_blue",
+          "clouded"
+        ],
+        "depth": 0.205,
+        "landing": {
+          "extra": 0.63,
+          "depth": 0.527,
+          "finish": "cast",
+          "nose": "step_edge",
+          "rails": false
+        }
+      },
+      "chapel": {
+        "kind": "door",
+        "width": 1.19,
+        "height": 2.175,
+        "leaves": 1,
+        "casing": true,
+        "paneled": true,
+        "leaf": "warm_white",
+        "landing": {
+          "depth": 0.69,
+          "extra": 0.16
+        }
+      },
+      "back": {
+        "kind": "door",
+        "width": 1.27,
+        "height": 2.16,
+        "leaves": 1,
+        "casing": true,
+        "paneled": true,
+        "leaf": "warm_white",
+        "landing": {
+          "depth": 0.72,
+          "extra": 0.42
+        }
+      }
+    },
+    "volumes": [
+      {
+        "id": "nave",
+        "box": [1.79, 0, 14.09, 23.25],
+        "z": -2.56,
+        "top": 9.05,
+        "finish": "old_brick",
+        "walls": {
+          "front": [
+            {
+              "use": "nave",
+              "z": 3.493,
+              "at": [
+                7.94
+              ]
+            },
+            {
+              "use": "nave",
+              "z": 2.362,
+              "at": [3.94, 11.94],
+              "id": "flanks",
+              "set": {
+                "height": 5.19
+              }
+            },
+            {
+              "use": "sanctuary",
+              "z": -0.417,
+              "at": [
+                7.94
+              ]
+            }
+          ],
+          "left": [
+            {
+              "use": "aisle",
+              "z": 2.74,
+              "run": [3.27, 20.83, 4]
+            },
+            {
+              "use": "basement",
+              "z": -0.315,
+              "run": [3.27, 20.83, 4]
+            }
+          ],
+          "right": [
+            {
+              "use": "aisle",
+              "z": 2.705,
+              "at": [
+                5.08
+              ]
+            },
+            {
+              "use": "chapel",
+              "z": -0.707,
+              "at": [
+                5.08
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "transept",
+        "box": [14.09, 7.09, 28.85, 22.56],
+        "z": -3.35,
+        "top": 9.05,
+        "finish": "old_brick",
+        "walls": {
+          "front": [
+            {
+              "use": "aisle",
+              "z": 2.705,
+              "run": [16.4, 25.74, 3]
+            },
+            {
+              "use": "basement",
+              "z": -0.65,
+              "at": [16.4, 21.07]
+            },
+            {
+              "use": "chapel",
+              "z": -1.219,
+              "at": [
+                25.74
+              ]
+            }
+          ],
+          "rear": [
+            {
+              "use": "aisle",
+              "z": 2.705,
+              "run": [16.4, 25.74, 3]
+            },
+            {
+              "use": "basement",
+              "z": -0.56,
+              "at": [16.4, 21.07]
+            },
+            {
+              "use": "back",
+              "z": -0.902,
+              "at": [
+                25.74
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "utility",
+        "box": [1.79, 23.25, 6.24, 26.4],
+        "z": -2.43,
+        "top": 5.17,
+        "finish": "limewash",
+        "walls": {}
+      },
+      {
+        "id": "riser",
+        "box": [6.24, 23.25, 13.54, 25.53],
+        "z": -2.43,
+        "top": 6.89,
+        "finish": "limewash",
+        "walls": {}
+      }
+    ],
+    "roofs": {
+      "nave": {
+        "box": [1.79, 0, 14.09, 23.25],
+        "eave": 9.05,
+        "shape": {
+          "kind": "gable",
+          "axis": "y",
+          "rise": 3.25,
+          "ridge": 7.94,
+          "overhang": 0.247,
+          "wing": [28.85, 7.09, 22.56, 14.825],
+          "seam_pitch": 0.51,
+          "returns": 1.49,
+          "return_sides": [
+            "front",
+            "right",
+            "rear"
+          ],
+          "oculus": {
+            "center": 1.49,
+            "radius": 0.548,
+            "cross": true
+          },
+          "cupola": {
+            "width": 3.28,
+            "height": 5.92,
+            "setback": 2.545,
+            "sides": 4,
+            "cross": true
+          },
+          "finishes": {
+            "spire": "weathered",
+            "louver": "zinc",
+            "attic": "old_brick"
+          }
+        }
+      },
+      "plant": {
+        "box": [1.79, 23.25, 6.24, 26.4],
+        "eave": 5.17,
+        "shape": {
+          "kind": "flat",
+          "flush": [
+            "front",
+            "right"
+          ],
+          "parapet": 0.19,
+          "finishes": {
+            "roof": "membrane",
+            "front": "limewash",
+            "rear": "limewash",
+            "right": "limewash",
+            "left": "limewash"
+          }
+        }
+      },
+      "rear": {
+        "box": [6.24, 23.25, 13.54, 25.53],
+        "eave": 6.89,
+        "shape": {
+          "kind": "flat",
+          "flush": [
+            "front"
+          ],
+          "parapet": 0.17,
+          "equipment": [
+            [8.13, 24.39, 1.74, 1.286, 1.24],
+            [11.16, 24.39, 1.74, 1.286, 1.24]
+          ],
+          "finishes": {
+            "roof": "membrane",
+            "front": "limewash",
+            "rear": "limewash",
+            "right": "limewash",
+            "left": "limewash"
+          }
+        }
+      }
+    },
+    "attachments": {
+      "porch": {
+        "kind": "pediment",
+        "at": [14.09, 4.072],
+        "yaw": 90,
+        "width": 2.016,
+        "depth": 1.11,
+        "z": 1.871,
+        "rise": 0.394,
+        "brackets": true
+      },
+      "west": {
+        "kind": "pediment",
+        "at": [24.778, 7.09],
+        "yaw": 0,
+        "width": 1.924,
+        "depth": 0.78,
+        "z": 1.271,
+        "rise": 0.423,
+        "skin": "barn_red",
+        "brackets": true
+      },
+      "east": {
+        "kind": "canopy",
+        "at": [26.86, 22.56],
+        "yaw": 180,
+        "width": 2.22,
+        "depth": 1.085,
+        "z": 1.455,
+        "rise": 0.33,
+        "skin": "weathered",
+        "fascia": "sage_trim",
+        "brackets": true
+      },
+      "left_head": {
+        "kind": "pediment",
+        "at": [3.025, 0],
+        "width": 1.83,
+        "depth": 0.22,
+        "z": 1.422,
+        "rise": 0.327
+      },
+      "right_head": {
+        "kind": "pediment",
+        "at": [11.025, 0],
+        "width": 1.83,
+        "depth": 0.22,
+        "z": 1.422,
+        "rise": 0.327
+      }
+    },
+    "courses": {
+      "plinth": {
+        "finish": "warm_white",
+        "boxes": [
+          [1.756, -0.049, -1.14, 6.746, 0.003, 0.354],
+          [9.134, -0.049, -1.14, 14.11, 0.003, 0.354],
+          [1.743, -0.018, -1.79, 1.8, 23.222, -0.56],
+          [14.083, 0, -1.14, 14.136, 4.401, 0.354],
+          [14.083, 5.769, -1.14, 14.136, 7.075, 0.354]
+        ]
+      },
+      "blocked": {
+        "finish": "warm_white",
+        "boxes": [
+          [3.177, -0.074, -0.289, 4.703, 0.002, 1.384],
+          [11.177, -0.074, -0.289, 12.703, 0.002, 1.384]
+        ]
+      },
+      "stack": {
+        "finish": "fired",
+        "boxes": [
+          [28.796, 14.401, -2.91, 29.225, 15.25, 12.86]
+        ]
+      },
+      "cap": {
+        "finish": "stone",
+        "boxes": [
+          [28.716, 14.339, 12.73, 29.31, 15.307, 12.88]
+        ]
+      }
+    },
+    "detail": {
+      "jambs": {
+        "finish": "warm_white",
+        "boxes": [
+          [3.177, -0.133, -0.264, 3.27, -0.064, 1.34],
+          [4.61, -0.133, -0.264, 4.703, -0.064, 1.34],
+          [11.177, -0.133, -0.264, 11.27, -0.064, 1.34],
+          [12.61, -0.133, -0.264, 12.703, -0.064, 1.34]
+        ]
+      },
+      "downpipes": {
+        "finish": "warm_white",
+        "boxes": [
+          [28.26, 6.979, -1.69, 28.367, 7.11, 8.98],
+          [14.05, 1.437, -0.85, 14.18, 1.538, 9.06],
+          [1.651, 22.615, -1.284, 1.83, 22.733, 9.045]
+        ]
+      },
+      "water": {
+        "finish": "cast",
+        "boxes": [
+          [1.79, -0.106, 0.341, 3.166, 0.002, 0.441],
+          [4.711, -0.106, 0.341, 6.681, 0.002, 0.441],
+          [9.22, -0.106, 0.341, 11.17, 0.002, 0.441],
+          [12.706, -0.106, 0.341, 14.15, 0.002, 0.441],
+          [1.694, -0.056, -0.63, 1.793, 23.25, -0.535]
+        ]
+      }
+    }
+  }
+}

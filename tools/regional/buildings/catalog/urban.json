@@ -1,0 +1,526 @@
+[
+  {
+    "ref": "U01",
+    "id": "B:AUTH:William_04",
+    "address": "212 William Street",
+    "type": "Three-story jewelry shop",
+    "features": [
+      "Two right-angle turns in each display case",
+      "High brick bases and metal frames",
+      "Narrow transom over the glazed door between sidelights, with no transom band over the displays",
+      "Three windows across each upper floor"
+    ],
+    "lesson": "Fit two stepped display returns to a recessed doorway while letting the vestibule floor follow the sidewalk crossfall.",
+    "compare": "U04",
+    "pin_latlon": [
+      38.3033677,
+      -77.46005509
+    ],
+    "screen": "reference",
+    "source": "tools/phase3l/william.py#L376",
+    "date": "2026-12-13",
+    "basis": "Read-only Market Square 3L model of the Jewel Box. The owner supplied references on December 12–13, 2026, per data/README.md. FXBG confirms the address.",
+    "caution": "The model sets the case depths and threshold slope by eye. The owner photographs have no known capture date.",
+    "url": "https://fxbg.com/attraction/jewel-box/"
+  },
+  {
+    "ref": "U02",
+    "id": "B:AUTH:OldTownHall",
+    "address": "907 Princess Anne Street",
+    "type": "Old Town Hall and market house",
+    "features": [
+      "Lower arcade facing Market Square",
+      "Two brick levels above sandstone",
+      "Splayed lintels over sash windows",
+      "Lower wings at both gable ends"
+    ],
+    "lesson": "Repeat deep stone arches along the lower elevation and let selected bays hold doors without shifting the upper openings.",
+    "compare": "U17",
+    "pin_latlon": [
+      38.30301883,
+      -77.46027979
+    ],
+    "screen": "reference",
+    "source": "tools/phase3d/build.py#L297",
+    "date": "2020-12-09",
+    "basis": "Read-only Market Square model, Phase 3D. The date is from Kate Schwartz’s city review memo COA 2020-68, page 1, describing the hall and arcade.",
+    "caution": "The model estimates bay depths and door locations. The lower arcade belongs on the square side.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/12581?fileID=9964#page=1"
+  },
+  {
+    "ref": "U03",
+    "id": "VGIN:2317293",
+    "address": "415 William Street",
+    "type": "Narrow shop with housing above",
+    "features": [
+      "Three-story brick street wall",
+      "Recessed shop entry",
+      "Upper windows with lintels and sills beneath a projecting cornice",
+      "Lower roof sections toward the rear"
+    ],
+    "lesson": "Let the tall front block step down behind the cornice while keeping the shop and upper windows on separate grids.",
+    "compare": "U04",
+    "pin_latlon": [
+      38.30286193,
+      -77.46240271
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/r11/frontage_sources.md#L7",
+    "date": "2026-12-26",
+    "basis": "R11 review date. The 2010 historic district survey, figure 69, and a September 2024 sale record describe the front. USGS returns from 27 December 2022 support the lower rear.",
+    "caution": "The sale included a separate carriage house. The shop entrance offset and current awning remain uncertain.",
+    "url": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=79"
+  },
+  {
+    "ref": "U04",
+    "id": "VGIN:2317560",
+    "address": "1216 Caroline Street",
+    "type": "Small two-story shopfront",
+    "features": [
+      "Two upper windows with shutters in red brick",
+      "Pale display bases",
+      "Central inset between broad glazed bays",
+      "Transom band"
+    ],
+    "lesson": "Place the entrance on the short recessed wall and carry the display bases to the two corners of the recess.",
+    "compare": "U03",
+    "pin_latlon": [
+      38.30635967,
+      -77.46151213
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/r11/frontage_sources.md#L29",
+    "date": "2025-02-18",
+    "basis": "City item 20811 map date. R11 matched the adjoining addresses, indexed photo descriptions and the three front edges of the mapped plan.",
+    "caution": "The photographs are undated and the descriptions disagree on door leaf count. Current use is uncertain.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/20811?fileID=19355#page=4"
+  },
+  {
+    "ref": "U05",
+    "id": "VGIN:2317273",
+    "address": "410 William Street",
+    "type": "Two-story branch bank",
+    "features": [
+      "Red-brown brick and a pale cornice",
+      "Six upper openings over grouped glazing",
+      "White canopy band",
+      "Three aligned bays across the narrow rear"
+    ],
+    "lesson": "Allow the same bank shell to have a wide display front, a narrower rear window pattern and an independently placed lobby entrance.",
+    "compare": "U14",
+    "pin_latlon": [
+      38.3025682,
+      -77.46198842
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/r11/holdout_evidence.json#VGIN:2317273",
+    "date": "2026-03-26",
+    "basis": "Latest of four March 2026 EagleView captures checked in the city viewer for R11. The city’s May review packet also includes the April sign survey.",
+    "caution": "The lobby recess may face parking. The street number alone cannot place that doorway on William.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_05112026-2163?packet=true#page=36"
+  },
+  {
+    "ref": "U06",
+    "id": "VGIN:2317233",
+    "address": "100 Hanover Street",
+    "type": "Contemporary apartments over shops",
+    "features": [
+      "Four front bays with textured cast masonry below brick",
+      "Projecting bay clad in siding",
+      "Two-over-two sash pattern",
+      "Three levels of timber balconies with metal rails on the east"
+    ],
+    "lesson": "Stack repeated balcony floors on a side wall while the projecting front bay crosses the change in cladding above the shops.",
+    "compare": "H05",
+    "pin_latlon": [
+      38.30173694,
+      -77.45734155
+    ],
+    "screen": "draft_road",
+    "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/23155?fileID=22364#page=1",
+    "date": "2026-05-06",
+    "basis": "Kate Schwartz’s city memo COA 2604-0190 describes the existing building. The city’s apartment project table identifies Hanover House. The footprint includes 102 and 104 Hanover.",
+    "caution": "The memo distinguishes three and a half stories from a four-story projecting bay. Proposed patio rails are unconfirmed.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/17239?fileID=14575#page=6"
+  },
+  {
+    "ref": "U07",
+    "id": "VGIN:2316686",
+    "address": "401 Princess Anne Street",
+    "type": "Warehouse converted to apartments",
+    "features": [
+      "Three floors of red brick on a street corner",
+      "Rows of pale-framed windows along a long side wall",
+      "Broad painted wall lettering",
+      "Covered entry"
+    ],
+    "lesson": "Repeat apartment windows around a warehouse corner with room for a large uninterrupted panel of brick above them.",
+    "compare": "U17",
+    "pin_latlon": [
+      38.29773843,
+      -77.45658673
+    ],
+    "screen": "reference",
+    "source": "https://s-www.virginiahousing.com/-/media/docs/partners/rental-housing/historical-tax-credits-data/2024/4-pct/hazel-hill-market-study.pdf?hash=9B46ED766A4D2726702C1A0808D8C35C&sc_lang=en#page=114",
+    "date": "2024",
+    "basis": "Real Property Research Group’s Hazel Hill market study, Janney Marshall Apts profile, gives 12 units and two indexed exterior views. The city identifies the same building at 401.",
+    "caution": "The year dates the study. The images do not establish exact side window spacing or the current condition of the lettering.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/22520?fileID=21940#page=50"
+  },
+  {
+    "ref": "U08",
+    "id": "VGIN:2310634",
+    "address": "1901 Augustine Avenue",
+    "type": "Motor lodge around a parking court",
+    "features": [
+      "Two-story gabled red-brick office block",
+      "Tall pale entrance columns",
+      "Low wing with repeated exterior room doors and windows",
+      "Court open toward Augustine"
+    ],
+    "lesson": "Turn repeated low room bays around a court and terminate them against a taller office with a distinct entrance.",
+    "compare": "U10",
+    "pin_latlon": [
+      38.30389595,
+      -77.48003841
+    ],
+    "screen": "workshop",
+    "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_04132026-2153?packet=true#page=158",
+    "date": "2026-04-13",
+    "basis": "City review packet date. Area 5 inventory row 3 identifies the Thomas Jefferson Motor Lodge. Thalhimer’s indexed cover photo and the U-shaped footprint support the court arrangement.",
+    "caution": "The photos are undated. Current room access and operation of the former motel are unverified.",
+    "url": "https://resources.thalhimer.com/marketing/Fredericksburg/1901AugustineAve.pdf#page=1"
+  },
+  {
+    "ref": "U09",
+    "id": "VGIN:2321942",
+    "address": "2200 Princess Anne Street",
+    "type": "Walk-up ice cream stand",
+    "features": [
+      "Single-story white stucco with a flat projecting canopy",
+      "Glazed counter with side returns and green panels",
+      "Sliding service window",
+      "Roof sign facing two directions"
+    ],
+    "lesson": "Project a service counter under a deep canopy and keep the customer opening distinct from the staff door.",
+    "compare": "U20",
+    "pin_latlon": [
+      38.31373907,
+      -77.46907257
+    ],
+    "screen": "reference",
+    "source": "https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/111-5007_Carls_2005_Final_Nomination.pdf#page=7",
+    "date": "2005",
+    "basis": "Virginia DHR’s National Register nomination for Carl’s, section 7, pages 1–2. The address, Hunter Street corner and setback match the small mapped building.",
+    "caution": "The inventory business hint conflicts with the address and corner evidence. Recheck the current counter and signs before modeling.",
+    "url": "https://home.nps.gov/places/carl-s.htm"
+  },
+  {
+    "ref": "U10",
+    "id": "VGIN:2321801",
+    "address": "1700 Caroline Street",
+    "type": "Former silk mill",
+    "features": [
+      "Long low industrial building",
+      "Surviving brick walls from a single-story mill",
+      "Long axis parallel to Caroline",
+      "Stepped rear outline"
+    ],
+    "lesson": "Carry a long industrial street wall past changes in building depth while keeping each rear setback editable.",
+    "compare": "U07",
+    "pin_latlon": [
+      38.31060181,
+      -77.46426912
+    ],
+    "screen": "reference",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1408/Historic-Sites-Water-Power?bidId=#page=8",
+    "date": "2020-02-03",
+    "basis": "The city’s undated water power history, page 64, locates the Wilder mill at Herndon. The date belongs to Mike Craig’s city packet identifying 1700 Caroline on page 59. The regional outline also covers 1704.",
+    "caution": "The 1934 fire and later reuse leave the surviving wall lengths uncertain. The inn on Princess Anne has a different footprint.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/10863?fileID=9055#page=59"
+  },
+  {
+    "ref": "U11",
+    "id": "VGIN:2316751",
+    "address": "200 Lafayette Boulevard",
+    "type": "Railway depot",
+    "features": [
+      "Long red-brick block with white trim",
+      "Prominent central entrance pavilion",
+      "Narrow portico",
+      "Separate raised platform on the south"
+    ],
+    "lesson": "Attach a projecting portico to the middle of a long elevation without making the higher trackside platform the street entrance level.",
+    "compare": "U13",
+    "pin_latlon": [
+      38.29843418,
+      -77.45692919
+    ],
+    "screen": "no_walls",
+    "source": "https://sah-archipedia.org/buildings/VA-01-FR23",
+    "date": "2026",
+    "basis": "Richard Guy Wilson and colleagues describe the depot in SAH Archipedia. The year dates the Historic Fredericksburg Foundation tour book, page 57, identifying the address and expansion.",
+    "caution": "The tour illustration is historical. Check current stair and canopy connections independently of the depot walls.",
+    "url": "https://hffi.org/wp-content/uploads/2026/12/2026_Tourbook_v2_FINAL.pdf#page=57"
+  },
+  {
+    "ref": "U12",
+    "id": "VGIN:2316893",
+    "address": "515 Princess Anne Street",
+    "type": "Mid-century commercial office",
+    "features": [
+      "Four bays and two stories",
+      "Brick veneer across the front of a block shell",
+      "Metal casements with brick sills",
+      "Inset upper porch and barrel-tile coping"
+    ],
+    "lesson": "Recess an upper porch within a flat-roofed office and finish the exposed block returns independently of the brick front.",
+    "compare": "H18",
+    "pin_latlon": [
+      38.2991073,
+      -77.45764073
+    ],
+    "screen": "reference",
+    "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_12142026-3007?packet=true#page=87",
+    "date": "2026-12-09",
+    "basis": "Ellie Dauernheim’s city review memo COA 2611-0253, discussion on page 2, describes the existing administrative building separately from the neighboring church.",
+    "caution": "The connector to 525 was a proposal at the memo date. Keep the two footprints distinct."
+  },
+  {
+    "ref": "U13",
+    "id": "VGIN:2316942",
+    "address": "525 Princess Anne Street",
+    "type": "Shiloh Baptist Church, New Site",
+    "features": [
+      "L-shaped brick plan",
+      "Front gable with standing-seam metal and heavy cornice returns",
+      "Cupola on the street-facing roofline",
+      "Paneled double doors beneath a stained-glass fanlight"
+    ],
+    "lesson": "Locate a cupola and fanlight on the front gable axis even when a side wing shifts the center of the footprint.",
+    "compare": "H09",
+    "pin_latlon": [
+      38.29936307,
+      -77.45775941
+    ],
+    "screen": "held_sill",
+    "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_12142026-3007?packet=true#page=87",
+    "date": "2026-12-09",
+    "basis": "Ellie Dauernheim’s city review memo COA 2611-0253, discussion on page 2, describes the church and its existing openings.",
+    "caution": "The adjacent office, proposed connector and proposed access ramp do not establish the church threshold height."
+  },
+  {
+    "ref": "U14",
+    "id": "VGIN:2317019",
+    "address": "600 Princess Anne Street",
+    "type": "Post office and loading hall",
+    "features": [
+      "Pale tan brick with deep fluted concrete trim",
+      "Off-center glass doors beneath a cantilevered cover",
+      "Broad flat roof with lower sections",
+      "Separate cover over the rear loading platform"
+    ],
+    "lesson": "Continue the canopy band along a blank return and give the rear loading roof an independent height and projection.",
+    "compare": "U05",
+    "pin_latlon": [
+      38.29966662,
+      -77.45897216
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/r11/fresh_evidence.json#VGIN:2317019",
+    "date": "2026-03-26",
+    "basis": "Latest of four January and March 2026 EagleView captures checked by R11. The Virginia DHR 2024 Fall Hill comparison describes the entrance and materials.",
+    "caution": "The tall hall has one visible entrance level. Roof height alone cannot justify another row of windows.",
+    "url": "https://www.dhr.virginia.gov/wp-content/uploads/2024/09/111-5496_Fall_Hill_Av_Medical_HD_2024_PIF_for_WEB.pdf#page=60"
+  },
+  {
+    "ref": "U15",
+    "id": "VGIN:2317136",
+    "address": "600 Sophia Street",
+    "type": "Four-level parking garage",
+    "features": [
+      "Long rectangular block at Wolfe Street",
+      "Brick exterior with masonry returns at openings",
+      "Stone caps along the perimeter wall",
+      "Exposed fourth parking deck"
+    ],
+    "lesson": "Generate unglazed openings through a thick masonry screen and terminate the top deck with a capped parapet.",
+    "compare": "U02",
+    "pin_latlon": [
+      38.30037601,
+      -77.45661274
+    ],
+    "screen": "workshop",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/19144/ATTACHMENT1_Project-Manual?bidId=#page=3",
+    "date": "2021",
+    "basis": "ECS Mid-Atlantic’s March 2021 repair manual identifies the existing capstones, brickwork and opening returns. The city parking page confirms the corner and fourth deck.",
+    "caution": "The adjacent garage office is a separate building. Confirm opening widths and ramp slopes from another view.",
+    "url": "https://www.fredericksburgva.gov/206/Parking-Garage"
+  },
+  {
+    "ref": "U16",
+    "id": "VGIN:2320144",
+    "address": "2300 Fall Hill Avenue",
+    "type": "Former Mary Washington Hospital",
+    "features": [
+      "Asymmetrical brick wings under low parapets",
+      "Cast-stone borders framing bands of windows",
+      "Vertical strips of glass block",
+      "Two covered public entrances on Fall Hill"
+    ],
+    "lesson": "Assign each wing its own window band spacing and let vertical glass block strips span several floors.",
+    "compare": "U18",
+    "pin_latlon": [
+      38.31230419,
+      -77.47255249
+    ],
+    "screen": "workshop",
+    "source": "https://www.dhr.virginia.gov/wp-content/uploads/2025/03/111-5496_Fall_Hill_Av_Medical_HD_2024_NRHP_nomination_Final.pdf#page=8",
+    "date": "2024-11-20",
+    "basis": "Victoria Leonard and Lena McDonald’s Fall Hill National Register nomination date. Section 7, pages 7–8, describes the January 2024 survey of the hospital.",
+    "caution": "The city’s May 2026 reuse notice proposes apartments. It does not establish which exterior changes were built.",
+    "url": "https://www.fredericksburgva.gov/DocumentCenter/View/31909/2026-05-27-Update-SPMAJ2605-0065-Old-Mary-Washington-Hospital-Apartments-2300-Fall-Hill-Avenue#page=1"
+  },
+  {
+    "ref": "U17",
+    "id": "VGIN:2320149",
+    "address": "2301 Fall Hill Avenue",
+    "type": "Medical Arts Building",
+    "features": [
+      "Ten bays over three stories",
+      "Segmental brick arches and some infilled windows",
+      "Change in brick tone on the top floor",
+      "Canopied doors in otherwise sparse end walls"
+    ],
+    "lesson": "Keep the brick heads and sills of a repeated bay when individual window openings are filled in.",
+    "compare": "U07",
+    "pin_latlon": [
+      38.31293908,
+      -77.4719416
+    ],
+    "screen": "reference",
+    "source": "https://www.dhr.virginia.gov/wp-content/uploads/2025/03/111-5496_Fall_Hill_Av_Medical_HD_2024_NRHP_nomination_Final.pdf#page=8",
+    "date": "2024-11-20",
+    "basis": "Victoria Leonard and Lena McDonald’s Fall Hill National Register nomination date. Section 7, pages 8–9, describes the January 2024 survey of the Medical Arts Building.",
+    "caution": "The survey records infill without locating every affected bay. Leave the individual assignments open."
+  },
+  {
+    "ref": "U18",
+    "id": "VGIN:2320220",
+    "address": "2501 Fall Hill Avenue",
+    "type": "Low clinic on a slope",
+    "features": [
+      "Single-story office with a taller three-bay corner",
+      "Recessed street entry beside a stepped glass-block wall",
+      "Sheltered stair down to a side basement entrance",
+      "Two shed roofs at different heights over the stair"
+    ],
+    "lesson": "Fit a lower side entrance and its stepped enclosure to the local slope independently of the main door landing.",
+    "compare": "H08",
+    "pin_latlon": [
+      38.31387947,
+      -77.47328481
+    ],
+    "screen": "reference",
+    "source": "https://www.dhr.virginia.gov/wp-content/uploads/2025/03/111-5496_Fall_Hill_Av_Medical_HD_2024_NRHP_nomination_Final.pdf#page=10",
+    "date": "2024-11-20",
+    "basis": "Victoria Leonard and Lena McDonald’s Fall Hill National Register nomination date. Section 7, page 10, describes the January 2024 survey of the Doctors’ Building at Progress Street.",
+    "caution": "The survey describes the stair enclosure but leaves its drop and landings unmeasured."
+  },
+  {
+    "ref": "U19",
+    "id": "B:AUTH:William_05",
+    "address": "214 William Street",
+    "type": "Two-story shop with a central display",
+    "features": [
+      "Two distinct recessed entries flanking one glazed island in the model",
+      "Display cases at both outer edges",
+      "Four upper windows beneath a dentiled cornice"
+    ],
+    "lesson": "Give each recess its own threshold and approach check so two separate entrances stay distinct from a single doorway with two leaves.",
+    "compare": "U01",
+    "pin_latlon": [
+      38.30332098,
+      -77.46011872
+    ],
+    "screen": "reference",
+    "source": "tools/phase3l/william.py#L460",
+    "date": "2026-12-13",
+    "basis": "Read-only Market Square 3L model of Raven Hi Fi, based on owner references received December 12–13, 2026. The 2010 historic district survey, figures 74–75, supports a recessed storefront with plate glass. The 2015 city directory lists Raven at 214 William.",
+    "caution": "The older survey cannot confirm both doors. Pilot 2 replaced the second entry with fixed glazing and checked one approach.",
+    "url": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=83",
+    "address_source": "https://www.fredericksburgva.gov/DocumentCenter/View/5167/2015-MS4-Report?bidId=#page=89"
+  },
+  {
+    "ref": "U20",
+    "id": "VGIN:2307430",
+    "address": "1500 Emancipation Highway",
+    "type": "Freestanding roadside restaurant",
+    "features": [
+      "Single-story brick exterior",
+      "Broad dark storefront windows",
+      "Sloping blue roof",
+      "Rectangular footprint set back from the highway"
+    ],
+    "lesson": "Fit large glazed bays to a low brick shell and keep the sloping roof edge visible above the sign from across the setback.",
+    "compare": "U09",
+    "pin_latlon": [
+      38.30086944,
+      -77.481422
+    ],
+    "screen": "reference",
+    "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_04132026-2153?packet=true#page=159",
+    "date": "2026-04-13",
+    "basis": "City review packet date. Area 5 inventory row 12 describes the building from around 1980. The indexed photo shows the roof and glazing, the regional footprint gives the setback and Umi confirms the address.",
+    "caution": "The photo is undated and the footprint has sparse height data. Verify roof pitch and entry position.",
+    "url": "https://umifxbg.com/hours-%26-locations"
+  },
+  {
+    "ref": "U21",
+    "id": "B:AUTH:George_Low",
+    "address": "900 Caroline Street",
+    "type": "Corner shop with displays on two streets",
+    "features": [
+      "Recessed central entrance on Caroline",
+      "White upper wall with two windows facing Caroline",
+      "Canopy continuing around the corner at one height",
+      "Angled glass return between narrow and broad George Street displays in the model"
+    ],
+    "lesson": "Wrap a level canopy around the corner and change display depth on the second street without adding another entrance.",
+    "compare": "U22",
+    "pin_latlon": [
+      38.3027662,
+      -77.45920066
+    ],
+    "screen": "reference",
+    "source": "tools/phase3l/george.py#L33",
+    "date": "2026-05-19",
+    "basis": "City parcel map date in the June review packet, page 28. The read-only 3L model pairs the George display with corner_900 in tools/phase3l/caroline.py. Both belong to George_Low.",
+    "caution": "The inventory also suggests 900 for a neighbor. Use the corner and two street faces to locate the shop. The model estimates return depths.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_06082026-2173?packet=true#page=28"
+  },
+  {
+    "ref": "U22",
+    "id": "VGIN:2317330",
+    "address": "1010 Charles Street",
+    "type": "Warehouse reused as a bookstore and café",
+    "features": [
+      "Steep red-brown gable facing the sidewalk",
+      "Dark glazed opening below the loft openings",
+      "Small windows in a row under the eaves",
+      "Separate side entrance facing the paved lot"
+    ],
+    "lesson": "Fit a shop opening below the loft while keeping the small side windows and the independent entrance to the parking lot.",
+    "compare": "U21",
+    "pin_latlon": [
+      38.30340959,
+      -77.46219286
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/r11/validation_observations.json#VGIN:2317330",
+    "date": "2026-03-26",
+    "basis": "Latest of four March 2026 EagleView captures checked by R11. Figure 230 of the 2010 historic district survey identifies the warehouse. Tales and Tails confirms the current use and address.",
+    "caution": "The gable openings alone do not establish a full second story. The date of the storefront conversion is unknown.",
+    "url": "https://www.talesandtailsbookcafe.com/"
+  }
+]

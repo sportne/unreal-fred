@@ -1,0 +1,523 @@
+{
+  "scope": "Fredericksburg, Virginia. Development references for street-facing house parts. This selected set cannot establish local frequencies or verify the appearance of other addresses.",
+  "sources": "Cues transcribed 2026-12-27. Listed dates identify a photograph, public record, listing or report as specified for each case. An undated image is never assigned the date of its listing. Earlier appearances and proposals cannot establish current conditions.",
+  "reuse": "Private visual and factual reference only. Keep original photographs, surveys and drawings with their publishers. City and survey records use publicly indexed text and photograph descriptions. Listing photographs were examined directly. R11 city obliques are credited to EagleView through the City of Fredericksburg Pictometry viewer. No image, texture or drawing redistribution rights assumed. All component art is original.",
+  "widths": "width_m is the approximate full footprint span across the street frontage in metres, rounded to 0.1. Project the local outline perpendicular to the longest edge or along it, choosing the axis nearest the street tangent. Includes any projecting wings and may include the porch. VGIN Q4 2026 footprints and Q3 streets (CC0), NAD 2026-09-30 address hints via Overture 2026-11-18.0 (US public domain). Local inventory in Saved/phase4c/references/inventory/buildings.json. See data/README.md.",
+  "reading": "Left and right face the house from the street. Count ground openings by groups, including doors, and front posts along the outer edge. Rail refers to porch infill, excluding stairs and yard fences. Piers are raised masonry post bases. A hood covers the door alone. Unknowns remain null or unknown. Multiple entries and unusual projections are described for design study only.",
+  "examples": [
+    {
+      "id": "VGIN:2316272",
+      "name": "210 Princess Anne Street",
+      "width_m": 5.2,
+      "family": "two_bay_full",
+      "source": "https://www.redfin.com/VA/Fredericksburg/210-Princess-Anne-St-22401/home/106399171",
+      "evidence_date": "2026-01-16",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS VAFB2009514 via Redfin, listing date. Exterior photo undated.",
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "unknown",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "Pale yellow siding. A light blue glazed door at left and one white-trimmed sash at right. Two aligned upper windows. Three slim white posts carry delicate sawn brackets beneath one continuous low roof. White vertical balusters flank the stairs.",
+        "uncertain": "The main roof is hidden by the cornice. Single-slope porch roof inferred from the low edge and side view."
+      },
+      "cues": {
+        "entry_side": "left",
+        "span": "full",
+        "bays": 2,
+        "porch_roof": "shed",
+        "posts": 3,
+        "piers": false,
+        "railing": true,
+        "porch": true,
+        "upper_bays": 2,
+        "post_style": "turned",
+        "brackets": true
+      }
+    },
+    {
+      "id": "VGIN:2312669",
+      "name": "513 Amelia Street",
+      "width_m": 6.0,
+      "family": "two_bay_full",
+      "source": "https://www.redfin.com/VA/Fredericksburg/513-Amelia-St-22401/home/106400271",
+      "evidence_date": "2021-09-02",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS VAFB2000478 via Redfin, listing date. Exterior photo undated. R11 city obliques of 2026-03-17 and 2026-03-20 support the roof span and stair side.",
+      "related": [
+        "../r11/porch_evidence.json#VGIN:2312669",
+        "https://www.countyoffice.org/property-record-513-amelia-st-fredericksburg-va-22401-c7b/"
+      ],
+      "estimates": {
+        "depth_m": 1.6
+      },
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "front gable",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "Dark door to the right. A pair of sashes shares outer shutters on the left. One centered upper window, two adjacent rectangular louvers and pierced trim at the peak. Three round white columns, vertical white balusters and green steps with dark metal handrails.",
+        "uncertain": "Low porch pitch reads nearly flat. A single slope is an estimate. Recorded 105 square feet divided by mapped width gives only an approximate porch depth."
+      },
+      "cues": {
+        "entry_side": "right",
+        "span": "full",
+        "bays": 2,
+        "porch_roof": "shed",
+        "posts": 3,
+        "piers": false,
+        "railing": true,
+        "porch": true,
+        "upper_bays": 1,
+        "post_style": "round",
+        "paired_ground": true,
+        "shutters": true,
+        "attic": "paired_louvers"
+      }
+    },
+    {
+      "id": "VGIN:2316395",
+      "name": "305 Prince Edward Street",
+      "width_m": 6.9,
+      "family": "open_stoop",
+      "source": "https://www.redfin.com/VA/Fredericksburg/305-Prince-Edward-St-22401/home/106399193",
+      "evidence_date": "2020-09-10",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS VAFB117762 via Redfin, listing date. Exterior photo undated.",
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "unknown",
+        "porch": false,
+        "front_visible": "yes",
+        "note": "Red panel door in the left bay, glazed transom, two lower sashes, three upper. Dark shutters on painted yellow brick. Short exposed front steps, no overhead cover. The low ornamental fence stands at the sidewalk.",
+        "uncertain": "Tree branches screen part of the cornice and roof. The low fence does not establish a porch rail."
+      },
+      "cues": {
+        "entry_side": "left",
+        "span": null,
+        "bays": 3,
+        "porch_roof": null,
+        "posts": 0,
+        "piers": null,
+        "railing": null,
+        "porch": false,
+        "upper_bays": 3,
+        "transom": true,
+        "shutters": true
+      }
+    },
+    {
+      "id": "VGIN:2316489",
+      "name": "319 Prince Edward Street",
+      "width_m": 5.2,
+      "family": "two_bay_full",
+      "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/19553?fileID=17493#page=5",
+      "evidence_date": "2020-09-03",
+      "checked": "2026-12-27",
+      "basis": "City ARB COA 2405-0056, memo 2024-07-01, pp. 2 and 5. Dated photograph looking east during renovation. Existing-house description on p. 8, Herlong Associates 2023-07-16.",
+      "related": [
+        "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/19553?fileID=17493#page=8",
+        "https://www.countyoffice.org/property-record-319-prince-edward-st-fredericksburg-va-22401-d6e/"
+      ],
+      "estimates": {
+        "body_width_m": 4.88,
+        "depth_m": 1.7
+      },
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "shed",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "The city describes a two-bay shed-roof house. Front photo description places a glazed door at left, one window at right and two boarded openings above. A shallow standing-seam roof spans the full front on wood posts. The stated house width is 16 feet.",
+        "uncertain": "Temporary work obscures the finished porch detail. Single-pitch porch inferred. The mapped envelope exceeds the documented body width. Depth assumes the reported 90 square feet all belong to the full front porch. Proposed additions excluded."
+      },
+      "cues": {
+        "entry_side": "left",
+        "span": "full",
+        "bays": 2,
+        "porch_roof": "shed",
+        "posts": null,
+        "piers": null,
+        "railing": null,
+        "porch": true,
+        "upper_bays": 2
+      }
+    },
+    {
+      "id": "VGIN:2316897",
+      "name": "513 Caroline Street",
+      "width_m": 4.3,
+      "family": "open_stoop",
+      "source": "https://www.zillow.com/homedetails/511-Caroline-St-Fredericksburg-VA-22401/12251426_zpid/",
+      "evidence_date": "2025-11-07",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS VAFB2009266 via Zillow, listing date. Undated front photo of 511 Caroline. The adjoining white-painted house at left is marked 513. Both addresses checked against separate mapped outlines.",
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "side gable",
+        "porch": false,
+        "front_visible": "yes",
+        "note": "Two bays in a painted brick row. A gray door with a transom stands in the right bay above a small uncovered stair. A sash to the left and two above have projecting white heads.",
+        "uncertain": "The trim suggests division from the next unit to the left. Roof and exact party line inferred from the contiguous row. A change of paint is insufficient to subdivide adjacent units."
+      },
+      "cues": {
+        "entry_side": "right",
+        "span": null,
+        "bays": 2,
+        "porch_roof": null,
+        "posts": 0,
+        "piers": null,
+        "railing": null,
+        "porch": false,
+        "upper_bays": 2,
+        "transom": true
+      }
+    },
+    {
+      "id": "VGIN:2316876",
+      "name": "511 Caroline Street",
+      "width_m": 4.9,
+      "family": "open_stoop",
+      "source": "https://www.zillow.com/homedetails/511-Caroline-St-Fredericksburg-VA-22401/12251426_zpid/",
+      "evidence_date": "2025-11-07",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS VAFB2009266 via Zillow, listing date. Undated street photo. House number visible between the door and sash.",
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "unknown",
+        "porch": false,
+        "front_visible": "yes",
+        "note": "Narrow unpainted brick front. A single sash stands left of the door. A separate gated passage opens to the right under a straight lintel. Two upper sashes. Low exposed stoop and rectangular transom.",
+        "uncertain": "Door just right of the whole frontage midpoint. The passage complicates the bay count and should stay distinct from both a window and a second entrance. Main roof slope hidden."
+      },
+      "cues": {
+        "entry_side": "center",
+        "span": null,
+        "bays": null,
+        "porch_roof": null,
+        "posts": 0,
+        "piers": null,
+        "railing": null,
+        "porch": false,
+        "upper_bays": 2,
+        "transom": true,
+        "passage": "right"
+      }
+    },
+    {
+      "id": "VGIN:2316883",
+      "name": "313 Wolfe Street",
+      "width_m": 11.0,
+      "family": "shared_porch",
+      "source": "https://www.trulia.com/home/313-wolfe-st-fredericksburg-va-22401-12251563",
+      "evidence_date": "2020-10-27",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS via Trulia, date first listed for sale in this cycle. Undated exterior. Bright MLS VAFB118040 description via Redfin confirms two connected halves with a full porch.",
+      "related": [
+        "https://www.redfin.com/VA/Fredericksburg/313-Wolfe-St-22401/home/40330898"
+      ],
+      "estimates": {
+        "half_width_m": 5.5
+      },
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "unknown",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "Two transomed doors face one wide central stair. Each outer bay has a paired sash group. Six square white posts with a wider gap between the central two. Rail across both flanks. Four upper groups repeat the end pairs with single sashes over each door.",
+        "uncertain": "Two doors share one mapped building. Half-width is estimated. Keep the linked building intact. Roof and dormer partly screened."
+      },
+      "cues": {
+        "entry_side": "unknown",
+        "span": "full",
+        "bays": 4,
+        "porch_roof": null,
+        "posts": 6,
+        "piers": false,
+        "railing": true,
+        "porch": true,
+        "upper_bays": 4,
+        "entry_count": 2,
+        "entry_bays": [
+          2,
+          3
+        ],
+        "paired_ground": true,
+        "transom": true,
+        "post_style": "square"
+      }
+    },
+    {
+      "id": "VGIN:2317038",
+      "name": "703 Prince Edward Street",
+      "width_m": 10.7,
+      "family": "shared_porch",
+      "source": "https://www.homes.com/property/703-prince-edward-st-fredericksburg-va/kq08hlw8h2v8e/",
+      "evidence_date": "2024-09-15",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS via Homes.com, listing date. Undated primary photo. Listing describes separate units on different levels.",
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "cross gable",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "Two ground-floor windows to the left of two closely spaced dark doors. Continuous low metal cover, white round posts, white balusters and central steps. The shingled gable over the right half has a compact pair of glazed openings.",
+        "uncertain": "The two doors are on the same side. Their uses and exact stations are unresolved. Hipped porch ends and intersecting main roof inferred. The attic pair is centered within the small gable."
+      },
+      "cues": {
+        "entry_side": "right",
+        "span": "full",
+        "bays": 4,
+        "porch_roof": "hip",
+        "posts": 4,
+        "piers": false,
+        "railing": true,
+        "porch": true,
+        "entry_count": 2,
+        "entry_bays": [
+          3,
+          4
+        ],
+        "post_style": "round",
+        "attic_pair": true,
+        "attic_location": "right gable"
+      }
+    },
+    {
+      "id": "VGIN:2324600",
+      "name": "1518 Caroline Street",
+      "width_m": 10.4,
+      "family": "partial_bay",
+      "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_05112026-2163?packet=true#page=121",
+      "evidence_date": "2026-05-06",
+      "checked": "2026-12-27",
+      "basis": "City ARB COA 2604-0189 memo, meeting 2026-05-11. Existing façade described on memo p. 1 with street view p. 4 and application photos. Photo dates unknown.",
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "hip",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "A canted bay rises two floors on the left. The right-side entry has its own cover and square pale posts above brick piers. Dentils on the porch edge. Dark handrails flank the existing steps.",
+        "uncertain": "Current entry side within the packet inferred from the bay on the south and westward view. Stair rails do not establish deck infill. Excludes the proposed step finish and an earlier full-width porch."
+      },
+      "cues": {
+        "entry_side": "right",
+        "span": "partial",
+        "bays": 2,
+        "porch_roof": null,
+        "posts": null,
+        "piers": true,
+        "railing": null,
+        "porch": true,
+        "post_style": "square",
+        "porch_side": "right",
+        "dentils": true,
+        "pier_finish": "brick"
+      }
+    },
+    {
+      "id": "VGIN:2313070",
+      "name": "1310 Charles Street",
+      "width_m": 8.3,
+      "family": "partial_bay",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30634234&x=-77.46413413",
+      "evidence_date": "2026-03-26",
+      "checked": "2026-12-27",
+      "basis": "R11 porch evidence. EagleView city obliques on 2026-03-20 and 2026-03-26, reviewed 2026-12-26. Property record supplies the hip roof and two storeys.",
+      "related": [
+        "../r11/porch_evidence.json#VGIN:2313070",
+        "https://www.countyoffice.org/property-record-1310-charles-st-fredericksburg-va-22401-cce/"
+      ],
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "hip",
+        "porch": true,
+        "front_visible": "partial",
+        "note": "A gray hipped cover on two pale supports occupies the right part of the front. The landing appears open. A second small cover in a rear notch is separate.",
+        "uncertain": "No obvious deck rail in the obliques. Door position is unresolved even though the porch lies on the right."
+      },
+      "cues": {
+        "entry_side": "unknown",
+        "span": "partial",
+        "bays": null,
+        "porch_roof": "hip",
+        "posts": 2,
+        "piers": null,
+        "railing": false,
+        "porch": true,
+        "porch_side": "right"
+      }
+    },
+    {
+      "id": "VGIN:2317490",
+      "name": "1205 Charles Street",
+      "width_m": 7.8,
+      "family": "two_bay_full",
+      "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/14073?fileID=11246#page=1",
+      "evidence_date": "2021-09-17",
+      "checked": "2026-12-27",
+      "basis": "City ARB COA FY22-0015, memo pp. 1 and 5. Virginia DHR 2008 survey description and undated street views.",
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "hip",
+        "porch": true,
+        "front_visible": "partial",
+        "note": "Two main storeys with a shed dormer on the front slope. The two-bay front has a low hipped porch across its width, Tuscan supports, a plain balustrade and dentils. The panel door has a transom.",
+        "uncertain": "Historical survey evidence. Trees obscure the door station. Spindle trim on the addition belongs to a separate porch. Proposed roof covering excluded."
+      },
+      "cues": {
+        "entry_side": "unknown",
+        "span": "full",
+        "bays": 2,
+        "porch_roof": "hip",
+        "posts": null,
+        "piers": null,
+        "railing": true,
+        "porch": true,
+        "post_style": "tuscan",
+        "transom": true,
+        "dormer": true,
+        "dentils": true
+      }
+    },
+    {
+      "id": "VGIN:2321409",
+      "name": "1411 Prince Edward Street",
+      "width_m": 8.9,
+      "family": "front_gable_porch",
+      "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=139",
+      "evidence_date": "2010",
+      "checked": "2026-12-27",
+      "basis": "William and Mary Center for Archaeological Research, Fredericksburg Historic District survey, fig. 153, printed p. 125. Fieldwork 2006–2009, photo date unknown.",
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "front gable",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "A second street-facing gable shelters the porch under a steeper main gable. Tapered supports, vertical balusters, a low brick base and a small upper window.",
+        "uncertain": "Historical design reference. Exact porch width, post count and entry side are unresolved. The brick base does not by itself establish separate post piers."
+      },
+      "cues": {
+        "entry_side": "unknown",
+        "span": null,
+        "bays": null,
+        "porch_roof": "gable",
+        "posts": null,
+        "piers": null,
+        "railing": true,
+        "porch": true,
+        "post_style": "tapered"
+      }
+    },
+    {
+      "id": "VGIN:2321587",
+      "name": "1513 Prince Edward Street",
+      "width_m": 11.6,
+      "family": "bracketed_hood",
+      "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=135",
+      "evidence_date": "2010",
+      "checked": "2026-12-27",
+      "basis": "William and Mary Center for Archaeological Research, Fredericksburg Historic District survey, fig. 148, printed p. 121. Fieldwork 2006–2009, photo date unknown. R11 EagleView views of 2026-03-21 and 2026-03-26 support a compact central gable.",
+      "related": [
+        "../r11/fresh_evidence.json#VGIN:2321587"
+      ],
+      "obs": {
+        "identified": true,
+        "confidence": "moderate",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "gambrel",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "The survey describes a bracket-supported gable above a central entry between paired windows. Brick below a gambrel with an upper window band. A separate cover at the end of the house faces the cross street.",
+        "uncertain": "The upper level lies within the roof. The small central canopy persists in the city obliques. Brackets, absence of posts and grouping rely on the historic description."
+      },
+      "cues": {
+        "entry_side": "center",
+        "span": "hood",
+        "bays": 3,
+        "porch_roof": "gable",
+        "posts": 0,
+        "piers": false,
+        "railing": null,
+        "porch": true,
+        "brackets": true,
+        "paired_ground": true
+      }
+    },
+    {
+      "id": "VGIN:2321715",
+      "name": "1615 Charles Street",
+      "width_m": 6.2,
+      "family": "three_bay_full",
+      "source": "https://www.redfin.com/VA/Fredericksburg/1615-Charles-St-22401/home/113032094",
+      "evidence_date": "2017-04-21",
+      "checked": "2026-12-27",
+      "basis": "Bright MLS 1000396471 via Redfin, sale date. Undated exterior shows the number on the post. R11 EagleView views of 2026-03-21 and 2026-03-26 support the hip, porch extent and stair side.",
+      "related": [
+        "../r11/fresh_evidence.json#VGIN:2321715"
+      ],
+      "obs": {
+        "identified": true,
+        "confidence": "high",
+        "front_type": "house",
+        "stories": 2,
+        "roof": "hip",
+        "porch": true,
+        "front_visible": "yes",
+        "note": "A dark panel door with narrow sidelights on the left and two individual sashes on the right. Three sashes above. Four square white posts on a continuous brick base, white vertical balusters and a flight of brick steps at the left end.",
+        "uncertain": "Low porch pitch visible. Single-slope form inferred. The continuous masonry base is distinct from individual piers. Exact sill and stair heights unresolved."
+      },
+      "cues": {
+        "entry_side": "left",
+        "span": "full",
+        "bays": 3,
+        "porch_roof": "shed",
+        "posts": 4,
+        "piers": false,
+        "railing": true,
+        "porch": true,
+        "upper_bays": 3,
+        "post_style": "square",
+        "sidelights": true
+      }
+    }
+  ]
+}

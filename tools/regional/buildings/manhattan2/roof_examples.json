@@ -1,0 +1,70 @@
+{
+  "scope": "Design references outside the twelve Manhattan drafts. Parameters are adjustable estimates for original kit geometry. No image files or external artwork.",
+  "evidence": {
+    "R11": "Adjacent r11/holdout_evidence.json and r11/fresh_evidence.json, keyed by VGIN ID. Read the individual dates, credit, uncertainty and private visual-use terms there. City aerials were reviewed 26 December 2026.",
+    "R9": "Original R9 parts in ../r9/parts9.py and ../r11/assembly.py. Fixed hip end run 3.8 of 12, shed rise 0.72 on 4, and gable slope planes rise 2.5 on 5 before scaling.",
+    "3L": "../../../../data/README.md and original sources in ../../../phase3l. Earlier private views informed the architecture. Only the project's own modeled proportions are studied here.",
+    "measurements": "VGIN 2026 Q4 footprints, CC0. USGS 3DEP Northern Virginia survey 2, 27 December 2022, public domain. Heights, break locations and roof directions fitted to these returns are estimates."
+  },
+  "parameters": {
+    "gable": {"min_pitch": 0.22, "max_pitch": 1.2, "default_pitch": 0.65},
+    "hip": {"min_pitch": 0.19, "max_pitch": 1.0, "default_pitch": 0.48},
+    "shed": {"min_pitch": 0.03, "max_pitch": 0.18, "max_front_rise_m": 1.60},
+    "cross": {"width_fraction": 0.5, "max_width_m": 4.2, "rise_fraction": 0.52, "steep_min_pitch": 0.76},
+    "range": {"min_relief_m": 0.65, "min_run_m": 3.0, "flat_thickness_m": 0.15, "edge_snap_m": 1.45, "max_edge_fraction": 0.12},
+    "dormer": {"width_m": 1.44, "sash_width_m": 0.76, "sash_height_m": 0.94, "gable_rise_m": 0.69, "setback_m": 0.78, "min_spacing_m": 2.2, "several": 3, "plural": 2, "low_scale": 0.70, "low_setback_m": 1.10}
+  },
+  "examples": [
+    {
+      "id": "VGIN:2317125", "name": "704 Princess Anne Street", "inputs": "eight/assisted",
+      "source": "../r11/holdout_evidence.json", "roof": "front gable with side dormers",
+      "observed": "Street gable, side dormers and paired attic lights. The experiment isolates the dormers. Their exact position, number and shape are unknown.",
+      "features": ["gable", "dormer"], "controls": ["gable.max_pitch", "dormer.width_m", "dormer.plural", "dormer.low_scale", "dormer.low_setback_m"]
+    },
+    {
+      "id": "VGIN:2317086", "name": "611 Caroline Street", "inputs": "fresh/assisted",
+      "source": "../r11/fresh_evidence.json", "roof": "side gable with flat rear",
+      "observed": "Side gable parallel to the street with flatter rear sections. The extent and relative heights of the rear steps are uncertain.",
+      "features": ["gable", "range"], "controls": ["range.min_relief_m", "range.min_run_m", "range.edge_snap_m", "range.max_edge_fraction"]
+    },
+    {
+      "id": "VGIN:2321696", "name": "1610 Charles Street", "inputs": "eight/assisted",
+      "source": "../r11/shape_cues.json", "roof": "side gable with centered front gable",
+      "observed": "Intersecting gables with a small central street gable. The R11 study uses a half-width front capped at 4.2 m.",
+      "features": ["cross"], "controls": ["cross.width_fraction", "cross.max_width_m", "cross.rise_fraction"]
+    },
+    {
+      "id": "VGIN:2321736", "name": "1702 Charles Street", "inputs": "eight/assisted",
+      "source": "../r11/holdout_evidence.json", "roof": "hip with front dormer",
+      "observed": "Dark hipped street end with a small front dormer. The R11 three-sash hip cap is a design estimate.",
+      "features": ["hip", "hip dormer"], "controls": ["hip.min_pitch", "hip.default_pitch", "../r11/shape_dormer.py#_trio"]
+    },
+    {
+      "id": "VGIN:2324369", "name": "1305 Princess Anne Street", "inputs": "fresh/assisted",
+      "source": "../r11/fresh_evidence.json", "roof": "hip",
+      "observed": "Short hip with a ridge approximately perpendicular to the street.",
+      "features": ["hip"], "controls": ["hip.max_pitch"]
+    },
+    {
+      "id": "VGIN:2317273", "name": "410 William Street", "inputs": "eight/assisted",
+      "source": "../r11/holdout_evidence.json", "roof": "flat",
+      "observed": "Flat parapeted bank roof. The trial uses the flat cap without rooftop plant.",
+      "features": ["flat"], "controls": ["range.flat_thickness_m", "../r11/assembly.py#roof_sections"]
+    },
+    {
+      "id": "VGIN:2317416", "name": "207 Amelia Street", "source": "../r11/fit.py#amelia",
+      "observed": "Hand study used separate 1.80 m and 3.89 m runs made with R9 shed panels. The low roof rule uses a single panel and closes its high edge.",
+      "features": ["shed"], "controls": ["shed.min_pitch", "shed.max_pitch", "shed.max_front_rise_m"]
+    },
+    {
+      "id": "VGIN:2317425", "name": "1100 Caroline Street", "source": "../r11/fit.py#caroline",
+      "observed": "Hand-fitted 6.30 m and 5.80 m projecting gables meet the body hip. The exposed end has rake trim and the concealed end is buried.",
+      "features": ["cross", "hip"], "controls": ["cross.steep_min_pitch", "../r11/fit.py#Fit.gable"]
+    },
+    {
+      "id": "3L:church", "name": "Church dormer", "source": "../../../phase3l/church.py#dormer",
+      "observed": "The modeled 2.142 m rake span rises 1.44 m over a central vent. A smaller residential version has a recessed sash, gentler gable and enclosed cheeks.",
+      "features": ["dormer"], "controls": ["dormer.gable_rise_m", "dormer.sash_width_m", "dormer.sash_height_m", "dormer.setback_m"]
+    }
+  ]
+}

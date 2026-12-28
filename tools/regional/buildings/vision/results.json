@@ -1,0 +1,480 @@
+{
+  "studies": {
+    "aerial": {
+      "methods": {
+        "direct": {
+          "hit": 25,
+          "open": 0,
+          "miss": 1,
+          "total": 26,
+          "exact": 7,
+          "rows": 7,
+          "generated_doors": 3
+        },
+        "local": {
+          "hit": 7,
+          "open": 8,
+          "miss": 11,
+          "total": 26,
+          "exact": 1,
+          "rows": 7,
+          "generated_doors": 5
+        },
+        "assisted": {
+          "hit": 22,
+          "open": 3,
+          "miss": 1,
+          "total": 26,
+          "exact": 6,
+          "rows": 7,
+          "generated_doors": 3
+        }
+      },
+      "art": {
+        "direct": 5,
+        "tie": 2,
+        "assisted": 1
+      },
+      "fidelity": {
+        "direct": 8
+      },
+      "work": {
+        "direct": {
+          "seconds": 24.448,
+          "input_tokens": 52906,
+          "cached_input_tokens": 48401,
+          "output_tokens": 972,
+          "total_tokens": 53878,
+          "noncached": 5477
+        },
+        "local": {
+          "seconds": 138.413,
+          "images_seconds": 125.763,
+          "threads": 6
+        },
+        "assisted": {
+          "seconds": 20.505,
+          "input_tokens": 54518,
+          "cached_input_tokens": 49292,
+          "output_tokens": 752,
+          "total_tokens": 55270,
+          "noncached": 5978,
+          "standalone_seconds": 158.918
+        }
+      },
+      "mesh_s": 1.093,
+      "render_s": 309.947
+    },
+    "street": {
+      "methods": {
+        "direct": {
+          "hit": 32,
+          "open": 0,
+          "miss": 0,
+          "total": 32,
+          "exact": 8,
+          "rows": 9,
+          "generated_doors": 0
+        },
+        "local": {
+          "hit": 17,
+          "open": 6,
+          "miss": 9,
+          "total": 32,
+          "exact": 2,
+          "rows": 9,
+          "generated_doors": 2
+        },
+        "assisted": {
+          "hit": 28,
+          "open": 1,
+          "miss": 3,
+          "total": 32,
+          "exact": 8,
+          "rows": 9,
+          "generated_doors": 0
+        }
+      },
+      "art": {
+        "assisted": 2,
+        "direct": 5,
+        "tie": 1
+      },
+      "fidelity": {
+        "direct": 7,
+        "assisted": 1
+      },
+      "work": {
+        "direct": {
+          "seconds": 21.664,
+          "input_tokens": 54883,
+          "cached_input_tokens": 45496,
+          "output_tokens": 979,
+          "total_tokens": 55862,
+          "noncached": 10366
+        },
+        "local": {
+          "seconds": 102.818,
+          "images_seconds": 90.045,
+          "threads": 6
+        },
+        "assisted": {
+          "seconds": 22.6,
+          "input_tokens": 56429,
+          "cached_input_tokens": 50233,
+          "output_tokens": 816,
+          "total_tokens": 57245,
+          "noncached": 7012,
+          "standalone_seconds": 125.418
+        }
+      },
+      "mesh_s": 1.028,
+      "render_s": 326.236
+    }
+  },
+  "pair": {
+    "street": 8
+  },
+  "shape": {
+    "aerial": 3,
+    "street": 5
+  },
+  "same_targets": {
+    "direct": {
+      "total": 25,
+      "aerial": 24,
+      "street": 25
+    },
+    "local": {
+      "total": 25,
+      "aerial": 7,
+      "street": 15
+    },
+    "assisted": {
+      "total": 25,
+      "aerial": 21,
+      "street": 24
+    }
+  },
+  "review": {
+    "aerial": {
+      "appearance": {
+        "V01": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Twin stacks and paired center sash balance the raised entry. Pale masonry and steps give the symmetrical front a stronger street presence than the flush sided version."
+        },
+        "V02": {
+          "winners": [
+            "direct",
+            "assisted"
+          ],
+          "why": "Both shopfronts pair generous display glass and transoms with a crisp cornice. Upper shutters are crowded, but the porch alternative puts a post squarely in the approach to the door."
+        },
+        "V03": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Dark hip roof, small pediment and raised steps give the cottage a legible silhouette. Both partial porches look inaccessible behind continuous rails beside the door."
+        },
+        "V04": {
+          "winners": [
+            "direct"
+          ],
+          "why": "The portico shades the entry and fills part of the bare lower left. Consistent paired sash and shutters tie the two floors together, though the right post crowds the window."
+        },
+        "V05": {
+          "winners": [
+            "direct"
+          ],
+          "why": "The rail ends beside the entry and lines up with the two bays. Siding and one stack give the narrow house a convincing scale without crowding the ridge."
+        },
+        "V06": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Porch posts frame each opening and cast deep shadows against red brick. The centered dormer reinforces the entrance and breaks up the broad roof."
+        },
+        "V07": {
+          "winners": [
+            "assisted",
+            "direct"
+          ],
+          "why": "Both pale masonry fronts give the doorway room and carry an even upper rhythm into the cornice. The red version squeezes the entry against the corner."
+        },
+        "V08": {
+          "winners": [
+            "assisted"
+          ],
+          "why": "The porch shelters the actual entrance with a clear path through the rail. Three dormers and a chimney enliven the roof despite a wide blank patch downstairs."
+        }
+      },
+      "fidelity": {
+        "V01": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Steps, paired center windows, dark shutters and two end stacks capture the front. The dark door with a prominent white transom surround and pale standing seams are missing throughout."
+        },
+        "V02": {
+          "winners": [
+            "direct"
+          ],
+          "why": "The lighter trim and more even four-bay spacing edge out the darker shop. Both capture the left door and display glass but omit the recessed shop entry and use overly dark shutters."
+        },
+        "V03": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Raised landing, dark roof and left railing are decisive. The gable should shelter the door, the steps should connect to the porch and the chimney belongs on the front wall. The shaded left openings are unclear."
+        },
+        "V04": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Gambrel profile, shuttered pairs and entry gable are distinctive. All miss the pale upper story over brick and long lower roof. Branches partly obscure a likely lower left window."
+        },
+        "V05": {
+          "winners": [
+            "direct"
+          ],
+          "why": "The full porch with rail and left approach and the two upper windows read well. The smoother version captures the two stacks, but neither gets the shallow metal roof or elevated entry. Trees obscure the lower sash."
+        },
+        "V06": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Broad covered front, right stack and central dormer give the closest outline. The signature wide four-window dormer shrinks to one small sash and the steps disappear. Shade limits confidence downstairs."
+        },
+        "V07": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Pale wall, flat top and four evenly spaced upper windows match closely. The heavy cornice and dense pane grids are excessive. A dark storefront band appears below, with individual openings obscure."
+        },
+        "V08": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Dark dormered roof, paired left windows and right porch capture the main groupings. The pale alternative better shelters the entry. All miss the projecting left bay, stepped roof, shutters and raised stairs."
+        }
+      }
+    },
+    "street": {
+      "appearance": {
+        "V01": {
+          "winners": [
+            "assisted"
+          ],
+          "why": "Wider spacing gives the shuttered pairs room and centers the steps and door between the outer windows. Brick leaves the lower wall bare."
+        },
+        "V02": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Even brick piers align with the balanced display windows. The slightly clustered alternative has the same inviting awning but a weaker rhythm."
+        },
+        "V03": {
+          "winners": [
+            "direct"
+          ],
+          "why": "The main pitch gives the porch gable a convincing backdrop. Rails and steps settle the cottage onto its base."
+        },
+        "V04": {
+          "winners": [
+            "assisted"
+          ],
+          "why": "Brick and dark shutters balance across the porch, though a post crowds the right window. The plain finish leaves a conspicuous blank end."
+        },
+        "V05": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Two clear bays carry through the porch posts and railing. The pitched version has character but squeezes three windows upstairs."
+        },
+        "V06": {
+          "winners": [
+            "direct"
+          ],
+          "why": "The rail and middle support break up a long span and the dormer adds character. The right windows still squeeze into the corner."
+        },
+        "V07": {
+          "winners": [
+            "direct",
+            "assisted"
+          ],
+          "why": "Both storefronts give the sidewalk large transomed openings and a clear entrance. Small differences upstairs matter little beside the blank ground floor alternative."
+        },
+        "V08": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Dormers, shutters and porch balance the broad front. Taller versions leave too much unbroken siding or scatter the windows."
+        }
+      },
+      "fidelity": {
+        "V01": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Closer outer bays match the margins around the shutters and the centered upper pair. Both sided versions need a wider entry surround, fanlight and taller end chimney."
+        },
+        "V02": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Even four-bay spacing, cornice and awning over two display windows carry the likeness. Both shops are squat with too many upper sash divisions and lack gridded displays."
+        },
+        "V03": {
+          "winners": [
+            "direct"
+          ],
+          "why": "White siding, pitched roof, left railing and raised entry fit. The dominant front chimney is missing and the small arched hood over the door becomes a broad porch gable."
+        },
+        "V04": {
+          "winners": [
+            "assisted"
+          ],
+          "why": "Wide paired bays and brick at street level fit best. All miss the long white dormer above the shingled skirt and the narrow arched door hood."
+        },
+        "V05": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Flat cornice, wide upper spacing, left door and half railing align well. Simpler sashes, deeper cornice and turned porch posts would help."
+        },
+        "V06": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Cross gable and right glazing suggest the bungalow. The small separate dormer should give way to four windows in the central gable. All miss substantial brick piers and the enclosed right porch."
+        },
+        "V07": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Wider upper spacing over dark storefront bays fits better. The shop versions lack the continuous sign fascia and recessed entries, and the upper windows need taller two-over-two sashes."
+        },
+        "V08": {
+          "winners": [
+            "direct"
+          ],
+          "why": "Two stories, mansard, dormers, paired left windows and right porch give the closest read. All flatten the projecting left pavilion and bay and lose the arched dormer glazing and cornice brackets."
+        }
+      }
+    },
+    "compared_without_reference": {
+      "V01": {
+        "winners": [
+          "aerial"
+        ],
+        "why": "Twin end chimneys reinforce the symmetry of the centered doorway and paired sash above it."
+      },
+      "V02": {
+        "winners": [
+          "street"
+        ],
+        "why": "The awning ties the central entrance and display windows into a welcoming storefront."
+      },
+      "V03": {
+        "winners": [
+          "street"
+        ],
+        "why": "The steps lead onto a sheltered landing with direct access to the front door."
+      },
+      "V04": {
+        "winners": [
+          "street"
+        ],
+        "why": "Paired windows on both sides of the entrance give the ground floor a more inhabited feel."
+      },
+      "V05": {
+        "winners": [
+          "aerial"
+        ],
+        "why": "The gable and chimney give the narrow house a distinctive silhouette above its two orderly bays."
+      },
+      "V06": {
+        "winners": [
+          "aerial"
+        ],
+        "why": "The centered dormer and evenly spaced porch posts frame a clear approach to the door."
+      },
+      "V07": {
+        "winners": [
+          "street"
+        ],
+        "why": "Low display windows with transoms give the shop a recognizable presence along the sidewalk."
+      },
+      "V08": {
+        "winners": [
+          "street"
+        ],
+        "why": "The porch shelters the entrance and unites the two closely spaced bays on the right."
+      }
+    },
+    "compared_to_street": {
+      "V01": {
+        "winners": [
+          "street"
+        ],
+        "why": "The single right chimney and horizontal siding match the broad three-bay front. Both omit the fanlight and wide entrance surround."
+      },
+      "V02": {
+        "winners": [
+          "street"
+        ],
+        "why": "The centered shop door under an awning and four unshuttered upper bays match. Both make the upper windows too squat and finely divided."
+      },
+      "V03": {
+        "winners": [
+          "street"
+        ],
+        "why": "The left porch reaches the door and shelters two windows beneath a long main ridge. Both omit the massive chimney rising up the front wall."
+      },
+      "V04": {
+        "winners": [
+          "street"
+        ],
+        "why": "Paired windows flank the offset entrance and repeat upstairs. Both miss the long roof skirt between floors and oversize the small entry hood."
+      },
+      "V05": {
+        "winners": [
+          "street"
+        ],
+        "why": "The flat cornice above two bays gives the right silhouette over the full porch. Both omit the turned posts and ornamental brackets."
+      },
+      "V06": {
+        "winners": [
+          "street"
+        ],
+        "why": "The raised porch, offset door and bank of windows on the right capture the ground floor. Neither puts four windows in the broad central dormer."
+      },
+      "V07": {
+        "winners": [
+          "street"
+        ],
+        "why": "Tall display panes and an off-center entrance capture the shopfront. Both omit the continuous signboard and leave too much wall below the upper windows."
+      },
+      "V08": {
+        "winners": [
+          "street"
+        ],
+        "why": "The right porch covers the entry and the paired left windows sit closer to the first dormer. Both flatten the projecting left wing and its bay window."
+      }
+    }
+  },
+  "team_snapshot": {
+    "through_utc": "2026-12-27T21:55:08Z",
+    "weekly_used_percent_start": 22,
+    "weekly_used_percent_at_check": 24,
+    "all_codex_tokens": 85514238,
+    "cached_input_tokens": 84400845,
+    "output_tokens": 149535,
+    "excluding_cache": 1113393,
+    "final_luna_batches_excluding_cache": 28833,
+    "four_blind_art_reviews_excluding_cache": 75850,
+    "scope": "Session and worker counters through verification. Includes setup, engineering, research, testing, a discarded aerial batch and cached context across tool calls. Excludes final documentation and cleanup. Weekly percentages are rounded account readings."
+  }
+}

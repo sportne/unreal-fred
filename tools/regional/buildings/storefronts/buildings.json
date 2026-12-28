@@ -1,0 +1,54 @@
+{
+  "VGIN:2317560": {
+    "evidence": {
+      "source": "Fredericksburg city item 20811, map 2025-02-18, photographs undated",
+      "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/20811?fileID=19355#page=4",
+      "observed": "Red brick. Blue double door and a continuous line of transom lights. Pale lower glazing and a brick plinth. Two shuttered upper windows with six lights over one. Glazed side walls.",
+      "estimated": "Side window stations, paint, lower glass opacity, hip finish and rear termination. The plan simplifies the short display returns to square corners."
+    },
+    "observations": {
+      "use": "shop", "floors": 2,
+      "rows": [
+        [["display", 0.17], ["door", 0.50], ["display", 0.83]],
+        [["window", 0.28], ["window", 0.70]]
+      ],
+      "shutters": true
+    },
+    "shop": {
+      "entry": {"leaves": 2, "leaf_width": 0.794, "door_height": 2.20, "transom": false},
+      "display": {"head": 2.86, "base": 0.56, "panes": 1, "transom": true, "span_entry": true, "transom_pitch": 0.205, "rail": 2.43, "backing": 1.03, "brick_base": true},
+      "pier": 0.31, "fascia_height": 0.26,
+      "cornice": {"depth": 0.30, "height": 0.33, "brackets": 0},
+      "upper": [{"width": 0.91, "height": 1.48, "sill": 0.50, "pattern": "six_over_one"}],
+      "side": {
+        "left": [2.4, 6.7],
+        "right": [2.3, 6.4, {"center": 8.8, "width": 0.95, "height": 0.78, "sill": 1.31, "pattern": "six"}]
+      },
+      "side_trim": true,
+      "finishes": {"front": "brick", "roof": "slate", "shutter": "harbor_blue", "leaf": "porcelain_blue", "backing": "frost", "base": "brick", "fascia": "trim", "sill": "trim"}
+    }
+  },
+  "VGIN:2317293": {
+    "evidence": {
+      "source": "Fredericksburg EagleView 2026-03-17 north, U03 / V02. DHR 2010 fig. 69, fieldwork 2006–09, individual date unknown.",
+      "url": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30286193&x=-77.46240271",
+      "secondary": "https://www.dhr.virginia.gov/wp-content/uploads/2020/02/SP-271_Recon_Survey_Frederciksburg_HDExpansion_Area_2010_WMCAR_cost_share_Public_Report.pdf#page=79",
+      "observed": "Two four-bay rows, shutters, light paint and roof, low rear. DHR shows recessed shop between displays. The left door is visible in the recent aerial. The old awning is uncertain.",
+      "estimated": "Interpret the left door separately from the recessed shop. Estimate the off-centre entry, depth, plinth and shutter color. Use the recent dark band without the historic canopy. Cornice detailing and exact rear steps inferred."
+    },
+    "observations": {"vision": "V02", "separate_side_door": true},
+    "shop": {
+      "service": {"width": 1.04, "height": 2.35, "transom": true},
+      "entry": {"width": 2.05, "depth": 1.42, "leaves": 1, "door_height": 2.30, "transom": true},
+      "display": {"base": 0.59, "head": 3.10, "panes": 2, "transom": false},
+      "pier": 0.23, "fascia_height": 0.47,
+      "cornice": {"depth": 0.47, "height": 0.53, "brackets": 7},
+      "upper": [
+        {"width": 0.92, "height": 1.75, "sill": 0.78, "lintel": true, "pattern": "one_over_one"},
+        {"width": 0.92, "height": 1.84, "sill": 0.90, "lintel": true, "pattern": "one_over_one"}
+      ],
+      "roof": {"parapet": 0.13, "seam_pitch": 0.51},
+      "finishes": {"front": "limewash", "left": "limewash", "right": "limewash", "rear": "limewash", "roof": "membrane", "shutter": "sage_trim", "leaf": "sage_trim", "service": "cherry", "base": "trim", "fascia": "pine", "sill": "trim", "lintel": "trim"}
+    }
+  }
+}

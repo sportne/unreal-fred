@@ -1,0 +1,84 @@
+{
+  "VGIN:2317560": {
+    "address": "1216 Caroline",
+    "frame": {"origin": [-156.924, 295.446, 13.5], "right": [-0.438480638603, 0.898740635317]},
+    "edge": 11,
+    "envelope": [[0,0],[7.314,0],[7.372,10.983],[6.741,10.979],[6.759,14.639],[2.834,14.629],[2.781,10.972],[-0.120,10.964]],
+    "entry": [2.44,4.884,0.77],
+    "levels": [
+      {"top": 3.32},
+      {"top": 5.86, "planes": [[5.87,0,0.448],[6.24,0.455,-0.005],[8.825,-0.387,-0.0088],[12.81,-0.084,-0.415]]}
+    ],
+    "neighbors": [
+      {"id":"VGIN:2317551","eave":7.169,"footprint":[[-1.661,22.338],[-9.031,22.372],[-9.117,2.375],[-1.743,2.349]]},
+      {"id":"VGIN:2317552","eave":6.852,"footprint":[[0.258,14.628],[0.338,10.969],[2.775,10.977],[2.828,14.629]]},
+      {"id":"VGIN:2317564","eave":7.111,"footprint":[[10.211,8.322],[10.222,-0.112],[19.303,-0.104],[19.298,18.516],[12.442,18.513],[12.451,8.329]]}
+    ],
+    "passages": {"left": 1.58, "right": 2.85},
+    "curb_y": -3.73,
+    "grade_mm": [
+      [-14,-329,-320,-318,-321,-323,-322,-299],
+      [-10,-331,-319,-318,-318,-320,-322,-300],
+      [-4.38,-332,-318,-318,-321,-324,-324,-302],
+      [-3.47,-245,-224,-226,-230,-233,-233,-221],
+      [-1.93,-282,-185,-207,-210,-213,-213,-269],
+      [-1.63,-271,-170,-193,-200,-203,-203,-270],
+      [-1,-245,-131,-154,-168,-172,-173,-237],
+      [-0.5,-224,-100,-123,-144,-147,-149,-212],
+      [0,-203,-69,-92,-114,-121,-139,-195],
+      [1,-161,-8,-30,-52,-87,-119,-166],
+      [2,-119,54,32,-22,-68,-99,-138],
+      [5,6,146,66,-14,-24,-39,-52],
+      [11,234,160,83,73,64,61,138],
+      [15,376,184,168,178,187,196,217],
+      [22,506,465,444,423,424,435,352]
+    ],
+    "source": {
+      "plan": "R11 facade / R3a, VGIN 2026 Q4 CC0. High confidence in frontage. Square the two short returns and average their depth once. Allow 4–6 mm at rear shared edges with 2317552. That strip remains a separate building.",
+      "form": "See r11/frontage_sources.md, city map 2025-02-18, reference only. Two levels, side passages with upper glazing. Window positions and level heights estimated. Passage widths are conservative plan minima along the main mass. Through access unverified.",
+      "roof": "USGS 3DEP 2022-12-27 flight 2, public domain. Strong hip at street, longitudinal ridge. Constrain the right slope to clear the wall. Rear slope and termination against adjoining roof estimated.",
+      "grade": "Elevations only from R3 terrain C2, R2 SiteBrick and C2 road export. Estimated landing 13.50 m NAVD 88 above 13.39 m central front grade. Curb alignment simplified across the frontage."
+    }
+  },
+  "VGIN:2317293": {
+    "address": "415 William",
+    "frame": {"origin": [-240.269537398, -107.454744965, 20.3], "right": [0.892520419418, 0.451006985447]},
+    "edge": 4,
+    "envelope": [[0,0],[7.90,0],[8.208,19.045],[3.257,19.098],[3.286,22.142],[0.244,22.174]],
+    "entry": null,
+    "levels": [
+      {"top": 3.32, "planes": [[3.575,0,-0.010]]},
+      {"top": 6.21, "turns": [[5.55,11.3],[5.55,16.7],[2.45,16.7],[2.45,18.5]], "planes": [[8.24,0,-0.105]]},
+      {"top": 9.55, "turns": [[5.55,11.3]], "planes": [[10.795,0,-0.100]]}
+    ],
+    "neighbors": [
+      {"id":"VGIN:2317294","eave":8.1,"footprint":[[0.230,22.096],[0.273,24.998],[-3.394,25.036],[-3.457,19.545],[-7.715,19.590],[-7.927,0.034],[-0.003,-0.004]]},
+      {"id":"VGIN:2317299","eave":9.9,"footprint":[[12.320,11.942],[12.471,26.565],[8.509,26.618],[8.424,19.132],[8.235,0.090],[18.297,-0.020],[18.511,20.713],[14.396,20.752],[14.305,11.925]]}
+    ],
+    "passages": {},
+    "curb_y": -5.35,
+    "grade_mm": [
+      [-14,-455,-466,-475,-485,-463,-434,-311],
+      [-10,-400,-388,-398,-407,-416,-395,-288],
+      [-6,-372,-336,-341,-345,-349,-334,-299],
+      [-5.09,-295,-245,-249,-253,-253,-236,-215],
+      [-3.55,-361,-300,-295,-280,-264,-247,-270],
+      [-3.25,-370,-302,-294,-276,-258,-241,-262],
+      [-1,-379,-212,-208,-199,-182,-164,-168],
+      [-0.5,-381,-186,-181,-176,-165,-147,-147],
+      [0,-383,-167,-153,-149,-145,-130,-126],
+      [1,-388,-128,-99,-95,-90,-86,-90],
+      [2,-357,-90,-44,-40,-36,-32,-56],
+      [5,-252,26,93,123,128,113,31],
+      [11,-22,132,164,197,226,217,183],
+      [15,-39,97,135,174,212,244,206],
+      [22,-205,17,57,94,132,173,227]
+    ],
+    "source": {
+      "plan": "R11 facade / R3a, VGIN 2026 Q4 CC0. High confidence in street side and adjoining walls. Start 5 mm inside left party edge to avoid rounding overlap. Keep full frontage width. No mapped entry offset.",
+      "form": "See r11/frontage_sources.md, Virginia DHR 2010 fig. 69 and sale listing September 2024, reference only. High confidence in three levels and recessed shop. Floor heights estimated.",
+      "roof": "USGS 3DEP 2022-12-27 flight 2, public domain. High confidence in major roof step and lower right and rear returns. Intermediate turns estimated from mixed strips. Raise the low plane about 0.2 m for a continuous shop ceiling.",
+      "grade": "Elevations only from R3 terrain C1 and C2, R2 SiteBrick and C1 road export. Estimated landing 20.30 m NAVD 88 above 20.15 m central front grade. Curb alignment simplified. Neighbor heights from sparse inventory returns."
+    }
+  }
+}

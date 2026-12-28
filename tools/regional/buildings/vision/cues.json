@@ -1,0 +1,10 @@
+{
+  "V01": [["floors", 2], ["upper_bays", 3], ["main_door", "center"], ["shutters", true]],
+  "V02": [["floors", 3], ["upper_bays", 4], ["main_door", "center"], ["awning", true]],
+  "V03": [["floors", 1], ["main_door", "center"], ["chimney", "right"], ["wall", "siding"]],
+  "V04": [["roof", "gambrel"], ["main_door", "center"], ["paired_lower", true], ["shutters", true]],
+  "V05": [["floors", 2], ["upper_bays", 2], ["main_door", "left"], ["porch", "full"]],
+  "V06": [["floors", 1], ["dormers", 1], ["porch_present", true], ["wall", "brick"]],
+  "V07": [["floors", 2], ["upper_bays", 4], ["shopfront", true], ["awning", false]],
+  "V08": [["floors", 2], ["roof", "mansard"], ["dormers", 2], ["porch_present", true]]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Original procedural house estimates in metres. Read the street from left to right. Neither opening coordinates nor threshold elevations are field measurements. The supplied entrance cue governs side. No image or third-party mesh is distributed.",
+  "references": "See local_examples.json for individual visual references, dates and permitted uses. See ../manhattan2/floor_examples.json for the Pitt, Charles, Wolfe and Princess Anne kit studies, and ../manhattan2/house_study.py for the Winchester front gable. Widths for the tests are synthetic.",
+  "bays": {
+    "2": {
+      "sources": ["VGIN:2316272", "VGIN:2316489", "VGIN:2316897"],
+      "reading": "One sash and an end entrance. The Princess Anne and Prince Edward examples show the left-hand arrangement. The Caroline reading puts the entrance on the right."
+    },
+    "3": {
+      "sources": ["VGIN:2316395", "VGIN:2321715", "VGIN:2321678", "VGIN:2324555"],
+      "reading": "305 Prince Edward has the door on the left with two shuttered lights beside it. The 6.2 m front at 1615 Charles has three aligned bays and a left door under the full porch. The 1606 Charles and Pitt kit examples also support three aligned bays."
+    },
+    "4": {
+      "sources": ["VGIN:2316664"],
+      "reading": "Four bays across the wider Wolfe kit example. A second row, if supplied, borrows the same axes."
+    },
+    "5": {
+      "sources": ["VGIN:2317429"],
+      "reading": "Five bays across the main range of the Princess Anne example."
+    }
+  },
+  "paired_ground": {
+    "sources": ["VGIN:2312669", "VGIN:2321587"],
+    "reading": "513 Amelia has paired ground windows within outer shutters beside a door, a single centered upper window and two small louvers in the gable. At 1513 Prince Edward the central door stands between two pairs.",
+    "sash_m": 0.80,
+    "pier_m": 0.25
+  },
+  "attic": {
+    "sources": ["VGIN:2312785", "VGIN:2317038"],
+    "reading": "Paired small glazed lights within a street gable. The Prince Edward model tests the smaller pair in isolation. Its offset cross-gable mass is outside the simple gable fitting rule."
+  },
+  "transom": {
+    "sources": ["VGIN:2316395", "VGIN:2316897"],
+    "reading": "A glazed strip above the entry on two uncovered stoops. Pane count and frame dimensions are estimates."
+  },
+  "shutters": {
+    "sources": ["VGIN:2316395", "VGIN:2312669"],
+    "reading": "Outer leaves beside individual lights or around a pair. Size to the actual casing and the clear pier."
+  }
+}

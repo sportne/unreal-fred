@@ -1,0 +1,105 @@
+{
+  "V01": {
+    "cues": {
+      "floors": 2,
+      "upper_bays": 3,
+      "main_door": "center",
+      "shutters": true
+    },
+    "rows": [
+      "wdw",
+      "www"
+    ],
+    "why": "The paired upper center window forms one bay. Both rows are visible."
+  },
+  "V02": {
+    "cues": {
+      "floors": 3,
+      "upper_bays": 4,
+      "main_door": null,
+      "awning": true
+    },
+    "rows": [
+      null,
+      null,
+      "wwww"
+    ],
+    "why": "A tree obscures parts of the two lower rows. The left door and recessed storefront opening make the principal entrance ambiguous."
+  },
+  "V03": {
+    "cues": {
+      "floors": 1,
+      "main_door": "center",
+      "chimney": "right",
+      "wall": null
+    },
+    "rows": [
+      null
+    ],
+    "why": "The red door is visible under the small gable. The porch roof hides the left openings and the light wall lacks clear material detail."
+  },
+  "V04": {
+    "cues": {
+      "roof": "gambrel",
+      "main_door": "center",
+      "paired_lower": null,
+      "shutters": true
+    },
+    "rows": [
+      null,
+      "ww"
+    ],
+    "why": "Branches obscure the lower left group. The upper pairs each form one bay."
+  },
+  "V05": {
+    "cues": {
+      "floors": 2,
+      "upper_bays": 2,
+      "main_door": null,
+      "porch": "full"
+    },
+    "rows": [
+      null,
+      "ww"
+    ],
+    "why": "The porch roof spans the facade. It and the tree obscure the ground-floor openings and door position."
+  },
+  "V06": {
+    "cues": {
+      "floors": 1,
+      "dormers": 1,
+      "porch_present": true,
+      "wall": null
+    },
+    "rows": [
+      null
+    ],
+    "why": "One broad roof dormer is visible. Shadows, roof and branches conceal much of the principal wall and its finish."
+  },
+  "V07": {
+    "cues": {
+      "floors": 2,
+      "upper_bays": 4,
+      "shopfront": true,
+      "awning": null
+    },
+    "rows": [
+      null,
+      "wwww"
+    ],
+    "why": "The display frontage is visible but shade and branches obscure its openings and the shape of the dark band above it."
+  },
+  "V08": {
+    "cues": {
+      "floors": 2,
+      "roof": "mansard",
+      "dormers": 3,
+      "porch_present": true
+    },
+    "rows": [
+      null,
+      "www"
+    ],
+    "why": "Porch shade hides ground-floor openings. Three front dormers are visible across the two wall planes."
+  }
+}

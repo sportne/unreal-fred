@@ -1,0 +1,128 @@
+{
+  "document": {
+    "title": "Comprehensive Survey Report: Reconnaissance Survey of 1,497 Resources within the Fredericksburg Historic District and Potential Expansion Area, Fredericksburg, Virginia",
+    "credit": "Meg Greene Malvasi, Elizabeth M. André and William H. Moore, William and Mary Center for Archaeological Research, Project 09-20. Prepared for the Virginia Department of Historic Resources. Individual photographers are uncredited in these captions.",
+    "url": "https://www.dhr.virginia.gov/wp-content/uploads/2020/02/SP-271_Recon_Survey_Frederciksburg_HDExpansion_Area_2010_WMCAR_cost_share_Public_Report.pdf",
+    "index": "https://www.dhr.virginia.gov/dhr-archives/special-collections/",
+    "sha256": "7a8cfc11ca9642522daaaec24f64ee269464086d877ce9a82d519a0125069891",
+    "report_year": 2010,
+    "fieldwork": "Summer 2006 through fall 2009 (abstract, printed page ii).",
+    "capture_dates": "Unknown for all eight photographs. Construction dates in captions do not date the views. Present conditions remain unverified.",
+    "retrieved": "2026-12-27",
+    "use": "Private visual reference and temporary analysis only. No redistribution rights established. Keep the report and crops out of version control, publications and game assets. Remove local copies after review."
+  },
+  "preparation": {
+    "selection": "Six houses and two shops matched by figure caption to the project catalog. Chosen for visible street fronts and contrasting forms, including partial occlusion. Historical development sample. No independent field survey.",
+    "timing": "2026-12-27 20:55:34–20:58:07 UTC. 153 seconds from assignment through input verification, including source search, local PDF setup, selection and cropping. Excludes later documentation and model runs.",
+    "directory": "Saved/regional-rollout/Vision/input",
+    "method": "Poppler pdftoppm 26.11.0 on Windows. Page numbers are one-based. crop_xywh_px is the left, top, width and height at 150 dpi from the PDF page's upper left. Render directly to RGB JPEG. Preserve source perspective, lighting and in-scene markings. No captions, EXIF, retouching or rectification.",
+    "command": "pdftoppm -f {pdf_page} -l {pdf_page} -singlefile -r 150 -x {x} -y {y} -W {width} -H {height} -jpeg -jpegopt quality=95,progressive=n,optimize=y survey.pdf {view}",
+    "color": "Only V03 has usable color. The other photographs appear monochrome despite small channel differences from PDF rendering."
+  },
+  "views": [
+    {
+      "view": "V01",
+      "ref": "H09",
+      "id": "VGIN:2316667",
+      "address": "307 Caroline Street",
+      "pdf_page": 96,
+      "printed_page": 82,
+      "figure": 93,
+      "crop_xywh_px": [232, 861, 637, 496],
+      "sha256": "fc8c845bd6d7cd89027c30f3e70370167d2f20b7df905405b6b242cbabbc8649",
+      "color": false,
+      "uncertainty": "Branches cross the left upper bay. Shrubs cover the bottoms of both lower windows. The pale roof blends with the sky."
+    },
+    {
+      "view": "V02",
+      "ref": "U03",
+      "id": "VGIN:2317293",
+      "address": "415 William Street",
+      "pdf_page": 79,
+      "printed_page": 65,
+      "figure": 69,
+      "crop_xywh_px": [164, 146, 378, 759],
+      "sha256": "a547187e6a11a2a5d024f667320aef845c2a95e1c66036768c25fae2b2d7c690",
+      "color": false,
+      "uncertainty": "Oblique view up the front. A tree overlaps the left bays. The awning casts a deep shadow and parked cars cover both display bases."
+    },
+    {
+      "view": "V03",
+      "ref": "H19",
+      "id": "VGIN:2311032",
+      "address": "918 Marye Street",
+      "pdf_page": 144,
+      "printed_page": 130,
+      "figure": 162,
+      "crop_xywh_px": [272, 195, 697, 510],
+      "sha256": "d5430d50e01815a190e53a71d5bbdd0dc035534e95c6dba6b3bac97cd6aa36bc",
+      "color": true,
+      "uncertainty": "The right side wall is visible. A flag and planting interrupt the shaded left porch. Color describes the photograph only."
+    },
+    {
+      "view": "V04",
+      "ref": "H20",
+      "id": "VGIN:2321587",
+      "address": "1513 Prince Edward Street",
+      "pdf_page": 135,
+      "printed_page": 121,
+      "figure": 148,
+      "crop_xywh_px": [205, 851, 700, 548],
+      "sha256": "35156355ca0daa595359cdef1d269f5944f67021312617f82ee7bdab7f8029a7",
+      "color": false,
+      "uncertainty": "The right side wall is visible. Hedges cover the bottom of the entrance and left lower group. A parked car overlaps the right corner."
+    },
+    {
+      "view": "V05",
+      "ref": "H02",
+      "id": "VGIN:2316272",
+      "address": "210 Princess Anne Street",
+      "pdf_page": 129,
+      "printed_page": 115,
+      "figure": 140,
+      "crop_xywh_px": [207, 850, 551, 520],
+      "sha256": "044f4ec233bd5e7bb710a656ebb929082a06f0b2be8170cb42a6d5a16b2a3360",
+      "color": false,
+      "uncertainty": "The left side wall is visible. A vehicle masks the lower left and a flowering shrub covers the right porch end. The principal roof is hidden."
+    },
+    {
+      "view": "V06",
+      "ref": "H18",
+      "id": "VGIN:2313026",
+      "address": "1307 Prince Edward Street",
+      "pdf_page": 143,
+      "printed_page": 129,
+      "figure": 161,
+      "crop_xywh_px": [232, 828, 695, 547],
+      "sha256": "2e66be6cd159f9610717df563f873b4758a70dbaa28325201138768bdb0a148a",
+      "color": false,
+      "uncertainty": "The large left wall recedes from the front. Foliage breaks the roof outline and porch shadows obscure recessed details. The neighboring house appears at the right edge."
+    },
+    {
+      "view": "V07",
+      "ref": "U19",
+      "id": "B:AUTH:William_05",
+      "address": "214 William Street",
+      "pdf_page": 82,
+      "printed_page": 68,
+      "figure": 74,
+      "crop_xywh_px": [557, 804, 498, 613],
+      "sha256": "711fa4c0fbac787054c7a2066655343d70abe111a8a1c1985ae4b2c930920544",
+      "color": false,
+      "uncertainty": "A parked vehicle covers much of the lower storefront. A tree overlaps the right half. Historic shop lettering remains. One view cannot establish all entry details."
+    },
+    {
+      "view": "V08",
+      "ref": "H12",
+      "id": "VGIN:2317137",
+      "address": "402 Hanover Street",
+      "pdf_page": 119,
+      "printed_page": 105,
+      "figure": 124,
+      "crop_xywh_px": [319, 171, 558, 515],
+      "sha256": "5046a51686cf996159350e593eda9091e87a17138d827002127e2b47499f241c",
+      "color": false,
+      "uncertainty": "The left side wall and its dormers are visible. Planting and shade interrupt the lower right porch and part of the projecting bay."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "V01": {"rows": [[["w", 0.22], ["d", 0.49], ["w", 0.77]], [["w", 0.23], ["w", 0.49], ["w", 0.77]]], "why": "Upper center pair shares a surround. Foliage overlaps the left window but its limits remain visible."},
+  "V02": {"rows": [null, null, [["w", 0.1], ["w", 0.31], ["w", 0.53], ["w", 0.79]]], "why": "Tree hides left storefront and much of the middle storey."},
+  "V03": {"rows": [[["w", 0.16], ["d", 0.39], ["w", 0.89]]], "why": "Front wall starts inside the open left porch. Banner overlaps the grouped left window."},
+  "V04": {"rows": [[["w", 0.16], ["d", 0.4], ["w", 0.7]], [["w", 0.16], ["w", 0.73]]], "why": "Hedges cover lower sections but opening heads are visible. Continuous upper facade counted as a storey."},
+  "V05": {"rows": [[["d", 0.24], ["w", 0.68]], [["w", 0.24], ["w", 0.68]]], "why": "Flowering branches overlap the lower right window but its framing is visible."},
+  "V06": {"rows": [null], "why": "Enclosed and open porch sections at different depths obscure the wall. Upper windows are in a dormer."},
+  "V07": {"rows": [null, [["w", 0.16], ["w", 0.39], ["w", 0.62], ["w", 0.84]]], "why": "Tree and car obscure recessed storefront entries and display boundaries."},
+  "V08": {"rows": [null, null], "why": "Projecting bay and tree obscure lower frontage. Upper wall steps back on the right with a partially hidden shutter at the junction."}
+}

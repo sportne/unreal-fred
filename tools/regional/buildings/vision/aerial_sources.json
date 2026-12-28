@@ -1,0 +1,193 @@
+{
+  "source": "City of Fredericksburg Parcel Viewer, EagleView / Pictometry oblique photography",
+  "url": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx",
+  "retrieved": "2026-12-27",
+  "use": "Temporary local reference for this pilot only. No redistribution, game use of the imagery or bulk access rights assumed. No source pixels retained here.",
+  "method": "One manually selected street-facing view per site. Use y for latitude and x for longitude. Rotate to the listed look direction, fit the facade using the viewer zoom, hide the pin, then Print Image. Exposure numbers and zoom clicks describe this session only. JPEG from the print rotated clockwise as recorded before the crop. Crops encoded by sharp at JPEG quality 95 with 4:4:4 chroma.",
+  "views": [
+    {
+      "view": "V01",
+      "ref": "H09",
+      "id": "VGIN:2316667",
+      "address": "307 Caroline Street",
+      "pin_latlon": [
+        38.29768657,
+        -77.45551614
+      ],
+      "capture_date": "2026-03-26",
+      "look": "E",
+      "exposure": "1/137",
+      "zoom_in": 3,
+      "pdf_cw": 0,
+      "crop_xywh_px": [
+        261,
+        30,
+        645,
+        592
+      ],
+      "color": true,
+      "sha256": "4fe6444b12fc9fa56a811d20da551d22cc92fdae751fe2214c353ad39d617d7a"
+    },
+    {
+      "view": "V02",
+      "ref": "U03",
+      "id": "VGIN:2317293",
+      "address": "415 William Street",
+      "pin_latlon": [
+        38.30286193,
+        -77.46240271
+      ],
+      "capture_date": "2026-03-17",
+      "look": "N",
+      "exposure": "2/122",
+      "zoom_in": 3,
+      "pdf_cw": 0,
+      "crop_xywh_px": [
+        599,
+        213,
+        328,
+        581
+      ],
+      "color": true,
+      "sha256": "0118b02ce711f0b4e4f6da76fccce09a5f027245a2b6aaa4d5ed488f6c7def72"
+    },
+    {
+      "view": "V03",
+      "ref": "H19",
+      "id": "VGIN:2311032",
+      "address": "918 Marye Street",
+      "pin_latlon": [
+        38.29801139,
+        -77.46906882
+      ],
+      "capture_date": "2026-03-26",
+      "look": "S",
+      "exposure": "1/106",
+      "zoom_in": 3,
+      "pdf_cw": 90,
+      "crop_xywh_px": [
+        12,
+        178,
+        480,
+        479
+      ],
+      "color": true,
+      "sha256": "d1b18eaf200f547b968933b54fce374089571601785f58c98a3cfb3be4ad7531"
+    },
+    {
+      "view": "V04",
+      "ref": "H20",
+      "id": "VGIN:2321587",
+      "address": "1513 Prince Edward Street",
+      "pin_latlon": [
+        38.30810707,
+        -77.46600156
+      ],
+      "capture_date": "2026-03-26",
+      "look": "E",
+      "exposure": "1/135",
+      "zoom_in": 3,
+      "pdf_cw": 90,
+      "crop_xywh_px": [
+        3,
+        72,
+        510,
+        517
+      ],
+      "color": true,
+      "sha256": "7d27df3cc3387c931e9cc45f5a0b937edda041e2324052d5aefb990366097d02"
+    },
+    {
+      "view": "V05",
+      "ref": "H02",
+      "id": "VGIN:2316272",
+      "address": "210 Princess Anne Street",
+      "pin_latlon": [
+        38.29553579,
+        -77.45594988
+      ],
+      "capture_date": "2026-03-26",
+      "look": "W",
+      "exposure": "2/136",
+      "zoom_in": 2,
+      "pdf_cw": 0,
+      "crop_xywh_px": [
+        374,
+        58,
+        364,
+        502
+      ],
+      "color": true,
+      "sha256": "b9c78b0f487725a05806715d6d479946324169778a0d0065aa22412ab60fff3f"
+    },
+    {
+      "view": "V06",
+      "ref": "H18",
+      "id": "VGIN:2313026",
+      "address": "1307 Prince Edward Street",
+      "pin_latlon": [
+        38.30605308,
+        -77.46468126
+      ],
+      "capture_date": "2026-03-26",
+      "look": "E",
+      "exposure": "2/146",
+      "zoom_in": 3,
+      "pdf_cw": 90,
+      "crop_xywh_px": [
+        25,
+        67,
+        486,
+        632
+      ],
+      "color": true,
+      "sha256": "df3b2ca238697efbb7b2e8449f84863d8b9a00224f4270a463ace5c1d47604d0"
+    },
+    {
+      "view": "V07",
+      "ref": "U19",
+      "id": "B:AUTH:William_05",
+      "address": "214 William Street",
+      "pin_latlon": [
+        38.30332098,
+        -77.46011872
+      ],
+      "capture_date": "2026-03-26",
+      "look": "S",
+      "exposure": "1/123",
+      "zoom_in": 3,
+      "pdf_cw": 90,
+      "crop_xywh_px": [
+        257,
+        265,
+        262,
+        463
+      ],
+      "color": true,
+      "sha256": "bc0442cc9e792356a8477e044e6cd9a33b464123b59a2a45a74d93da10e70c16"
+    },
+    {
+      "view": "V08",
+      "ref": "H12",
+      "id": "VGIN:2317137",
+      "address": "402 Hanover Street",
+      "pin_latlon": [
+        38.30067839,
+        -77.46052343
+      ],
+      "capture_date": "2026-03-26",
+      "look": "S",
+      "exposure": "1/113",
+      "zoom_in": 2,
+      "pdf_cw": 90,
+      "crop_xywh_px": [
+        176,
+        290,
+        328,
+        330
+      ],
+      "color": true,
+      "sha256": "f07d679696050d9fc7ba7ca2970c45723a1447264b3ce81fa2972b1020182252"
+    }
+  ]
+}

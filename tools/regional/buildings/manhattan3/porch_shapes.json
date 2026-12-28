@@ -1,0 +1,29 @@
+{
+  "basis": "Original kit proportions in metres. Widths, depths, pitches, post sections and spacing are estimates, not survey dimensions. Each source below supports only the feature named.",
+  "references": "See local_examples.json for the district surveys and property records, r11/porch_evidence.json for city obliques of 2026-03-17 to 2026-03-26 reviewed 2026-12-26 and the linked report for 1106 Winchester. For masonry piers see also the 1702 Charles study in manhattan/house_examples.py. Visual references only. No images or model geometry imported.",
+  "spans": {
+    "full": {"depth": 1.90, "narrow_depth": 1.70, "sources": ["VGIN:2312669", "VGIN:2317539", "VGIN:2316489"], "feature": "Continuous front cover, offset or central stair opening"},
+    "one": {"depth": 1.35, "sources": ["VGIN:2313070"], "feature": "Small porch to one side on two posts"},
+    "two": {"depth": 1.65, "sources": ["VGIN:2312821"], "feature": "Two-thirds cover on one side. The separate entrance at the reference house is not reproduced."},
+    "hood": {"depth": 0.88, "sources": ["VGIN:2321587"], "feature": "Bracketed gable directly over a door"}
+  },
+  "roofs": {
+    "hip": {"rise": 0.40, "sources": ["VGIN:2313070"], "feature": "Hipped entry roof"},
+    "gable": {"rise": 0.64, "sources": ["VGIN:2312678", "VGIN:2321409"], "feature": "Street-facing gable described in the city report and district survey"},
+    "shed": {"rise": 0.30, "sources": ["VGIN:2312669"], "feature": "Low gray roof. Single slope is an estimate."},
+    "flat": {"rise": 0.07, "sources": ["VGIN:2317518"], "feature": "Shallow pale roof. Nearly level pitch and boxed edge are estimates."}
+  },
+  "details": {
+    "piers": ["VGIN:2321736", "VGIN:2324600"],
+    "railing": ["VGIN:2312669", "VGIN:2317539", "VGIN:2321409"],
+    "brackets": ["VGIN:2316272"],
+    "dentils": ["VGIN:2324600", "VGIN:2317490"]
+  },
+  "posts": {
+    "square": {"sources": ["VGIN:2324600"], "feature": "Square post, optionally on a masonry plinth"},
+    "turned": {"sources": ["VGIN:2316272"], "feature": "Slender post with collars. Simplified approximation to a turned shaft."},
+    "round": {"sources": ["VGIN:2312669"], "feature": "White column. Faceted with eight sides."},
+    "tuscan": {"sources": ["VGIN:2317490"], "feature": "Faceted shaft on a stepped base with a plain neck and square abacus."},
+    "tapered": {"sources": ["VGIN:2321409"], "feature": "Square shaft widening toward the base, approximated by small steps."}
+  }
+}

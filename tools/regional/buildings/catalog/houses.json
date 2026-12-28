@@ -1,0 +1,595 @@
+[
+  {
+    "ref": "H01",
+    "id": "VGIN:2316897",
+    "address": "513 Caroline Street",
+    "type": "Brick rowhouse",
+    "features": [
+      "Two bays on a frontage estimated at 4.3 m",
+      "Right-hand door with a transom and uncovered steps",
+      "White projecting heads over the sash windows"
+    ],
+    "lesson": "Fit recessed windows and a transomed door between two party walls while keeping the stair clear of adjacent entries.",
+    "compare": "H24",
+    "pin_latlon": [
+      38.29918315,
+      -77.45658018
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2316897",
+    "date": "2025-11-07",
+    "basis": "Bright MLS VAFB2009266 via Zillow, listing date. The undated street photo of 511 also shows the number 513 on the painted house beside it. The inventory maps 511, 513 and 515 separately.",
+    "caution": "The shared wall positions are estimates. Check the party lines before sizing projections.",
+    "url": "https://www.zillow.com/homedetails/511-Caroline-St-Fredericksburg-VA-22401/12251426_zpid/"
+  },
+  {
+    "ref": "H02",
+    "id": "VGIN:2316272",
+    "address": "210 Princess Anne Street",
+    "type": "Narrow Folk Victorian house",
+    "features": [
+      "Pale yellow siding and a blue glazed door on the left",
+      "Two upper windows across an estimated 5.2 m front",
+      "Three slender porch posts with sawn brackets and a railed stair opening"
+    ],
+    "lesson": "Keep the bracket pairs and stair opening intact as a full porch contracts to two narrow bays.",
+    "compare": "H03",
+    "pin_latlon": [
+      38.29553579,
+      -77.45594988
+    ],
+    "screen": "held_overlap",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2316272",
+    "date": "2026-01-16",
+    "basis": "Bright MLS VAFB2009514 via Redfin, listing date. The exterior view is undated. William and Mary’s 2010 Fredericksburg survey also records the porch in fig. 140.",
+    "caution": "The cornice hides the main roof in the listing view.",
+    "url": "https://www.redfin.com/VA/Fredericksburg/210-Princess-Anne-St-22401/home/106399171"
+  },
+  {
+    "ref": "H03",
+    "id": "VGIN:2312669",
+    "address": "513 Amelia Street",
+    "type": "Front-gabled house",
+    "features": [
+      "Paired lower sashes inside one set of shutters",
+      "Door to the right and one centered upper window",
+      "Twin attic louvers and pierced gable trim",
+      "Three round porch columns"
+    ],
+    "lesson": "Give the ground floor, upper floor and attic separate spacing rules within one narrow gable.",
+    "compare": "H15",
+    "pin_latlon": [
+      38.30329522,
+      -77.46421613
+    ],
+    "screen": "draft_yard",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2312669",
+    "date": "2021-09-02",
+    "basis": "Bright MLS VAFB2000478 via Redfin, listing date. The photo is undated. EagleView city views from 17 and 20 March 2026 support the porch span and stair side.",
+    "caution": "The nearly level porch roof obscures its pitch.",
+    "url": "https://www.redfin.com/VA/Fredericksburg/513-Amelia-St-22401/home/106400271"
+  },
+  {
+    "ref": "H04",
+    "id": "VGIN:2320048",
+    "address": "710 Bunker Hill Street",
+    "type": "One-story brick ranch",
+    "features": [
+      "Long side gable continuous over a recessed porch",
+      "Three light supports slightly left of center",
+      "Straight walk meeting the right end of the porch",
+      "Separate open deck behind"
+    ],
+    "lesson": "Cut a partial porch into the main volume and align its approach independently of the porch midpoint.",
+    "compare": "H18",
+    "pin_latlon": [
+      38.30958955,
+      -77.47314394
+    ],
+    "screen": "draft_yard",
+    "source": "tools/regional/buildings/r11/validation_observations.json#VGIN:2320048",
+    "date": "2026-03-26",
+    "basis": "City of Fredericksburg EagleView views from 21 and 26 March 2026, latest capture date. The property record and September 2026 listing identify a 1960 brick ranch.",
+    "caution": "The eave hides the door, and the porch depth remains unknown."
+  },
+  {
+    "ref": "H05",
+    "id": "VGIN:2324496",
+    "address": "1403 Caroline Street",
+    "type": "Narrow house with stacked rear porches",
+    "features": [
+      "Street-facing gable above two floors",
+      "Shallow porch across the front",
+      "Lower, narrower porch roof with stacked supports behind",
+      "Basement below the main floors"
+    ],
+    "lesson": "Support stacked porches on a rear wall independently of the front porch and step the foundations with the slope.",
+    "compare": "U06",
+    "pin_latlon": [
+      38.30780077,
+      -77.46200837
+    ],
+    "screen": "draft_yard",
+    "source": "tools/regional/buildings/r11/fresh_evidence.json#VGIN:2324496",
+    "date": "2026-03-26",
+    "basis": "EagleView city captures on 17, 21 and 26 March 2026. Bright MLS VAFB116646, sold 31 March 2020, identifies the two rear porches. USGS 3DEP flight 2 on 27 December 2022 suggests about 1 m of fall from front to rear.",
+    "caution": "The grade estimate compares median ground elevations in the front and rear quarters of 282 returns 0.5–3 m outside the outline. Verify deck levels separately."
+  },
+  {
+    "ref": "H06",
+    "id": "VGIN:2317416",
+    "address": "207 Amelia Street",
+    "type": "Two-story house on an L-shaped plan",
+    "features": [
+      "Gray siding and pale trim",
+      "Intersecting pitched roofs",
+      "High roof returns over the narrow rear wing"
+    ],
+    "lesson": "Fit an offset ridge and perpendicular wing together, then check the riser height at both ends of the entry tread.",
+    "compare": "H05",
+    "pin_latlon": [
+      38.30461662,
+      -77.46074755
+    ],
+    "screen": "reference",
+    "source": "tools/regional/buildings/r11/README.md",
+    "date": "2026-03-26",
+    "basis": "R11 study of 207 Amelia. City EagleView captures from 17 and 26 March 2026 and USGS 3DEP returns from 27 December 2022. The trial tread rose 11–20 cm across its width.",
+    "caution": "The ridge offset, canopy and stair dimensions are design estimates.",
+    "url": "https://www.redfin.com/VA/Fredericksburg/207-Amelia-St-22401/home/40332026"
+  },
+  {
+    "ref": "H07",
+    "id": "VGIN:2321930",
+    "address": "426 Germania Street",
+    "type": "Three-story end townhouse",
+    "features": [
+      "Staggered row with a side gable and pale bands in the brickwork",
+      "Upper pair of windows beside a single sash",
+      "Exposed end wall with a forward window and a door near the rear",
+      "Deck over a rear garage"
+    ],
+    "lesson": "End a repeated townhouse run at a passage by opening the exposed side wall while keeping the shared wall blank.",
+    "compare": "U07",
+    "pin_latlon": [
+      38.31365233,
+      -77.47138982
+    ],
+    "screen": "reference",
+    "source": "Art/World/ElmPilot/index.json#VGIN:2321930",
+    "date": "2026-03-26",
+    "basis": "Existing authored reference only. ElmPilot associates the end unit with EagleView city views of 21 and 26 March 2026. Its scene owns parts VGIN:2321922 and VGIN:2321927.",
+    "caution": "Construction was underway in March. The inventory links part VGIN:2321924 to this unit, but the 424 Germania scene owns it."
+  },
+  {
+    "ref": "H08",
+    "id": "VGIN:2317604",
+    "address": "133 Caroline Street",
+    "type": "Wide Georgian house on a slope",
+    "features": [
+      "Beaded siding above a brick foundation",
+      "Nine-over-twelve sash below, six-over-nine above except for the six-over-six center",
+      "Four Tuscan columns under a pediment",
+      "Three slate steps to double doors"
+    ],
+    "lesson": "Preserve the window pattern of the main block across a stepped foundation as the ground falls toward the river.",
+    "compare": "U18",
+    "pin_latlon": [
+      38.29550039,
+      -77.45388796
+    ],
+    "screen": "held_entry",
+    "source": "https://www.dhr.virginia.gov/wp-content/uploads/2023/03/111-0095_Sentry_Box_1990_Final_Nomination.pdf#page=5",
+    "date": "1990-01-10",
+    "basis": "Laura Haring, National Register nomination for the Sentry Box, form dated 10 January 1990, section 7, continuation p. 1. USGS 3DEP flight 2 on 27 December 2022 suggests a 2.6 m drop from front to rear.",
+    "caution": "This compares median ground elevations in the streetward and rear quarters of 117 returns 0.5–3 m outside the footprint. Later additions may differ from the nomination."
+  },
+  {
+    "ref": "H09",
+    "id": "VGIN:2316667",
+    "address": "307 Caroline Street",
+    "type": "Three-bay Georgian house",
+    "features": [
+      "Simple door surround with curved leadwork in the fanlight",
+      "Prominent exterior end chimneys",
+      "Shuttered sash windows"
+    ],
+    "lesson": "Fit a semicircular fanlight and its glazing bars inside the recessed entry while keeping the end chimneys outside the wall plane.",
+    "compare": "U13",
+    "pin_latlon": [
+      38.29768657,
+      -77.45551614
+    ],
+    "screen": "draft_road",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=96",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 93, pp. 81–82. Report year, fieldwork 2006–09.",
+    "caution": "Check the arch proportions and chimney offsets against a current street view."
+  },
+  {
+    "ref": "H10",
+    "id": "VGIN:2311787",
+    "address": "712 Kenmore Avenue",
+    "type": "Federal house over an English basement",
+    "features": [
+      "Brick walls and slate roof",
+      "Wide frieze with a band of small hinged windows",
+      "Half-story tucked under the roof"
+    ],
+    "lesson": "Place a row of three-light windows beneath the eaves without adding a full upper story.",
+    "compare": "H20",
+    "pin_latlon": [
+      38.29855521,
+      -77.46419199
+    ],
+    "screen": "draft_road",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=106",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 107, pp. 88 and 92. Report year, fieldwork 2006–09.",
+    "caution": "The survey questions the plaque’s construction year, and the exposed basement height needs checking."
+  },
+  {
+    "ref": "H11",
+    "id": "VGIN:2317149",
+    "address": "400 Hanover Street",
+    "type": "Queen Anne corner house",
+    "features": [
+      "Weatherboards",
+      "Columned porch wrapping the corner",
+      "Separate low L-shaped outline beside the house"
+    ],
+    "lesson": "Turn a porch roof and its line of supports around a corner while retaining the separate mapped outline.",
+    "compare": "H14",
+    "pin_latlon": [
+      38.30078308,
+      -77.4603612
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/r11/frontage_sources.md#L15",
+    "date": "2025-11-10",
+    "basis": "Historic Fredericksburg Foundation comments and city review minutes dated 10 November 2025, reproduced in the 13 January 2026 packet. R11 compared the outline with 27 December 2022 USGS returns.",
+    "caution": "VGIN:2317153 is the likely porch. Its clearances and the outcome of approved work remain open.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_01132026-2109?packet=true#page=25"
+  },
+  {
+    "ref": "H12",
+    "id": "VGIN:2317137",
+    "address": "402 Hanover Street",
+    "type": "Second Empire house",
+    "features": [
+      "Pressed metal mansard with dormers",
+      "Bracketed cornice",
+      "Projecting bay and columned porch"
+    ],
+    "lesson": "Cut dormer openings through the steep lower face of a mansard while preserving the bracketed cornice below.",
+    "compare": "H20",
+    "pin_latlon": [
+      38.30067839,
+      -77.46052343
+    ],
+    "screen": "held_plan",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=119",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 124, pp. 103 and 105. Report year, fieldwork 2006–09.",
+    "caution": "The roof break and dormer setbacks require a measured profile."
+  },
+  {
+    "ref": "H13",
+    "id": "VGIN:2312702",
+    "address": "1100 Prince Edward Street",
+    "type": "Queen Anne tower house",
+    "features": [
+      "Irregular roofline with a round turret and conical cap",
+      "Bay window and decorative gable timbers",
+      "Ionic porch and paired windows"
+    ],
+    "lesson": "Join a round projecting tower to a broken roofline and distribute true window openings around its curve.",
+    "compare": "H14",
+    "pin_latlon": [
+      38.30351304,
+      -77.46366755
+    ],
+    "screen": "workshop",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=120",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 126, pp. 103 and 106. Report year, fieldwork 2006–09.",
+    "caution": "The VGIN outline suggests the curve, but the tower radius and the height where it joins the roof are uncertain."
+  },
+  {
+    "ref": "H14",
+    "id": "VGIN:2324600",
+    "address": "1518 Caroline Street",
+    "type": "Folk Victorian house with a canted bay",
+    "features": [
+      "Two-story angled bay on the south side",
+      "Scrolled brackets above the bay",
+      "Partial porch with square posts on brick piers and a dentil course"
+    ],
+    "lesson": "Terminate a short porch against an angled bay and carry the windows and trim around its oblique faces.",
+    "compare": "U06",
+    "pin_latlon": [
+      38.30920064,
+      -77.46332064
+    ],
+    "screen": "no_walls",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2324600",
+    "date": "2026-05-06",
+    "basis": "City Architectural Review Board memo for COA 2604-0189, dated 6 May 2026, pp. 1 and 4. Existing conditions only, photographs undated.",
+    "caution": "The packet proposes a step replacement and describes an earlier full-width porch. Neither establishes the current step finish.",
+    "url": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_05112026-2163?packet=true#page=121"
+  },
+  {
+    "ref": "H15",
+    "id": "VGIN:2311671",
+    "address": "808 Weedon Street",
+    "type": "Folk Victorian house with a decorated gable",
+    "features": [
+      "Sawtooth shingles",
+      "Molded bargeboard and small pendant at the peak",
+      "Queen Anne window centered in the gable"
+    ],
+    "lesson": "Clip the shingle courses to the rake and window opening while reserving space for the pendant under the peak.",
+    "compare": "H03",
+    "pin_latlon": [
+      38.29766659,
+      -77.46562689
+    ],
+    "screen": "no_walls",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=127",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 135, pp. 112–113. Report year, fieldwork 2006–09.",
+    "caution": "The shingle exposure and window proportions need a close view."
+  },
+  {
+    "ref": "H16",
+    "id": "VGIN:2321496",
+    "address": "409 Pitt Street",
+    "type": "Compact Craftsman house",
+    "features": [
+      "Wide eaves with large brackets and visible rafter tails",
+      "Decorative half-timbering",
+      "Tapered porch columns"
+    ],
+    "lesson": "Space the rafter tails along each roof edge and reserve the bracket positions so the two details clear one another.",
+    "compare": "H17",
+    "pin_latlon": [
+      38.30742361,
+      -77.46547078
+    ],
+    "screen": "no_walls",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=138",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 152, pp. 123–124. Report year, fieldwork 2006–09.",
+    "caution": "The survey treats the timbering as decorative and gives no structural dimensions."
+  },
+  {
+    "ref": "H17",
+    "id": "VGIN:2321424",
+    "address": "1413 Prince Edward Street",
+    "type": "American Foursquare",
+    "features": [
+      "Two stories under a hip roof",
+      "Broad railed porch with heavy square brick posts",
+      "Dark shutters on the upper windows"
+    ],
+    "lesson": "Change porch post size and material on a shared Foursquare plan while preserving the clear stair width.",
+    "compare": "H16",
+    "pin_latlon": [
+      38.30698911,
+      -77.46528525
+    ],
+    "screen": "held_overlap",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=142",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 158, pp. 123 and 127–128. Report year, fieldwork 2006–09.",
+    "caution": "VGIN:2321414 shares the address but is a subordinate part. Verify its likely porch extent and the stair position."
+  },
+  {
+    "ref": "H18",
+    "id": "VGIN:2313026",
+    "address": "1307 Prince Edward Street",
+    "type": "Brick bungalow with an inset porch",
+    "features": [
+      "Hipped roof over a recessed porch",
+      "Grouped sash windows",
+      "Brick porch columns and low masonry walls",
+      "Wide dormer"
+    ],
+    "lesson": "Set a bank of recessed sashes behind masonry porch walls and fit the dormer within the main hip.",
+    "compare": "H04",
+    "pin_latlon": [
+      38.30605308,
+      -77.46468126
+    ],
+    "screen": "workshop",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=143",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 161, pp. 127 and 129. Report year, fieldwork 2006–09. Bright MLS VAFB2007372, leased 28 February 2025, supplies the later level count.",
+    "caution": "A 2025 listing counts three levels and mentions a basement. Confirm which levels face the street.",
+    "url": "https://coldwellbankerelite.com/properties/1307-prince-edward-street-fredericksburg-va-us-22401-vafb2007372"
+  },
+  {
+    "ref": "H19",
+    "id": "VGIN:2311032",
+    "address": "918 Marye Street",
+    "type": "Clipped-gable bungalow",
+    "features": [
+      "Frame cottage with a clipped gable",
+      "Prominent brick chimney",
+      "Arched opening in a projecting porch gable"
+    ],
+    "lesson": "Vary the depth of the small hip that clips a gable while keeping the remaining gable face and trim continuous.",
+    "compare": "H21",
+    "pin_latlon": [
+      38.29801139,
+      -77.46906882
+    ],
+    "screen": "draft_road",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=144",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 162, pp. 127 and 130. Report year, fieldwork 2006–09.",
+    "caution": "The length of the clipped ridge and the porch arch profile are unresolved."
+  },
+  {
+    "ref": "H20",
+    "id": "VGIN:2321587",
+    "address": "1513 Prince Edward Street",
+    "type": "Dutch Colonial Revival house",
+    "features": [
+      "Gambrel with upper windows set into the roof",
+      "Brick lower front with paired windows",
+      "Small bracketed gable at the central door",
+      "Separate cover facing the cross street"
+    ],
+    "lesson": "Fit a broad upper window band into a gambrel and check the small entrance hood against the local stair grade.",
+    "compare": "H12",
+    "pin_latlon": [
+      38.30810707,
+      -77.46600156
+    ],
+    "screen": "draft_road",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2321587",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 148, pp. 120–121, report year. EagleView city views on 21 and 26 March 2026 support the roof form and two covers.",
+    "caution": "Roof breaks remain unmeasured. The Manhattan 3 study estimates a 23% maximum approach grade near the road.",
+    "url": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=135"
+  },
+  {
+    "ref": "H21",
+    "id": "VGIN:2311074",
+    "address": "911 Marye Street",
+    "type": "Tudor Revival cottage",
+    "features": [
+      "Three gabled dormers breaking the eaves",
+      "Six-over-six sash",
+      "Tall corbelled brick chimney at the front",
+      "Round-headed door"
+    ],
+    "lesson": "Extend each dormer wall through the eaves and end the cornice cleanly on either side of the opening.",
+    "compare": "H19",
+    "pin_latlon": [
+      38.29850563,
+      -77.46872616
+    ],
+    "screen": "workshop",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=138",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 151, pp. 123–124. Report year, fieldwork 2006–09.",
+    "caution": "Check the spacing against the chimney before fixing the dormer widths."
+  },
+  {
+    "ref": "H22",
+    "id": "VGIN:2311034",
+    "address": "900 Sunken Road",
+    "type": "Midcentury modern house",
+    "features": [
+      "One low story",
+      "Strong horizontal eaves",
+      "Broad glazing and an area of brick facing"
+    ],
+    "lesson": "Carry a thin roof edge over the setbacks in the plan and fit broad window groups below it.",
+    "compare": "U20",
+    "pin_latlon": [
+      38.29805244,
+      -77.46987107
+    ],
+    "screen": "draft_road",
+    "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=146",
+    "date": "2010",
+    "basis": "William and Mary Center for Archaeological Research, Fredericksburg survey, fig. 166, pp. 131–132. Report year, fieldwork 2006–09.",
+    "caution": "Vegetation obscures part of the survey view, so the roof pitch and glazing divisions remain open."
+  },
+  {
+    "ref": "H23",
+    "id": "VGIN:2317038",
+    "address": "703 Prince Edward Street",
+    "type": "Multi-unit house with a shared porch",
+    "features": [
+      "Two closely spaced doors on the right with two windows to their left",
+      "Central stairs to a full porch with round posts and white balusters",
+      "Paired attic windows in the right-hand gable"
+    ],
+    "lesson": "Place two independent door openings on one side of a shared porch and keep a clear route from the central stairs to each threshold.",
+    "compare": "U19",
+    "pin_latlon": [
+      38.29998085,
+      -77.46088767
+    ],
+    "screen": "workshop",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2317038",
+    "date": "2024-09-15",
+    "basis": "Bright MLS via Homes.com, listing date. The listing describes units on different floors. The undated front photo shows both doors under the same porch roof.",
+    "caution": "The exact door positions and which entrance serves each unit remain unclear.",
+    "url": "https://www.homes.com/property/703-prince-edward-st-fredericksburg-va/kq08hlw8h2v8e/"
+  },
+  {
+    "ref": "H24",
+    "id": "VGIN:2316876",
+    "address": "511 Caroline Street",
+    "type": "Narrow brick house with a gated passage",
+    "features": [
+      "Single sash to the left of a transomed door above an open stoop",
+      "Separate gated passage under a straight lintel on the right",
+      "Two upper sashes on an estimated 4.9 m front"
+    ],
+    "lesson": "Cut a separate opening for the gated passage in the street wall and keep the entrance stoop clear of the gate.",
+    "compare": "H01",
+    "pin_latlon": [
+      38.29914585,
+      -77.45655723
+    ],
+    "screen": "small",
+    "source": "tools/regional/buildings/manhattan3/local_examples.json#VGIN:2316876",
+    "date": "2025-11-07",
+    "basis": "Bright MLS VAFB2009266 via Zillow, listing date. The undated photo shows 511 between the sash and door. The inventory flags this small building as minor. Part VGIN:2316869 shares the address but belongs to another mapped parent.",
+    "caution": "The photo establishes one house door and a gate. The passage depth and destination are unknown.",
+    "url": "https://www.zillow.com/homedetails/511-Caroline-St-Fredericksburg-VA-22401/12251426_zpid/"
+  },
+  {
+    "ref": "H25",
+    "id": "VGIN:2321678",
+    "address": "1606 Charles Street",
+    "type": "Two-story house with a three-bay front",
+    "features": [
+      "White siding and three evenly spaced upper windows",
+      "Two lower windows and a dark door behind a full porch on square posts",
+      "Gray hip facing the street and a taller gable behind"
+    ],
+    "lesson": "Keep three individual upper windows evenly spaced across a narrow wall and align the lower bays independently of the porch posts.",
+    "compare": "H26",
+    "pin_latlon": [
+      38.30904431,
+      -77.46584469
+    ],
+    "screen": "draft_yard",
+    "source": "tools/regional/buildings/r11/holdout_evidence.json#VGIN:2321678",
+    "date": "2026-03-26",
+    "basis": "Two pinned EagleView city views dated 26 March 2026 and indexed photo descriptions from Bright MLS VAFB2009494, listed 1 February 2026. The listing photos are undated.",
+    "caution": "The apparent porch has a separate mapped outline. Check where it meets the main wall before placing the posts.",
+    "url": "https://www.redfin.com/VA/Fredericksburg/1606-Charles-St-22401/home/75092200"
+  },
+  {
+    "ref": "H26",
+    "id": "VGIN:2317539",
+    "address": "309 Fauquier Street",
+    "type": "One-story wood-sided cottage",
+    "features": [
+      "Low gable over one main floor and a basement",
+      "Full-width porch with a low gray roof, white posts and rails",
+      "Brick walk to steps near the center",
+      "Enclosed rear porch and separate deck"
+    ],
+    "lesson": "Fit the porch roof under low eaves and adjust the deck depth to keep the steps aligned with the walk on sloping ground.",
+    "compare": "H25",
+    "pin_latlon": [
+      38.30604016,
+      -77.46336503
+    ],
+    "screen": "draft_yard",
+    "source": "tools/regional/buildings/r11/porch_evidence.json#VGIN:2317539",
+    "date": "2026-03-26",
+    "basis": "Three pinned EagleView city views from 20, 21 and 26 March 2026. The property record identifies a one-story house over a basement. The 2019 listing distinguishes the rear porch from the deck.",
+    "caution": "Few low roof returns support the porch profile. Its height and depth in the R11 trial are estimates.",
+    "url": "https://www.homes.com/property/309-fauquier-st-fredericksburg-va/fnfr7krnmk0kc/"
+  }
+]

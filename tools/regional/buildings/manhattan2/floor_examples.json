@@ -1,0 +1,136 @@
+{
+  "scope": "Fredericksburg development studies only. No target addresses. Dimensions in metres, rounded from project models. Heights run from the entrance deck to the eave unless explicitly marked. Neither a count of occupied rooms nor a survey.",
+  "provenance": {
+    "geography": "VGIN Q4 2026 footprints and Q3 streets (CC0). USGS 3DEP Northern Virginia survey 2, 27 December 2022 (public domain). Roof and grade interpretations remain estimates. See data/README.md.",
+    "R9": "Original procedural designs from tools/regional/buildings/r9/assemble.py, 26 December 2026. Reproduce using the ID in Saved/regional-rollout/R9/sites/sites.json. These are design examples only. Building use, sashes and even the storey count are estimates.",
+    "R11": "Per-ID source dates, URLs, confidence and use in tools/regional/buildings/r11 under the evidence file named below. Private obliques and listing references only, no copied art. Dimensions from the original local study named by each model path under Saved/regional-rollout/R11.",
+    "3L": "Original estimated Market Square elevations in tools/phase3l. Private references received 12–13 December 2026, capture dates unknown. See data/README.md for credits and other dates. Elevation heights are above mid-front grade. The simplified hosts in manhattan/shop_examples.py omit grade changes."
+  },
+  "examples": {
+    "VGIN:2316664": {
+      "name": "Wolfe Street", "study": "R9", "levels": 1, "width": 11.14, "height": 3.17,
+      "reading": "Four bays including one entrance along a wide, low wall. A single row of D kit nine-over-nine windows starts 0.75 above the deck."
+    },
+    "VGIN:2321412": {
+      "name": "Winchester Street", "study": "R9", "levels": 1, "width": 12.57, "height": 4.17,
+      "reading": "Four bays below a 2.4 high roof. A high ridge alone does not imply another full row."
+    },
+    "VGIN:2321617": {
+      "name": "Canal Street", "study": "R9", "levels": 1, "width": 9.02, "height": 4.41,
+      "reading": "Two 2.18 high displays beside a single entrance. The tall fascia occupies part of this one storey."
+    },
+    "VGIN:2324555": {
+      "name": "Pitt Street", "study": "R9", "levels": 2, "width": 7.80, "height": 5.66,
+      "reading": "Three aligned bays, two 2.83 storeys in front. A shed covers one row in the narrower rear addition."
+    },
+    "VGIN:2321639": {
+      "name": "415 Canal Street", "study": "R11", "evidence": "holdout_evidence.json", "model": "shape/pass3",
+      "levels": 1, "attic": true, "height": 2.70,
+      "reading": "Cape Cod. Records disagree between one and a half and two storeys. The study keeps one wall row below intersecting roofs."
+    },
+    "VGIN:2321736": {
+      "name": "1702 Charles Street", "study": "R11", "evidence": "holdout_evidence.json", "model": "shape/pass3",
+      "levels": 1, "attic": true, "height": 3.342,
+      "reading": "Bungalow with one main row and dormer. The earlier model used 1.04 by 1.65 sashes below and three 0.56 by 0.68 lights in the roof."
+    },
+    "VGIN:2321678": {
+      "name": "1606 Charles Street", "study": "R11", "evidence": "holdout_evidence.json", "model": "shape/pass3",
+      "levels": 2, "height": 5.475, "upper_bays": 3,
+      "reading": "Two lower windows, a dark door under a porch and three separate upper lights. The study fits a 2.74 storey and 1.04 by 1.65 sashes to a narrow house."
+    },
+    "VGIN:2317429": {
+      "name": "1106 Princess Anne Street", "study": "R11", "evidence": "holdout_evidence.json", "model": "shape/pass3",
+      "levels": 2, "height": 6.553, "upper_bays": 5,
+      "reading": "Five bays on the two-storey main range. The one-storey rear wing peaks 3.45 above the deck. Check local rear returns independently."
+    },
+    "VGIN:2317019": {
+      "name": "600 Princess Anne Street", "study": "R11", "evidence": "fresh_evidence.json", "model": "split/revised",
+      "levels": 1, "height": 5.562, "front_type": "hall",
+      "reading": "Post office. A single tall hall beneath a flat cap has no clear upper sash row. A tall wall does not require another storey."
+    },
+    "VGIN:2317273": {
+      "name": "410 William Street", "study": "R11", "evidence": "holdout_evidence.json", "model": "shape/pass3",
+      "levels": 2, "height": 8.262, "upper_bays": 6, "front_type": "commercial",
+      "reading": "Bank with large lower glazing and six upper lights. The upper sill sits 4.82 above the model deck."
+    },
+    "William_04": {
+      "name": "Jewel Box", "study": "3L", "model": "william.py / _jewel_box",
+      "levels": 3, "height": 8.929, "width": 6.80, "upper_bays": 3,
+      "reading": "A tall shop with two aligned rows of three narrower lights above. Upper sills at 18.243 and 20.780 NAVD 88, 2.537 apart."
+    },
+    "William_06": {
+      "name": "William Street deli", "study": "3L", "model": "william.py / _green_shop",
+      "levels": 2, "height": 6.306, "width": 7.10, "upper_bays": 3,
+      "reading": "Displays and high transoms below three 1.005 by 1.479 upper sashes. The upper sill is about 4.02 above mid-front grade."
+    },
+    "Caroline_01": {
+      "name": "Oldies But Goodies", "study": "3L", "model": "caroline.py / deco_upper",
+      "levels": 2, "height": 8.636, "width": 7.80, "upper_bays": 4,
+      "reading": "Four 1.065 by 2.51 upper lights above a high retail band. Deep parapet. Upper sill about 4.89 above mid-front grade."
+    }
+  },
+  "rule": "Each family lists the projects that informed the interpretation. Values below are proposed defaults, not observed dimensions. The sash arrays give clear width, height and sill above each floor. Extra ground height is distributed within the available wall. The rear rule requires independent support in the target's roof samples.",
+  "inserts": {
+    "source": "The 611 Caroline Street reading (VGIN:2317086 in r11/fresh_evidence.json, dates and private reference terms there) describes six-over-six wood sash and a dark door. Wolfe Street demonstrates the available fitted_window insert with nine lights in each sash. The dark leaf also appears in the 1606 Charles Street description.",
+    "limits": "Use the divided sash on steep cottages and narrow porch houses. Keep simpler windows on the small-window variant. Dark panel colors below are palette estimates for sheltered entrances, with no change to the graded door placement.",
+    "narrow_porch": {"door": "pine", "terra": "dark"},
+    "tall_porch": {"door": "navy", "terra": "iron"},
+    "steps": {"door": "iron", "terra": "dark"}
+  },
+  "families": {
+    "Single-storey house": {
+      "sources": ["VGIN:2316664", "VGIN:2321412"],
+      "ground": [1.24, 1.38, 0.82]
+    },
+    "Single level with high windows": {
+      "sources": ["VGIN:2316664", "VGIN:2317019"],
+      "ground": [1.34, 0.76, 1.32]
+    },
+    "Tall single level": {
+      "sources": ["VGIN:2317019", "VGIN:2321617"],
+      "ground": [1.12, 1.65, 0.86]
+    },
+    "Single-storey shop": {
+      "sources": ["VGIN:2321617", "VGIN:2317019"],
+      "ground": [1.10, 1.48, 0.96]
+    },
+    "House with attic": {
+      "sources": ["VGIN:2321639", "VGIN:2321736"],
+      "ground": [1.04, 1.65, 0.75], "attic_eave": 3.25
+    },
+    "Shop with attic": {
+      "sources": ["VGIN:2321617", "VGIN:2321736"],
+      "ground": [1.12, 1.72, 0.84], "attic_eave": 4.30
+    },
+    "Narrow two-storey house": {
+      "sources": ["VGIN:2321678", "VGIN:2324555"],
+      "ground": [1.12, 1.62, 0.71], "upper": [0.99, 1.47, 0.72],
+      "extra_ground": 0.16, "upper_pitch": 2.60
+    },
+    "Two-storey house": {
+      "sources": ["VGIN:2317429", "VGIN:2321678"],
+      "ground": [1.09, 1.74, 0.75], "upper": [1.04, 1.65, 0.72],
+      "extra_ground": 0.20, "upper_pitch": 3.25
+    },
+    "Shop with upper windows": {
+      "sources": ["William_06", "VGIN:2317273"],
+      "ground": [1.12, 1.72, 0.84], "upper": [1.01, 1.48, 0.67],
+      "upper_head_reserve": 0.60,
+      "extra_ground": 0.68, "upper_pitch": 2.52
+    },
+    "Tall shop with upper windows": {
+      "sources": ["Caroline_01", "VGIN:2317273"],
+      "ground": [1.12, 1.90, 0.92], "upper": [1.06, 2.27, 0.75],
+      "extra_ground": 0.36, "upper_pitch": 2.00
+    },
+    "Shop with two upper floors": {
+      "sources": ["William_04", "William_06"],
+      "ground": [1.12, 1.72, 0.86], "upper": [1.09, 1.63, 0.63],
+      "extra_ground": 0.72, "upper_pitch": 2.26
+    },
+    "Lower rear wing": {
+      "sources": ["VGIN:2317429", "VGIN:2324555"],
+      "ground": [1.04, 1.48, 0.79]
+    }
+  }
+}
