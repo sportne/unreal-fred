@@ -1,0 +1,109 @@
+{
+  "reviewed": "2026-12-26",
+  "scope": "Evidence only. Preserve the three original holds, opening estimates and placement masks. Physical use in 2026 and passage at grade require separate checks.",
+  "blind_record": "amelia_observations.json",
+  "blind_style": "unknown",
+  "blind_style_note": "All three observations omitted style. Historical descriptions below are separate evidence.",
+  "sources": {
+    "obliques": {
+      "reference": "amelia_observations.json, per-ID viewer URLs and pin checks",
+      "dates": "2026-03-17 south, 2026-03-26 east, north and west",
+      "use": "City viewer, private visual comparison only"
+    },
+    "plans": {
+      "reference": "Art/World/R3a/evidence.json, regional02 plan",
+      "dates": "VGIN 2026 Q4 footprints and Q3 streets",
+      "use": "CC0 geography. Ground, shell, opening choices and address associations remain estimates."
+    },
+    "survey": {
+      "reference": "https://usgs-lidar-public.s3.amazonaws.com/VA_NorthernVA_2_B22/ept.json",
+      "dates": "Flown 2022-12-27, retrieved 2026-12-12",
+      "use": "USGS 3DEP public domain. Roof interpretations are estimates."
+    },
+    "listing": {
+      "reference": "https://www.redfin.com/VA/Fredericksburg/207-Amelia-St-22401/home/40332026",
+      "dates": "Reviewed 2026-12-26, underlying record and image dates unknown",
+      "use": "Property description for comparison only"
+    },
+    "dhr": {
+      "reference": "https://va-fredericksburg.civicplus.com/AgendaCenter/ViewFile/Item/16219?fileID=13609#page=16",
+      "dates": "Virginia DHR 111-0132-0337, surveyed 2006-10-11, form printed 2022-10-17, pp. 16–18",
+      "use": "Reference only"
+    },
+    "inspection": {
+      "reference": "https://va-fredericksburg.civicplus.com/AgendaCenter/ViewFile/Item/16219?fileID=13609#page=9",
+      "dates": "City photographs 2022-03-07, pp. 9–12",
+      "use": "Reference only"
+    },
+    "restoration": {
+      "reference": "https://va-fredericksburg.civicplus.com/DocumentCenter/View/28751/FY23-24-PCv-Annual-Report---w-Cover-Letter#page=35",
+      "dates": "City FY2023–24 report, p. 35, photograph date unknown",
+      "use": "Reference only"
+    },
+    "garage": {
+      "reference": "https://va-fredericksburg.civicplus.com/AgendaCenter/ViewFile/Agenda/_03092026-2134?packet=true#page=80",
+      "dates": "City packet 2026-03-09, p. 80, includes 2026-02-09 staff memorandum",
+      "use": "Reference only"
+    },
+    "revision": {
+      "reference": "https://va-fredericksburg.civicplus.com/AgendaCenter/ViewFile/Agenda/_12142026-2229?packet=true#page=115",
+      "dates": "City packet 2026-12-14, p. 115",
+      "use": "Reference only"
+    }
+  },
+  "method": {
+    "command": "python -B tools/regional/buildings/r11/roof_check.py",
+    "units": "Meters. Absolute elevations NAVD 88. Regional02 plan vertex i is the origin for edge i. u follows that edge, v points inward. Depth rows span [v, v+1).",
+    "sample": "Survey 2, classes 1 or 6, inside outline inset 0.35 m and above model ground by more than 2.2 m unless specified. All selected returns were class 1. Trees and walls may contribute.",
+    "fit": "Select 16–17.8 m inclusive after inspection at 2317430 only. Center u and v on the mean of the four plan vertices. For each axis fit z = center_z - pitch * abs(axis - offset) by least squares. Compare offsets -0.125, 0 and +0.125 m around center to reproduce the plotted section. Report minimum RMS within this grid. Negative pitch means an inverted section. Inset and full samples overlap."
+  },
+  "sites": {
+    "VGIN:2317416": {
+      "address": "207 Amelia Street",
+      "identification_confidence": "moderate",
+      "style": "unknown",
+      "original_hold": "non-rectangular footprint",
+      "features": [
+        {"feature": "use", "choice": "Likely two-story house. Occupancy unknown.", "confidence": "moderate", "sources": ["listing", "obliques"]},
+        {"feature": "walls", "choice": "Muted gray wood siding with pale trim. Replace plum only in a trial.", "confidence": "moderate", "sources": ["listing", "obliques", "plans"]},
+        {"feature": "roof", "choice": "Intersecting dark gray pitches. Shingle finish uncertain. Flat seed inconsistent.", "confidence": "moderate", "sources": ["obliques", "survey", "plans"]},
+        {"feature": "profile", "choice": "Edge 4 depth medians at 0–1, 1–2 and 4–5 m are 21.19, 21.65 and 20.18 m. The rear arm at v ≥ 5.69 has 19 of 27 returns above 20 m and median 20.65 m. Near the cutback at u > 4.24 and 3 < v < 5.69, nine fall below 19.5 m and ten exceed 20 m. Retain a tall rear arm.", "confidence": "moderate", "sources": ["survey", "plans"]},
+        {"feature": "ridge estimates", "choice": "Try a front ridge parallel to edge 4 at v about 1.8 m, z about 21.8 m and a rear ridge near u 2 m, z about 21.5 m. Verify the junction and rear termination.", "confidence": "low", "sources": ["survey", "obliques"]},
+        {"feature": "openings", "choice": "Retain the Amelia edge 4 fallback. The aerial counts agree with the seed but establish neither spacing nor threshold.", "confidence": "low", "sources": ["obliques", "plans"]}
+      ],
+      "hold": "Check roof junction, entrance position and grade before release."
+    },
+    "VGIN:2317425": {
+      "address": "1100 Caroline Street",
+      "identification_confidence": "moderate",
+      "style": "unknown",
+      "original_hold": "non-rectangular footprint",
+      "features": [
+        {"feature": "use", "choice": "Documented dwelling. A commercial place label cannot resolve present occupancy.", "confidence": "high", "sources": ["dhr", "garage"]},
+        {"feature": "historical style", "choice": "The survey calls it a Queen Anne and Colonial Revival transition in prose and Folk Victorian in the style field.", "confidence": "high", "sources": ["dhr"]},
+        {"feature": "frontage", "choice": "Caroline side, corresponding to edge 9 and adjoining setback. Edge 6 faces Amelia. The observer reversed their roles.", "confidence": "high", "sources": ["dhr", "inspection", "plans", "obliques"]},
+        {"feature": "walls", "choice": "Red-painted weatherboards, pale trim, yellow pediments and raised brick foundation. Reject the aerial brick-wall impression. The west wall was pale in 2022. Its current finish is uncertain.", "confidence": "high", "sources": ["dhr", "inspection", "restoration", "obliques"]},
+        {"feature": "roof", "choice": "Two full stories and an attic under a complex dark shingled roof. Pedimented projections on Caroline and Amelia, west two-story wing, low northwest shed and one-story hipped porch wrapping the corner on square posts. Keep the third full opening level out of trials.", "confidence": "high", "sources": ["dhr", "inspection", "restoration", "survey"]},
+        {"feature": "rear and north", "choice": "Photo p. 11 supports a west gable. The survey also records a north projection and balcony. A north pediment is difficult to locate in p. 10 or the height profile. Leave its position unresolved.", "confidence": "low", "sources": ["dhr", "inspection", "survey"]},
+        {"feature": "profile", "choice": "Edge 9 medians in selected zones are 17.27 m near the porch (u < 4.5, v < 2, n=12), 24.16 m at center (5 ≤ u ≤ 6.5, 6 ≤ v < 9, n=8), 21.64 m in the west (u < 8.5, v ≥ 13, n=48), and 17.35 m in the mixed northwest strip (u ≥ 8.5, v ≥ 13, n=8). These heights guide massing only.", "confidence": "moderate", "sources": ["survey", "plans"]},
+        {"feature": "historic openings", "choice": "The survey records three transomed façade entrances. Photo p. 12 shows two side by side and a third set back, a tripartite arched window and a small attic opening with diamond detail. Do not assign three doors to a single plan edge.", "confidence": "high", "sources": ["dhr", "inspection"]},
+        {"feature": "current openings", "choice": "Retain the edge 9 door as fallback only. Primary door, current counts, bay positions and thresholds unverified.", "confidence": "low", "sources": ["obliques", "plans", "restoration"]}
+      ],
+      "hold": "Check setback, roof joins, attic, porch and door alignment against current street views."
+    },
+    "VGIN:2317430": {
+      "address": "Possible 1104 Caroline Street garage",
+      "identification_confidence": "moderate",
+      "style": "unknown",
+      "original_hold": "low sill",
+      "features": [
+        {"feature": "use", "choice": "Probable detached garage. The 1104 lot formerly served as 1100's side yard. The documented garage faces Amelia. Demolition approval and later residential or commercial plans do not establish completion.", "confidence": "moderate", "sources": ["garage", "revision", "dhr", "obliques"]},
+        {"feature": "roof", "choice": "One-story front gable with ridge parallel to edges 0 and 2. The inset fit uses 40 of 96 returns, ridge z 17.628 m or 4.44 m above model ground, pitch 0.416, RMS 0.037 m. The full fit uses 50 of 121 returns, RMS 0.035 m against an inverted perpendicular fit at 0.453 m. The seed is 10.15 m above ground. High returns may include canopy.", "confidence": "moderate", "sources": ["survey", "plans", "obliques", "garage"]},
+        {"feature": "finish", "choice": "Dark gray-brown roof and pale walls appear plausible. The documented garage has asphalt shingles and wood siding. Trim unknown.", "confidence": "low", "sources": ["obliques", "garage"]},
+        {"feature": "openings", "choice": "Conditional on parcel match, the south roll-up would face edge 1 and the east door and window edge 2. No opening changes.", "confidence": "low", "sources": ["garage", "plans", "obliques"]},
+        {"feature": "access", "choice": "VGIN:2317421 crosses the plan centerline beyond edge 1. No points pass the standard filter there. Relaxing height to more than 1 m above ground gives 16 returns at 15.63–15.72 m. A flat metal carport was surveyed in front of the garage in 2006. Its identity, clearance and present access remain unknown.", "confidence": "low", "sources": ["dhr", "plans", "survey"]}
+      ],
+      "hold": "Keep low-sill hold. Verify parcel, current condition and access. Exclude from confirmed homes."
+    }
+  }
+}

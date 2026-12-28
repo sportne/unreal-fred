@@ -1,6 +1,6 @@
 # R8i · Regional performance reference
 
-Run `Saved/regional-rollout/R8i/Launch.cmd` on the build machine. The packaged map is `/Game/World/Regional/L_RegionalStream`. Use [R8a](R8a.md) for rollback and [R8b](R8b.md) to isolate the combined effect of collision and terrain. The main project still opens Market Square. The [R10 review](R10.md) covers source recovery and the scope of a future integration.
+Run `Saved/regional-rollout/R8i/Launch.cmd` on the build machine. The packaged map is `/Game/World/Regional/L_RegionalStream`. The [R8b measurements](R8b.md) provide the comparison for collision and terrain. The main project still opens Market Square. The [R10 review](R10.md) covers source recovery and the scope of a future integration.
 
 ## What changed
 

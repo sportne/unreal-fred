@@ -1,0 +1,269 @@
+{
+  "note": "Blind first impressions only. See README.md for corrections, confidence and source terms before using these records.",
+  "retrieved": "2026-12-26",
+  "sites": [
+    {
+      "id": "VGIN:2317416",
+      "pin_check": "Red pin on small irregular gray house just west of larger red brick house at intersection; neighboring small red-roof structure to west. Ground pin projects onto roof.",
+      "identification_confidence": "moderate",
+      "roof": {
+        "shape": "intersecting pitched roofs, predominantly gabled",
+        "color": "dark gray",
+        "finish": "shingle-like",
+        "confidence": "moderate"
+      },
+      "walls": {
+        "color": "gray / muted light gray",
+        "finish": "siding-like",
+        "confidence": "moderate"
+      },
+      "use_evidence": "Small house-like mass, residential-scale windows and entrance.",
+      "trim": "Pale window surrounds and corner trim; small projecting entry details appear reddish.",
+      "entrance": "Street-facing entry appears near end of long frontage, steps at grade; exact location uncertain.",
+      "uncertainties": [
+        "Trees and roof overhang hide rear walls.",
+        "Opening counts are estimates from oblique views."
+      ],
+      "edges": [
+        {
+          "edge": 0,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Short return, obscured."
+        },
+        {
+          "edge": 1,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Rear return partly hidden."
+        },
+        {
+          "edge": 2,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Short return."
+        },
+        {
+          "edge": 3,
+          "doors": null,
+          "windows_by_floor": [
+            null,
+            null
+          ],
+          "confidence": "low",
+          "notes": "Side wall partly screened."
+        },
+        {
+          "edge": 4,
+          "doors": 1,
+          "windows_by_floor": [
+            2,
+            3
+          ],
+          "confidence": "low",
+          "notes": "Street frontage, approximate counts; door location uncertain."
+        },
+        {
+          "edge": 5,
+          "doors": null,
+          "windows_by_floor": [
+            null,
+            null
+          ],
+          "confidence": "low",
+          "notes": "End wall partly visible."
+        }
+      ],
+      "oblique_dates": {
+        "north": "2026-03-26",
+        "east": "2026-03-26",
+        "south": "2026-03-17",
+        "west": "2026-03-26"
+      },
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30461648&x=-77.46074802",
+      "edge_order": "regional02"
+    },
+    {
+      "id": "VGIN:2317425",
+      "pin_check": "Red pin on red brick house east of gray irregular house, near intersection; pale rear wall and complex gray roof distinguish it from nearby buildings.",
+      "identification_confidence": "moderate",
+      "roof": {
+        "shape": "complex hipped and gabled intersecting roof",
+        "color": "dark gray with lighter gray sections",
+        "finish": "shingle-like",
+        "confidence": "moderate"
+      },
+      "walls": {
+        "color": "red brick on principal faces, pale gray or cream rear section",
+        "finish": "masonry and siding-like rear finish",
+        "confidence": "moderate"
+      },
+      "use_evidence": "Residential-scale two-story house with regular sash-like windows.",
+      "trim": "White window surrounds and light cornice; brick chimney visible.",
+      "entrance": "Street-facing doorway likely on south frontage; foliage obscures threshold.",
+      "uncertainties": [
+        "Tree canopy obscures the street frontage and small returns.",
+        "Rear wall appears pale, material uncertain."
+      ],
+      "edges": [
+        {
+          "edge": 0,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Very short return."
+        },
+        {
+          "edge": 1,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Recessed wall obscured."
+        },
+        {
+          "edge": 2,
+          "doors": null,
+          "windows_by_floor": [
+            null,
+            null
+          ],
+          "confidence": "low",
+          "notes": "Rear wall screened by trees."
+        },
+        {
+          "edge": 3,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Short return."
+        },
+        {
+          "edge": 4,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Short return."
+        },
+        {
+          "edge": 5,
+          "doors": null,
+          "windows_by_floor": [
+            null,
+            null
+          ],
+          "confidence": "low",
+          "notes": "Side wall partly obscured."
+        },
+        {
+          "edge": 6,
+          "doors": null,
+          "windows_by_floor": [
+            2,
+            3
+          ],
+          "confidence": "low",
+          "notes": "Principal brick frontage, estimated."
+        },
+        {
+          "edge": 7,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Small return."
+        },
+        {
+          "edge": 8,
+          "doors": null,
+          "windows_by_floor": [
+            null,
+            null
+          ],
+          "confidence": "low",
+          "notes": "Projecting portion partly hidden."
+        },
+        {
+          "edge": 9,
+          "doors": null,
+          "windows_by_floor": [
+            1,
+            2
+          ],
+          "confidence": "low",
+          "notes": "Pale end wall visible from oblique."
+        }
+      ],
+      "oblique_dates": {
+        "north": "2026-03-26",
+        "east": "2026-03-26",
+        "south": "2026-03-17",
+        "west": "2026-03-26"
+      },
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30474674&x=-77.46051222",
+      "edge_order": "regional02"
+    },
+    {
+      "id": "VGIN:2317430",
+      "pin_check": "Red pin on small detached rectangular structure behind gray house and west of red brick house; tree cover partly overlaps roof.",
+      "identification_confidence": "moderate",
+      "roof": {
+        "shape": "simple gable",
+        "color": "dark gray brown",
+        "finish": "shingle-like",
+        "confidence": "moderate"
+      },
+      "walls": {
+        "color": "pale gray / beige",
+        "finish": "siding-like",
+        "confidence": "low"
+      },
+      "use_evidence": "Small detached outbuilding-like form; use unclear.",
+      "trim": null,
+      "entrance": null,
+      "uncertainties": [
+        "Canopy obscures much of wall area.",
+        "No reliable door or window counts."
+      ],
+      "edges": [
+        {
+          "edge": 0,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Obscured by vegetation."
+        },
+        {
+          "edge": 1,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Wall not clearly visible."
+        },
+        {
+          "edge": 2,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Wall partly hidden."
+        },
+        {
+          "edge": 3,
+          "doors": null,
+          "windows_by_floor": null,
+          "confidence": "low",
+          "notes": "Wall partly hidden."
+        }
+      ],
+      "oblique_dates": {
+        "north": "2026-03-26",
+        "east": "2026-03-26",
+        "south": "2026-03-17",
+        "west": "2026-03-26"
+      },
+      "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30481500&x=-77.46073730",
+      "edge_order": "regional02"
+    }
+  ]
+}

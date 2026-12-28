@@ -1,0 +1,10 @@
+{
+  "VGIN:2317518": {"street_edge": 2, "approach": "right"},
+  "VGIN:2312735": {"street_edge": 1, "approach": "right"},
+  "VGIN:2312757": {"street_edge": 1, "approach": "left"},
+  "VGIN:2312669": {"street_edge": 1, "approach": "right"},
+  "VGIN:2317539": {"street_edge": 1, "approach": "center"},
+  "VGIN:2312821": {"street_edge": 1, "approach": "unknown"},
+  "VGIN:2312678": {"street_edge": 1, "approach": "left"},
+  "VGIN:2313070": {"street_edge": 1, "approach": "unknown"}
+}

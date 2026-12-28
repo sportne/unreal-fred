@@ -1,0 +1,308 @@
+{
+  "VGIN:2324369": {
+    "name": "1305 Princess Anne Street",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1305-princess-anne-st-fredericksburg-va-22401-cfb/",
+      "https://www.trulia.com/home/1305-princess-anne-st-fredericksburg-va-22401-12251340"
+    ],
+    "dates": "Tax records through 2026, sale 2008-04-30. Renovation and observation dates unknown. Accessed 2026-12-27 UTC.",
+    "basis": "Property attributes and Trulia text. Reference only. No imagery retained.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "cream",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30655345&x=-77.46246736",
+    "id": "VGIN:2324369",
+    "verified": true,
+    "research_s": 32,
+    "web_calls": 4,
+    "aerial": {
+      "note": "Two floors, white or pale cream walls with dark window accents. Short dark gray hipped roof, short ridge appears perpendicular to Princess Anne. Partial-width dark porch on SW, offset to the right from the street with a lower canopy on SE. Three upper windows to street. Wall finish and precise door position unclear. Includes viewer and research setup, initial ineffective zoom and rotation clicks.",
+      "elapsed_seconds": 87,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. At the end of a row next to a blue house with solar panels, opposite the paved lot.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30655345&x=-77.46246736",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "Two-story 1910 house with wood siding, a metal hip roof and 120 sq ft porch. The ground floor plus porch total about 72.5 m², close to the 75.2 m² ticket. A short ridge perpendicular to Princess Anne is plausible if the hip follows the longer plan axis.",
+    "uncertainty": "Records alone, before independent aerial pin verification. No pin check. Porch side, width, enclosure, ridge direction, paint and bays unconfirmed. Renovations reported since 2008."
+  },
+  "VGIN:2317086": {
+    "name": "611 Caroline Street",
+    "sources": [
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/10983?fileID=9122",
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/20444?fileID=19095#page=7"
+    ],
+    "dates": "City ARB 2020-03-09. Later HFFI comments on COA 2401-0021. Capture dates unknown. Accessed 2026-12-27 UTC.",
+    "basis": "City feature inventory, indexed street and entrance photo descriptions and HFFI testimony. Reference only, no images retained.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "brick",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30028587&x=-77.45722332",
+    "id": "VGIN:2317086",
+    "verified": true,
+    "research_s": 38,
+    "web_calls": 7,
+    "aerial": {
+      "note": "Two floors visible, reddish brown brick appearance, pale trim. Dark gray side-gabled roof with ridge parallel to Caroline, flatter stepped sections behind and several chimney stacks. SW street face has a projecting window bay at left and dark covered entry with steps at right. Deep shadow obscures the porch details, rear heights and roof finish.",
+      "elapsed_seconds": 34,
+      "views": 4,
+      "dates": {
+        "N": "2026-01-20",
+        "W": "2026-03-26",
+        "S": "2026-03-17",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. N pin projects over a tall adjacent building. E, W and S locate the narrow house in shadow between that tower and a broad gray hip.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30028587&x=-77.45722332",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "Two-story red-brown Flemish bond brick house form, dark side gable with ridge parallel to Caroline, chimney at left and one-story rear addition. Six-over-six wooden sash with sandstone sills. Likely three bays, two lower window groups and a right-hand raised portico with prominent white columns, dark door and patterned transom. Business signs proposed.",
+    "uncertainty": "Records alone, before independent aerial pin verification. Door number 611 supports identity. No independent pin check. One caption suggests storefront glass, others show domestic sash. Indexed descriptions disagree on shutter color and column section. Verify roof covering and bays before modeling."
+  },
+  "VGIN:2317019": {
+    "name": "600 Princess Anne Street",
+    "sources": [
+      "https://www.dhr.virginia.gov/wp-content/uploads/2024/09/111-5496_Fall_Hill_Av_Medical_HD_2024_PIF_for_WEB.pdf#page=60",
+      "https://www.countyoffice.org/property-record-600-princess-anne-st-fredericksburg-va-22401-ad6/"
+    ],
+    "dates": "DHR 2024 Fall Hill Avenue Medical Historic District form, section 8 pp. 56–57. Property record lists 1973. Observation date unknown. Accessed 2026-12-27 UTC.",
+    "basis": "DHR architectural comparison and property attributes, text for reference only.",
+    "confidence": "high",
+    "type": "shop",
+    "type_confidence": "moderate",
+    "finish": "cream",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29966662&x=-77.45897216",
+    "id": "VGIN:2317019",
+    "verified": true,
+    "research_s": 48,
+    "web_calls": 9,
+    "aerial": {
+      "note": "One visible entrance level, taller main hall with no clear upper window row. Tan walls, very broad white flat roof without ridge, lower light gray roof wrapping the NE and SE faces, rear loading platform roof and separate NW canopy. Deep shaded entrance under projecting fascia on NE facing Princess Anne, with narrow tall dark openings toward the south. Door count and interior levels unknown.",
+      "elapsed_seconds": 40,
+      "views": 4,
+      "dates": {
+        "N": "2026-01-20",
+        "W": "2026-03-26",
+        "S": "2026-03-17",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. Large stepped rectangle between the vehicle yard and visitor parking. Distinct double equipment cluster visible in each direction.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29966662&x=-77.45897216",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "1973 Brutalist U.S. Post Office. One story, flat roof without ridge, five front bays. Pale tan brick veneer. Glass doors in aluminum frames right of center with fixed glazing beside them. Cantilevered canopy with cream fluted concrete repeated on the deep roof edge band. Band continues over a blank south elevation.",
+    "uncertainty": "Records alone, before independent aerial pin verification. Address and large ticket consistent. Pin and entrance edge unchecked. Shop describes the commercial entrance only. Cream approximates the light palette, ordinary red brick would misrepresent the veneer. Roof covering unknown."
+  },
+  "VGIN:2324496": {
+    "name": "1403 Caroline Street",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1403-caroline-st-fredericksburg-va-22401-d01/",
+      "https://www.redfin.com/VA/Fredericksburg/1403-Caroline-St-22401/home/106400301",
+      "https://www.homes.com/property/1403-caroline-st-fredericksburg-va/3e0sgc8v2r65j/"
+    ],
+    "dates": "Bright MLS VAFB116646 sold 2020-03-31, property record through tax year 2026. Observation dates unknown. Accessed 2026-12-27 UTC.",
+    "basis": "Property attributes and listing text. Reference only, no imagery retained.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30780077&x=-77.46200837",
+    "id": "VGIN:2324496",
+    "verified": true,
+    "research_s": 40,
+    "web_calls": 6,
+    "aerial": {
+      "note": "Two floors, light cream to gray wall color, dark openings with pale trim. Gray front gable facing SW, ridge perpendicular to Caroline, small stack toward the middle. Shallow full-width light roof over the street entrance, lower narrow rear porch roof with stacked supports. Branches and shadows obstruct the door and lower windows, material uncertain.",
+      "elapsed_seconds": 36,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. Matches the narrow detached house beside the walled green lot. Retried an initially blank east view.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30780077&x=-77.46200837",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "1906 frame house, two stories over a basement. Wood siding, masonry foundation and a composition shingle gable roof. Covered porch across front and double covered porches at rear. Listing calls the house Colonial. A ridge perpendicular to Caroline would follow the long plan axis, a low-confidence inference only.",
+    "uncertainty": "Records alone, before independent aerial pin verification. Three listing levels likely include the basement. No pin check. Porch supports, rear arrangement, gable orientation, colors and bays unconfirmed. Exclude nearby 1411 photo descriptions."
+  },
+  "VGIN:2321715": {
+    "name": "1615 Charles Street",
+    "sources": [
+      "https://www.redfin.com/VA/Fredericksburg/1615-Charles-St-22401/home/113032094"
+    ],
+    "dates": "2016 new construction listing. Sold Apr 2017. Redfin county update 2026-10-23. Capture dates unknown. Accessed 2026-12-27 UTC.",
+    "basis": "Redfin public facts APN 72 1615 and Bright MLS 1000396471. Photo links gave no usable visual description. Reference only. No image reuse.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30938348&x=-77.46558051",
+    "id": "VGIN:2321715",
+    "verified": true,
+    "research_s": 45,
+    "web_calls": 7,
+    "aerial": {
+      "note": "Two stories, pale off-white walls and dark window openings. Long charcoal-gray roof with hipped street end, main ridge perpendicular to Charles. Full SW porch under a separate low dark roof, light posts, railing and steps to left from street. Small rear cover and pergola-like structure. Wall finish and far roof end less certain.",
+      "elapsed_seconds": 48,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. Long narrow house one in from the corner, between a similar pale house and flowering tree. Rechecked east after blank tiles.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30938348&x=-77.46558051",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "Two-story detached house. Listing specifies HardiPlank-type cladding, shingle roof, crawl space and 9 ft main-level ceilings. Assessor 2,194 sq ft vs listing estimate 2,330. Half the assessed area is about 102 m² vs ticket 97 m².",
+    "uncertainty": "Records alone, before independent aerial pin verification. MLS offered finish selection, so as-built cladding needs verification. Unknown colors, roof form, ridge direction, porch and bays. Exclude 1617 Charles porch description. No footprint pin check."
+  },
+  "VGIN:2321587": {
+    "name": "1513 Prince Edward Street",
+    "sources": [
+      "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=135",
+      "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=134",
+      "https://www.redfin.com/VA/Fredericksburg/1513-Prince-Edward-St-22401/home/106399404",
+      "https://www.trulia.com/home/1513-prince-edward-st-fredericksburg-va-22401-12251678"
+    ],
+    "dates": "2010 survey Fig. 148 dates house to 1942, assessor to 1941. Jan 2021 sale. Capture date unknown. Accessed 2026-12-27 UTC.",
+    "basis": "City survey text and indexed photo description, Redfin and Trulia property text. Two web responses failed to parse and are counted. Reference only. No image reuse.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "brick",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30810707&x=-77.46600156",
+    "id": "VGIN:2321587",
+    "verified": true,
+    "research_s": 53,
+    "web_calls": 6,
+    "aerial": {
+      "note": "Two levels including the upper window band within a gray gambrel-like roof, main ridge parallel to Prince Edward. Red-brown brick appearance with pale trim and gray upper siding. Compact centered gabled entry canopy SW, second small portico on NW end toward cross street. Pale boxy low rear addition. Exact roof breaks, trim and door details uncertain.",
+      "elapsed_seconds": 23,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. Corner lot beside a neighboring dormered house. Matched by cross street, stepped end profile and detached structures behind.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30810707&x=-77.46600156",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "Two-story Dutch Colonial Revival. Survey photo index shows gambrel, brick lower front, paired windows on both floors, dark upper shutters, central bracketed gable canopy and tall right chimney. Trulia records slate. Ridge likely parallel to street with broad shed dormer, inferred from survey subtype.",
+    "uncertainty": "Records alone, before independent aerial pin verification. Roof orientation and dormer unconfirmed. Exact bay count, upper cladding, paint and current condition uncertain. No footprint pin check."
+  },
+  "VGIN:2320944": {
+    "name": "616 Stuart Street",
+    "sources": [
+      "https://www.countyoffice.org/property-record-616-stuart-st-fredericksburg-va-22401-6ea/",
+      "https://www.redfin.com/VA/Fredericksburg/616-Stuart-St-22401/home/75092055"
+    ],
+    "dates": "Built 1935. Sold Jan 2025, Redfin county update 2026-05-13. Inspection date unknown. Accessed 2026-12-27 UTC.",
+    "basis": "CountyOffice parcel 7779-87-8244 and MLS VAFB2007314 text. No usable matching indexed image. Reference only. No image reuse.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30908381&x=-77.46875221",
+    "id": "VGIN:2320944",
+    "verified": true,
+    "research_s": 42,
+    "web_calls": 7,
+    "aerial": {
+      "note": "Two floors, white to very light gray walls. Pale silver-gray gable, ridge perpendicular to Stuart. Low full front porch roof NW, pale supports and a short walk to the sidewalk. Two dark awning-like features above the porch, similar dark accents at the rear. Door position and roof finish unknown.",
+      "elapsed_seconds": 40,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. White narrow house between darker uneven roofs and a boxy pale neighbor. North tiles needed a second pass.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30908381&x=-77.46875221",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "Stucco detached house with two reported levels (Redfin 1.8), composition-shingle gable and 98 sq ft porch. First floor plus porch about 56.7 m² versus 58.2 m² outline. A full-width porch about 1.6 m deep could fit the narrow end, an estimate only.",
+    "uncertainty": "Records alone, before independent aerial pin verification. Cape Cod record vs Colonial MLS. Porch location, cover, ridge direction, color and bays unknown. Discard Staunton VA namesake including Newtown survey. No footprint pin check."
+  },
+  "VGIN:2320836": {
+    "name": "625 Maury Street",
+    "sources": [
+      "https://www.redfin.com/VA/Fredericksburg/625-Maury-St-22401/home/106319715",
+      "https://www.countyoffice.org/property-record-625-maury-st-fredericksburg-va-22401-6e9/"
+    ],
+    "dates": "Built 1925. Redfin county update 2026-01-16. Inspection date unknown. Accessed 2026-12-27 UTC.",
+    "basis": "Redfin and CountyOffice property text, likely shared assessor data. No usable indexed image. Reference only. No image reuse.",
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30852878&x=-77.46870402",
+    "id": "VGIN:2320836",
+    "verified": true,
+    "research_s": 32,
+    "web_calls": 5,
+    "aerial": {
+      "note": "Two stories, white walls with pale railings. Gray front gable with a small stack, ridge perpendicular to Maury. Broad SE porch under gray shed roof, stair at left from street, three upper openings. Additional small SW side stoop and hood. Adjacent rear gable has its own stairs, physical connection uncertain. Wall and roof materials unverified.",
+      "elapsed_seconds": 25,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin verified in four camera look directions. Pin over front house between a curved driveway and a much longer gray neighbor. Rear gabled structure is distinct from the pinned street volume.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30852878&x=-77.46870402",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26 EST (2026-12-27 UTC)"
+    },
+    "notes": "Two-story house, vinyl per Redfin (aluminum/vinyl in CountyOffice), composition-shingle gable. Porch 126 sq ft, deck separately recorded. Ground floor plus porch about 60.0 m² fits 58.8 m² outline better than 400 sq ft garage. Full-width porch on narrow end would be 1.7 m deep, hypothetical.",
+    "uncertainty": "Records alone, before independent aerial pin verification. Legal description spans 625 and 627, lots 46 and 47. Porch side, cover, ridge orientation, colors and openings unknown. No footprint pin check."
+  }
+}

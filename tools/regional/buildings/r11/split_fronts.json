@@ -1,0 +1,8 @@
+{
+  "VGIN:2324369": {"porch_side": "SW", "porch_span": "partial_right"},
+  "VGIN:2317086": {"flat_rear": true},
+  "VGIN:2324496": {"porch_side": "SW", "porch_span": "full"},
+  "VGIN:2321715": {"porch_side": "SW", "porch_span": "full", "rear_gable": true},
+  "VGIN:2320944": {"porch_side": "NW", "porch_span": "full"},
+  "VGIN:2320836": {"porch_side": "SE", "porch_span": "full"}
+}

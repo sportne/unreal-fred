@@ -1,0 +1,2068 @@
+{
+  "scope": "27 December 2026 UTC. R11D locked block. Observations are reference only, no photographs licensed for redistribution. A reported edge is an observer estimate and can conflict with the street. The trial is isolated and no site is marked accepted.",
+  "inventory": {
+    "address_clues": 24,
+    "area_m2": 11392.94,
+    "block_rank": 45,
+    "boundary_sha256": "953a5cdd7905cee12ed626aa6d0b501f6c70ee68d7e53beefcf645329d6cb203",
+    "distance_m": 549.15,
+    "eligible": 11,
+    "holds": {
+      "outside candidate inventory: small or ancillary": 20,
+      "outside candidate inventory: workshop proxy": 9,
+      "protected: selected / street and grade fit": 2,
+      "unknown inventory ID": 5
+    },
+    "ids_sha256": "073240c99da4d0b72086db38f5a2ce3617297b482af379d92135405781b844d0",
+    "kinds": {
+      "building": 32,
+      "part": 15
+    },
+    "prior_r11_checked": [
+      "amelia_observations.json",
+      "decisions.json",
+      "facade_evidence.json",
+      "frontage_sources.md",
+      "fresh_evidence.json",
+      "holdout_evidence.json",
+      "one_shot.json",
+      "porch_evidence.json",
+      "validation_observations.json"
+    ],
+    "prior_r9": 8,
+    "provenance": {
+      "addresses": "NAD 20260930 via Overture 2026-11-18.0, public domain US",
+      "dates": "City footprint files dated 2026-12-12. Retrieval not logged.",
+      "footprints": "VGIN 2026 Q4 CC0",
+      "frame": "local tmerc m (tools/phase4c/common.TMERC); lonlat WGS84",
+      "generated": "2026-12-14T13:28:30-0500",
+      "inputs": {
+        "Saved/phase4b/procedural/regional02/plan.json": "455e16c1b65b5860969f81782208fc94726e6538c63c63059b0523fc4661ef69",
+        "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+        "Saved/regional-rollout/R11/queue/tickets.json": "8d30c6fd1f11dbae2c7c1d05b568b2639a712180d1d71d9246bf376fa0ab4551",
+        "Saved/regional-rollout/R3/grade/SM_WP_C2_terrain_block_xyz.npy": "d9b5fefddae0494d15b2754bd607338890efa5005781930298476ba173509405",
+        "Saved/regional-rollout/R3a/buildings/inventory.json": "e6f4762a1513297571ef9dbb80f4e521c333e8554f9a7f161cb0d70ca53c2ddf",
+        "Saved/regional-rollout/R9/sites/sites.json": "ba81bcc402f56e33d2c220d7fb2110cd0dd7d5a5bf18ca11281af696b3d6e95d",
+        "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7"
+      },
+      "inventory": "Saved/phase4c/references/inventory/buildings.json",
+      "roads": "VGIN 2026 Q3 CC0, retrieved 2026-12-13 via Roads 06",
+      "terrain": "R3 C2 LOD0 coverage checked under all source polygons"
+    },
+    "queue": 13,
+    "research": 21,
+    "sampling_clues": 17,
+    "source_count": 47,
+    "uncertainty": "Addresses, part links and R3a reasons are clues only. Use ticket pins for identification. R9 trials give no occupancy evidence. Supplementary research never releases holds."
+  },
+  "sites": {
+    "VGIN:2321400": {
+      "kind": "part",
+      "parent": "VGIN:2321436",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321402": {
+      "kind": "building",
+      "parent": null,
+      "result": "protected: selected / street and grade fit"
+    },
+    "VGIN:2321406": {
+      "kind": "part",
+      "parent": "VGIN:2321438",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321429": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321429",
+        "name": "1401 Charles Street",
+        "street": "Charles St",
+        "type": "multifamily",
+        "verified": true,
+        "stories": 2,
+        "roof": "flat",
+        "finish": "concrete block",
+        "roof_finish": "metal",
+        "porch": null,
+        "porch_notes": "No porch established by these sources.",
+        "notes": "The 1919 building has a single-family tax label and a duplex style code. The sale and rental descriptions count four units, and a 2026 listing advertises unit D.",
+        "uncertainty": "The public-record category shown on Redfin implies five or more units. The residential use is clearer than the present count. Exterior coating and entrances need checking.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1401-charles-st-fredericksburg-va-22401-cd6/",
+          "https://www.redfin.com/VA/Fredericksburg/1401-Charles-St-22401/home/106400576",
+          "https://www.zumper.com/address/1401-charles-st-fredericksburg-va-22401-usa",
+          "https://www.compass.com/homedetails/1401-Charles-St-Unit-D-Fredericksburg-VA-22401/1VA2NV_pid/"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2018-10 sale listing and public facts updated 2026-10-23.",
+          "Undated rental building summary.",
+          "2026-05-21 rental listing VAFB2010342."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30699764&x=-77.46406059",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "low",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 3,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": null,
+        "porch": false,
+        "porch_span": "none",
+        "railing": false,
+        "light_porch": false,
+        "stories": 2,
+        "roof": "flat",
+        "finish": "mist",
+        "wall_material": "masonry",
+        "roof_finish": "dark membrane",
+        "trim": "dark",
+        "style": "commercial",
+        "note": "Pin on square dark flat roof beside street; pale gray walls, parapet and dark windows. Street-side entrance obscured by trees. Adjacent pitched roofs are separate."
+      }
+    },
+    "VGIN:2321431": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321434": {
+      "kind": "part",
+      "parent": "VGIN:2321438",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321436": {
+      "kind": "building",
+      "parent": null,
+      "result": "geometry: approach leaves sampled neighborhood",
+      "record": {
+        "id": "VGIN:2321436",
+        "name": "309 Hawke Street",
+        "street": "Hawke St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "wood siding",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The property summary attributes 89 sq ft to a porch.",
+        "notes": "Both property sources describe a 1909 house. Realtor identifies it as detached, and a 2019 sale distinguishes this house from the 1409 Charles row units.",
+        "uncertainty": "Porch position, enclosure and coverage remain unknown.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-309-hawke-st-fredericksburg-va-22401-ceb/",
+          "https://www.realtor.com/realestateandhomes-detail/309-Hawke-St_Fredericksburg_VA_22401_M55513-04104",
+          "https://www.homes.com/property/1409-charles-st-fredericksburg-va/4z0z6hsy6bhr1/"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Undated property summary.",
+          "2019-01-25 sale covering six properties. Used only to check the separate addresses and building types."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30692941&x=-77.46381563",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "low"
+        },
+        "street_edge": 1,
+        "entrance_edge": 1,
+        "approach": "right",
+        "porch_side": "SE",
+        "porch": true,
+        "porch_span": "partial_right",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "front_gable",
+        "finish": "mist",
+        "wall_material": "siding",
+        "roof_finish": "dark shingles",
+        "trim": "white",
+        "style": null,
+        "note": "Long gray gabled structure with white trim, arched side openings and small covered entry at street end. Trees obscure much of the long wall.",
+        "observed_counts": [
+          {
+            "edge": 1,
+            "doors": 1,
+            "windows_by_floor": [
+              1,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Small covered entry at street end; upper windows visible"
+          }
+        ]
+      }
+    },
+    "VGIN:2321437": {
+      "kind": "part",
+      "parent": "VGIN:2321436",
+      "result": "attached part outside R3a"
+    },
+    "VGIN:2321438": {
+      "kind": "building",
+      "parent": null,
+      "result": "minimum shell without indexed walls",
+      "record": {
+        "id": "VGIN:2321438",
+        "name": "307 Hawke Street",
+        "street": "Hawke St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "wood siding",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The property summary attributes 51 sq ft to a porch.",
+        "notes": "The 1909 building is recorded as a single unit. The rental lists a detached house with a main and an upper level.",
+        "uncertainty": "Porch position, enclosure and coverage remain unknown.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-307-hawke-st-fredericksburg-va-22401-cec/",
+          "https://www.redfin.com/VA/Fredericksburg/307-Hawke-St-22401/home/106399163",
+          "https://www.coldwellbankerhomes.com/va/fredericksburg-fredericksburg-city-county/307-hawke-st/pid_70864845/",
+          "https://www.homes.com/property/1409-charles-st-fredericksburg-va/4z0z6hsy6bhr1/"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Public facts updated 2026-08-03.",
+          "2026-05-28 rental VAFB2010148.",
+          "2019-01-25 sale covering six properties. Used only to check the separate addresses and building types."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30700032&x=-77.46370724",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 9,
+        "entrance_edge": 9,
+        "approach": "left",
+        "porch_side": "SE",
+        "porch": true,
+        "porch_span": "partial_left",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "front_gable",
+        "finish": "taupe",
+        "wall_material": "siding",
+        "roof_finish": "brown shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Pin on two-story pale sided house with brown gable and small covered front stoop. Rear extends into lower roofed additions. Neighboring long gray building is separate.",
+        "observed_counts": [
+          {
+            "edge": 9,
+            "doors": 1,
+            "windows_by_floor": [
+              null,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Covered entry and two upper windows on street end"
+          }
+        ]
+      }
+    },
+    "VGIN:2321443": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321443",
+        "name": "1403 Charles Street",
+        "street": "Charles St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "vinyl siding",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The property record lists 108 sq ft of porch. The rental also identifies a porch.",
+        "notes": "The rental describes a detached house and narrows the broad siding category to vinyl. The 1909 building has one recorded unit.",
+        "uncertainty": "Porch location, span and enclosure are unresolved.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1403-charles-st-fredericksburg-va-22401-cd4/",
+          "https://www.redfin.com/VA/Fredericksburg/1403-Charles-St-22401/home/106400486",
+          "https://www.homes.com/property/1403-charles-st-fredericksburg-va/g8904kwwcl0qn/",
+          "https://www.homes.com/property/1409-charles-st-fredericksburg-va/4z0z6hsy6bhr1/"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Public facts updated 2026-10-23.",
+          "2024-03 listing description.",
+          "2019-01-25 sale covering six properties. Used only to check the separate addresses and building types."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30708220&x=-77.46413193",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "low",
+          "porch": "low",
+          "porch_span": "low",
+          "railing": "low",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": null,
+        "porch": null,
+        "porch_span": null,
+        "railing": null,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "side_gable",
+        "finish": "mist",
+        "wall_material": "siding",
+        "roof_finish": "dark shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "N and W show dark pitched roof behind flat-roof masonry neighbor; S shows pitched profile, E tree-screened long wall. Street end is obscured; entrance and porch unresolved."
+      },
+      "changes": [
+        "stories"
+      ],
+      "holds": {
+        "roof": "median roof error 0.679 m exceeds baseline by over 0.20 m"
+      },
+      "blind_review": {
+        "art": "trial",
+        "faith": "trial",
+        "note": "Dark roof edges and upper windows restore a clear two-story profile. Check gable orientation against the side-gable note. Entry and porch remain uncertain."
+      },
+      "draft_front": 0
+    },
+    "VGIN:2321447": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321448": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321453": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321453",
+        "name": "1405 Charles Street",
+        "street": "Charles St",
+        "type": "house",
+        "verified": true,
+        "stories": null,
+        "roof": "gable",
+        "finish": null,
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The record lists 95 sq ft of porch, and the rental confirms the feature.",
+        "notes": "The 1909 detached house has three stories and wood siding in the tax summary. The rental lists two levels and fiber cement siding.",
+        "uncertainty": "The floor count and cladding conflict. Check whether an upper space is a full story and where the porch sits.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1405-charles-st-fredericksburg-va-22401-cd8/",
+          "https://www.homes.com/property/1405-charles-st-fredericksburg-va/dm28wzv02tbf9/",
+          "https://www.homes.com/property/1409-charles-st-fredericksburg-va/4z0z6hsy6bhr1/"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2026-02 listing description.",
+          "2019-01-25 sale covering six properties. Used only to check the separate addresses and building types."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30713679&x=-77.46417845",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 1,
+        "entrance_edge": 1,
+        "approach": "center",
+        "porch_side": "SE",
+        "porch": true,
+        "porch_span": "full",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "side_gable",
+        "finish": "mist",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Pale gray two-story house with gabled main roof and a covered, railed street porch. Rear stair and adjacent roofs visible from west and south.",
+        "observed_counts": [
+          {
+            "edge": 1,
+            "doors": null,
+            "windows_by_floor": [
+              null,
+              3
+            ],
+            "confidence": "moderate",
+            "note": "Porch and upper windows along street facade"
+          }
+        ]
+      }
+    },
+    "VGIN:2321461": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321472": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321472",
+        "name": "1407 Charles Street",
+        "street": "Charles St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "cedar",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The recorded porch area is 54 sq ft.",
+        "notes": "The 2002 house has a detached structure type. The rental identifies cedar within the wood category in the property summary.",
+        "uncertainty": "Check whether cedar is exposed on each side. Porch position, span and enclosure remain unknown.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1407-charles-st-fredericksburg-va-22401-cd2/",
+          "https://www.homes.com/property/1407-charles-st-fredericksburg-va/6nzvwkbgklg3e/",
+          "https://www.homes.com/property/1409-charles-st-fredericksburg-va/4z0z6hsy6bhr1/"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2025-07 listing description.",
+          "2019-01-25 sale covering six properties. Used only to check the separate addresses and building types."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30726763&x=-77.46409280",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "low",
+          "porch_side": "low",
+          "porch": "low",
+          "porch_span": "low",
+          "railing": "low",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": 2,
+        "approach": null,
+        "porch_side": null,
+        "porch": null,
+        "porch_span": null,
+        "railing": null,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "front_gable",
+        "finish": "taupe",
+        "wall_material": "siding",
+        "roof_finish": "dark shingles",
+        "trim": "white",
+        "style": "rowhouse",
+        "note": "Long narrow two-story gabled building in row. W and S show small covered steps at NE end; SW street end is screened. E shows largely blank long wall.",
+        "observed_counts": [
+          {
+            "edge": 2,
+            "doors": 1,
+            "windows_by_floor": [
+              null,
+              1
+            ],
+            "confidence": "moderate",
+            "note": "Covered steps and upper window at end"
+          }
+        ]
+      },
+      "changes": [
+        "finish"
+      ],
+      "holds": {
+        "entrance": "different street and entrance walls"
+      },
+      "blind_review": {
+        "art": "trial",
+        "faith": "trial",
+        "note": "Taupe siding, steps and a dark gable give the narrow house depth and match the blank flank. Check the off-center ridge and unverified entry."
+      },
+      "draft_front": 0
+    },
+    "VGIN:2321479": {
+      "kind": "part",
+      "parent": "VGIN:2321491",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321489": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321489",
+        "name": "1411 Charles Street",
+        "street": "Charles St",
+        "type": "house",
+        "verified": true,
+        "stories": null,
+        "roof": "gable",
+        "finish": null,
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The rental describes a screened porch between the kitchen and rear yard. The 242 sq ft assessment total gives no breakdown by side.",
+        "notes": "The 1939 house is listed as detached. CountyOffice counts one story and the rental counts two levels. Homes.com describes wood siding while Trulia reports nonwood shingles.",
+        "uncertainty": "Full floor count, cladding and any separate front porch remain uncertain.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1411-charles-st-fredericksburg-va-22401-cdb/",
+          "https://www.homes.com/property/1411-charles-st-fredericksburg-va/np4scmeklx63h/",
+          "https://www.trulia.com/home/1411-charles-st-fredericksburg-va-22401-12251613"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2023-03 rental description.",
+          "Undated property details."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30739132&x=-77.46428667",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 4,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": "SE",
+        "porch": true,
+        "porch_span": "full",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "other",
+        "finish": "mist",
+        "wall_material": "siding",
+        "roof_finish": "brown-gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Blue-gray house with complex intersecting roof and prominent dormers. E view shows railed covered street porch; N and W show multiple roof planes. Door location screened."
+      },
+      "changes": [
+        "finish"
+      ],
+      "holds": {
+        "roof": "unsupported or unknown roof",
+        "entrance": "conflicting street_edge",
+        "porch": "retained procedural entrance and all mapped solids"
+      },
+      "blind_review": {
+        "art": "trial",
+        "faith": "unknown",
+        "note": "Stepped massing and corner trim improve the blank flank. Hold for street evidence. Neither shows the distinctive dormers, intersecting pitches or railed porch."
+      },
+      "draft_front": 3
+    },
+    "VGIN:2321491": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321491",
+        "name": "1409 Charles Street",
+        "street": "Charles St",
+        "type": "multifamily",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": null,
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The parcel record lists 240 sq ft of porch without allocating it by unit.",
+        "notes": "The 1939 property is classified as multifamily. A portfolio sale distinguishes six row units here from five separate houses on Charles and Hawke.",
+        "uncertainty": "The sale mentions fiber cement while the parcel record indicates aluminum or vinyl. Check individual units and porch boundaries separately.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1409-charles-st-fredericksburg-va-22401-9d0/",
+          "https://www.homes.com/property/1409-charles-st-fredericksburg-va/4z0z6hsy6bhr1/"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2019-01-25 portfolio sale."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30734275&x=-77.46415961",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "low",
+          "porch_side": "low",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 1,
+        "entrance_edge": 1,
+        "approach": null,
+        "porch_side": null,
+        "porch": false,
+        "porch_span": "none",
+        "railing": false,
+        "light_porch": false,
+        "stories": 2,
+        "roof": "side_gable",
+        "finish": "mist",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "rowhouse",
+        "note": "Long narrow two-story row with gray siding and repeated windows. Several small individual door canopies on SE wall, no continuous porch. Trees obscure some bays."
+      }
+    },
+    "VGIN:2321492": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321492",
+        "name": "1408 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "commercial",
+        "verified": true,
+        "stories": 1,
+        "roof": "hip",
+        "finish": "aluminum or vinyl siding",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The assessment lists 21 sq ft of porch without giving its position.",
+        "notes": "The 1992 property has a commercial classification. A business directory independently matches the address.",
+        "uncertainty": "The precise commercial activity and current occupancy are unconfirmed. Verify the small porch against the entrance.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1408-princess-anne-st-fredericksburg-va-22401-30b/",
+          "https://www.yellowpages.com/fredericksburg-va/mip/black-knight-technology-inc-493085780"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Undated business directory entry."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30739331&x=-77.46356099",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "low",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "low"
+        },
+        "street_edge": 1,
+        "entrance_edge": 1,
+        "approach": "right",
+        "porch_side": null,
+        "porch": false,
+        "porch_span": "none",
+        "railing": false,
+        "light_porch": false,
+        "stories": 1,
+        "roof": "hip",
+        "finish": "cream",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": null,
+        "note": "Long single-story light-sided building with hipped shingle roof, shuttered windows and a door along the paved side. No porch visible. End walls partly screened by trees.",
+        "observed_counts": [
+          {
+            "edge": 1,
+            "doors": 1,
+            "windows_by_floor": null,
+            "confidence": "moderate",
+            "note": "Door and repeated shuttered windows visible, count partly screened"
+          }
+        ]
+      }
+    },
+    "VGIN:2321493": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321504": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321504",
+        "name": "1413 Charles Street",
+        "street": "Charles St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "vinyl siding",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The listing identifies a front porch. The parcel record gives 87 sq ft of porch in total.",
+        "notes": "The 1999 detached house has two levels. The listing identifies vinyl siding and a garage.",
+        "uncertainty": "Porch span and enclosure need a current check. The listing predates the target year.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1413-charles-st-fredericksburg-va-22401-cd9/",
+          "https://www.homes.com/property/1413-charles-st-fredericksburg-va/8ngmmeqlnfl58/"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2018-12 listing description."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30748244&x=-77.46435422",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": "SE",
+        "porch": true,
+        "porch_span": "partial_left",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "side_gable",
+        "finish": "cream",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Pale two-story gabled house. Street view shows a covered railed porch partly hidden by tree. Side gable largely blank. Entry location unclear."
+      },
+      "changes": [
+        "stories",
+        "finish"
+      ],
+      "holds": {
+        "roof": "median roof error 0.936 m exceeds baseline by over 0.20 m",
+        "entrance": "conflicting street_edge",
+        "porch": "retained procedural entrance and all mapped solids"
+      },
+      "blind_review": {
+        "art": "trial",
+        "faith": "trial",
+        "note": "Cream siding and a pitched roof fit the blank side gable. Hold for a street view showing the covered railed porch. Both views mainly show blank walls."
+      },
+      "draft_front": 5
+    },
+    "VGIN:2321509": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321510": {
+      "kind": "part",
+      "parent": "VGIN:2321524",
+      "result": "attached part outside R3a"
+    },
+    "VGIN:2321511": {
+      "kind": "part",
+      "parent": "VGIN:2321524",
+      "result": "attached part outside R3a"
+    },
+    "VGIN:2321512": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321513": {
+      "kind": "part",
+      "parent": "VGIN:2321526",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321514": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321514",
+        "name": "1412-1414 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "unknown",
+        "verified": false,
+        "likely_use": "multifamily",
+        "stories": 2,
+        "roof": "gable",
+        "finish": null,
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The assessment at 1414 lists 80 sq ft of porch for the parcel. The allocation by address is unknown.",
+        "notes": "The legal description covers 1412 and 1414. The 1919 property has a single-family label but a duplex style code. Both rentals describe a duplex, and 1414 is listed as semi-detached.",
+        "uncertainty": "Two street numbers share the record. Unit limits and entrances are unresolved. The 1414 listing reports wood siding while the parcel record indicates aluminum or vinyl.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1414-princess-anne-st-fredericksburg-va-22401-cee/",
+          "https://www.apartments.com/1412-princess-anne-st-fredericksburg-va/ngvvtvm/",
+          "https://www.coldwellbankerhomes.com/va/fredericksburg-fredericksburg-city-county/1414-princess-anne-st/pid_71013352/"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Undated rental at 1412.",
+          "2026-08-01 rental VAFB2010178 at 1414."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30754909&x=-77.46353521",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "low",
+          "porch": "low",
+          "porch_span": "low",
+          "railing": "low",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 2,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": null,
+        "porch": null,
+        "porch_span": null,
+        "railing": null,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "side_gable",
+        "finish": "cream",
+        "wall_material": "siding",
+        "roof_finish": "dark shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Pale two-story main gable beside the street with lower rear additions. W view shows street-side windows and possible small entry screened by branches; porch and door unresolved."
+      },
+      "changes": [
+        "finish"
+      ],
+      "holds": {},
+      "blind_review": {
+        "art": "trial",
+        "faith": "trial",
+        "note": "Cream side gable, vent, raised entry and sills read well from both angles. Lower rear additions and duplex entry arrangement remain unverified."
+      },
+      "draft_front": 2
+    },
+    "VGIN:2321518": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321518",
+        "name": "310-312 Pitt Street",
+        "street": "Pitt St",
+        "type": "unknown",
+        "verified": false,
+        "likely_use": "multifamily",
+        "stories": 2,
+        "roof": "flat",
+        "finish": "vinyl siding",
+        "roof_finish": "metal",
+        "porch": null,
+        "porch_notes": "The assessment lists a deck and patio. Neither establishes a porch.",
+        "notes": "The 2015 sale names 310 and 312 together as a duplex. A 2025 rental identifies 312 separately. The 1939 property appears under 310 with a single-family tax label.",
+        "uncertainty": "Both numbers refer to the sale property. The unit boundary and separate entrances cannot be assigned to one house. Vinyl is specifically reported at 312.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-310-pitt-st-fredericksburg-va-22401-cc3/",
+          "https://www.redfin.com/VA/Fredericksburg/310-Pitt-St-22401/home/40332244",
+          "https://www.trulia.com/home/312-pitt-st-fredericksburg-va-22401-2110683852"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2015-06 sale listing.",
+          "2025-08-18 rental description."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30758225&x=-77.46445994",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "low",
+          "porch": "moderate",
+          "porch_span": "low",
+          "railing": "low",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": 0,
+        "approach": "sidewalk",
+        "porch_side": null,
+        "porch": false,
+        "porch_span": null,
+        "railing": null,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "flat",
+        "finish": "cream",
+        "wall_material": "masonry",
+        "roof_finish": "dark membrane",
+        "trim": "dark shutters",
+        "style": "vernacular",
+        "note": "Two red doors and dark shutters on street frontage. Two chimney stacks on low roof. Side wall mostly plain.",
+        "observed_counts": [
+          {
+            "edge": 0,
+            "doors": 2,
+            "windows_by_floor": [
+              4,
+              6
+            ],
+            "confidence": "moderate",
+            "note": "Two red doors, dark shutters and regularly spaced windows."
+          }
+        ]
+      }
+    },
+    "VGIN:2321524": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321524",
+        "name": "1416 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": null,
+        "finish": "vinyl siding",
+        "roof_finish": "shingle",
+        "porch": true,
+        "porch_notes": "The sale describes a front porch. Its property details distinguish the balcony.",
+        "notes": "The parcel record identifies residential use with few building details. The sale lists a detached house with two levels and vinyl siding.",
+        "uncertainty": "Redfin public facts give 2022 and the sale data on Trulia give 2023. Roof shape, front porch width and balcony position remain uncertain.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1416-princess-anne-st-fredericksburg-va-22401-4c1/",
+          "https://www.redfin.com/VA/Fredericksburg/1416-Princess-Anne-St-22401/home/175468537",
+          "https://www.trulia.com/home/1416-princess-anne-st-fredericksburg-va-22401-2070092494"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2024-06-07 sale and public facts.",
+          "2024-06-07 sale details."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30759947&x=-77.46366609",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": 0,
+        "porch": true,
+        "porch_span": "full",
+        "railing": true,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "dark gray",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Long narrow two-story building, dark siding, white trim, porch at street end. Solar panels on one roof slope. Door obscured.",
+        "observed_counts": [
+          {
+            "edge": 3,
+            "doors": 0,
+            "windows_by_floor": [
+              3,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Three lower and two upper windows visible on long side."
+          }
+        ]
+      }
+    },
+    "VGIN:2321526": {
+      "kind": "building",
+      "parent": null,
+      "result": "geometry: no clear graded front entrance",
+      "record": {
+        "id": "VGIN:2321526",
+        "name": "308 Pitt Street",
+        "street": "Pitt St",
+        "type": "house",
+        "verified": true,
+        "stories": 3,
+        "roof": "gable",
+        "finish": "aluminum or vinyl siding",
+        "roof_finish": null,
+        "porch": true,
+        "porch_notes": "The current parcel summary assigns 30 sq ft to a porch.",
+        "notes": "Realtor identifies a detached house built in 2019 with at least three levels. CountyOffice counts three. The older dwelling in the 2010 historic survey predates the recorded construction.",
+        "uncertainty": "The survey cannot establish the current roof or entrance. Roof covering, treatment of the upper floor and porch position remain open.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-308-pitt-st-fredericksburg-va-22401-cc5/",
+          "https://www.realtor.com/realestateandhomes-detail/308-Pitt-St_Fredericksburg_VA_22401_M64401-71668",
+          "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=48"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Undated property summary.",
+          "2010 city historic district survey, fig. 32. Historical comparison only."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30762200&x=-77.46435037",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": 0,
+        "approach": "steps",
+        "porch_side": 0,
+        "porch": true,
+        "porch_span": "partial",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "gray",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Gray two-story house with attic gable, small covered front landing and white stair rails. Rear deck visible.",
+        "observed_counts": [
+          {
+            "edge": 0,
+            "doors": 1,
+            "windows_by_floor": [
+              1,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Small hood and stair at front; windows to right."
+          }
+        ]
+      }
+    },
+    "VGIN:2321527": {
+      "kind": "part",
+      "parent": "VGIN:2321524",
+      "result": "attached part outside R3a"
+    },
+    "VGIN:2321528": {
+      "kind": "part",
+      "parent": "VGIN:2321526",
+      "result": "attached part outside R3a"
+    },
+    "VGIN:2321531": {
+      "kind": "part",
+      "parent": "VGIN:2321540",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321533": {
+      "kind": "part",
+      "parent": "VGIN:2321542",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321536": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary",
+      "record": {
+        "id": "VGIN:2321536",
+        "name": "306 Pitt Street",
+        "street": "Pitt St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "flat",
+        "finish": "vinyl siding",
+        "roof_finish": "rolled roofing",
+        "porch": true,
+        "porch_notes": "The parcel record gives 24 sq ft of porch. The sale lists a porch and a patio separately.",
+        "notes": "The 1939 house is listed as detached. The 2025 sale describes roof and siding work in 2022 and identifies vinyl siding.",
+        "uncertainty": "Check roof pitch and covering after the reported work. Porch placement and enclosure remain unknown.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-306-pitt-st-fredericksburg-va-22401-cda/",
+          "https://www.redfin.com/VA/Fredericksburg/306-Pitt-St-22401/home/106399394"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2025-11 sale listing."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30767237&x=-77.46422934",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": 0,
+        "approach": "steps",
+        "porch_side": 0,
+        "porch": true,
+        "porch_span": "full",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "flat",
+        "finish": "light gray",
+        "wall_material": "siding",
+        "roof_finish": "light membrane",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Small two-story box with flat roof and dark porch awning, white porch rails.",
+        "observed_counts": [
+          {
+            "edge": 0,
+            "doors": 1,
+            "windows_by_floor": [
+              null,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Two upper windows above porch; lower opening partly shaded."
+          }
+        ]
+      }
+    },
+    "VGIN:2321537": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321540": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321540",
+        "name": "1418 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "commercial",
+        "verified": true,
+        "stories": 2,
+        "roof": "hip",
+        "finish": "aluminum or vinyl siding",
+        "roof_finish": "composition shingle",
+        "porch": null,
+        "porch_notes": "The reviewed records do not establish a porch.",
+        "notes": "The property summary classifies the 1893 building as commercial retail. The 2026 commercial sale advertisement offers it as office space.",
+        "uncertainty": "Broad commercial use is supported. Confirm current street appearance independently of the advertised use.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1418-princess-anne-st-fredericksburg-va-22401-59a/",
+          "https://www.commercialsearch.com/commercial-property/us/va/fredericksburg/1418-princess-anne-st/"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Commercial sale listing updated 2026-11-05."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30768697&x=-77.46365405",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "low",
+          "porch": "moderate",
+          "porch_span": "low",
+          "railing": "low",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 3,
+        "entrance_edge": 3,
+        "approach": "walk",
+        "porch_side": null,
+        "porch": false,
+        "porch_span": null,
+        "railing": null,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "hip",
+        "finish": "light gray",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Two-story light house under hipped roof, red front door and regular white-trimmed windows. Neighbors obscure sides.",
+        "observed_counts": [
+          {
+            "edge": 3,
+            "doors": 1,
+            "windows_by_floor": [
+              2,
+              3
+            ],
+            "confidence": "moderate",
+            "note": "Red door on street side with windows to right."
+          }
+        ]
+      },
+      "changes": [
+        "roof"
+      ],
+      "holds": {
+        "entrance": "unknown approach"
+      },
+      "blind_review": {
+        "art": "tie",
+        "faith": "unknown",
+        "note": "Hold for a true front view. The hip roof is visible obliquely, but neither pair shows any openings to check the red door or regular white trim."
+      },
+      "draft_front": 1
+    },
+    "VGIN:2321541": {
+      "kind": "part",
+      "parent": "VGIN:2321542",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321542": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321542",
+        "name": "304 Pitt Street",
+        "street": "Pitt St",
+        "type": "house",
+        "verified": true,
+        "stories": 3,
+        "roof": "gable",
+        "finish": "aluminum or vinyl siding",
+        "roof_finish": "composition shingle",
+        "porch": null,
+        "porch_notes": "The records reviewed do not establish a porch.",
+        "notes": "The city identified new detached construction at this address in October 2015. The property record and Trulia give 2016 as the building year.",
+        "uncertainty": "Confirm how the upper floor reads from the street and whether an entrance roof exists.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-304-pitt-st-fredericksburg-va-22401-cd3/",
+          "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/3088?fileID=2609#page=3",
+          "https://www.trulia.com/home/304-pitt-st-fredericksburg-va-22401-242066748"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2015-10 city construction activity report, p. 3.",
+          "Undated property summary."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30771716&x=-77.46413110",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "moderate",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 3,
+        "entrance_edge": 3,
+        "approach": "steps",
+        "porch_side": 3,
+        "porch": true,
+        "porch_span": "partial",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "gray",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Gray gabled house with projecting front bay, small covered entry to right and roof dormer. Rear gable has windows and door.",
+        "observed_counts": [
+          {
+            "edge": 3,
+            "doors": 1,
+            "windows_by_floor": [
+              2,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Front bay windows and recessed entry under small hood."
+          }
+        ]
+      }
+    },
+    "VGIN:2321543": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321545": {
+      "kind": "building",
+      "parent": null,
+      "result": "minimum shell without indexed walls",
+      "record": {
+        "id": "VGIN:2321545",
+        "name": "1420 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "house",
+        "verified": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "vinyl siding and stone",
+        "roof_finish": "architectural shingle and metal",
+        "porch": true,
+        "porch_notes": "The listing identifies an upper-level screened porch and a deck. It does not resolve the ground-floor frontage.",
+        "notes": "The 2017 house is listed as detached with two levels. The sale reports both shingle and metal roofing and adds stone to the siding description.",
+        "uncertainty": "Roof materials and stone have no documented extent by elevation. A front porch remains unconfirmed.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1420-princess-anne-st-fredericksburg-va-22401-cea/",
+          "https://www.coldwellbankerhomes.com/va/fredericksburg-fredericksburg-city-county/1420-princess-anne-st/pid_60316023/",
+          "https://www.trulia.com/home/1420-princess-anne-st-fredericksburg-va-22401-295476570"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2024-08-20 sale VAFB2006336.",
+          "2024-08-20 sale VAFB2006336, additional listing fields."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30774844&x=-77.46371285",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "low",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 3,
+        "entrance_edge": null,
+        "approach": "walk",
+        "porch_side": 3,
+        "porch": true,
+        "porch_span": "full",
+        "railing": null,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "gray",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Long two-story gray building with street-end gable and covered landing, light porch roof. Two-level rear porch with white posts. Entrance obscured."
+      }
+    },
+    "VGIN:2321548": {
+      "kind": "part",
+      "parent": "VGIN:2321545",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321549": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2321549",
+        "name": "302 Pitt Street",
+        "street": "Pitt St",
+        "type": "house",
+        "verified": true,
+        "stories": null,
+        "roof": "gable",
+        "finish": "vinyl siding",
+        "roof_finish": "composition shingle",
+        "porch": true,
+        "porch_notes": "The sale places a porch at the front and a patio behind the house. Recorded porch area is 90 sq ft.",
+        "notes": "The 1919 detached house has vinyl siding in the sale listing. CountyOffice reports three stories and Redfin reports 2.2.",
+        "uncertainty": "The records do not establish the number of full floors or the span of the front porch.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-302-pitt-st-fredericksburg-va-22401-ce0/",
+          "https://www.redfin.com/VA/Fredericksburg/302-Pitt-St-22401/home/106400315"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "2022-09 sale listing and undated public facts."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30777788&x=-77.46400281",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 3,
+        "entrance_edge": null,
+        "approach": "steps",
+        "porch_side": 3,
+        "porch": true,
+        "porch_span": "full",
+        "railing": true,
+        "light_porch": true,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "white",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "White two-story main block with gable roof, rear dormer and smaller side addition. Dark porch roof and white rails. Door in shadow.",
+        "observed_counts": [
+          {
+            "edge": 3,
+            "doors": null,
+            "windows_by_floor": [
+              null,
+              2
+            ],
+            "confidence": "moderate",
+            "note": "Two upper windows, covered porch below."
+          }
+        ]
+      }
+    },
+    "VGIN:2321550": {
+      "kind": "part",
+      "parent": "VGIN:2321549",
+      "result": "outside candidate inventory: small or ancillary"
+    },
+    "VGIN:2321560": {
+      "kind": "building",
+      "parent": null,
+      "result": "estimate pending independent review",
+      "record": {
+        "id": "VGIN:2321560",
+        "name": "1422-1424 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "unknown",
+        "verified": false,
+        "likely_use": "multifamily",
+        "stories": 2,
+        "roof": "gable",
+        "finish": "aluminum or vinyl siding",
+        "roof_finish": "metal",
+        "porch": null,
+        "porch_notes": "The 1422 record describes a deck. No street-facing porch is established.",
+        "notes": "The 1929 property at 1422 has a single-family label. A sale narrative describes three units, and Trulia classifies it as an apartment. Neither source resolves the second address.",
+        "uncertainty": "No independent match for 1424 or clear present unit count. All building features refer only to the 1422 record. The sale description is undated.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1422-princess-anne-st-fredericksburg-va-22401-cef/",
+          "https://www.redfin.com/VA/Fredericksburg/1422-Princess-Anne-St-22401/home/40332436",
+          "https://www.trulia.com/home/1422-princess-anne-st-fredericksburg-va-22401-12251616"
+        ],
+        "source_dates": [
+          "2026-01-01 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Undated sale description and public facts updated 2026-10-23.",
+          "Undated property summary."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30785006&x=-77.46372374",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-17",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "low",
+          "porch_side": "low",
+          "porch": "moderate",
+          "porch_span": "low",
+          "railing": "low",
+          "light_porch": "low",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 0,
+        "entrance_edge": null,
+        "approach": null,
+        "porch_side": null,
+        "porch": false,
+        "porch_span": null,
+        "railing": null,
+        "light_porch": null,
+        "stories": 2,
+        "roof": "gable",
+        "finish": "beige",
+        "wall_material": "siding",
+        "roof_finish": "green metal",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Corner building with green standing-seam roof and lower attached roof section. Pale siding, exterior stair and small landing on side. Tree obscures street openings."
+      },
+      "changes": [],
+      "holds": {},
+      "blind_review": {
+        "art": "trial",
+        "faith": "trial",
+        "note": "Pale siding, deeper trim and a gable improve the silhouette. Hold for the missing green standing seams, lower roof and exterior stair."
+      },
+      "draft_front": 3
+    },
+    "VGIN:2324438": {
+      "kind": "building",
+      "parent": null,
+      "result": "outside candidate inventory: workshop proxy",
+      "record": {
+        "id": "VGIN:2324438",
+        "name": "1400 Princess Anne Street",
+        "street": "Princess Anne St",
+        "type": "commercial",
+        "verified": true,
+        "stories": 1,
+        "roof": "gable",
+        "finish": "wood",
+        "roof_finish": "tile",
+        "porch": true,
+        "porch_notes": "The assessment records 130 sq ft of porch on the commercial parcel.",
+        "notes": "The 1949 property has a commercial classification and a business contact page gives this exact address.",
+        "uncertainty": "The directory date and current business use are unclear. Check whether the recorded porch is an entrance canopy or another projection.",
+        "sources": [
+          "https://www.countyoffice.org/property-record-1400-princess-anne-st-fredericksburg-va-22401-794/",
+          "https://kilgoreandsmithva.hibuwebsites.com/contact/4472296"
+        ],
+        "source_dates": [
+          "2026-03-09 city assessment roll cited by CountyOffice. Feature observation dates unknown.",
+          "Undated business location page."
+        ],
+        "retrieved": "2026-12-27"
+      },
+      "observed": {
+        "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30713882&x=-77.46337965",
+        "retrieved": "2026-12-27",
+        "identified": true,
+        "confidence": "moderate",
+        "pin_check": "Pin checked against footprint and neighboring roofs in four views",
+        "dates": {
+          "N": "2026-03-26",
+          "E": "2026-03-26",
+          "S": "2026-03-21",
+          "W": "2026-03-20"
+        },
+        "features_confidence": "moderate",
+        "field_confidence": {
+          "street": "low",
+          "street_edge": "moderate",
+          "entrance_edge": "low",
+          "approach": "moderate",
+          "porch_side": "moderate",
+          "porch": "moderate",
+          "porch_span": "moderate",
+          "railing": "moderate",
+          "light_porch": "moderate",
+          "stories": "moderate",
+          "roof": "moderate",
+          "finish": "moderate",
+          "wall_material": "moderate",
+          "roof_finish": "moderate",
+          "trim": "moderate",
+          "style": "moderate"
+        },
+        "street_edge": 4,
+        "entrance_edge": null,
+        "approach": "paved",
+        "porch_side": 5,
+        "porch": true,
+        "porch_span": "partial",
+        "railing": false,
+        "light_porch": false,
+        "stories": 1,
+        "roof": "gable",
+        "finish": "blue gray",
+        "wall_material": "siding",
+        "roof_finish": "gray shingles",
+        "trim": "white",
+        "style": "vernacular",
+        "note": "Low blue-gray building with two joined gabled roof sections. Covered paved frontage on parking side has white posts; tree obscures street wall. Door location unclear."
+      }
+    },
+    "VGIN:2324456": {
+      "kind": "building",
+      "parent": null,
+      "result": "protected: selected / street and grade fit"
+    }
+  }
+}

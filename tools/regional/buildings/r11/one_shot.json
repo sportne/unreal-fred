@@ -1,0 +1,587 @@
+{
+  "VGIN:2324491": {
+    "id": "VGIN:2324491",
+    "search_latlon": "38.30772844, -77.46244367",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30772844&x=-77.46244367",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "pin_check": "Pin on square pale house beside road, matches outline and neighbors",
+    "dates": {
+      "N": "2026-03-17",
+      "W": "2026-03-26",
+      "S": "2026-03-21",
+      "E": "2026-03-26"
+    },
+    "street_edge": 0,
+    "street": null,
+    "porch_side": "SE",
+    "porch": true,
+    "porch_span": "full",
+    "approach": "center",
+    "entrance_edge": 0,
+    "railing": true,
+    "light_porch": null,
+    "stories": 2,
+    "roof": "hip",
+    "finish": "cream",
+    "wall_material": "siding",
+    "roof_finish": "light gray shingles",
+    "trim": "white",
+    "style": null,
+    "note": "Hipped roof with dormers, broad covered porch and central projecting gable. Side and rear openings difficult to count.",
+    "field_confidence": {
+      "porch": "high",
+      "roof": "high",
+      "stories": "high",
+      "finish": "moderate",
+      "wall_material": "moderate",
+      "entrance_edge": "moderate"
+    },
+    "views": 4,
+    "elapsed_seconds": 70,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Oblique perspective; counts uncertain"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Oblique perspective; counts uncertain"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Oblique perspective; counts uncertain"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Oblique perspective; counts uncertain"
+      }
+    ]
+  },
+  "VGIN:2320665": {
+    "id": "VGIN:2320665",
+    "search_latlon": "38.30732460, -77.46763640",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30732460&x=-77.46763640",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "pin_check": "Pin on hip roof of house facing road with full porch and rear terrace",
+    "dates": {
+      "N": "2026-03-17",
+      "W": "2026-03-26",
+      "S": "2026-03-21",
+      "E": "2026-03-26"
+    },
+    "street_edge": 2,
+    "street": null,
+    "porch_side": "NE",
+    "porch": true,
+    "porch_span": "full",
+    "approach": "center",
+    "entrance_edge": null,
+    "railing": true,
+    "light_porch": null,
+    "stories": 2,
+    "roof": "hip",
+    "finish": "mist",
+    "wall_material": "siding",
+    "roof_finish": "dark gray shingles",
+    "trim": "white",
+    "style": null,
+    "note": "Broad front porch, hip roof with small dormer. Rear raised terrace is excluded.",
+    "field_confidence": {
+      "porch": "high",
+      "roof": "high",
+      "stories": "high",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "elapsed_seconds": 35,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain in oblique views"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain in oblique views"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain in oblique views"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain in oblique views"
+      }
+    ]
+  },
+  "VGIN:2313043": {
+    "id": "VGIN:2313043",
+    "search_latlon": "38.30617071, -77.46475758",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30617071&x=-77.46475758",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "street": null,
+    "style": null,
+    "light_porch": null,
+    "trim": "white",
+    "field_confidence": {
+      "porch": "moderate",
+      "roof": "high",
+      "stories": "high",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      }
+    ],
+    "pin_check": "Pin matches small pale house with street porch between larger houses",
+    "dates": {
+      "N": "2026-03-26",
+      "W": "2026-03-20",
+      "S": "2026-03-21",
+      "E": "2026-03-26"
+    },
+    "street_edge": 0,
+    "porch_side": "SW",
+    "porch": true,
+    "porch_span": "full",
+    "approach": "center",
+    "entrance_edge": null,
+    "railing": true,
+    "stories": 2,
+    "roof": "side_gable",
+    "finish": "mist",
+    "wall_material": "siding",
+    "roof_finish": "brown shingles",
+    "note": "Covered porch along front, broad roof dormer; trees obscure side.",
+    "elapsed_seconds": 90
+  },
+  "VGIN:2317025": {
+    "id": "VGIN:2317025",
+    "search_latlon": "38.29995450, -77.46339765",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29995450&x=-77.46339765",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "street": null,
+    "style": null,
+    "light_porch": null,
+    "trim": "white",
+    "field_confidence": {
+      "porch": "moderate",
+      "roof": "high",
+      "stories": "high",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      }
+    ],
+    "pin_check": "Pin on narrow pale house, gable end toward street",
+    "dates": {
+      "N": "2026-01-20",
+      "W": "2026-03-26",
+      "S": "2026-03-26",
+      "E": "2026-03-26"
+    },
+    "street_edge": 1,
+    "porch_side": "SE",
+    "porch": true,
+    "porch_span": "partial_left",
+    "approach": "unknown",
+    "entrance_edge": null,
+    "railing": null,
+    "stories": 2,
+    "roof": "front_gable",
+    "finish": "cream",
+    "wall_material": "siding",
+    "roof_finish": "brown shingles",
+    "note": "Small street-end cover visible; porch extent uncertain.",
+    "elapsed_seconds": 40
+  },
+  "VGIN:2316982": {
+    "id": "VGIN:2316982",
+    "search_latlon": "38.29962352, -77.45628179",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29962352&x=-77.45628179",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only",
+    "identified": true,
+    "confidence": "moderate",
+    "features_confidence": "moderate",
+    "street": null,
+    "style": null,
+    "light_porch": null,
+    "trim": null,
+    "field_confidence": {
+      "porch": "moderate",
+      "roof": "high",
+      "stories": "moderate",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      }
+    ],
+    "pin_check": "Pin on continuous flat-roof brick row, exact unit boundary unclear",
+    "dates": {
+      "N": "2026-01-20",
+      "W": "2026-03-26",
+      "S": "2026-03-17",
+      "E": "2025-02-26"
+    },
+    "street_edge": null,
+    "porch_side": null,
+    "porch": false,
+    "porch_span": "none",
+    "approach": "unknown",
+    "entrance_edge": null,
+    "railing": null,
+    "stories": 4,
+    "roof": "flat",
+    "finish": "brick",
+    "wall_material": "brick",
+    "roof_finish": "dark flat roof",
+    "note": "Multiunit row with upper terraces; terraces excluded from front porch.",
+    "elapsed_seconds": 35
+  },
+  "VGIN:2320048": {
+    "id": "VGIN:2320048",
+    "search_latlon": "38.30958955, -77.47314394",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30958955&x=-77.47314394",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "street": null,
+    "style": null,
+    "light_porch": null,
+    "trim": null,
+    "field_confidence": {
+      "porch": "moderate",
+      "roof": "high",
+      "stories": "moderate",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      }
+    ],
+    "pin_check": "Pin on long single-story house across street from courts",
+    "dates": {
+      "N": "2026-03-26",
+      "W": "2026-03-26",
+      "S": "2026-03-21",
+      "E": "2026-03-26"
+    },
+    "street_edge": 2,
+    "porch_side": "NW",
+    "porch": true,
+    "porch_span": "partial_left",
+    "approach": "center",
+    "entrance_edge": null,
+    "railing": null,
+    "stories": 1,
+    "roof": "side_gable",
+    "finish": null,
+    "wall_material": "brick",
+    "roof_finish": "dark gray shingles",
+    "note": "Low gable roof and covered section along street face; trees obscure detail.",
+    "elapsed_seconds": 30
+  },
+  "VGIN:2317330": {
+    "id": "VGIN:2317330",
+    "search_latlon": "38.30340959, -77.46219286",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30340959&x=-77.46219286",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only; imagery © Eagleview",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "street": null,
+    "style": null,
+    "light_porch": null,
+    "trim": null,
+    "field_confidence": {
+      "porch": "moderate",
+      "roof": "high",
+      "stories": "moderate",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      }
+    ],
+    "pin_check": "Pin on white long gabled building beside street and parking lot",
+    "dates": {
+      "N": "2026-03-17",
+      "W": "2026-03-20",
+      "S": "2026-03-26",
+      "E": "2026-03-26"
+    },
+    "street_edge": 2,
+    "porch_side": "NE",
+    "porch": false,
+    "porch_span": "none",
+    "approach": "unknown",
+    "entrance_edge": null,
+    "railing": null,
+    "stories": 1,
+    "roof": "front_gable",
+    "finish": "cream",
+    "wall_material": null,
+    "roof_finish": "red roof",
+    "note": "Long low building with gable end facing street; possible loft opening.",
+    "elapsed_seconds": 25
+  },
+  "VGIN:2312508": {
+    "id": "VGIN:2312508",
+    "search_latlon": "38.30247607, -77.46403438",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30247607&x=-77.46403438",
+    "retrieved": "2026-12-27",
+    "reuse": "City public viewer, reference only; imagery © Eagleview",
+    "identified": true,
+    "confidence": "high",
+    "features_confidence": "moderate",
+    "street": null,
+    "style": null,
+    "light_porch": null,
+    "trim": "light",
+    "field_confidence": {
+      "porch": "moderate",
+      "roof": "high",
+      "stories": "moderate",
+      "finish": "moderate",
+      "wall_material": "moderate"
+    },
+    "views": 4,
+    "edges": [
+      {
+        "edge": 0,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 1,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 2,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      },
+      {
+        "edge": 3,
+        "doors": null,
+        "windows_by_floor": null,
+        "confidence": "low",
+        "note": "Counts uncertain from obliques"
+      }
+    ],
+    "pin_check": "Pin on brick end unit of flat-roof row beside street; exact unit boundary uncertain",
+    "dates": {
+      "N": "2026-03-17",
+      "W": "2026-03-20",
+      "S": "2026-03-26",
+      "E": "2026-03-26"
+    },
+    "street_edge": 0,
+    "porch_side": "SW",
+    "porch": false,
+    "porch_span": "none",
+    "approach": "unknown",
+    "entrance_edge": null,
+    "railing": null,
+    "stories": 4,
+    "roof": "flat",
+    "finish": "brick",
+    "wall_material": "brick",
+    "roof_finish": "white flat roof",
+    "note": "Upper recessed gallery and rear covered area visible; no clear ground-floor front porch.",
+    "elapsed_seconds": 38
+  }
+}

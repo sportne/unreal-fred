@@ -1,0 +1,70 @@
+{
+  "VGIN:2324369": {
+    "levels": 2,
+    "roof": "hip",
+    "ridge": "perpendicular",
+    "porch": true,
+    "street": "Princess Anne St",
+    "upper_bays": 3,
+    "uncertain": "Partial width and offset cannot be expressed in the full porch fitter."
+  },
+  "VGIN:2317086": {
+    "levels": 2,
+    "roof": "gable",
+    "ridge": "parallel",
+    "porch": false,
+    "dark_door": true,
+    "front_bays": 3,
+    "uncertain": "Offset portico and stepped rear roofs outside the full porch and roof options."
+  },
+  "VGIN:2317019": {
+    "levels": 1,
+    "roof": "flat",
+    "ridge": "auto",
+    "porch": false,
+    "light_roof": true,
+    "front_bays": 5,
+    "canopy": true,
+    "uncertain": "Commercial glazing and canopy approximate the post office hall. Varied parapet heights omitted."
+  },
+  "VGIN:2324496": {
+    "levels": 2,
+    "roof": "gable",
+    "ridge": "perpendicular",
+    "porch": true,
+    "street": "Caroline St",
+    "uncertain": "Stacked rear porches not represented."
+  },
+  "VGIN:2321715": {
+    "levels": 2,
+    "roof": "hip",
+    "ridge": "perpendicular",
+    "porch": true,
+    "street": "Charles St",
+    "uncertain": "Hipped street end observed. Far roof end and rear cover uncertain."
+  },
+  "VGIN:2321587": {
+    "levels": 2,
+    "roof": "keep",
+    "ridge": "parallel",
+    "porch": false,
+    "uncertain": "Gambrel and two small gabled porticos are unsupported. Keep the prior roof."
+  },
+  "VGIN:2320944": {
+    "levels": 2,
+    "roof": "gable",
+    "ridge": "perpendicular",
+    "porch": true,
+    "street": "Stuart St",
+    "uncertain": "Reported partial story, two window rows. Front porch width inferred from imagery."
+  },
+  "VGIN:2320836": {
+    "levels": 2,
+    "roof": "gable",
+    "ridge": "perpendicular",
+    "porch": true,
+    "street": "Maury St",
+    "upper_bays": 3,
+    "uncertain": "Small side stoop and potentially separate rear roof omitted."
+  }
+}

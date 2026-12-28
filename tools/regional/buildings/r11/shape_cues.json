@@ -1,0 +1,70 @@
+{
+  "VGIN:2317429": {
+    "levels": 2,
+    "roof": "cross",
+    "ridge": "parallel",
+    "porch": false,
+    "front_bays": 5,
+    "lower_rear": true,
+    "chimneys": 2,
+    "shutters": true
+  },
+  "VGIN:2317273": {
+    "levels": 2,
+    "roof": "flat",
+    "ridge": "auto",
+    "porch": false,
+    "upper_bays": 6,
+    "canopy": true,
+    "light_roof": true,
+    "dark_door": true
+  },
+  "VGIN:2317125": {
+    "levels": 2,
+    "roof": "gable",
+    "ridge": "perpendicular",
+    "attic_pair": true,
+    "left_group": true,
+    "porch": true
+  },
+  "VGIN:2317112": {
+    "levels": 2,
+    "roof": "hip",
+    "ridge": "auto",
+    "porch": true,
+    "street": "Princess Anne St",
+    "red_roof": true
+  },
+  "VGIN:2321639": {
+    "levels": 1,
+    "roof": "cross",
+    "ridge": "auto",
+    "porch": false,
+    "uncertain": "Half story and obscured entrance. Retain main floor count."
+  },
+  "VGIN:2321736": {
+    "levels": 1,
+    "roof": "hip",
+    "ridge": "perpendicular",
+    "porch": true,
+    "dormer": 3,
+    "raised": true,
+    "shutters": true
+  },
+  "VGIN:2321696": {
+    "levels": 2,
+    "roof": "cross",
+    "ridge": "parallel",
+    "porch": true
+  },
+  "VGIN:2321678": {
+    "levels": 2,
+    "roof": "hip",
+    "ridge": "perpendicular",
+    "porch": true,
+    "rear_gable": true,
+    "street": "Charles St",
+    "front_bays": 3,
+    "dark_door": true
+  }
+}

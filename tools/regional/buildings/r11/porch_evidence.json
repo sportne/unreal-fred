@@ -1,0 +1,292 @@
+{
+  "VGIN:2317518": {
+    "id": "VGIN:2317518",
+    "name": "1110 Sophia Street",
+    "street": "Sophia St",
+    "type": "house",
+    "verified": true,
+    "notes": "1923 house, two recorded stories, metal hip roof. Listed first-floor area is two thirds of total living area. Only 17 sq ft of porch is recorded, separate from a 168 sq ft patio.",
+    "uncertainty": "Porch location and cover unknown. The unusual precast concrete panel classification needs visual confirmation.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1110-sophia-st-fredericksburg-va-22401-df3/",
+      "https://www.redfin.com/VA/Fredericksburg/1110-Sophia-St-22401/home/106399089"
+    ],
+    "aerial": {
+      "id": "VGIN:2317518",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30561275&x=-77.45982202",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30561275, -77.45982202",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Pin on long cream house between turquoise solar-panel house and gray hipped roof. N and E show the large solar array on the SE slope. W shows front and S the driveway side.",
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-26",
+        "S": "2026-03-17",
+        "E": "2026-03-26"
+      },
+      "views": 4,
+      "elapsed_seconds": 92,
+      "features_confidence": "moderate",
+      "note": "Edge 2 faces the street. Pale shallow roof and white supports across the short end. Steps right from street, beside driveway. Light horizontal rail visible above planting, infill unclear."
+    },
+    "porch": true,
+    "porch_side": "NE",
+    "porch_span": "full",
+    "railing": true,
+    "light_porch": true
+  },
+  "VGIN:2312735": {
+    "id": "VGIN:2312735",
+    "name": "1108 Prince Edward Street",
+    "street": "Prince Edward St",
+    "type": "house",
+    "verified": true,
+    "notes": "1889 two-story frame house with masonry foundation and composition-shingle gable roof. The 2007 listing distinguishes a large front porch from a smaller side porch. Recorded porch area is 353 sq ft.",
+    "uncertainty": "Area split, width, wraparound connection and cladding unresolved.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1108-prince-edward-st-fredericksburg-va-22401-c73/",
+      "https://www.redfin.com/VA/Fredericksburg/1108-Prince-Edward-St-22401/home/40331055"
+    ],
+    "aerial": {
+      "id": "VGIN:2312735",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30384985&x=-77.46385299",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30384985, -77.46385299",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N and W pin on gray elongated roof between pale metal roof and brown gables. Front aligns with driveway to left when facing the house.",
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-20"
+      },
+      "views": 2,
+      "elapsed_seconds": 17,
+      "features_confidence": "moderate",
+      "note": "Edge 1. Full-width gray canopy with white posts and apparent pale rail along left section. Probable steps right of center, partly obscured by street tree."
+    },
+    "porch": true,
+    "porch_side": "NE",
+    "porch_span": "full",
+    "railing": true,
+    "light_porch": false
+  },
+  "VGIN:2312757": {
+    "id": "VGIN:2312757",
+    "name": "1114 Prince Edward Street",
+    "street": "Prince Edward St",
+    "type": "house",
+    "verified": true,
+    "notes": "1909 two-story wood-sided frame house. City presentation identifies four units. Its photo description indicates white horizontal siding, ornate gables and a front porch. The property record lists 169 sq ft of porch and a composition-shingle hip roof.",
+    "uncertainty": "Photo date unknown. Resolve hip versus visible gables and porch span in oblique views. Unit count does not establish entrance count.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1114-prince-edward-st-fredericksburg-va-22401-c7a/",
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/22526?fileID=21946#page=26"
+    ],
+    "aerial": {
+      "id": "VGIN:2312757",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30413833&x=-77.46402324",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30413833, -77.46402324",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N and W pin on white cross-gabled building next to a lower green-roofed corner structure. Projecting bay to street left, set-back wall to right.",
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-20"
+      },
+      "views": 2,
+      "elapsed_seconds": 14,
+      "features_confidence": "moderate",
+      "note": "Edge 1. Dark canopy on right beside the two-story bay with white posts. Approach appears toward left end of covered portion. Treads and railing obscured."
+    },
+    "porch": true,
+    "porch_side": "NE",
+    "porch_span": "partial_right",
+    "railing": null,
+    "light_porch": false
+  },
+  "VGIN:2312669": {
+    "id": "VGIN:2312669",
+    "name": "513 Amelia Street",
+    "street": "Amelia St",
+    "type": "house",
+    "verified": true,
+    "notes": "1910 two-story Colonial, equal recorded floor areas, composition-shingle gable roof. The 2021 listing specifies vinyl siding. Porch area 105 sq ft, distinct from a small deck and patio.",
+    "uncertainty": "Porch position, coverage and width unknown.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-513-amelia-st-fredericksburg-va-22401-c7b/",
+      "https://www.redfin.com/VA/Fredericksburg/513-Amelia-St-22401/home/106400271"
+    ],
+    "aerial": {
+      "id": "VGIN:2312669",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30329522&x=-77.46421613",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30329522, -77.46421613",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N and W pin on narrow gabled house immediately beside white flat roof. Same pool behind left neighbor and white roof across street.",
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-20"
+      },
+      "views": 2,
+      "elapsed_seconds": 33,
+      "features_confidence": "moderate",
+      "note": "Edge 1. Full width lower gray roof, white posts and bright rail on left. Walk and apparent steps on right from street. Exact rise unknown."
+    },
+    "porch": true,
+    "porch_side": "SE",
+    "porch_span": "full",
+    "railing": true,
+    "light_porch": false
+  },
+  "VGIN:2317539": {
+    "id": "VGIN:2317539",
+    "name": "309 Fauquier Street",
+    "street": "Fauquier St",
+    "type": "house",
+    "verified": true,
+    "notes": "1933 one-story wood-sided house over a basement, composition-shingle gable roof. The 2019 listing distinguishes a front porch, enclosed rear porch and rear deck. Recorded porch area is 144 sq ft.",
+    "uncertainty": "Area allocation and width unknown. Listing calls it Craftsman, property record says Cape Cod.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-309-fauquier-st-fredericksburg-va-22401-ce6/",
+      "https://www.homes.com/property/309-fauquier-st-fredericksburg-va/fnfr7krnmk0kc/"
+    ],
+    "aerial": {
+      "id": "VGIN:2317539",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30604016&x=-77.46336503",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30604016, -77.46336503",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N and W pin on wide low gable beside white hipped corner house. S confirms rear deck and same ridge.",
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-20",
+        "S": "2026-03-21"
+      },
+      "views": 3,
+      "elapsed_seconds": 38,
+      "features_confidence": "high",
+      "note": "Edge 1. Full span with low gray roof, bright white posts and balustrades. Brick walk, near-central steps between white handrails. Tree covers right corner."
+    },
+    "porch": true,
+    "porch_side": "SE",
+    "porch_span": "full",
+    "railing": true,
+    "light_porch": false
+  },
+  "VGIN:2312821": {
+    "id": "VGIN:2312821",
+    "name": "1204 Prince Edward Street",
+    "street": "Prince Edward St",
+    "type": "house",
+    "verified": true,
+    "notes": "1937 two-story brick house over a basement with slate hip roof. Substantial recorded porch area of 528 sq ft.",
+    "uncertainty": "No confirmed placement, width or wraparound. The nearby 1200 listing describes a different house.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1204-prince-edward-st-fredericksburg-va-22401-c71/"
+    ],
+    "aerial": {
+      "id": "VGIN:2312821",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30483751&x=-77.46447668",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30483751, -77.46447668",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N pin on brick hip between large white roof and towered white house. W and S confirm triangular dormer and pale rear addition.",
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-20",
+        "S": "2026-03-26"
+      },
+      "views": 3,
+      "elapsed_seconds": 25,
+      "features_confidence": "high",
+      "note": "Edge 1. Right two-thirds covered, separate pedimented entry and drive on left. Pale supports and rail under dark roof. Tree masks steps."
+    },
+    "porch": true,
+    "porch_side": "NE",
+    "porch_span": "partial_right",
+    "railing": true,
+    "light_porch": false
+  },
+  "VGIN:2312678": {
+    "id": "VGIN:2312678",
+    "name": "1106 Winchester Street",
+    "street": "Winchester St",
+    "type": "house",
+    "verified": true,
+    "notes": "1958 detached one-story house with aluminum or vinyl siding, composition-shingle gable roof and 85 sq ft of porch. City report photo description indicates a covered front porch with street-facing gable, white columns, dark railings and gray siding.",
+    "uncertainty": "2023 report, photo date unknown. Width unresolved. Rear setback proposal does not establish construction.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1106-winchester-st-fredericksburg-va-22401-8b5/",
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/17940?fileID=15757#page=2"
+    ],
+    "aerial": {
+      "id": "VGIN:2312678",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30335480&x=-77.46512991",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30335480, -77.46512991",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N and W place the pin on taller hipped rear of gray house. Lower front wing continues between a white fence at the open lot and the brick gable next door.",
+      "dates": {
+        "N": "2026-03-17",
+        "W": "2026-03-20"
+      },
+      "views": 2,
+      "elapsed_seconds": 22,
+      "features_confidence": "moderate",
+      "note": "Edge 1. Shallow gray canopy appears to cover most or all of short end. White posts, low walk to left of center. Shrubbery masks any front rail or stair. White perimeter pickets belong to yard."
+    },
+    "porch": true,
+    "porch_side": "NE",
+    "porch_span": "full",
+    "railing": null,
+    "light_porch": false
+  },
+  "VGIN:2313070": {
+    "id": "VGIN:2313070",
+    "name": "1310 Charles Street",
+    "street": "Charles St",
+    "type": "house",
+    "verified": true,
+    "notes": "1910 two-story house with equal recorded floor areas, masonry foundation and composition-shingle hip roof. Recorded porch area 105 sq ft.",
+    "uncertainty": "Cladding, porch location and span unknown. The full-width porch listing for 1315 belongs to another house.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-1310-charles-st-fredericksburg-va-22401-cce/"
+    ],
+    "aerial": {
+      "id": "VGIN:2313070",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30634234&x=-77.46413413",
+      "retrieved": "2026-12-26",
+      "reuse": "City of Fredericksburg Pictometry, © 2026 EagleView. Visual reference only. No images retained.",
+      "search_latlon": "38.30634234, -77.46413413",
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "N and W pin on gray hipped house beside the pale long house, with red vehicle beside the gray house. Front walkway ends on the fence side.",
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-20"
+      },
+      "views": 2,
+      "elapsed_seconds": 23,
+      "features_confidence": "high",
+      "note": "Edge 1. Right portion only, gray hipped canopy on two white posts. Open landing without evident rail or substantial flight of steps. Neighbor to right has wider porch. Smaller cover in the rear notch is separate."
+    },
+    "porch": true,
+    "porch_side": "NE",
+    "porch_span": "partial_right",
+    "railing": false,
+    "light_porch": false
+  }
+}

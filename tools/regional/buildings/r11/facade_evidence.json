@@ -1,0 +1,81 @@
+{
+  "VGIN:2317416": {
+    "id": "VGIN:2317416",
+    "name": "207 Amelia",
+    "source": "decisions.json · 207 Amelia",
+    "verified": true,
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate"
+  },
+  "VGIN:2317425": {
+    "id": "VGIN:2317425",
+    "name": "1100 Caroline",
+    "source": "decisions.json · 1100 Caroline",
+    "verified": true,
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "burgundy",
+    "finish_confidence": "moderate",
+    "group": 3,
+    "group_levels": [
+      0,
+      1
+    ],
+    "group_confidence": "moderate",
+    "note": "Grouping from the hand study. Treat the count as a modeling estimate."
+  },
+  "VGIN:2317149": {
+    "id": "VGIN:2317149",
+    "name": "400 Hanover",
+    "source": "frontage_sources.md · 400 Hanover",
+    "verified": true,
+    "confidence": "high",
+    "type": "house",
+    "type_confidence": "high",
+    "note": "Weatherboards. Paint unknown. Keep the seed and flag the separate porch footprint."
+  },
+  "VGIN:2317357": {
+    "id": "VGIN:2317357",
+    "name": "1100 Charles",
+    "source": "frontage_sources.md · 1100 Charles",
+    "verified": true,
+    "confidence": "moderate",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "brick",
+    "finish_confidence": "moderate",
+    "note": "Brick material only. Hue is an estimate. Check the high gable and actual street side."
+  },
+  "VGIN:2317293": {
+    "id": "VGIN:2317293",
+    "name": "415 William",
+    "source": "frontage_sources.md · 415 William",
+    "verified": true,
+    "confidence": "high",
+    "type": "shop",
+    "type_confidence": "high",
+    "finish": "brick",
+    "finish_confidence": "moderate",
+    "note": "Mixed-use form. Window count, brick color, door and rear volume remain estimates."
+  },
+  "VGIN:2317560": {
+    "id": "VGIN:2317560",
+    "name": "1216 Caroline",
+    "source": "frontage_sources.md · 1216 Caroline",
+    "verified": true,
+    "confidence": "high",
+    "type": "shop",
+    "type_confidence": "high",
+    "finish": "brick",
+    "finish_confidence": "moderate",
+    "entry_edge": 1,
+    "entry_confidence": "moderate",
+    "upper_count": 2,
+    "upper_count_confidence": "moderate",
+    "note": "City photo descriptions and the plan support a recessed central entry. Leaf count uncertain."
+  }
+}

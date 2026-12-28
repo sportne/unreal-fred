@@ -1,0 +1,407 @@
+{
+  "VGIN:2317429": {
+    "name": "1106 Princess Anne Street",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30475254&x=-77.46181112",
+    "id": "VGIN:2317429",
+    "verified": true,
+    "dates": "City ARB 2025-02-05, SAH undated, DHR survey report 2010. Accessed 2026-12-26.",
+    "basis": "City feature inventory, SAH architectural description and DHR survey text. Reference only, no images used.",
+    "notes": "Two-story Georgian house. Beaded wood weatherboards and corner boards, side-gabled metal roof, boxed cornice and two end brick chimneys. Five front bays, larger sashes on the north side. Double door and patterned transom.",
+    "uncertainty": "Paint color unknown. White refers to the fence. Survey text says 1106 but figure caption says 1107. Main house assumed, no independent pin check.",
+    "sources": [
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/20638?fileID=19219",
+      "https://sah-archipedia.org/buildings/VA-01-FR34",
+      "https://dhr.es.virginia.gov/wp-content/uploads/2020/02/SP-271_Recon_Survey_Frederciksburg_HDExpansion_Area_2010_WMCAR_cost_share_Public_Report.pdf#page=89"
+    ],
+    "aerial": {
+      "note": "White to ivory, material unclear. Two levels with lower rear wing and grouped rear glazing. Dark shutters, three separate upper shuttered windows on gable side, dark gray seamed intersecting gables and brick chimneys. Street front largely behind trees.",
+      "elapsed_seconds": 18,
+      "views": 4,
+      "dates": {
+        "S": "2026-03-26",
+        "E": "2026-03-26",
+        "N": "2026-03-17",
+        "W": "2026-03-20"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30475254&x=-77.46181112",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 39,
+    "web_calls": 7,
+    "decision": "The pale siding remains. The house needs two floors and a stronger roof silhouette. The kit fitted only one floor.",
+    "records_only": {
+      "name": "1106 Princess Anne Street",
+      "type": "house",
+      "type_confidence": "high",
+      "finish": null,
+      "finish_confidence": "low",
+      "confidence": "moderate",
+      "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/20638?fileID=19219",
+      "id": "VGIN:2317429",
+      "verified": true
+    }
+  },
+  "VGIN:2317273": {
+    "name": "410 William Street",
+    "type": "shop",
+    "type_confidence": "high",
+    "finish": "brick",
+    "finish_confidence": "high",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30256820&x=-77.46198842",
+    "id": "VGIN:2317273",
+    "verified": true,
+    "dates": "City maps 2023-12-04 and 2026-04-23. Sign survey dated 2026-04-13 in 2026-05-11 packet. Photo dates and engineering page date unknown. Accessed 2026-12-26.",
+    "basis": "Indexed descriptions of existing street photos, aerial parcel map and sign survey, with engineering project text. Reference only, no direct image review.",
+    "notes": "Two-story red-brick bank building with broad storefront glazing, rectangular upper windows, white trim and pronounced white classical cornice. Canopy over entry. Light roof in aerial description. Survey describes recessed glass double doors below LOBBY sign and a transom.",
+    "uncertainty": "LOBBY and plaque locations appear near the parking side, separate from the William Street numbers. Avoid assuming a recess on the street. Roof form, paint status and exact entry positions unverified.",
+    "sources": [
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_05112026-2163?packet=true#page=36",
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/18320?fileID=16014#page=5",
+      "https://www.welford.com/projects_vapartnersbank.php"
+    ],
+    "aerial": {
+      "note": "Red-brown brick appearance, two levels. White flat parapeted roof with mechanical equipment. Commercial frontage with white canopy band, six spaced upper openings, grouped glazing below. Three aligned bays on narrow rear.",
+      "elapsed_seconds": 22,
+      "views": 4,
+      "dates": {
+        "E": "2026-03-26",
+        "N": "2026-03-17",
+        "W": "2026-03-26",
+        "S": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30256820&x=-77.46198842",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 35,
+    "web_calls": 5,
+    "decision": "Use the supported brick and displays. No evidence places the lobby recess on William. The extra floor remains a separate defect.",
+    "records_only": {
+      "name": "410 William Street",
+      "type": "shop",
+      "type_confidence": "high",
+      "finish": "brick",
+      "finish_confidence": "high",
+      "confidence": "high",
+      "source": "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Agenda/_05112026-2163?packet=true#page=36",
+      "id": "VGIN:2317273",
+      "verified": true
+    }
+  },
+  "VGIN:2317125": {
+    "name": "704 Princess Anne Street",
+    "type": "house",
+    "type_confidence": "moderate",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30060075&x=-77.45920448",
+    "id": "VGIN:2317125",
+    "verified": true,
+    "dates": "Survey report 2015-12-09, property data includes tax year 2026. Exterior observation dates unknown. Accessed 2026-12-26.",
+    "basis": "Property attributes and rail survey Appendix A inventory text. Reference only. No photo review.",
+    "notes": "Recorded as a house (DHR 111-0132-0149). Two stories, wood siding, masonry foundation, gable roof with composition shingles and one substantial porch. These features suggest a house front.",
+    "uncertainty": "Paint color, porch side, roof orientation and sash grouping unknown. No independent pin check. Survey lists circa 1910, property data 1915.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-704-princess-anne-st-fredericksburg-va-22401-dce/",
+      "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/17399/Part%20130_Appendix%20R-Attachment%20R6_Architectural%20Survey%20DJFB%20Segment.pdf#page=118",
+      "https://www.realtor.com/realestateandhomes-detail/704-Princess-Anne-St_Fredericksburg_VA_22401_M67289-54080"
+    ],
+    "aerial": {
+      "note": "Medium gray siding appearance (moderate), light trim. Two floors with attic. Gray street gable, paired attic lights, dormers on sides, broad porch and grouped upper windows at left facing street front.",
+      "elapsed_seconds": 18,
+      "views": 4,
+      "dates": {
+        "S": "2026-03-26",
+        "W": "2026-03-26",
+        "N": "2026-03-17",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30060075&x=-77.45920448",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 34,
+    "web_calls": 6,
+    "decision": "Gray siding replaces the procedural red. The attic pair belongs above the main wall. The porch and dormers are missing.",
+    "records_only": {
+      "name": "704 Princess Anne Street",
+      "type": "house",
+      "type_confidence": "moderate",
+      "finish": null,
+      "finish_confidence": "low",
+      "confidence": "moderate",
+      "source": "https://www.countyoffice.org/property-record-704-princess-anne-st-fredericksburg-va-22401-dce/",
+      "id": "VGIN:2317125",
+      "verified": true
+    }
+  },
+  "VGIN:2317112": {
+    "name": "702 Princess Anne Street",
+    "type": "house",
+    "type_confidence": "moderate",
+    "finish": "cream",
+    "finish_confidence": "moderate",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30051773&x=-77.45913096",
+    "id": "VGIN:2317112",
+    "verified": true,
+    "dates": "Fire report 2012-02-10, city minutes 2015-08-10, rail survey 2015-12-09, MLS sale 2025-08-08. Property exterior observation date unknown. Accessed 2026-12-26.",
+    "basis": "Property data, MLS description, ARB minutes, local reporting and rail survey inventory. Text only, for reference.",
+    "notes": "Wood siding, metal hip roof, full front porch opposite courthouse. Original front windows reportedly retained after fire, aluminum-clad wood side replacements. Queen Anne to Colonial Revival transitional style and former dwelling form support house appearance despite commercial use.",
+    "uncertainty": "Reported as 2.5 stories in 2012 and three in property data. MLS upper loft may explain difference. No direct confirmation of street-level glazing, roof details, paint, sash groups or pin.",
+    "sources": [
+      "https://www.countyoffice.org/property-record-702-princess-anne-st-fredericksburg-va-22401-7b5/",
+      "https://www.nestfully.com/commercial-for-sale/702-Princess-Anne-Street-Fredericksburg-VA-22401-372499150",
+      "https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/2622?fileID=2307#page=5",
+      "https://www.firehouse.com/home/news/10627090/va-businesses-heavily-damaged-by-fire",
+      "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/17399/Part%20130_Appendix%20R-Attachment%20R6_Architectural%20Survey%20DJFB%20Segment.pdf#page=118"
+    ],
+    "aerial": {
+      "note": "Warm cream, possible siding. Two levels, projecting angled bay, broad street porch. Red hipped roof with matching porch and low rear extension. Spaced upper windows on bay, details obscured.",
+      "elapsed_seconds": 19,
+      "views": 4,
+      "dates": {
+        "E": "2026-03-26",
+        "N": "2026-03-17",
+        "W": "2026-03-26",
+        "S": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30051773&x=-77.45913096",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 41,
+    "web_calls": 6,
+    "decision": "Warm cream agrees with the earlier siding. The hip, full porch and front projection remain unresolved.",
+    "records_only": {
+      "name": "702 Princess Anne Street",
+      "type": "house",
+      "type_confidence": "moderate",
+      "finish": null,
+      "finish_confidence": "low",
+      "confidence": "moderate",
+      "source": "https://www.countyoffice.org/property-record-702-princess-anne-st-fredericksburg-va-22401-7b5/",
+      "id": "VGIN:2317112",
+      "verified": true
+    }
+  },
+  "VGIN:2321639": {
+    "name": "415 Canal Street",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "confidence": "moderate",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30862559&x=-77.46633158",
+    "id": "VGIN:2321639",
+    "verified": true,
+    "dates": "Built 1949. Survey dates unknown. Accessed 2026-12-26 UTC.",
+    "basis": "Address-specific property records, text only. Reference only. No image reuse.",
+    "notes": "Cape Cod house with aluminum exterior walls, a gable roof and composition shingles. Redfin classifies it as 1½ stories (1.7 numeric), while Realtor counts two.",
+    "uncertainty": "Wall color, gable direction, dormers, windows and entry unresolved. No direct footprint pin check.",
+    "sources": [
+      "https://www.redfin.com/VA/Fredericksburg/415-Canal-St-22401/home/75092180",
+      "https://www.trulia.com/home/415-canal-st-fredericksburg-va-22401-12251665",
+      "https://www.realtor.com/realestateandhomes-detail/415-Canal-St_Fredericksburg_VA_22401_M53722-48251"
+    ],
+    "aerial": {
+      "note": "Off-white to light gray, material unknown. Small lane-facing house with intersecting gray pitched roofs, gable and pale low extension. Trees conceal frontage, window groups and levels.",
+      "elapsed_seconds": 24,
+      "views": 4,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26",
+        "S": "2026-03-21",
+        "E": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "moderate",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30862559&x=-77.46633158",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 56,
+    "web_calls": 9,
+    "decision": "The pale finish remains plausible behind the tree cover. The roof and upper half-story need a separate check.",
+    "records_only": {
+      "name": "415 Canal Street",
+      "type": "house",
+      "type_confidence": "high",
+      "finish": null,
+      "finish_confidence": "low",
+      "confidence": "moderate",
+      "source": "https://www.redfin.com/VA/Fredericksburg/415-Canal-St-22401/home/75092180",
+      "id": "VGIN:2321639",
+      "verified": true
+    }
+  },
+  "VGIN:2321736": {
+    "name": "1702 Charles Street",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "cream",
+    "finish_confidence": "moderate",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30959687&x=-77.46611644",
+    "id": "VGIN:2321736",
+    "verified": true,
+    "dates": "2010 survey, Fig. 159 (c.1925 building). Capture date unknown. Accessed 2026-12-26 UTC.",
+    "basis": "Survey text, indexed description of its black-and-white photo and property text. No direct image inspection or reuse.",
+    "notes": "Survey identifies this example as a 1½-story hipped-roof bungalow with a full-width porch. Redfin counts one story. Indexed description adds horizontal siding, square porch posts on masonry bases, a central door, dark shutters and a three-window front dormer.",
+    "uncertainty": "Prefer survey's explicit hip over front gable wording in photo index. Dormer trio does not establish sash groups on a gable wall. Siding material, color and later changes unknown. No footprint pin check.",
+    "sources": [
+      "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=142",
+      "https://www.dhr.virginia.gov/wp-content/uploads/2020/02/SP-271_Recon_Survey_Frederciksburg_HDExpansion_Area_2010_WMCAR_cost_share_Public_Report.pdf#page=141",
+      "https://www.redfin.com/VA/Fredericksburg/1702-Charles-St-22401/home/106317218"
+    ],
+    "aerial": {
+      "note": "Cream, siding possible but uncertain. Raised porch with stair NE, single main level evident, small front dormer, long dark gray roof with hipped front, panel arrays SE. Front windows in shadow.",
+      "elapsed_seconds": 16,
+      "views": 3,
+      "dates": {
+        "S": "2026-03-21",
+        "W": "2026-03-26",
+        "N": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30959687&x=-77.46611644",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 40,
+    "web_calls": 6,
+    "decision": "Use pale cream for the observed siding. The three windows are in the dormer, outside the gable grouping rule.",
+    "records_only": {
+      "name": "1702 Charles Street",
+      "type": "house",
+      "type_confidence": "high",
+      "finish": null,
+      "finish_confidence": "low",
+      "confidence": "moderate",
+      "source": "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=142",
+      "id": "VGIN:2321736",
+      "verified": true
+    }
+  },
+  "VGIN:2321696": {
+    "name": "1610 Charles Street",
+    "type": "house",
+    "type_confidence": "moderate",
+    "finish": "brick",
+    "finish_confidence": "moderate",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30925326&x=-77.46588762",
+    "id": "VGIN:2321696",
+    "verified": true,
+    "dates": "Built 1928. Redfin county record update 2026-10-23. Accessed 2026-12-26 UTC.",
+    "basis": "Property record text, no photograph or indexed visual description. Reference only.",
+    "notes": "Record describes a two-story brick house with gable roof, 950 sq ft ground floor and 1,915 sq ft living space. The separately described concrete-block garage is distinct from the brick walls.",
+    "uncertainty": "No confirmation of bare versus painted brick or color, roof direction, entrance or windows. House appearance inferred from recorded form. No footprint pin check.",
+    "sources": [
+      "https://www.redfin.com/VA/Fredericksburg/1610-Charles-St-22401/home/106400569"
+    ],
+    "aerial": {
+      "note": "Red-brown brick appearance (moderate), pale trim. Two levels, broad NE porch with posts, gray intersecting gable roof, small centered front gable. Upper windows partly masked by pin.",
+      "elapsed_seconds": 15,
+      "views": 2,
+      "dates": {
+        "W": "2026-03-26",
+        "S": "2026-03-21"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30925326&x=-77.46588762",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 32,
+    "web_calls": 5,
+    "decision": "Aerial color and recorded brick agree. Storey count is still wrong.",
+    "records_only": {
+      "name": "1610 Charles Street",
+      "type": "house",
+      "type_confidence": "moderate",
+      "finish": null,
+      "finish_confidence": "low",
+      "confidence": "moderate",
+      "source": "https://www.redfin.com/VA/Fredericksburg/1610-Charles-St-22401/home/106400569",
+      "id": "VGIN:2321696",
+      "verified": true
+    }
+  },
+  "VGIN:2321678": {
+    "name": "1606 Charles Street",
+    "type": "house",
+    "type_confidence": "high",
+    "finish": "mist",
+    "finish_confidence": "moderate",
+    "confidence": "high",
+    "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30904431&x=-77.46584469",
+    "id": "VGIN:2321678",
+    "verified": true,
+    "dates": "2010 survey Fig. 147. Expanded and reroofed 2025. Listed 2026-02-01. Photo dates unknown. Accessed 2026-12-26 UTC.",
+    "basis": "Indexed descriptions of listing photos (potential duplicates), MLS VAFB2009494 text and survey text. No direct image inspection or reuse.",
+    "notes": "Two-story Colonial Revival house. MLS specifies vinyl and a covered porch. Indexed Redfin photo for that MLS shows white siding, square posts, a dark door, two lower windows and three evenly spaced upper windows. Zillow index notes 1606 at the door. No evidence of a tight sash group.",
+    "uncertainty": "Survey text identifies a pyramidal roof despite a side-gable description in the old photo index. New roof, windows and siding in 2025. Current roof form and exact openings need confirmation. No footprint pin check.",
+    "sources": [
+      "https://www.redfin.com/VA/Fredericksburg/1606-Charles-St-22401/home/75092200",
+      "https://www.zillow.com/homedetails/1606-Charles-St-Fredericksburg-VA-22401/12251666_zpid/",
+      "https://www.compass.com/homedetails/1606-Charles-St-Fredericksburg-VA-22401/1V6ECB_pid/",
+      "https://www.dhr.virginia.gov/wp-content/uploads/2020/02/SP-271_Recon_Survey_Frederciksburg_HDExpansion_Area_2010_WMCAR_cost_share_Public_Report.pdf#page=134",
+      "https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=#page=135"
+    ],
+    "aerial": {
+      "note": "White, likely siding but texture unclear. Two levels, narrow house, full porch NE, three separate upper front openings. Gray hip at street, taller gable toward rear. Timing includes viewer setup.",
+      "elapsed_seconds": 79,
+      "views": 2,
+      "dates": {
+        "N": "2026-03-26",
+        "W": "2026-03-26"
+      },
+      "identified": true,
+      "confidence": "high",
+      "pin_check": "Red pin checked in indicated camera look directions. Matched by lot and neighboring roofs.",
+      "source": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30904431&x=-77.46584469",
+      "credit": "EagleView via Fredericksburg city Pictometry viewer, visual reference only",
+      "retrieved": "2026-12-26"
+    },
+    "research_s": 39,
+    "web_calls": 6,
+    "decision": "Mist approximates the observed white. Three evenly spaced sashes are not a tight window group.",
+    "records_only": {
+      "name": "1606 Charles Street",
+      "type": "house",
+      "type_confidence": "high",
+      "finish": "mist",
+      "finish_confidence": "moderate",
+      "confidence": "moderate",
+      "source": "https://www.redfin.com/VA/Fredericksburg/1606-Charles-St-22401/home/75092200",
+      "id": "VGIN:2321678",
+      "verified": true
+    }
+  }
+}

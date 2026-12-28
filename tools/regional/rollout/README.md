@@ -1,6 +1,6 @@
 # Regional integration sources
 
-The scripts here built and checked the isolated [R1–R6 rollout](../../../REGIONAL_BACKLOG.md). The release used UE 5.9 on Windows, Blender 5.2.1 and Python 3.12.10. To edit the actual buildings and tree meshes, use the [building](../buildings/) and [tree](../trees/) exporters. Keep the original R6 game and source transfers fixed for comparison.
+The scripts here built and checked the isolated [R1–R6 rollout](../../../REGIONAL_BACKLOG.md). The release used UE 5.9 on Windows, Blender 5.2.1 and Python 3.12.10. To edit the actual buildings and tree meshes, use the [building](../buildings/) and [tree](../trees/) exporters. The current regional reference is [R8i](R10.md). Use [one local staging location](../../../practices/transfer.md#local-playtests) for routine tests.
 
 ## Check a checkout
 
@@ -26,7 +26,7 @@ python -B tools/regional/rollout/prepare.py verify
 
 ## Continue from the accepted inputs
 
-The working R3a project is `world/region`. The integrated source project is `R5a/region`. Both are local under `Saved/regional-rollout`. Use independent copies for changes. The [checker](prepare.py) lists the local handoff manifests whose `pins` identify the bulk data. Keep the R2-test road transfers and R5-test leaf and projection inputs that these files reference. The scripts use original, pinned exports of the buildings and tree forms. Compare new exports first and review any changes to placements, paths or materials before updating the dependent steps.
+The original R3a and R5a staging projects (`world/region`, `R5a/region`) and R6 package were retired on 27 December 2026. The full historical `verify` above needs those outputs rebuilt. The [checker](prepare.py) lists the handoff manifests whose `pins` identify the bulk data. Keep the R2-test road transfers and R5-test leaf and projection inputs that these files reference. The scripts use original, pinned exports of the buildings and tree forms. Compare new exports first and review any changes to placements, paths or materials before updating the dependent steps.
 
 For local generation, use a Python 3.12 environment with the versions used in the release. Earlier installations in `Saved/research/lidar/packages`, `Saved/phase2a/packages` and `Saved/ground-study/lib` can take precedence. The native helpers use x64 MSVC 14.44.35207 under `C:/BuildTools/VS2022` and Windows SDK 10.0.22621.0. The Unreal launch scripts expect the Epic Games Launcher UE 5.9 installation under Program Files. A different compiler path requires a new working copy of the compile command. Changing pinned files changes the corresponding release identifiers.
 

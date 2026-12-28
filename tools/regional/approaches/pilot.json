@@ -1,0 +1,86 @@
+{
+  "VGIN:2321598": {
+    "number": 1,
+    "case": "Level front yard",
+    "code": "U015",
+    "road": "Charles St",
+    "control": false
+  },
+  "VGIN:2317507": {
+    "number": 2,
+    "case": "Brick sidewalk",
+    "code": "U026",
+    "road": "Caroline St",
+    "control": false
+  },
+  "VGIN:2321500": {
+    "number": 3,
+    "case": "Full porch",
+    "code": "U037",
+    "road": "Prince Edward St",
+    "control": false
+  },
+  "VGIN:2324473": {
+    "number": 4,
+    "case": "Short landing",
+    "code": "U102",
+    "road": "Hawke St",
+    "control": false
+  },
+  "VGIN:2313051": {
+    "number": 5,
+    "case": "Sloping frontage",
+    "code": "U052",
+    "road": "Winchester St",
+    "control": false
+  },
+  "VGIN:2312407": {
+    "number": 6,
+    "case": "Angled lot",
+    "code": "U022",
+    "road": "Washington Ave",
+    "control": false
+  },
+  "VGIN:2321412": {
+    "number": 7,
+    "case": "Uphill to sidewalk",
+    "code": "U085",
+    "road": "Winchester St",
+    "control": false
+  },
+  "VGIN:2312442": {
+    "number": 8,
+    "case": "Narrow sidewalk on a slope",
+    "code": "U016",
+    "road": "Kenmore Ave",
+    "control": false
+  },
+  "VGIN:2320884": {
+    "number": 9,
+    "case": "Deep setback",
+    "code": "U053",
+    "road": "Pelham St",
+    "control": false
+  },
+  "VGIN:2312733": {
+    "number": 10,
+    "case": "Paved threshold",
+    "code": "U093",
+    "road": "Winchester St",
+    "control": true
+  },
+  "VGIN:2321581": {
+    "number": 11,
+    "case": "Paved forecourt",
+    "code": "U070",
+    "road": "Princess Anne St",
+    "control": true
+  },
+  "VGIN:2324555": {
+    "number": 12,
+    "case": "Gap in the sidewalk",
+    "code": "U028",
+    "road": "Pitt St",
+    "control": true
+  }
+}
