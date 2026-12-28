@@ -1,0 +1,42 @@
+{
+  "VGIN:2316631": {
+    "action": "hold",
+    "reason": "522 Wolfe sits in a paved yard behind the street fronts. Verify its access and exterior upper stair before using a conventional house."
+  },
+  "VGIN:2321590": {
+    "action": "hold",
+    "reason": "The low corner building has a glazed storefront and display bays. Revisit with the storefront kit."
+  },
+  "VGIN:2317673": {
+    "action": "hold",
+    "reason": "Two aerial directions show grass at the mapped building. Reconcile the footprint and imagery dates before changing the site."
+  },
+  "VGIN:2324571": {
+    "action": "revert",
+    "reason": "The side route to the proposed entrance hits a retained neighboring building. Locate the street-facing entry and porch before retrying."
+  },
+  "VGIN:2311865": {
+    "action": "revert",
+    "reason": "A shallow main ridge disappears behind the eaves. The observed steep dark roof should dominate the lower right peak. Revisit the upper floor and ridge together."
+  },
+  "VGIN:2311782": {
+    "action": "hold",
+    "reason": "Paving enters a curb, gutter or road"
+  },
+  "VGIN:2312924": {
+    "action": "hold",
+    "reason": "Observed cover is blocked by a separate mapped structure"
+  },
+  "VGIN:2321378": {
+    "action": "hold",
+    "reason": "Observed cover is blocked by a separate mapped structure"
+  },
+  "VGIN:2312684": {
+    "action": "hold",
+    "reason": "Incomplete terrain coverage"
+  },
+  "VGIN:2311685": {
+    "action": "hold",
+    "reason": "Observed cover is blocked by a separate mapped structure"
+  }
+}

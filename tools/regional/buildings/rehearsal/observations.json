@@ -1,0 +1,566 @@
+{
+  "date_utc": "2026-12-28",
+  "source": "City of Fredericksburg Parcel Viewer, EagleView obliques. Bearings and map targets in block.json.",
+  "url": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx",
+  "terms": "Visual reference only. Photographs are excluded from models and comparisons.",
+  "method": "One pre-fit reading per principal. Search pins at 401 and 409 Willis and 912, 902, 822, 814, 812, 808, 710, 702, 662 Lafayette anchor overlapping groups. Identify neighbors by street order, drives and footprints. South-looking views cover Lafayette. East-looking views cover Willis and help locate outbuildings. Color and roof categories are approximations. A visible path or porch opening alone does not confirm a door. Missing fields defer to the frozen generator.",
+  "readings": {
+    "B01": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Detached pale garage beyond 814, broad opening and white ridge strip. Its doors face the rear yard.",
+      "cues": {
+        "floors": 1,
+        "roof": "front_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "porch": "none"
+      },
+      "features": {}
+    },
+    "B02": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Wide warehouse with a low ridge, two roll-up bays, small side doors at the ends of the frontage and a paved forecourt. Both Willis addresses share the shell.",
+      "cues": {
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "brick",
+        "porch": "none"
+      },
+      "features": {}
+    },
+    "B03": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Red brick two-story rectangle. Two upper openings, long dark porch and a walk coming in at its right end. Door in shadow.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "dark",
+        "walls": "brick",
+        "bays": 2,
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B04": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Wide white corner complex with a low dormered wing on the right, enclosed glazed upper gallery at left and a separate rear mass. Mixed heights.",
+      "cues": {
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "porch": "partial"
+      },
+      "features": {
+        "dormers": "pair"
+      }
+    },
+    "B05": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "White foursquare with two upstairs windows, one small central dormer and a broad dark porch behind the hedge.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 2,
+        "porch": "full"
+      },
+      "features": {
+        "dormers": "single"
+      }
+    },
+    "B06": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Buff front, brown hipped roof with a single dark dormer, chimney, shaded porch and steps at left.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "brown",
+        "walls": "cream",
+        "bays": 2,
+        "porch": "full"
+      },
+      "features": {
+        "dormers": "single",
+        "steps": "left",
+        "chimney": "offset"
+      }
+    },
+    "B07": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Low rectangular white structure along the far fence behind 902. No independent connection to Lafayette visible.",
+      "cues": {
+        "floors": 1,
+        "roof_color": "gray",
+        "walls": "white",
+        "porch": "none"
+      },
+      "features": {}
+    },
+    "B08": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Narrow white frontage with three tall dark openings upstairs, an angled porch return and a long set of lower roofs behind it. Adjoins 900.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B09": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "White left half of the pair beside the paved parking area. Horizontal row of upper windows and a pale shallow porch across the front.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B10": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Small detached gabled structure by the back fence behind 826. Offset yard access.",
+      "cues": {
+        "floors": 1,
+        "roof": "front_gable",
+        "roof_color": "brown",
+        "walls": "tan",
+        "porch": "none"
+      },
+      "features": {}
+    },
+    "B11": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Broad white house with pale hip roof and three upstairs openings. The dark shed at street level covers an enclosed front room, with access at its end.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 3,
+        "porch": "none"
+      },
+      "features": {}
+    },
+    "B12": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Gray siding and white trim. Projecting two-window right wing, recessed porch to its left. Paved walk at the inner corner. Brown roof with a cross ridge.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "brown",
+        "walls": "gray",
+        "bays": 5,
+        "porch": "partial"
+      },
+      "features": {
+        "projection": "right",
+        "steps": "right",
+        "chimney": "offset"
+      }
+    },
+    "B13": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Compact white house with a dark pyramidal roof and black shutters. Three upper windows, enclosed sunroom with grouped lower windows and high steps to the open left end.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "dark",
+        "walls": "white",
+        "bays": 3,
+        "porch": "partial",
+        "shutters": true
+      },
+      "features": {
+        "steps": "left"
+      }
+    },
+    "B14": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Dark cross peak and small paired attic lights above three windows. White siding, full dark porch and a low long roof behind.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {
+        "front_peak": "center",
+        "attic_pair": true,
+        "peak_color": "white"
+      }
+    },
+    "B15": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Very long pale building beside a drive. Shallow street roof with a central cross peak, three upper windows, white-railed porch with left access, large back wing.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "cream",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {
+        "front_peak": "center",
+        "peak_color": "cream",
+        "steps": "left"
+      }
+    },
+    "B16": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "low",
+      "note": "Rear of the deep 818 site by the drive. The roof and nearby annex run together and no separate front can be resolved.",
+      "cues": {},
+      "features": {}
+    },
+    "B17": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "White narrow house with a charcoal porch and a white triangular cross peak with twin small lights. Three upstairs windows. Broad bare apron.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {
+        "front_peak": "center",
+        "attic_pair": true,
+        "peak_color": "white"
+      }
+    },
+    "B18": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Narrow light house with pale central cross peak and black porch. Three upper windows. Path at left. Red deck to the rear.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {
+        "front_peak": "center",
+        "attic_pair": true,
+        "peak_color": "cream",
+        "steps": "left"
+      }
+    },
+    "B19": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Gray front with three upstairs openings and a little attic pair in a central peak. Bare paved front, glass door at left and silver metal roof with a rear roof terrace.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "metal",
+        "walls": "gray",
+        "bays": 3,
+        "porch": "none",
+        "entry": "left"
+      },
+      "features": {
+        "front_peak": "center",
+        "attic_pair": true,
+        "peak_color": "gray"
+      }
+    },
+    "B20": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Long white two-story building. Shallow metal roof turns steeply down over a white upper gallery and an open lower porch on posts. Entry obscured.",
+      "cues": {
+        "floors": 2,
+        "roof_color": "metal",
+        "walls": "white",
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B21": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Shuttered tan house with a short red metal porch on the left, taller projecting two-window right bay, central chimney and gray hip roof.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "gray",
+        "walls": "tan",
+        "bays": 3,
+        "porch": "partial",
+        "shutters": true
+      },
+      "features": {
+        "projection": "right",
+        "chimney": "offset"
+      }
+    },
+    "B22": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "White box with two paired upper openings and a broad gray hip. Greenish roof over white porch railings. Steps at the left.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 2,
+        "porch": "full"
+      },
+      "features": {
+        "steps": "left"
+      }
+    },
+    "B23": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Pale shuttered two-story core with a steep dark roof and a lower right extension. Uncovered door at far left and a tiny landing.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "cream",
+        "bays": 3,
+        "porch": "none",
+        "entry": "left",
+        "shutters": true
+      },
+      "features": {}
+    },
+    "B24": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Long low one-story building set across a path from 804. Broad front gable, red shutters around a large arched picture window on right, dark door at left.",
+      "cues": {
+        "floors": 1,
+        "roof": "front_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "bays": 2,
+        "porch": "none",
+        "entry": "left",
+        "shutters": true
+      },
+      "features": {}
+    },
+    "B25": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Narrow cream gable with an attic vent, three dark upper openings, wide ground window and a small separate hood over the left front door.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "gray",
+        "walls": "cream",
+        "bays": 3,
+        "porch": "canopy",
+        "entry": "left"
+      },
+      "features": {}
+    },
+    "B26": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Broad white front with closely spaced windows under a clipped gable. Porch shared in silhouette with 704. Dark roof strip on right.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 5,
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B27": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Narrower half of the pair. Two upper windows, single attic light in a small front gable above, white posts and darker long porch.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "bays": 2,
+        "porch": "full"
+      },
+      "features": {
+        "steps": "left"
+      }
+    },
+    "B28": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Red metal front gable, white walls, chimney and a double-level porch with open white framing. The upper door is at left. Lower entry is in shade.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "red",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {
+        "chimney": "offset"
+      }
+    },
+    "B29": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Cream with dark shutters and a projecting right upper bay. Deep porch across the front turns into the left recess. Mixed flat and pitched roof behind.",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "gray",
+        "walls": "cream",
+        "bays": 2,
+        "porch": "full",
+        "shutters": true
+      },
+      "features": {
+        "projection": "right"
+      }
+    },
+    "B30": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Complex gray front with steep dark cross roof, paired windows in an offset right peak and a small hood under it. A lower left extension also fronts the street.",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "gray",
+        "bays": 4,
+        "porch": "partial"
+      },
+      "features": {
+        "projection": "right",
+        "front_peak": "right",
+        "peak_color": "gray"
+      }
+    },
+    "B31": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Narrow buff house with a plain shallow gable, three upper openings and full dark porch with white rails.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "gray",
+        "walls": "cream",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B32": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "White walls with red metal gable, projecting chimney and dark full porch with white trim. Porch entry towards left.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "red",
+        "walls": "white",
+        "bays": 3,
+        "porch": "full"
+      },
+      "features": {
+        "chimney": "offset"
+      }
+    },
+    "B33": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Wide glazed upper band under a gray gable with dark panel arrays. Pale siding and a dark roof over the white-railed porch.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 5,
+        "porch": "full"
+      },
+      "features": {}
+    },
+    "B34": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Pale end house beside the bridge, tan roof and chimney, dark red shutters and railing under a full-width porch.",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "brown",
+        "walls": "cream",
+        "bays": 3,
+        "porch": "full",
+        "shutters": true
+      },
+      "features": {
+        "chimney": "offset"
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ $root = $PSScriptRoot
 $project = Join-Path $root Windows
 $exe = Join-Path $project "Engine\Binaries\Win64\UnrealGame.exe"
 $views = Get-Content -LiteralPath (Join-Path $root $Poses) -Raw | ConvertFrom-Json
+if ($views.realOnly -and $views.fieldOnly) { throw "Conflicting flight filters" }
 if ($root -match '[ ,"]') { throw "Use a test directory without spaces or commas." }
 $inventory = Get-Content -LiteralPath (Join-Path $root $Manifest) -Raw | ConvertFrom-Json
 foreach ($file in $inventory.PSObject.Properties) {
@@ -27,6 +28,7 @@ $base = '5:r.TSR.History.ScreenPercentage 100,6:r.Shadow.CSM.MaxCascades 2,7:r.S
 function Invoke-WolfeRun([string]$Name, [int]$Count, [string]$Moves) {
     $tag = $Label + '_' + $Name
     $exec = "t.MaxFPS 0,t.IdleWhenNotForeground 0,r.VSync 0,r.ScreenPercentage 100,r.DynamicRes.OperationMode 0,r.GPUCsvStatsEnabled 1,sg.ViewDistanceQuality 3,sg.AntiAliasingQuality 3,sg.ShadowQuality 3,sg.GlobalIlluminationQuality 3,sg.ReflectionQuality 3,sg.PostProcessQuality 3,sg.TextureQuality 3,sg.EffectsQuality 3,sg.FoliageQuality 3,sg.ShadingQuality 3,sg.LandscapeQuality 3,csvprofile STARTFILE=$tag,csvprofile FRAMES=$Count"
+    if ($views.runtime) { $exec = "CsvCategory LevelStreamingDetail enable," + $exec }
     $flags = @('..\..\..\Fredericksburg\Fredericksburg.uproject', "-UserDir=$root\iso",
         '-usefixedtimestep', '-fps=30', '-d3d11', '-windowed', '-RenderOffscreen',
         '-ResX=1920', '-ResY=1080', '-ForceRes', '-nosound', '-NoVSync', '-unattended',
@@ -47,7 +49,18 @@ if ($Mode -ne 'flight') {
     $frame = 44
     foreach ($pose in $views.poses.PSObject.Properties) {
         $moves += ",$frame" + ":BugItGo $($pose.Value)"
-        $frame += if ($frame -eq 44 -or $pose.Name -in 'Return','MS01') { 160 } else { 57 }
+        $frame += if ($frame -eq 44 -or $pose.Name -in 'Return','MS01','Field','Rejoin','FarGate','HomeAgain') { 180 } else { 57 }
+        if ($views.runtime -and $pose.Name -in 'Odd','Field','Rejoin','FarGate','HomeAgain') {
+            # Stream residency is diagnostic. Run it only during the untimed stills.
+            $moves += ",$frame" + ":GetAll StaticMeshComponent StaticMesh"
+            $frame += 10
+            if ($views.settle -and $pose.Name -eq 'Rejoin') {
+                # Test the normal purge interval separately from the regular profiles.
+                $frame += 2100
+                $moves += ",$frame" + ":GetAll StaticMeshComponent StaticMesh"
+                $frame += 10
+            }
+        }
         $fileName = (Join-Path $out ($pose.Name + '.png')).Replace('\','/')
         $moves += ",$frame" + ":shot -nosuffix filename=$fileName"
         $frame += 4
@@ -59,7 +72,10 @@ if ($Mode -ne 'views') {
     $plans = @()
     $k = 0
     foreach ($route in $views.paths) {
-        $key = @("odd", "even")[$k++]
+        $key = @("odd", "even", "pad", "sweep", "stream")[$k++]
+        if (!$key -or $route.Count -ne 240) { throw 'Unexpected route' }
+        if ($views.realOnly -and $key -in "pad","sweep") { continue }
+        if ($views.fieldOnly -and $key -notin "pad","sweep") { continue }
         $moves = $base + ",44:BugItGo $($route[0])"
         $frame = 234
         foreach ($pose in $route) {

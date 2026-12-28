@@ -1,0 +1,197 @@
+{
+  "Core": {
+    "readings": {
+      "VGIN:2317280": {
+        "date": "2026-03-17",
+        "look": "N",
+        "confidence": "high",
+        "note": "Eastern end unit by the fenced yard. Three-story brick townhouse. Two street-level windows to the right of a left entrance on the SSE side. One above the door next to a four-light group. Three individual top windows and a pale flat roof. Straight pale entrance head and a dark projecting middle group. The 26 March south view shows garage access and raised decks on the reverse. Door leaf indistinct.",
+        "cues": {
+          "floors": 3,
+          "roof": "flat",
+          "walls": "brick",
+          "porch": "none",
+          "shutters": false
+        },
+        "features": {
+          "court_front": "right",
+          "court_middle": "dark_group",
+          "court_lower": "pair"
+        },
+        "source": "City of Fredericksburg Parcel Viewer, EagleView",
+        "terms": "Visual reference only"
+      },
+      "VGIN:2312551": {
+        "date": "2026-03-17",
+        "look": "N",
+        "confidence": "high",
+        "note": "Second from the eastern end. Three-story brick townhouse. Two street-level windows to the right of a left entrance on the SSE side. One above the door next to a four-light group. Three individual top windows and a pale flat roof. Arched entry, pale arch over the middle group and a balcony rail. The 26 March south view shows garage access and raised decks on the reverse. Door leaf indistinct.",
+        "cues": {
+          "floors": 3,
+          "roof": "flat",
+          "walls": "brick",
+          "porch": "none",
+          "shutters": false
+        },
+        "features": {
+          "court_front": "right",
+          "court_middle": "arched_rail",
+          "court_lower": "pair"
+        },
+        "source": "City of Fredericksburg Parcel Viewer, EagleView",
+        "terms": "Visual reference only"
+      },
+      "VGIN:2312547": {
+        "date": "2026-03-17",
+        "look": "N",
+        "confidence": "high",
+        "note": "Third unit from the eastern end. Three-story brick townhouse. Two street-level windows to the right of a left entrance on the SSE side. One above the door next to a four-light group. Three individual top windows and a pale flat roof. Straight pale entrance head and a dark projecting middle group. The 26 March south view shows garage access and raised decks on the reverse. Door leaf indistinct.",
+        "cues": {
+          "floors": 3,
+          "roof": "flat",
+          "walls": "brick",
+          "porch": "none",
+          "shutters": false
+        },
+        "features": {
+          "court_front": "right",
+          "court_middle": "dark_group",
+          "court_lower": "pair"
+        },
+        "source": "City of Fredericksburg Parcel Viewer, EagleView",
+        "terms": "Visual reference only"
+      },
+      "VGIN:2312738": {
+        "date": "2026-03-26",
+        "look": "S",
+        "confidence": "high",
+        "note": "Pale two-storey house on the corner, gray front gable with crossing side gable, irregular upper bay and full dark porch with pale pillars.",
+        "cues": {
+          "floors": 2,
+          "roof": "front_gable",
+          "roof_color": "gray",
+          "walls": "cream",
+          "porch": "full",
+          "shutters": false
+        },
+        "features": {
+          "upper_bay": true,
+          "porch_roof": "dark"
+        },
+        "source": "City of Fredericksburg Parcel Viewer, EagleView",
+        "terms": "Visual reference only"
+      }
+    },
+    "decisions": {
+      "VGIN:2317280": {
+        "action": "draft",
+        "reason": "Retest with collapsed neighboring triangle treated as an obstacle. Check true front."
+      },
+      "VGIN:2312551": {
+        "action": "draft",
+        "reason": "Retest with collapsed neighboring triangle treated as an obstacle. Check true front."
+      },
+      "VGIN:2312547": {
+        "action": "draft",
+        "reason": "Retest with collapsed neighboring triangle treated as an obstacle. Check true front."
+      },
+      "VGIN:2312613": {
+        "action": "draft",
+        "reason": "Recheck walls drawn slightly inside their shared corner."
+      },
+      "VGIN:2312602": {
+        "action": "draft",
+        "reason": "Recheck walls drawn slightly inside their shared corner."
+      },
+      "VGIN:2312584": {
+        "action": "hold",
+        "reason": "Incomplete sidewalk edge"
+      },
+      "VGIN:2316929": {
+        "action": "draft",
+        "reason": "Check fitted walk over changing grade."
+      },
+      "VGIN:2324367": {
+        "action": "draft",
+        "reason": "Recheck walls drawn slightly inside their shared corner."
+      },
+      "VGIN:2312742": {
+        "action": "draft",
+        "reason": "Check low linked porch return against steps and neighboring walls."
+      },
+      "VGIN:2312738": {
+        "action": "draft",
+        "reason": "Check low linked porch return against steps and neighboring walls."
+      },
+      "VGIN:2312560": {
+        "action": "revert",
+        "reason": "The low wraparound part beside 703 Amelia reads as a brick wall in the porch opening. Determine where the open porch meets the enclosed wing."
+      }
+    }
+  },
+  "Wolfe": {
+    "batch": {
+      "name": "Wolfe",
+      "pins": {
+        "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+        "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7",
+        "Saved/regional-rollout/R3a/index.json": "acfa20c00c1f281bf0e5f74dcd57e66aebec1a3958eed374d67c42a639680152",
+        "Saved/regional-rollout/R3a/buildings/inventory.json": "e6f4762a1513297571ef9dbb80f4e521c333e8554f9a7f161cb0d70ca53c2ddf",
+        "Saved/regional-rollout/R11/queue/tickets.json": "8d30c6fd1f11dbae2c7c1d05b568b2639a712180d1d71d9246bf376fa0ab4551"
+      },
+      "sites": [
+        {
+          "ref": "Wolfe_2316788",
+          "id": "VGIN:2316788",
+          "address": "324 Wolfe Street",
+          "aliases": [],
+          "pin_latlon": [
+            38.29871741,
+            -77.45945753
+          ],
+          "view": {
+            "road": "Wolfe St",
+            "looking": "S",
+            "bearing": 152.3
+          },
+          "house_proxy": true,
+          "area_m2": 122.4,
+          "prior": [
+            "earlier review or protected"
+          ],
+          "screened": [],
+          "auxiliary_ids": [],
+          "batch": "SM_Regional02_0196",
+          "zone": "playable",
+          "flags": [],
+          "address_keys": [
+            "324 wolfe street"
+          ]
+        }
+      ]
+    },
+    "readings": {
+      "VGIN:2316788": {
+        "date": "2026-03-26",
+        "look": "S",
+        "confidence": "high",
+        "source": "T06 Wolfe fit, City of Fredericksburg EagleView, 2026-01-20, 2026-03-17, 2026-03-26",
+        "terms": "Visual reference only",
+        "note": "Earlier T06 multi-view reading. Weathered white two-story front with three tall upper windows, central opening dark. Full dark porch, walk toward left. Dark gray front hip and long ridge. Rear wing and side entrance unresolved.",
+        "cues": {
+          "floors": 2,
+          "roof": "hip",
+          "roof_color": "dark",
+          "walls": "white",
+          "porch": "full",
+          "bays": 3
+        },
+        "features": {
+          "steps": "left",
+          "upper_count": 3,
+          "porch_roof": "dark"
+        }
+      }
+    }
+  }
+}

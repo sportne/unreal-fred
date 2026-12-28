@@ -1,0 +1,993 @@
+{
+  "VGIN:2313064": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Corner house south of the brick neighbor. Blue-gray walls, four evenly spaced upper windows below two broad dormers and a dark porch roof with paired posts. N March 26 confirms the transverse roof and low rear extension. Door in shadow.",
+    "cues": {
+      "floors": 2,
+      "walls": "blue",
+      "roof": "side_gable",
+      "roof_color": "dark",
+      "porch": "full",
+      "entry": "unknown",
+      "bays": 4,
+      "shutters": false
+    },
+    "features": {
+      "dormers": "pair",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312964": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Pale house with three shuttered upper windows and a gray transverse gable. A smaller pale seamed roof covers a centered porch with rails and straight central steps. The dark doorway reads central. The north and west views on March 26 show the lighter rear wing.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "cream",
+      "bays": 3,
+      "porch": "partial",
+      "entry": "center",
+      "shutters": true
+    },
+    "features": {
+      "upper_count": 3,
+      "steps": "center",
+      "porch_roof": "metal"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312904": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Narrow gray gable with a large black panel array on the left slope of a muted green roof. One attic window, three shuttered upper windows and a pale green door at left above exposed steps.",
+    "cues": {
+      "floors": 2,
+      "walls": "gray",
+      "roof": "front_gable",
+      "roof_color": "green",
+      "porch": "none",
+      "entry": "left",
+      "bays": 3,
+      "shutters": true
+    },
+    "features": {
+      "upper_count": 3,
+      "steps": "left"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311782": {
+    "date": "2026-03-26",
+    "confidence": "high",
+    "note": "Low brick house beside open grass. Two small peaked dormers and a central stack on a gray transverse roof. Three lower windows lead to a dark door in a broad white surround at right. Pale flat addition behind.",
+    "cues": {
+      "floors": 1,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "brick",
+      "bays": 4,
+      "entry": "right",
+      "porch": "none",
+      "shutters": false
+    },
+    "features": {
+      "dormers": "pair"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2321445": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Left of the similar narrow gable. Pale yellow walls, dark shutter pairs beside both upper windows, dark square attic vent and a hipped porch with the stair opening on the right. Door hidden.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown",
+      "bays": 2,
+      "shutters": true
+    },
+    "features": {
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311786": {
+    "date": "2026-03-26",
+    "confidence": "high",
+    "note": "Wide white flat roof between two lower brick houses. Three open upper gallery bays with white railings and square piers. The lower level has a solid left bay and deep shadows under the gallery. Garage use and door location uncertain. The full lower deck and the upper entrance are estimates based on the gallery span.",
+    "cues": {
+      "floors": 2,
+      "roof": "flat",
+      "walls": "cream",
+      "bays": 3,
+      "porch": "full"
+    },
+    "features": {
+      "upper_gallery": "open"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2316631": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Pin on the white two-level block inside a paved yard behind storefronts. Bright flat roof with a dark patch, varied window sizes and exterior stair to an upper landing. South view on March 17 confirms the roof beside a much larger gable. Street access and use unresolved. Withhold a conventional house.",
+    "cues": {
+      "floors": 2,
+      "roof": "flat",
+      "walls": "white"
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2324553": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Second gray house from the side street. One broad central shed dormer on a steep street slope distinguishes it from the two dormers next door. Two full floors below the dormer, white trim and a dark porch spanning the front. Two upper windows visible. Rear roof break and entrance obscured.",
+    "cues": {
+      "floors": 2,
+      "roof_color": "gray",
+      "walls": "gray",
+      "bays": 2,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "dormers": "wide",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321390": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Tree across the pale house between the dark long gable and the light metal roof. Two groups of upper windows above a broad porch. North view on March 26 confirms a gray side gable, chimney on the right end and a deep porch with pale posts. Door, shutter details and exact sash count unclear.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "porch": "full"
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321457": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Narrow house between the shuttered gable and broad hip. Two plain white-trimmed upper windows below a horizontal attic vent. Front porch spans the wall with steps toward the right. Door unclear.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown",
+      "bays": 2,
+      "shutters": false
+    },
+    "features": {
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312924": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Immediately north of the panel array. Light warm walls, two-storey angled left bay with a hipped cap and an ornate shallow gable at right. Dark porch stops at the bay. Steps at left of porch, door obscured. Main roof has several intersecting ridges.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "unknown",
+      "roof_color": "gray",
+      "porch": "partial",
+      "entry": "unknown",
+      "shutters": false
+    },
+    "features": {
+      "projection": "left",
+      "front_peak": "right",
+      "porch_roof": "dark",
+      "steps": "left"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2316688": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "White gable facing Charlotte across a full porch. Two shuttered upper windows, steps at right and a small separate cover on the long side. N January 20 confirms ridge and rear enclosure. Entrance under porch unclear.",
+    "cues": {
+      "floors": 2,
+      "walls": "white",
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown",
+      "bays": 2,
+      "shutters": true
+    },
+    "features": {
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311980": {
+    "date": "2026-03-26",
+    "confidence": "high",
+    "note": "Small pale gray house beside the path with a brownish hip roof. E on 2026-03-26 shows dark shutters, two floors, a shallow full porch and the low back room by the deck. Evergreen hides the entrance.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "brown",
+      "walls": "gray",
+      "shutters": true,
+      "porch": "full"
+    },
+    "features": {
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2324573": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "At the bend, main two-storey white hip has a single centered dormer, three shuttered bays and a centered dark doorway with pale surround. Two smaller dormers belong to the lower left wing. N March 17 confirms the separate wing and chimney.",
+    "cues": {
+      "floors": 2,
+      "walls": "white",
+      "roof": "hip",
+      "roof_color": "dark",
+      "porch": "none",
+      "entry": "center",
+      "bays": 3,
+      "shutters": true
+    },
+    "features": {
+      "dormers": "single",
+      "upper_count": 3
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311789": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Red brick appearance next to a flat commercial roof. Dark transverse gable in front of a long perpendicular rear wing. Left chimney, paired upper lights at left and a single at right. A dark porch runs across the front. Branches hide the door and railing.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "dark",
+      "walls": "brick",
+      "porch": "full",
+      "bays": 2,
+      "shutters": false
+    },
+    "features": {
+      "chimney": "left",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321494": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "White corner house beyond the darker hip. Pale gray pyramidal roof with small chimney, three upper windows, full railed porch and long stair at left. Porch hides door.",
+    "cues": {
+      "floors": 2,
+      "walls": "white",
+      "roof": "hip",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown",
+      "bays": 3,
+      "shutters": false
+    },
+    "features": {
+      "steps": "left",
+      "upper_count": 3
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321483": {
+    "date": "2026-03-21",
+    "confidence": "high",
+    "note": "Long cream house with a brown hipped front, three upper windows and a full dark porch. Stairs climb at right. N on 2026-03-26 shows a long rear wing with a separate ridge. Door hidden in shadow.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "brown",
+      "walls": "cream",
+      "bays": 3,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "steps": "right",
+      "upper_count": 3,
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2316675": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Pinned on the large pale house across the garden from 601. Two windows in the front gable above an open porch extending around the right side. Intersecting gray roof planes and low rear addition. N January 20 confirms the elongated plan. Door hidden.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown",
+      "bays": 2,
+      "shutters": false
+    },
+    "features": {
+      "front_wing": "porch_return_right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321378": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "medium",
+    "note": "Tree-covered house just south of the red roof. Dark railed porch visible in sections across the front. N March 26 shows white walls, gray side gable with chimney at left and a perpendicular rear wing. Tree hides upper rhythm and door.",
+    "cues": {
+      "floors": 2,
+      "walls": "white",
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown"
+    },
+    "features": {
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321590": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Pin on the low corner storefront at the crosswalk. Gray flat roof inside a pale rim, ochre fascia, purple lower panels and a central glazed entrance between display areas. The taller pale gable is behind it. Occupancy unknown. Withhold a house draft.",
+    "cues": {
+      "floors": 1,
+      "roof": "flat",
+      "roof_color": "gray",
+      "porch": "none",
+      "entry": "center",
+      "shutters": false
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311775": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Low, wide light gray house facing the walk across a shallow lawn. Gray ridge parallel to the street, chimney near the middle and a smaller roof behind. The blue door is just right of midpoint with short direct steps and a bank of windows to its right. No projecting porch. Left wall detail unclear.",
+    "cues": {
+      "floors": 1,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "gray",
+      "porch": "none",
+      "entry": "center",
+      "shutters": false
+    },
+    "features": {
+      "steps": "center"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312684": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Corner house with a conspicuous green patterned hip, brown masonry appearance and a bank of narrow windows at right. Green entry roof and a dark door with a light surround by the central approach. Trees conceal the left extent of the cover. N March 17 confirms hip and chimney.",
+    "cues": {
+      "floors": 2,
+      "walls": "brick",
+      "roof": "hip",
+      "roof_color": "green",
+      "porch": "unknown",
+      "entry": "center",
+      "shutters": false
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311760": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Very dark blue appearance between two hipped roofs. Gray front gable with a small pale apex detail, three evenly spaced upper windows with strong white surrounds and a full porch with white rails. Steps rise on the right. Door in shade and exact paint hue uncertain.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "walls": "blue",
+      "bays": 3,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "upper_count": 3,
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311766": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Cream house between the low gray building and dark front gable. Warm tan hip and one central dormer with twin lights. Two widely separated upper windows above a full porch with matching brown roof, pale posts and rails. Walk meets porch on the right. Door hidden.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "brown",
+      "walls": "cream",
+      "bays": 2,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "dormers": "single",
+      "dormer_color": "brown",
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2313034": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Brick house beside the dark corner gable. Gray transverse gable and a tall left chimney. Three upper windows with black shutters, two lower windows and a blue-gray door on the right under a small pale pediment. Short uncovered stoop. Rear attachment extent uncertain.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "brick",
+      "bays": 3,
+      "porch": "none",
+      "entry": "right",
+      "shutters": true
+    },
+    "features": {
+      "upper_count": 3,
+      "chimney": "left",
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311840": {
+    "date": "2026-01-20",
+    "confidence": "medium",
+    "note": "Pin on the cream end of a long two-storey range with a brick end toward the intersection. Dark shutters and a small covered entrance near the change of finish. W on 2026-03-26 confirms the glazed end projection and E that day shows a roof step behind. Check the shared frontage before fitting one house.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "cream",
+      "shutters": true
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "N"
+  },
+  "VGIN:2324556": {
+    "date": "2026-03-17",
+    "confidence": "high",
+    "note": "Long olive green house with white trim, a right front gable and a lower left eave. Three upper openings. A dark hipped porch with a smaller gabled entrance covers the right portion. Broad stairs near center. Door in shadow.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "dark",
+      "walls": "green",
+      "bays": 3,
+      "shutters": false,
+      "porch": "partial"
+    },
+    "features": {
+      "upper_count": 3,
+      "steps": "center",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "N"
+  },
+  "VGIN:2321395": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Cream house between tree-covered porch and white dormered house. Red front gable and broad red porch returning on the right, pale railings. N March 26 confirms the long red ridge and separate raised rear gable. Tree blocks much of upper wall and door.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "front_gable",
+      "roof_color": "red",
+      "porch": "full",
+      "entry": "unknown"
+    },
+    "features": {
+      "front_wing": "porch_return_right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311747": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Pale house immediately south of the dark front gable. Gray hipped front with chimney at the roof junction and long narrower wing behind. Two outer upper windows with dark shutters visible. Tree obscures the middle and much of the full porch. Entry and total bay count unclear.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "gray",
+      "porch": "full",
+      "shutters": true
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312945": {
+    "date": "2026-03-21",
+    "confidence": "medium",
+    "note": "Gray front gable behind the evergreen, with small attic glazing above the upper windows. Low dark porch roof extends across the front and down the left side as seen overhead on 2026-03-26. Rear ridge offset. Tree hides the entrance and much of the trim.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "porch": "full"
+    },
+    "features": {
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2317673": {
+    "date": "2026-03-26",
+    "confidence": "low",
+    "note": "No building visible. Red pin in open grass between sidewalk and trees under power lines just beyond the side street. N on 2026-01-20 also shows open ground. Withhold pending reconciliation with the footprint.",
+    "cues": {},
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "E"
+  },
+  "VGIN:2312715": {
+    "date": "2026-03-20",
+    "look": "W",
+    "confidence": "high",
+    "note": "North of the green roof. Gray hip intersected by prominent gables on right front and left side, pale walls with dark shutters in places. Porch wraps the left corner and ends against the projecting right room. Stairs near right end of porch, door in shade. A full deck on the left wall alone approximates this shape. The model estimates the stair within that run.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "hip",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown",
+      "shutters": true
+    },
+    "features": {
+      "front_wing": "cross_gable_right",
+      "steps": "unknown"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2321464": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Corner bungalow with dark panel arrays on the roof. One main floor beneath the transverse gable, broad front dormer with three lights and deep full porch under the roof slope. March 26 north view confirms the gable end, second dormer behind and white side wall. Entrance obscured. Check integrated porch before adoption.",
+    "cues": {
+      "floors": 1,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "white",
+      "porch": "full"
+    },
+    "features": {
+      "dormers": "wide",
+      "steps": "center"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312457": {
+    "date": "2026-03-17",
+    "confidence": "high",
+    "note": "Wide brick house beside the cemetery. Three prominent white paired-window dormers above a five-bay upper wall with a central door and rail. Partial pale porch with centered steps and a separate low red side cover. Lower entry obscured. Do not reduce three dormers to a pair.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "gray",
+      "walls": "brick",
+      "bays": 5,
+      "porch": "partial",
+      "shutters": false
+    },
+    "features": {
+      "steps": "center"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "N"
+  },
+  "VGIN:2311729": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Pale middle house in the run of three hips. Three shuttered upper windows, dark full porch and a clear approach at right. Gray roof with small stack at the junction and a notch on the left of the rear roof. Lower openings in shadow.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "gray",
+      "walls": "cream",
+      "bays": 3,
+      "porch": "full",
+      "shutters": true
+    },
+    "features": {
+      "upper_count": 3,
+      "porch_roof": "dark",
+      "steps": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2316637": {
+    "date": "2026-03-26",
+    "confidence": "high",
+    "note": "Blue-gray corner house with a red standing-seam transverse roof, white trim and four upper windows. Left door up a short run of steps. Large flat-roofed red mass immediately behind may have a different frontage.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "red",
+      "walls": "blue",
+      "bays": 4,
+      "entry": "left",
+      "porch": "none",
+      "shutters": false
+    },
+    "features": {
+      "steps": "left"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "E"
+  },
+  "VGIN:2312934": {
+    "date": "2026-03-21",
+    "confidence": "high",
+    "note": "Pale gabled house beside the evergreen. Dark standing seams, brick stack, small divided attic opening and three shuttered upper windows. Full porch with pale rails and stairs toward the left. Rear roofs intersect. Door indistinct.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "dark",
+      "walls": "white",
+      "porch": "full",
+      "bays": 3,
+      "shutters": true
+    },
+    "features": {
+      "upper_count": 3,
+      "steps": "left",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2321404": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "White house immediately north of red roof. N March 26 shows broken slopes of a gambrel at the left chimney. Two dark dormers, shuttered windows, exposed blue door on right with a brick approach.",
+    "cues": {
+      "floors": 2,
+      "walls": "white",
+      "roof": "gambrel",
+      "roof_color": "dark",
+      "porch": "none",
+      "entry": "right",
+      "bays": 2,
+      "shutters": true
+    },
+    "features": {
+      "dormers": "pair",
+      "chimney": "left"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2316682": {
+    "date": "2026-03-26",
+    "confidence": "medium",
+    "note": "Pale corner house beside the narrow side street. Light greenish metal hip roof with several intersecting ridges, side projection and matching full porch. Steps at left. Branches obscure upper openings and door.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "metal",
+      "walls": "cream",
+      "porch": "full"
+    },
+    "features": {
+      "steps": "left",
+      "porch_roof": "metal"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "E"
+  },
+  "VGIN:2312651": {
+    "date": "2026-03-26",
+    "confidence": "high",
+    "note": "Broad white house with four narrow upper windows and an enclosed full-width lower room with banks of glazing. Gray compound hip roof, low front hip dormer, side dormer and brick stack. Approach runs along the side. No clear front door.",
+    "cues": {
+      "floors": 2,
+      "roof": "hip",
+      "roof_color": "gray",
+      "walls": "white",
+      "bays": 4,
+      "shutters": false
+    },
+    "features": {
+      "front_room": "glazed",
+      "dormers": "single"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2311706": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Long gray front gable immediately south of three hips. Small central attic opening over three upper windows in a light neutral wall. Full dark porch with slim pale posts and a paved approach on the right. Door in shadow.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "walls": "gray",
+      "bays": 3,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "upper_count": 3,
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311934": {
+    "date": "2026-03-26",
+    "confidence": "high",
+    "note": "White corner house with a broad front gable, two upper windows and a small horizontal attic opening. Pale gray railed porch wraps the left side with stairs left of center. Long roof continues behind. Door hidden.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "gray",
+      "walls": "white",
+      "bays": 2,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "steps": "left"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2316654": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "high",
+    "note": "Small detached one-storey house beyond an open lot. Pale seamed metal-looking gable roof with dark pipe, three side windows and a short roof over the railed left portion of the front. Branches mask entry. Stair position estimated from the left porch.",
+    "cues": {
+      "floors": 1,
+      "walls": "white",
+      "roof": "front_gable",
+      "roof_color": "metal",
+      "porch": "partial",
+      "entry": "unknown"
+    },
+    "features": {
+      "porch_roof": "metal",
+      "steps": "left"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2324571": {
+    "date": "2026-03-26",
+    "look": "W",
+    "confidence": "medium",
+    "note": "Long narrow pale house beside broad white flat roof. Brown roof with a front gable over the right upper windows and an intersecting slope at left. Shutters and a dark porch roof visible through branches. N March 17 shows the roof junction. Porch width and entry unclear.",
+    "cues": {
+      "floors": 2,
+      "walls": "cream",
+      "roof": "front_gable",
+      "roof_color": "brown",
+      "porch": "unknown",
+      "entry": "unknown",
+      "shutters": true
+    },
+    "features": {
+      "front_peak": "right",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2312623": {
+    "date": "2026-03-26",
+    "confidence": "medium",
+    "note": "Low white house beside the taller enclosed porch. Gray hip roof with low front and side dormers and a central brick stack. One visible main floor with small windows flanking a centered hipped portico and broad steps. Attic use unclear.",
+    "cues": {
+      "floors": 1,
+      "roof": "hip",
+      "roof_color": "gray",
+      "walls": "white",
+      "porch": "partial",
+      "bays": 3,
+      "shutters": false
+    },
+    "features": {
+      "steps": "center",
+      "dormers": "single"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2311685": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "White house beside the driveway and open garden. Dark longitudinal roof with a clipped front and small left peak. Single upper window at left and pair on the right. Dark seamed porch roof spans the front. Left walk leads to a dark recessed opening, door detail uncertain.",
+    "cues": {
+      "floors": 2,
+      "roof": "front_gable",
+      "roof_color": "dark",
+      "walls": "white",
+      "bays": 2,
+      "porch": "full",
+      "shutters": false
+    },
+    "features": {
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311865": {
+    "date": "2026-03-26",
+    "confidence": "medium",
+    "note": "Pale house with a steep dark transverse roof and a lower right front peak. E on 2026-03-26 shows an end stack and an upper strip of wall under the eaves. Trees and shade obscure porch enclosure, door and window rhythm.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "dark",
+      "walls": "cream"
+    },
+    "features": {
+      "front_peak": "right"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2317669": {
+    "date": "2026-03-17",
+    "confidence": "high",
+    "note": "Light house by the broad driveway. Two shuttered upper windows, pale metal transverse roof and a dark full porch with pale railings and steps at left. E on 2026-03-26 confirms the gable and flat rear roof. Door hidden.",
+    "cues": {
+      "floors": 2,
+      "roof": "side_gable",
+      "roof_color": "metal",
+      "walls": "white",
+      "bays": 2,
+      "porch": "full",
+      "shutters": true
+    },
+    "features": {
+      "steps": "left",
+      "porch_roof": "dark"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only",
+    "look": "S"
+  },
+  "VGIN:2321574": {
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "note": "Low dark blue house beside the brown roof. Long dark gable ends toward Charles with pale trim and a projecting window in the middle. North view on March 26 confirms one level and no front porch. No clear street door. Check side access before proposing an entrance.",
+    "cues": {
+      "floors": 1,
+      "roof": "front_gable",
+      "roof_color": "dark",
+      "walls": "blue",
+      "porch": "none",
+      "shutters": false
+    },
+    "features": {},
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2311774": {
+    "date": "2026-03-20",
+    "look": "W",
+    "confidence": "medium",
+    "note": "Pale yellow house south of open lawn. Gray roof with multiple intersecting ridges, front peak and two-level angled bay along the left side. Broad front porch approached by white rails. N January 20 confirms complex plan. Trees obscure door and upper openings. The front peak is placed centrally as an estimate.",
+    "cues": {
+      "floors": 2,
+      "walls": "yellow",
+      "roof": "unknown",
+      "roof_color": "gray",
+      "porch": "full",
+      "entry": "unknown"
+    },
+    "features": {
+      "front_peak": "center"
+    },
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  }
+}

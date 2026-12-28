@@ -1,0 +1,374 @@
+{
+  "date_utc": "2026-12-28",
+  "screened": 1794,
+  "pool": 1187,
+  "strata": {
+    "larger irregular": 520,
+    "larger simple": 186,
+    "smaller irregular": 259,
+    "smaller simple": 222
+  },
+  "method": "Five per size and outline group, at most two per street, SHA256 order. Reserve none. Single-address house-scale proxies, not confirmed uses.",
+  "sources": "VGIN 2026 Q4 outlines and Q3 roads (CC0), USGS 3DEP 2022-12-27, US NAD 2026-09-30 via Overture (public domain). Overture Places 2026-11-18 used for local screening only.",
+  "pins": {
+    "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+    "Saved/phase4b/procedural/regional02/plan.json": "455e16c1b65b5860969f81782208fc94726e6538c63c63059b0523fc4661ef69",
+    "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7"
+  },
+  "sites": [
+    {
+      "ref": "N01",
+      "id": "VGIN:2309476",
+      "address": "1014 Stafford Avenue",
+      "stratum": "larger simple",
+      "pin_latlon": [
+        38.29664007,
+        -77.47751734
+      ],
+      "view": {
+        "road": "Stafford Ave",
+        "looking": "W",
+        "bearing": 241.0
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N02",
+      "id": "VGIN:2316987",
+      "address": "514 Sophia Street",
+      "stratum": "smaller simple",
+      "pin_latlon": [
+        38.29967934,
+        -77.45598241
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "auxiliary_ids": [
+        "VGIN:2316979",
+        "VGIN:2316984",
+        "VGIN:2316989",
+        "VGIN:2316990",
+        "VGIN:2316992"
+      ]
+    },
+    {
+      "ref": "N03",
+      "id": "VGIN:2310541",
+      "address": "1229 Seacobeck Street",
+      "stratum": "larger irregular",
+      "pin_latlon": [
+        38.30336274,
+        -77.47912326
+      ],
+      "view": {
+        "road": "Seacobeck St",
+        "looking": "N",
+        "bearing": 331.2
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N04",
+      "id": "VGIN:2311043",
+      "address": "902 Sunken Road",
+      "stratum": "larger irregular",
+      "pin_latlon": [
+        38.29817864,
+        -77.46993365
+      ],
+      "view": {
+        "road": "Sunken Rd",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N05",
+      "id": "VGIN:2316211",
+      "address": "505 Weedon Street",
+      "stratum": "smaller simple",
+      "pin_latlon": [
+        38.29529061,
+        -77.46361638
+      ],
+      "view": {
+        "road": "Weedon St",
+        "looking": "E",
+        "bearing": 62.9
+      },
+      "auxiliary_ids": [
+        "VGIN:2316197"
+      ]
+    },
+    {
+      "ref": "N06",
+      "id": "VGIN:2317411",
+      "address": "1107 Charles Street",
+      "stratum": "larger irregular",
+      "pin_latlon": [
+        38.30459972,
+        -77.46242759
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "auxiliary_ids": [
+        "VGIN:2317404",
+        "VGIN:2317409"
+      ]
+    },
+    {
+      "ref": "N07",
+      "id": "VGIN:2310513",
+      "address": "1233 Seacobeck Street",
+      "stratum": "smaller simple",
+      "pin_latlon": [
+        38.30325399,
+        -77.47933819
+      ],
+      "view": {
+        "road": "Seacobeck St",
+        "looking": "N",
+        "bearing": 331.2
+      },
+      "auxiliary_ids": [
+        "VGIN:2310516"
+      ]
+    },
+    {
+      "ref": "N08",
+      "id": "VGIN:2310120",
+      "address": "1200 Colony Road",
+      "stratum": "larger irregular",
+      "pin_latlon": [
+        38.29825002,
+        -77.47535295
+      ],
+      "view": {
+        "road": "Colony Rd",
+        "looking": "W",
+        "bearing": 241.3
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N09",
+      "id": "VGIN:2321321",
+      "address": "2006 Charles Street",
+      "stratum": "larger irregular",
+      "pin_latlon": [
+        38.31207647,
+        -77.46868764
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "W",
+        "bearing": 230.7
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N10",
+      "id": "VGIN:2316484",
+      "address": "611 Spottswood Street",
+      "stratum": "smaller irregular",
+      "pin_latlon": [
+        38.29660551,
+        -77.46356828
+      ],
+      "view": {
+        "road": "Spottswood St",
+        "looking": "E",
+        "bearing": 62.6
+      },
+      "auxiliary_ids": [
+        "VGIN:2316460",
+        "VGIN:2316477",
+        "VGIN:2316485"
+      ]
+    },
+    {
+      "ref": "N11",
+      "id": "VGIN:2309021",
+      "address": "257 Willis Street",
+      "stratum": "smaller irregular",
+      "pin_latlon": [
+        38.29090035,
+        -77.46720229
+      ],
+      "view": {
+        "road": "Willis St",
+        "looking": "S",
+        "bearing": 137.4
+      },
+      "auxiliary_ids": [
+        "VGIN:2309003",
+        "VGIN:2309009"
+      ]
+    },
+    {
+      "ref": "N12",
+      "id": "VGIN:2311697",
+      "address": "705 Lee Avenue",
+      "stratum": "smaller irregular",
+      "pin_latlon": [
+        38.29785372,
+        -77.46415044
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "auxiliary_ids": [
+        "VGIN:2311689",
+        "VGIN:2311699"
+      ]
+    },
+    {
+      "ref": "N13",
+      "id": "VGIN:2311134",
+      "address": "913 Brompton Street",
+      "stratum": "smaller simple",
+      "pin_latlon": [
+        38.29915712,
+        -77.4693117
+      ],
+      "view": {
+        "road": "Brompton St",
+        "looking": "N",
+        "bearing": 334.1
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N14",
+      "id": "VGIN:2310608",
+      "address": "1806 College Avenue",
+      "stratum": "larger simple",
+      "pin_latlon": [
+        38.30395127,
+        -77.47810711
+      ],
+      "view": {
+        "road": "College Ave",
+        "looking": "W",
+        "bearing": 241.1
+      },
+      "auxiliary_ids": [
+        "VGIN:2310602",
+        "VGIN:2310609"
+      ]
+    },
+    {
+      "ref": "N15",
+      "id": "VGIN:2310705",
+      "address": "1212 Powhatan Street",
+      "stratum": "smaller simple",
+      "pin_latlon": [
+        38.30480132,
+        -77.47933861
+      ],
+      "view": {
+        "road": "Powhatan St",
+        "looking": "S",
+        "bearing": 151.1
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N16",
+      "id": "VGIN:2310382",
+      "address": "1309 Rowe Street",
+      "stratum": "smaller irregular",
+      "pin_latlon": [
+        38.30209458,
+        -77.47972425
+      ],
+      "view": {
+        "road": "Rowe St",
+        "looking": "N",
+        "bearing": 331.1
+      },
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "N17",
+      "id": "VGIN:2321170",
+      "address": "2009 Elmhurst Avenue",
+      "stratum": "larger simple",
+      "pin_latlon": [
+        38.31091427,
+        -77.4710077
+      ],
+      "view": {
+        "road": "Elmhurst Ave",
+        "looking": "E",
+        "bearing": 50.0
+      },
+      "auxiliary_ids": [
+        "VGIN:2321161"
+      ]
+    },
+    {
+      "ref": "N18",
+      "id": "VGIN:2310969",
+      "address": "912 Hanover Street",
+      "stratum": "smaller irregular",
+      "pin_latlon": [
+        38.29735744,
+        -77.46807556
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "S",
+        "bearing": 160.1
+      },
+      "auxiliary_ids": [
+        "VGIN:2310958"
+      ]
+    },
+    {
+      "ref": "N19",
+      "id": "VGIN:2316102",
+      "address": "109 Caroline Street",
+      "stratum": "larger simple",
+      "pin_latlon": [
+        38.29413331,
+        -77.45335931
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "auxiliary_ids": [
+        "VGIN:2316099"
+      ]
+    },
+    {
+      "ref": "N20",
+      "id": "VGIN:2309907",
+      "address": "1319 Hanover Street",
+      "stratum": "larger simple",
+      "pin_latlon": [
+        38.29573255,
+        -77.47544193
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 341.5
+      },
+      "auxiliary_ids": [
+        "VGIN:2309906"
+      ]
+    }
+  ]
+}

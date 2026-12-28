@@ -1,0 +1,1520 @@
+{
+  "name": "Ring",
+  "pins": {
+    "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+    "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7",
+    "Saved/regional-rollout/R3a/index.json": "acfa20c00c1f281bf0e5f74dcd57e66aebec1a3958eed374d67c42a639680152",
+    "Saved/regional-rollout/R3a/buildings/inventory.json": "e6f4762a1513297571ef9dbb80f4e521c333e8554f9a7f161cb0d70ca53c2ddf",
+    "Saved/regional-rollout/R11/queue/tickets.json": "8d30c6fd1f11dbae2c7c1d05b568b2639a712180d1d71d9246bf376fa0ab4551"
+  },
+  "sites": [
+    {
+      "ref": "Ring_2312600",
+      "id": "VGIN:2312600",
+      "address": "1102 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30303851,
+        -77.46562564
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 99.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1102 douglas street"
+      ]
+    },
+    {
+      "ref": "Ring_2312720",
+      "id": "VGIN:2312720",
+      "address": "604 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30369478,
+        -77.46558494
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 108.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "604 lewis street"
+      ]
+    },
+    {
+      "ref": "Ring_2311926",
+      "id": "VGIN:2311926",
+      "address": "624 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29974139,
+        -77.46390501
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 110.2
+      },
+      "house_proxy": true,
+      "area_m2": 73.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311922",
+        "VGIN:2311927"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "624 george street"
+      ]
+    },
+    {
+      "ref": "Ring_2313002",
+      "id": "VGIN:2313002",
+      "address": "1303 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30589677,
+        -77.46438025
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 128.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1303 prince edward street"
+      ]
+    },
+    {
+      "ref": "Ring_2316781",
+      "id": "VGIN:2316781",
+      "address": "524 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29870519,
+        -77.4619236
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "S",
+        "bearing": 137.9
+      },
+      "house_proxy": true,
+      "area_m2": 113.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316777"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "524 charlotte street"
+      ]
+    },
+    {
+      "ref": "Ring_2313053",
+      "id": "VGIN:2313053",
+      "address": "1308 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30622439,
+        -77.46402824
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 166.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2313042"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1308 charles street"
+      ]
+    },
+    {
+      "ref": "Ring_2316749",
+      "id": "VGIN:2316749",
+      "address": "605 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29847,
+        -77.46113044
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "N",
+        "bearing": 11.2
+      },
+      "house_proxy": true,
+      "area_m2": 160.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316727",
+        "VGIN:2316730",
+        "VGIN:2316752"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "605 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Ring_2316962",
+      "id": "VGIN:2316962",
+      "address": "508 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.2995258,
+        -77.4559124
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 64.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316950",
+        "VGIN:2316956",
+        "VGIN:2316958",
+        "VGIN:2316965",
+        "VGIN:2316969"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "508 sophia street"
+      ]
+    },
+    {
+      "ref": "Ring_2312552",
+      "id": "VGIN:2312552",
+      "address": "705 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30269917,
+        -77.46574411
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.0
+      },
+      "house_proxy": true,
+      "area_m2": 126.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "705 amelia street"
+      ]
+    },
+    {
+      "ref": "Ring_2316737",
+      "id": "VGIN:2316737",
+      "address": "607 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29847563,
+        -77.46132647
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "N",
+        "bearing": 4.7
+      },
+      "house_proxy": true,
+      "area_m2": 90.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "607 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Ring_2312713",
+      "id": "VGIN:2312713",
+      "address": "606 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3036328,
+        -77.46571577
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 101.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "606 lewis street"
+      ]
+    },
+    {
+      "ref": "Ring_2312619",
+      "id": "VGIN:2312619",
+      "address": "1104 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30310819,
+        -77.46572931
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 156.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312596",
+        "VGIN:2312622"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1104 douglas street"
+      ]
+    },
+    {
+      "ref": "Ring_2316726",
+      "id": "VGIN:2316726",
+      "address": "505 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29835971,
+        -77.46066811
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "W",
+        "bearing": 306.9
+      },
+      "house_proxy": true,
+      "area_m2": 82.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316713",
+        "VGIN:2316716",
+        "VGIN:2316721",
+        "VGIN:2316722"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "505 wolfe street"
+      ]
+    },
+    {
+      "ref": "Ring_2316954",
+      "id": "VGIN:2316954",
+      "address": "506 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29948646,
+        -77.45586404
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 65.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316943",
+        "VGIN:2316944",
+        "VGIN:2316955"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "506 sophia street"
+      ]
+    },
+    {
+      "ref": "Ring_2312659",
+      "id": "VGIN:2312659",
+      "address": "1108 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30326346,
+        -77.46581997
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 85.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312646"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1108 douglas street"
+      ]
+    },
+    {
+      "ref": "Ring_2312643",
+      "id": "VGIN:2312643",
+      "address": "1106 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3031854,
+        -77.46577623
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 121.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312610",
+        "VGIN:2312614",
+        "VGIN:2312618"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1106 douglas street"
+      ]
+    },
+    {
+      "ref": "Ring_2324465",
+      "id": "VGIN:2324465",
+      "address": "1320 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30737106,
+        -77.46214879
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 70.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1320 caroline street"
+      ]
+    },
+    {
+      "ref": "Ring_2312539",
+      "id": "VGIN:2312539",
+      "address": "707 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30266611,
+        -77.46582842
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.0
+      },
+      "house_proxy": true,
+      "area_m2": 112.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312544"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "707 amelia street"
+      ]
+    },
+    {
+      "ref": "Ring_2316754",
+      "id": "VGIN:2316754",
+      "address": "611 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29853154,
+        -77.46185398
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "N",
+        "bearing": 8.8
+      },
+      "house_proxy": true,
+      "area_m2": 134.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316733",
+        "VGIN:2316743"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "611 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Ring_2316746",
+      "id": "VGIN:2316746",
+      "address": "609 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29849546,
+        -77.46170913
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "N",
+        "bearing": 9.9
+      },
+      "house_proxy": true,
+      "area_m2": 127.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316728",
+        "VGIN:2316748"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "609 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Ring_2316862",
+      "id": "VGIN:2316862",
+      "address": "507 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29905024,
+        -77.456478
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 108.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316843",
+        "VGIN:2316854",
+        "VGIN:2316867"
+      ],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "507 caroline street"
+      ]
+    },
+    {
+      "ref": "Ring_2316759",
+      "id": "VGIN:2316759",
+      "address": "613 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29857492,
+        -77.46213114
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "N",
+        "bearing": 8.8
+      },
+      "house_proxy": true,
+      "area_m2": 153.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316735",
+        "VGIN:2316736",
+        "VGIN:2316745",
+        "VGIN:2316753",
+        "VGIN:2316756"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "613 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Ring_2312477",
+      "id": "VGIN:2312477",
+      "address": "716 William Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30127828,
+        -77.46549222
+      ],
+      "view": {
+        "road": "William St",
+        "looking": "S",
+        "bearing": 152.8
+      },
+      "house_proxy": true,
+      "area_m2": 60.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312474"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "716 william street"
+      ]
+    },
+    {
+      "ref": "Ring_2324396",
+      "id": "VGIN:2324396",
+      "address": "306 Hawke Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3068493,
+        -77.46348436
+      ],
+      "view": {
+        "road": "Hawke St",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": true,
+      "area_m2": 55.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "306 hawke street"
+      ]
+    },
+    {
+      "ref": "Ring_2312461",
+      "id": "VGIN:2312461",
+      "address": "718 William Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30101762,
+        -77.46536151
+      ],
+      "view": {
+        "road": "William St",
+        "looking": "S",
+        "bearing": 152.8
+      },
+      "house_proxy": true,
+      "area_m2": 114.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312455"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "718 william street"
+      ]
+    },
+    {
+      "ref": "Ring_2321372",
+      "id": "VGIN:2321372",
+      "address": "1315 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3066295,
+        -77.46382889
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "E",
+        "bearing": 63.3
+      },
+      "house_proxy": true,
+      "area_m2": 86.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321364"
+      ],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1315 charles street"
+      ]
+    },
+    {
+      "ref": "Ring_2316834",
+      "id": "VGIN:2316834",
+      "address": "505 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29900901,
+        -77.45643758
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 57.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316841"
+      ],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "505 caroline street"
+      ]
+    },
+    {
+      "ref": "Ring_2312541",
+      "id": "VGIN:2312541",
+      "address": "709 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3026292,
+        -77.46596708
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 332.9
+      },
+      "house_proxy": true,
+      "area_m2": 149.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312505",
+        "VGIN:2312517",
+        "VGIN:2312543"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "709 amelia street"
+      ]
+    },
+    {
+      "ref": "Ring_2316824",
+      "id": "VGIN:2316824",
+      "address": "503 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29895611,
+        -77.45642291
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 78.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316828",
+        "VGIN:2316836"
+      ],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "503 caroline street"
+      ]
+    },
+    {
+      "ref": "Ring_2316813",
+      "id": "VGIN:2316813",
+      "address": "501 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29891741,
+        -77.456353
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 80.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316815",
+        "VGIN:2316822"
+      ],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "501 caroline street"
+      ]
+    },
+    {
+      "ref": "Ring_2312897",
+      "id": "VGIN:2312897",
+      "address": "507 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30520554,
+        -77.46540363
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "N",
+        "bearing": 333.5
+      },
+      "house_proxy": true,
+      "area_m2": 121.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0145",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "507 fauquier street"
+      ]
+    },
+    {
+      "ref": "Ring_2316902",
+      "id": "VGIN:2316902",
+      "address": "105 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29922442,
+        -77.4558635
+      ],
+      "view": {
+        "road": "Mia St",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 89.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316857",
+        "VGIN:2316907"
+      ],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "105 lafayette boulevard"
+      ]
+    },
+    {
+      "ref": "Ring_2312528",
+      "id": "VGIN:2312528",
+      "address": "711 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30256037,
+        -77.46605049
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 332.3
+      },
+      "house_proxy": true,
+      "area_m2": 123.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "711 amelia street"
+      ]
+    },
+    {
+      "ref": "Ring_2312513",
+      "id": "VGIN:2312513",
+      "address": "713 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30250834,
+        -77.46614533
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 332.3
+      },
+      "house_proxy": true,
+      "area_m2": 89.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312501",
+        "VGIN:2312519"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "713 amelia street"
+      ]
+    },
+    {
+      "ref": "Ring_2312691",
+      "id": "VGIN:2312691",
+      "address": "612 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30347003,
+        -77.46620242
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 182.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312668"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "612 lewis street"
+      ]
+    },
+    {
+      "ref": "Ring_2312996",
+      "id": "VGIN:2312996",
+      "address": "1308 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30586865,
+        -77.46514455
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 83.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312989"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1308 prince edward street"
+      ]
+    },
+    {
+      "ref": "Ring_2312507",
+      "id": "VGIN:2312507",
+      "address": "715 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30249506,
+        -77.46625628
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 332.3
+      },
+      "house_proxy": true,
+      "area_m2": 113.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "715 amelia street"
+      ]
+    },
+    {
+      "ref": "Ring_2312682",
+      "id": "VGIN:2312682",
+      "address": "614 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30341807,
+        -77.46633055
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 142.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312681"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "614 lewis street"
+      ]
+    },
+    {
+      "ref": "Ring_2321369",
+      "id": "VGIN:2321369",
+      "address": "405 Hawke Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30663865,
+        -77.46457861
+      ],
+      "view": {
+        "road": "Hawke St",
+        "looking": "N",
+        "bearing": 333.3
+      },
+      "house_proxy": true,
+      "area_m2": 66.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "405 hawke street"
+      ]
+    },
+    {
+      "ref": "Ring_2312672",
+      "id": "VGIN:2312672",
+      "address": "616 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.303345,
+        -77.4664463
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 101.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312652",
+        "VGIN:2312671"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "616 lewis street"
+      ]
+    },
+    {
+      "ref": "Ring_2312849",
+      "id": "VGIN:2312849",
+      "address": "601 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30499169,
+        -77.46602827
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "N",
+        "bearing": 333.3
+      },
+      "house_proxy": true,
+      "area_m2": 143.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "601 fauquier street"
+      ]
+    },
+    {
+      "ref": "Ring_2324545",
+      "id": "VGIN:2324545",
+      "address": "1408 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30819086,
+        -77.46145281
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.2
+      },
+      "house_proxy": true,
+      "area_m2": 58.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324547"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1408 sophia street"
+      ]
+    },
+    {
+      "ref": "Ring_2312462",
+      "id": "VGIN:2312462",
+      "address": "724 William Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30100611,
+        -77.46604932
+      ],
+      "view": {
+        "road": "William St",
+        "looking": "S",
+        "bearing": 152.8
+      },
+      "house_proxy": true,
+      "area_m2": 215.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "724 william street"
+      ]
+    },
+    {
+      "ref": "Ring_2313087",
+      "id": "VGIN:2313087",
+      "address": "1401 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30646911,
+        -77.46497625
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 187.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1401 prince edward street"
+      ]
+    },
+    {
+      "ref": "Ring_2313020",
+      "id": "VGIN:2313020",
+      "address": "502 Hawke Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30601782,
+        -77.46545674
+      ],
+      "view": {
+        "road": "Hawke St",
+        "looking": "S",
+        "bearing": 153.7
+      },
+      "house_proxy": true,
+      "area_m2": 88.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0145",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "502 hawke street"
+      ]
+    },
+    {
+      "ref": "Ring_2312658",
+      "id": "VGIN:2312658",
+      "address": "620 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30324967,
+        -77.46667149
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 156.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312615",
+        "VGIN:2312616",
+        "VGIN:2312635",
+        "VGIN:2312654"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "620 lewis street"
+      ]
+    },
+    {
+      "ref": "Ring_2324532",
+      "id": "VGIN:2324532",
+      "address": "1409 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30808457,
+        -77.46217584
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 79.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324525"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1409 caroline street"
+      ]
+    },
+    {
+      "ref": "Ring_2321420",
+      "id": "VGIN:2321420",
+      "address": "1406 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30696742,
+        -77.46453204
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "W",
+        "bearing": 243.3
+      },
+      "house_proxy": true,
+      "area_m2": 80.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321407",
+        "VGIN:2321421"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1406 charles street"
+      ]
+    },
+    {
+      "ref": "Ring_2321361",
+      "id": "VGIN:2321361",
+      "address": "1405 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30657591,
+        -77.46507483
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 89.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321350"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1405 prince edward street"
+      ]
+    },
+    {
+      "ref": "Ring_2312886",
+      "id": "VGIN:2312886",
+      "address": "1302 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30518897,
+        -77.46620419
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 170.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1302 winchester street"
+      ]
+    }
+  ]
+}

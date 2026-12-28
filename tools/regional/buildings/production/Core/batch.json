@@ -1,0 +1,3006 @@
+{
+  "name": "Core",
+  "pins": {
+    "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+    "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7",
+    "Saved/regional-rollout/R3a/index.json": "acfa20c00c1f281bf0e5f74dcd57e66aebec1a3958eed374d67c42a639680152",
+    "Saved/regional-rollout/R3a/buildings/inventory.json": "e6f4762a1513297571ef9dbb80f4e521c333e8554f9a7f161cb0d70ca53c2ddf",
+    "Saved/regional-rollout/R11/queue/tickets.json": "8d30c6fd1f11dbae2c7c1d05b568b2639a712180d1d71d9246bf376fa0ab4551"
+  },
+  "sites": [
+    {
+      "ref": "Core_2317458",
+      "id": "VGIN:2317458",
+      "address": "1107 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30506532,
+        -77.46025496
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 112.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1107 caroline street"
+      ]
+    },
+    {
+      "ref": "Core_2317334",
+      "id": "VGIN:2317334",
+      "address": "406 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30352209,
+        -77.46282036
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "S",
+        "bearing": 153.6
+      },
+      "house_proxy": true,
+      "area_m2": 135.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317329"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "406 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2317132",
+      "id": "VGIN:2317132",
+      "address": "404 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30065839,
+        -77.46071942
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "S",
+        "bearing": 154.8
+      },
+      "house_proxy": true,
+      "area_m2": 226.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317129"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "404 hanover street"
+      ]
+    },
+    {
+      "ref": "Core_2317201",
+      "id": "VGIN:2317201",
+      "address": "808 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30129492,
+        -77.46225281
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 163.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317199"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "808 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317332",
+      "id": "VGIN:2317332",
+      "address": "1015 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30343459,
+        -77.46308815
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 160.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317331",
+        "VGIN:2317333"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1015 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317290",
+      "id": "VGIN:2317290",
+      "address": "1006 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30287453,
+        -77.46320252
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 105.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317292"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1006 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317419",
+      "id": "VGIN:2317419",
+      "address": "1109 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30469277,
+        -77.46251813
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 177.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1109 charles street"
+      ]
+    },
+    {
+      "ref": "Core_2317190",
+      "id": "VGIN:2317190",
+      "address": "504 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30115338,
+        -77.46246893
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "S",
+        "bearing": 153.7
+      },
+      "house_proxy": true,
+      "area_m2": 186.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317192"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "504 george street"
+      ]
+    },
+    {
+      "ref": "Core_2317280",
+      "id": "VGIN:2317280",
+      "address": "1005 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30272091,
+        -77.4635624
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.0
+      },
+      "house_proxy": true,
+      "area_m2": 95.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1005 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2312551",
+      "id": "VGIN:2312551",
+      "address": "1009 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30269541,
+        -77.46362687
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.0
+      },
+      "house_proxy": true,
+      "area_m2": 88.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312562",
+        "VGIN:2317272"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1009 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2317057",
+      "id": "VGIN:2317057",
+      "address": "705 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30013294,
+        -77.46094027
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 178.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317044"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "705 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317182",
+      "id": "VGIN:2317182",
+      "address": "508 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30105657,
+        -77.46277507
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 193.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317176"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "508 george street"
+      ]
+    },
+    {
+      "ref": "Core_2312547",
+      "id": "VGIN:2312547",
+      "address": "1013 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30267895,
+        -77.46369437
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.0
+      },
+      "house_proxy": true,
+      "area_m2": 88.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312521",
+        "VGIN:2312525",
+        "VGIN:2312548",
+        "VGIN:2312549",
+        "VGIN:2312557"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1013 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2312712",
+      "id": "VGIN:2312712",
+      "address": "1102 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30362157,
+        -77.46367928
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 80.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312714"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1102 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2312719",
+      "id": "VGIN:2312719",
+      "address": "1104 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30366785,
+        -77.46377442
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 127.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312721"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1104 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2312533",
+      "id": "VGIN:2312533",
+      "address": "1021 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30262174,
+        -77.46381396
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.0
+      },
+      "house_proxy": true,
+      "area_m2": 88.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312516",
+        "VGIN:2312534",
+        "VGIN:2312546"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1021 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2312613",
+      "id": "VGIN:2312613",
+      "address": "510 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30304812,
+        -77.46397565
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 105.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "510 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2317102",
+      "id": "VGIN:2317102",
+      "address": "505 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30039511,
+        -77.46241786
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 334.7
+      },
+      "house_proxy": true,
+      "area_m2": 180.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317079"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "505 hanover street"
+      ]
+    },
+    {
+      "ref": "Core_2317006",
+      "id": "VGIN:2317006",
+      "address": "701 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29975823,
+        -77.46076445
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 196.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "701 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317029",
+      "id": "VGIN:2317029",
+      "address": "704 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29994621,
+        -77.46135065
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 129.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317018"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "704 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2312688",
+      "id": "VGIN:2312688",
+      "address": "507 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30343323,
+        -77.46402842
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.4
+      },
+      "house_proxy": true,
+      "area_m2": 112.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312664"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "507 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2312602",
+      "id": "VGIN:2312602",
+      "address": "512 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30301442,
+        -77.46403994
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "S",
+        "bearing": 153.4
+      },
+      "house_proxy": true,
+      "area_m2": 88.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312606"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "512 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2312523",
+      "id": "VGIN:2312523",
+      "address": "1079 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3026057,
+        -77.46409902
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.0
+      },
+      "house_proxy": true,
+      "area_m2": 89.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312514",
+        "VGIN:2312522",
+        "VGIN:2312536"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1079 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2312564",
+      "id": "VGIN:2312564",
+      "address": "1091 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30278246,
+        -77.46426326
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 64.6
+      },
+      "house_proxy": true,
+      "area_m2": 90.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312554",
+        "VGIN:2312574"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1091 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2317088",
+      "id": "VGIN:2317088",
+      "address": "509 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30027247,
+        -77.46265171
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 331.5
+      },
+      "house_proxy": true,
+      "area_m2": 107.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317063",
+        "VGIN:2317064",
+        "VGIN:2317082",
+        "VGIN:2317091"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "509 hanover street"
+      ]
+    },
+    {
+      "ref": "Core_2317184",
+      "id": "VGIN:2317184",
+      "address": "529 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30112332,
+        -77.4636371
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "N",
+        "bearing": 334.1
+      },
+      "house_proxy": true,
+      "area_m2": 155.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312469",
+        "VGIN:2317177"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "529 george street"
+      ]
+    },
+    {
+      "ref": "Core_2312584",
+      "id": "VGIN:2312584",
+      "address": "1099 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30291836,
+        -77.46430955
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 64.6
+      },
+      "house_proxy": true,
+      "area_m2": 145.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312576",
+        "VGIN:2312585"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1099 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2317090",
+      "id": "VGIN:2317090",
+      "address": "511 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30037418,
+        -77.46286253
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 331.5
+      },
+      "house_proxy": true,
+      "area_m2": 141.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "511 hanover street"
+      ]
+    },
+    {
+      "ref": "Core_2312480",
+      "id": "VGIN:2312480",
+      "address": "915 Liberty Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30135023,
+        -77.46384913
+      ],
+      "view": {
+        "road": "Liberty St",
+        "looking": "E",
+        "bearing": 89.5
+      },
+      "house_proxy": true,
+      "area_m2": 159.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "915 liberty street"
+      ]
+    },
+    {
+      "ref": "Core_2317133",
+      "id": "VGIN:2317133",
+      "address": "530 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30068398,
+        -77.46327953
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 132.8
+      },
+      "house_proxy": true,
+      "area_m2": 78.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "530 george street"
+      ]
+    },
+    {
+      "ref": "Core_2312656",
+      "id": "VGIN:2312656",
+      "address": "517 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30322828,
+        -77.46442446
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.4
+      },
+      "house_proxy": true,
+      "area_m2": 105.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312637",
+        "VGIN:2312661"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "517 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2312816",
+      "id": "VGIN:2312816",
+      "address": "1203 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30478343,
+        -77.46384604
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 177.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312815"
+      ],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1203 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317556",
+      "id": "VGIN:2317556",
+      "address": "204 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30629645,
+        -77.46185045
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "S",
+        "bearing": 153.7
+      },
+      "house_proxy": true,
+      "area_m2": 129.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "204 fauquier street"
+      ]
+    },
+    {
+      "ref": "Core_2312657",
+      "id": "VGIN:2312657",
+      "address": "519 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30324551,
+        -77.46455592
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.4
+      },
+      "house_proxy": true,
+      "area_m2": 114.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312631",
+        "VGIN:2312642"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "519 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2316929",
+      "id": "VGIN:2316929",
+      "address": "616 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29936943,
+        -77.46099543
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 135.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316898",
+        "VGIN:2316910",
+        "VGIN:2316922"
+      ],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "616 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2312690",
+      "id": "VGIN:2312690",
+      "address": "1105 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30343935,
+        -77.46462601
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 156.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312667",
+        "VGIN:2312675",
+        "VGIN:2312683"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "shared address",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1105 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2317109",
+      "id": "VGIN:2317109",
+      "address": "536 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30051268,
+        -77.46347887
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 132.8
+      },
+      "house_proxy": true,
+      "area_m2": 163.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317095"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "536 george street"
+      ]
+    },
+    {
+      "ref": "Core_2317053",
+      "id": "VGIN:2317053",
+      "address": "517 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30011935,
+        -77.46309934
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 331.5
+      },
+      "house_proxy": true,
+      "area_m2": 87.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "517 hanover street"
+      ]
+    },
+    {
+      "ref": "Core_2316932",
+      "id": "VGIN:2316932",
+      "address": "505 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.2993657,
+        -77.46155444
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "N",
+        "bearing": 319.4
+      },
+      "house_proxy": true,
+      "area_m2": 190.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "505 charlotte street"
+      ]
+    },
+    {
+      "ref": "Core_2316901",
+      "id": "VGIN:2316901",
+      "address": "614 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29923549,
+        -77.46095882
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 189.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "614 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2316881",
+      "id": "VGIN:2316881",
+      "address": "315 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29914502,
+        -77.45945148
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "N",
+        "bearing": 333.8
+      },
+      "house_proxy": true,
+      "area_m2": 137.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316879"
+      ],
+      "batch": "SM_Regional02_0196",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "315 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2312704",
+      "id": "VGIN:2312704",
+      "address": "1109 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30353996,
+        -77.46475908
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 110.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1109 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2324370",
+      "id": "VGIN:2324370",
+      "address": "207 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30654743,
+        -77.46194919
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "N",
+        "bearing": 333.7
+      },
+      "house_proxy": true,
+      "area_m2": 88.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "207 fauquier street"
+      ]
+    },
+    {
+      "ref": "Core_2312625",
+      "id": "VGIN:2312625",
+      "address": "601 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30306553,
+        -77.46479665
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.0
+      },
+      "house_proxy": true,
+      "area_m2": 127.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312594",
+        "VGIN:2312626"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "601 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2324393",
+      "id": "VGIN:2324393",
+      "address": "1301 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30677798,
+        -77.46127653
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 191.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324387"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1301 caroline street"
+      ]
+    },
+    {
+      "ref": "Core_2312718",
+      "id": "VGIN:2312718",
+      "address": "1115 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3037054,
+        -77.46468057
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 162.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "1115 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2324367",
+      "id": "VGIN:2324367",
+      "address": "211 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30645632,
+        -77.46222001
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "N",
+        "bearing": 333.7
+      },
+      "house_proxy": true,
+      "area_m2": 115.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317559"
+      ],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "211 fauquier street"
+      ]
+    },
+    {
+      "ref": "Core_2317101",
+      "id": "VGIN:2317101",
+      "address": "601 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30037013,
+        -77.45607879
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 109.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317099"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "601 sophia street"
+      ]
+    },
+    {
+      "ref": "Core_2316865",
+      "id": "VGIN:2316865",
+      "address": "612 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29912709,
+        -77.46089947
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 157.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "612 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317542",
+      "id": "VGIN:2317542",
+      "address": "305 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30611605,
+        -77.46305265
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "N",
+        "bearing": 333.8
+      },
+      "house_proxy": true,
+      "area_m2": 62.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "305 fauquier street"
+      ]
+    },
+    {
+      "ref": "Core_2317042",
+      "id": "VGIN:2317042",
+      "address": "519 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30002146,
+        -77.46323529
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 331.5
+      },
+      "house_proxy": true,
+      "area_m2": 116.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0172",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "519 hanover street"
+      ]
+    },
+    {
+      "ref": "Core_2316833",
+      "id": "VGIN:2316833",
+      "address": "321 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29903439,
+        -77.45972491
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "N",
+        "bearing": 332.3
+      },
+      "house_proxy": true,
+      "area_m2": 89.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "321 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2316870",
+      "id": "VGIN:2316870",
+      "address": "510 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29915622,
+        -77.46126738
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "S",
+        "bearing": 139.4
+      },
+      "house_proxy": true,
+      "area_m2": 72.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316847"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "510 charlotte street"
+      ]
+    },
+    {
+      "ref": "Core_2312475",
+      "id": "VGIN:2312475",
+      "address": "907 Barton Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30120464,
+        -77.46442912
+      ],
+      "view": {
+        "road": "Barton St",
+        "looking": "E",
+        "bearing": 63.8
+      },
+      "house_proxy": true,
+      "area_m2": 56.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "907 barton street"
+      ]
+    },
+    {
+      "ref": "Core_2312722",
+      "id": "VGIN:2312722",
+      "address": "1117 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30374525,
+        -77.46482488
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 75.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1117 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2317538",
+      "id": "VGIN:2317538",
+      "address": "307 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30603704,
+        -77.46319681
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "N",
+        "bearing": 333.8
+      },
+      "house_proxy": true,
+      "area_m2": 81.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "307 fauquier street"
+      ]
+    },
+    {
+      "ref": "Core_2312627",
+      "id": "VGIN:2312627",
+      "address": "603 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30303184,
+        -77.46492402
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.1
+      },
+      "house_proxy": true,
+      "area_m2": 166.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312587",
+        "VGIN:2312609",
+        "VGIN:2312611"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "603 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2316842",
+      "id": "VGIN:2316842",
+      "address": "610 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29905157,
+        -77.4607756
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 114.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "610 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2316825",
+      "id": "VGIN:2316825",
+      "address": "323 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29900535,
+        -77.45978514
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "N",
+        "bearing": 332.3
+      },
+      "house_proxy": true,
+      "area_m2": 91.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "323 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2312946",
+      "id": "VGIN:2312946",
+      "address": "406 Fauquier Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30547245,
+        -77.46389037
+      ],
+      "view": {
+        "road": "Fauquier St",
+        "looking": "S",
+        "bearing": 153.5
+      },
+      "house_proxy": true,
+      "area_m2": 82.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "406 fauquier street"
+      ]
+    },
+    {
+      "ref": "Core_2324412",
+      "id": "VGIN:2324412",
+      "address": "1303 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30686428,
+        -77.46138963
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 159.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324391",
+        "VGIN:2324400",
+        "VGIN:2324405"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1303 caroline street"
+      ]
+    },
+    {
+      "ref": "Core_2312768",
+      "id": "VGIN:2312768",
+      "address": "503 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30437794,
+        -77.4646857
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "N",
+        "bearing": 333.3
+      },
+      "house_proxy": true,
+      "area_m2": 175.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312767"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "503 lewis street"
+      ]
+    },
+    {
+      "ref": "Core_2312742",
+      "id": "VGIN:2312742",
+      "address": "510 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30393751,
+        -77.46487537
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": true,
+      "area_m2": 110.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312744"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "510 lewis street"
+      ]
+    },
+    {
+      "ref": "Core_2317045",
+      "id": "VGIN:2317045",
+      "address": "102 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30003731,
+        -77.45625608
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": true,
+      "area_m2": 95.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2317036",
+        "VGIN:2317046"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "102 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2312598",
+      "id": "VGIN:2312598",
+      "address": "605 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30299327,
+        -77.4650479
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.0
+      },
+      "house_proxy": true,
+      "area_m2": 131.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312575",
+        "VGIN:2312597"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "605 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2312900",
+      "id": "VGIN:2312900",
+      "address": "1211 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30524294,
+        -77.4642597
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 96.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312887"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1211 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2316882",
+      "id": "VGIN:2316882",
+      "address": "509 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29918031,
+        -77.46182599
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "N",
+        "bearing": 320.0
+      },
+      "house_proxy": true,
+      "area_m2": 95.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316850",
+        "VGIN:2316888"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "509 charlotte street"
+      ]
+    },
+    {
+      "ref": "Core_2312738",
+      "id": "VGIN:2312738",
+      "address": "512 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30391284,
+        -77.46500557
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": true,
+      "area_m2": 126.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312739"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "512 lewis street"
+      ]
+    },
+    {
+      "ref": "Core_2311967",
+      "id": "VGIN:2311967",
+      "address": "606 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30018867,
+        -77.46371849
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 109.8
+      },
+      "house_proxy": true,
+      "area_m2": 91.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "606 george street"
+      ]
+    },
+    {
+      "ref": "Core_2312692",
+      "id": "VGIN:2312692",
+      "address": "1108 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30346545,
+        -77.46512589
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 137.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312677",
+        "VGIN:2312694"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1108 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2316803",
+      "id": "VGIN:2316803",
+      "address": "608 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29884476,
+        -77.46067247
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 173.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316790"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "608 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2311962",
+      "id": "VGIN:2311962",
+      "address": "610 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30013234,
+        -77.46379627
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 109.8
+      },
+      "house_proxy": true,
+      "area_m2": 86.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "610 george street"
+      ]
+    },
+    {
+      "ref": "Core_2312852",
+      "id": "VGIN:2312852",
+      "address": "1206 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30498209,
+        -77.46456617
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 228.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1206 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2312707",
+      "id": "VGIN:2312707",
+      "address": "1110 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30353056,
+        -77.46524016
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 156.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312708"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1110 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2316795",
+      "id": "VGIN:2316795",
+      "address": "322 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29875858,
+        -77.45936919
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "S",
+        "bearing": 152.3
+      },
+      "house_proxy": true,
+      "area_m2": 93.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316778"
+      ],
+      "batch": "SM_Regional02_0196",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "322 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2311955",
+      "id": "VGIN:2311955",
+      "address": "612 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30003063,
+        -77.463647
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 109.8
+      },
+      "house_proxy": true,
+      "area_m2": 67.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311956",
+        "VGIN:2317027"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "612 george street"
+      ]
+    },
+    {
+      "ref": "Core_2316855",
+      "id": "VGIN:2316855",
+      "address": "511 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29908852,
+        -77.46196072
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "N",
+        "bearing": 320.0
+      },
+      "house_proxy": true,
+      "area_m2": 154.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316829",
+        "VGIN:2316880"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "511 charlotte street"
+      ]
+    },
+    {
+      "ref": "Core_2324415",
+      "id": "VGIN:2324415",
+      "address": "1310 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30697915,
+        -77.46194896
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 94.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324416"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1310 caroline street"
+      ]
+    },
+    {
+      "ref": "Core_2312760",
+      "id": "VGIN:2312760",
+      "address": "507 Lewis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30423839,
+        -77.46504618
+      ],
+      "view": {
+        "road": "Lewis St",
+        "looking": "N",
+        "bearing": 333.3
+      },
+      "house_proxy": true,
+      "area_m2": 170.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "507 lewis street"
+      ]
+    },
+    {
+      "ref": "Core_2316994",
+      "id": "VGIN:2316994",
+      "address": "520 Mia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29969716,
+        -77.45628911
+      ],
+      "view": {
+        "road": "Mia St",
+        "looking": "S",
+        "bearing": 155.8
+      },
+      "house_proxy": true,
+      "area_m2": 94.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "520 mia street"
+      ]
+    },
+    {
+      "ref": "Core_2311951",
+      "id": "VGIN:2311951",
+      "address": "614 George Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30001581,
+        -77.46378493
+      ],
+      "view": {
+        "road": "George St",
+        "looking": "E",
+        "bearing": 109.8
+      },
+      "house_proxy": true,
+      "area_m2": 60.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311946",
+        "VGIN:2311950"
+      ],
+      "batch": "SM_Regional02_0171",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "614 george street"
+      ]
+    },
+    {
+      "ref": "Core_2316805",
+      "id": "VGIN:2316805",
+      "address": "518 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29887363,
+        -77.46165298
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "S",
+        "bearing": 140.0
+      },
+      "house_proxy": true,
+      "area_m2": 92.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "518 charlotte street"
+      ]
+    },
+    {
+      "ref": "Core_2316826",
+      "id": "VGIN:2316826",
+      "address": "513 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29899884,
+        -77.46209135
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "N",
+        "bearing": 317.9
+      },
+      "house_proxy": true,
+      "area_m2": 114.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316812"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "513 charlotte street"
+      ]
+    },
+    {
+      "ref": "Core_2324462",
+      "id": "VGIN:2324462",
+      "address": "1306 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30731695,
+        -77.4608991
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 161.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324464"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1306 sophia street"
+      ]
+    },
+    {
+      "ref": "Core_2312639",
+      "id": "VGIN:2312639",
+      "address": "1101 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30314192,
+        -77.46544568
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 109.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "1101 douglas street"
+      ]
+    },
+    {
+      "ref": "Core_2324397",
+      "id": "VGIN:2324397",
+      "address": "1313 Princess Anne Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30682241,
+        -77.46262621
+      ],
+      "view": {
+        "road": "Princess Anne St",
+        "looking": "E",
+        "bearing": 63.5
+      },
+      "house_proxy": true,
+      "area_m2": 80.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1313 princess anne street"
+      ]
+    },
+    {
+      "ref": "Core_2312890",
+      "id": "VGIN:2312890",
+      "address": "1212 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3052093,
+        -77.46467106
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 146.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1212 prince edward street"
+      ]
+    },
+    {
+      "ref": "Core_2317000",
+      "id": "VGIN:2317000",
+      "address": "516 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29972457,
+        -77.45601592
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 64.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316988",
+        "VGIN:2316991",
+        "VGIN:2316993",
+        "VGIN:2317003"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "516 sophia street"
+      ]
+    },
+    {
+      "ref": "Core_2316758",
+      "id": "VGIN:2316758",
+      "address": "501 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29858033,
+        -77.46044634
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "W",
+        "bearing": 306.9
+      },
+      "house_proxy": true,
+      "area_m2": 81.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316755",
+        "VGIN:2316764"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "501 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2316973",
+      "id": "VGIN:2316973",
+      "address": "524 Mia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29957263,
+        -77.45622352
+      ],
+      "view": {
+        "road": "Mia St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 88.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316963",
+        "VGIN:2316985"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "524 mia street"
+      ]
+    },
+    {
+      "ref": "Core_2312568",
+      "id": "VGIN:2312568",
+      "address": "701 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30277706,
+        -77.46548234
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.0
+      },
+      "house_proxy": true,
+      "area_m2": 95.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312570"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "701 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2312665",
+      "id": "VGIN:2312665",
+      "address": "1105 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30332353,
+        -77.46549571
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 100.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312660"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1105 douglas street"
+      ]
+    },
+    {
+      "ref": "Core_2312685",
+      "id": "VGIN:2312685",
+      "address": "1107 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30342092,
+        -77.46555354
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "E",
+        "bearing": 63.8
+      },
+      "house_proxy": true,
+      "area_m2": 130.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312673",
+        "VGIN:2312680"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1107 douglas street"
+      ]
+    },
+    {
+      "ref": "Core_2316981",
+      "id": "VGIN:2316981",
+      "address": "512 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29962963,
+        -77.45595242
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.5
+      },
+      "house_proxy": true,
+      "area_m2": 65.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316980"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "512 sophia street"
+      ]
+    },
+    {
+      "ref": "Core_2312772",
+      "id": "VGIN:2312772",
+      "address": "1205 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30448247,
+        -77.4652922
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 136.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312774"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1205 winchester street"
+      ]
+    },
+    {
+      "ref": "Core_2316738",
+      "id": "VGIN:2316738",
+      "address": "503 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29847224,
+        -77.46055692
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "W",
+        "bearing": 306.9
+      },
+      "house_proxy": true,
+      "area_m2": 86.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316739",
+        "VGIN:2316740"
+      ],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "503 wolfe street"
+      ]
+    },
+    {
+      "ref": "Core_2312560",
+      "id": "VGIN:2312560",
+      "address": "703 Amelia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30274091,
+        -77.46561707
+      ],
+      "view": {
+        "road": "Amelia St",
+        "looking": "N",
+        "bearing": 333.0
+      },
+      "house_proxy": true,
+      "area_m2": 104.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312553",
+        "VGIN:2312563"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "703 amelia street"
+      ]
+    },
+    {
+      "ref": "Core_2324454",
+      "id": "VGIN:2324454",
+      "address": "1316 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30722245,
+        -77.46208865
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 108.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324450"
+      ],
+      "batch": "SM_Regional02_0175",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1316 caroline street"
+      ]
+    },
+    {
+      "ref": "Core_2312695",
+      "id": "VGIN:2312695",
+      "address": "1109 Douglas Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30349571,
+        -77.46562445
+      ],
+      "view": {
+        "road": "Douglas St",
+        "looking": "E",
+        "bearing": 63.8
+      },
+      "house_proxy": true,
+      "area_m2": 109.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312686"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1109 douglas street"
+      ]
+    },
+    {
+      "ref": "Core_2316948",
+      "id": "VGIN:2316948",
+      "address": "528 Mia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29945532,
+        -77.45614731
+      ],
+      "view": {
+        "road": "Mia St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 88.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316939",
+        "VGIN:2316945",
+        "VGIN:2316961"
+      ],
+      "batch": "SM_Regional02_0199",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "528 mia street"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,7 @@ def xyz(site, x, y, z):
 class Entry:
     def __init__(self, site, door, landing, mesh):
         self.site, self.door, self.landing, self.mesh = site, door, landing, mesh
+        self.floor_depth = 260  # cm below the threshold
         x, y, z = door["loc"]
         self.origin = xyz(site, x, y, z)
         theta = math.radians(door["yaw"])
@@ -65,7 +66,7 @@ class Entry:
         return x + out * a + side * b, y + out * b - side * a, z + dz
 
     def floor(self, trace, out, side, **kwargs):
-        return trace(self.at(out, side, 55), self.at(out, side, -260), **kwargs)
+        return trace(self.at(out, side, 55), self.at(out, side, -self.floor_depth), **kwargs)
 
 
 def capsule_feet(heights, spacing):
@@ -140,7 +141,7 @@ def joint_check(trace, e, joint, issues):
     return edges, round(max(deltas), 2) if deltas else None
 
 
-def route(trace, e, side, issues, edge):
+def route(trace, e, side, issues, edge, *, inspect_curb=None):
     steps = math.ceil((e.start - 50) / INTERVAL)
     spacing = (e.start - 50) / steps
     outs = [e.start - spacing * i for i in range(steps + 1)]
@@ -150,9 +151,12 @@ def route(trace, e, side, issues, edge):
         return None
     heights = [h.point[2] for h in hits]
     worst = max(abs(a - b) for a, b in itertools.pairwise(heights))
-    if worst > MAX_RISE or min(h.normal_z for h in hits) < math.cos(
-        math.radians(ANGLE)
-    ):
+    limit = math.cos(math.radians(ANGLE))
+    steep = [d for d, h in zip(outs, hits) if h.normal_z < limit]
+    pending = None
+    if inspect_curb and len(steep) == 1 and worst <= MAX_RISE:
+        pending = inspect_curb(side, steep[0])
+    if worst > MAX_RISE or (steep and not pending):
         issues.append(f"step or slope exceeds walker limit at side {side}")
     # A clear sweep over the original terrain alone cannot verify the path.
     required = edge - JOINT_PAD if e.front else e.toe - 5
@@ -188,6 +192,7 @@ def route(trace, e, side, issues, edge):
         "landing": hits[-1].point,
         "door": front.point if front else None,
         "max_step": round(worst, 2),
+        **({"curb_pending_packaged_walk": pending} if pending else {}),
         "stop_from_wall": round(50 - stop.distance, 2) if stop else None,
     }
 
@@ -239,7 +244,7 @@ def door_check(trace, e, owner, joint):
 
 def neighbours(trace, sites, meshes):
     # Cross each gap from a point between opposite side walls, 1 m up.
-    # Expect different *components*, even where several share the same actor.
+    # The empty gap must stay open even if the facing walls share a batch.
     pairs = [
         ("317", 8.2, 1, "2316881"),
         ("319", -0.44, -1, "2316833"),
@@ -257,6 +262,7 @@ def neighbours(trace, sites, meshes):
         match = bool(
             a
             and b
+            and a.distance + b.distance > 1.0
             and a.mesh == meshes[number]
             and (
                 b.mesh == meshes[other]
@@ -370,7 +376,7 @@ def main():
     import unreal as u
 
     profile = os.environ["WOLFE6_PROFILE"]
-    assert profile in ("light", "mixed", "detailed")
+    assert profile in ("light", "mixed", "detailed", "palette", "pairs", "lod", "pairlod")
     assert (
         Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()
         == ROOT / "region"

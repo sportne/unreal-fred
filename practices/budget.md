@@ -8,3 +8,5 @@ Compare equivalent tasks under matching cache conditions. Log uncached input, ca
 4. Divide attributable points by accepted units in each measured group, including review and fixes. Show setup separately and the total with setup. If only the batch was measured, report its average. Flag small samples and avoid extrapolating a single street to the whole city.
 
 For [street comparisons](street.md), record the cutoff and whether sourcing, evidence encoding and tool development were included. Separate prepared replays from new streets. Include coordination, repeated context and time spent on holds. Report parents screened, fitted, accepted for comparison and installed separately. With no installs, cost per install is unknown. A rounded shared meter cannot resolve small differences between runs.
+
+**A reviewer has a version requirement.** Request the exact model ID and verify the reported model before counting its verdict. During R12C the generic Opus alias selected 5.5 while the project used 5.6. Discarded and interrupted calls still count toward spend. If the exact model is unavailable, use the owner's approved substitute and record who actually reviewed the work.

@@ -1,0 +1,1496 @@
+{
+  "task": "R12B",
+  "evaluated": "2026-12-28",
+  "from_level": "R8i",
+  "target_level": "L_RegionalStream",
+  "build_sha256": "8490be785efde7f22400227108232994fa411909c434c68f00c6c580e6d148fc",
+  "transfer_seal": "cdf28e29324faadff09df6b7cffa305cc412012ef1927222a7cacd67adf83f27",
+  "edits": {
+    "retain": 53,
+    "replace": 47
+  },
+  "earlier_model_reasons": {
+    "Street review": 12,
+    "Invalid nearby footprint": 3,
+    "Entry orientation": 4,
+    "Neighbor conflict": 7,
+    "Distinctive form": 4,
+    "Porch ownership or fit": 9,
+    "Obscured front": 1,
+    "Route blocked": 3,
+    "Path grade": 1,
+    "No clear stair connection": 2,
+    "Paving conflict": 2,
+    "Uncertain use": 2,
+    "Footprint mismatch": 1,
+    "No street-facing edge": 1,
+    "Missing terrain samples": 1
+  },
+  "observed_roofs": {
+    "side_gable": 32,
+    "front_gable": 25,
+    "hip": 22,
+    "flat": 16,
+    "estimated": 4,
+    "gambrel": 1
+  },
+  "replaced_by_observed_roof": {
+    "front_gable": 12,
+    "hip": 15,
+    "side_gable": 16,
+    "flat": 3,
+    "estimated": 1
+  },
+  "automatic_to_reviewed": {
+    "roof": {
+      "comparable": 47,
+      "changed": 20
+    },
+    "floors": {
+      "comparable": 47,
+      "changed": 10
+    },
+    "porch": {
+      "comparable": 47,
+      "changed": 26
+    }
+  },
+  "reviewed": {
+    "attempted_in_art": 59,
+    "R12B": 57,
+    "fit_partial": 30,
+    "initial_review_flags": 9,
+    "both": 28,
+    "fit_yes": 28,
+    "fit_no": 1,
+    "R8i": 2
+  },
+  "kept": {
+    "attempted_in_art": 47,
+    "R12B": 47,
+    "fit_partial": 19,
+    "initial_review_flags": 1,
+    "both": 28,
+    "fit_yes": 28
+  },
+  "grounds": {
+    "actors": 5339,
+    "local_trunks": 1245,
+    "nearby_roofs": 1465,
+    "triangles": 123064,
+    "probed_doors": 47,
+    "round_trips": {
+      "walk": {
+        "sidewalk": 46,
+        "yard": 1,
+        "street_extensions": 1
+      },
+      "full": {
+        "sidewalk": 46,
+        "yard": 1,
+        "street_extensions": 1
+      }
+    },
+    "ground_openings": {
+      "doors": 47,
+      "windows": 508,
+      "buried": 0
+    },
+    "rebuilt_near_meshes": 9
+  },
+  "sites": {
+    "VGIN:2317458": {
+      "address": "1107 Caroline Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The dark narrow frontage already reads better in the original. The draft gives it bright white siding.",
+      "street_review": {
+        "preferred": "R8i",
+        "likeness": "partial",
+        "earlier_likeness": "yes",
+        "flagged": false
+      },
+      "retry": "finish",
+      "review_stage": "street review"
+    },
+    "VGIN:2317334": {
+      "address": "406 Amelia Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "86bf4644cf5b1e68f26426e68a4bab8b141b585b691da615435d336ffb133ea8",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317132": {
+      "address": "404 Hanover Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "ba2fbfbd8cf2274b4e2e50379a358d6f7da259eac0dc7737ed255f3405eb7ba7",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317201": {
+      "address": "808 Prince Edward Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "1fe899f1411e949325bdce0745c9819dfc13aaadacf44af05ff4bbffade92115",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317332": {
+      "address": "1015 Prince Edward Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "left",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "0c34bea18e4ee372280715ff4306b9d2d51dcbff8bdc00dee400c1373f4be32d",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317290": {
+      "address": "1006 Prince Edward Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "2d41ea5265740d28741af9b824c6b0ade6e5b0b48cc1a5599ef129a5e6c2eb5f",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317419": {
+      "address": "1109 Charles Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "a7ee4d02311618ce68bc297722957788c0445e5c0f46e7952de46298e2e8f64c",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317190": {
+      "address": "504 George Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "71a928529483bcae3c4ec87802a17671dd33aa21fb0bb1387a3724787172220e",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317280": {
+      "address": "1005 Winchester Street",
+      "action": "retain",
+      "category": "Invalid nearby footprint",
+      "reason": "Invalid neighboring outline VGIN:2312549",
+      "retry": "survey",
+      "review_stage": "survey"
+    },
+    "VGIN:2312551": {
+      "address": "1009 Winchester Street",
+      "action": "retain",
+      "category": "Invalid nearby footprint",
+      "reason": "Invalid neighboring outline VGIN:2312549",
+      "retry": "survey",
+      "review_stage": "survey"
+    },
+    "VGIN:2317057": {
+      "address": "705 Prince Edward Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "69cb069cf972b2bb94e67d4cd7b3c7db4f30a6fb4669f0d31accde69fa555249",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317182": {
+      "address": "508 George Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "6e5f7d0c9b075912553234d12dc561a2c653f8477fe4202849f3caee567d7000",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312547": {
+      "address": "1013 Winchester Street",
+      "action": "retain",
+      "category": "Invalid nearby footprint",
+      "reason": "Invalid neighboring outline VGIN:2312549",
+      "retry": "survey",
+      "review_stage": "survey"
+    },
+    "VGIN:2312712": {
+      "address": "1102 Prince Edward Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "d762f58da41ac846498b23be1c910379bb7b23329158be11c4ff8fbdf24cd07a",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312719": {
+      "address": "1104 Prince Edward Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "115ba5a943f4e50e06166eeac3949366faa1811a5332b6e38bbd0723bf20feba",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312533": {
+      "address": "1021 Winchester Street",
+      "action": "retain",
+      "category": "Entry orientation",
+      "reason": "The six unit entrances face the internal path. The draft presents one side door and a blank wall.",
+      "retry": "entry",
+      "review_stage": "site review"
+    },
+    "VGIN:2312613": {
+      "address": "510 Amelia Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2317102": {
+      "address": "505 Hanover Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "014fde1062220d12a5743bc2d6976dce5c5ecf277cb8ccccf28925c45d2f5f02",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317006": {
+      "address": "701 Prince Edward Street",
+      "action": "retain",
+      "category": "Distinctive form",
+      "reason": "The red-capped mansard and its three dormers define this house. A full third floor and a gable change its silhouette.",
+      "retry": "individual",
+      "review_stage": "site review"
+    },
+    "VGIN:2317029": {
+      "address": "704 Prince Edward Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2312688": {
+      "address": "507 Amelia Street",
+      "action": "retain",
+      "category": "Obscured front",
+      "reason": "A retained two-story part covers nearly the entire front. The draft has no front bays.",
+      "retry": "porch",
+      "review_stage": "site review"
+    },
+    "VGIN:2312602": {
+      "address": "512 Amelia Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2312523": {
+      "address": "1079 Winchester Street",
+      "action": "replace",
+      "roof": "flat",
+      "floors": 4,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "c69b03bd88a6465c684eae836fcd1de50ec5c7e55de620bd7b25a1d9d1add6f9",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "partial",
+        "flagged": false
+      }
+    },
+    "VGIN:2312564": {
+      "address": "1091 Winchester Street",
+      "action": "replace",
+      "roof": "flat",
+      "floors": 4,
+      "floor_estimated": false,
+      "entry_observed": "left",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "1d02d6dc0efedfd428235de2442b7b5677388dbc33c0d73053b0869daf99ce00",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "partial",
+        "flagged": false
+      }
+    },
+    "VGIN:2317088": {
+      "address": "509 Hanover Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2317184": {
+      "address": "529 George Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "dfd155bba68cdccb19937e0492d519827b2243deda40805c2f5433afb7f5148b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312584": {
+      "address": "1099 Winchester Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2317090": {
+      "address": "511 Hanover Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The low brick wall loses the main projecting hip, grouped windows and covered side entrance.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "shape",
+      "review_stage": "street review"
+    },
+    "VGIN:2312480": {
+      "address": "915 Liberty Street",
+      "action": "retain",
+      "category": "Route blocked",
+      "reason": "The walker catches the shallow landing. The direct route from the street also fails the slope check.",
+      "retry": "access",
+      "review_stage": "site review"
+    },
+    "VGIN:2317133": {
+      "address": "530 George Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "a7434152d965f43061ad6654988db8390ae54cc0ab9b85dc663b94fba4f7e75e",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312656": {
+      "address": "517 Amelia Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "A square upper wall hides the front gable. The left peak and smaller right dormer are missing.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "shape",
+      "review_stage": "street review"
+    },
+    "VGIN:2312816": {
+      "address": "1203 Prince Edward Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "ba92c2317c5546a937a21558fa44d8fb36acdd6b7ef93b71da6bedafd92357fa",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317556": {
+      "address": "204 Fauquier Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2312657": {
+      "address": "519 Amelia Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2316929": {
+      "address": "616 Prince Edward Street",
+      "action": "retain",
+      "category": "Path grade",
+      "reason": "Check path against grade",
+      "retry": "access",
+      "review_stage": "geometry"
+    },
+    "VGIN:2312690": {
+      "address": "1105 Winchester Street",
+      "action": "retain",
+      "category": "No clear stair connection",
+      "reason": "No clear join between sidewalk and stair nosing",
+      "retry": "access",
+      "review_stage": "geometry"
+    },
+    "VGIN:2317109": {
+      "address": "536 George Street",
+      "action": "retain",
+      "category": "Distinctive form",
+      "reason": "The steep garden gable, dormers on both slopes and linked cross wing need an individual fit.",
+      "retry": "individual",
+      "review_stage": "site review"
+    },
+    "VGIN:2317053": {
+      "address": "517 Hanover Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "47b6d6d7996f859cb78573a0125bff9528bbfd6ed557832e03d2c1d275648de4",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316932": {
+      "address": "505 Charlotte Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "11a0081e8494117acbfd3fd5cc4eb37b3a272af44e6bbd86cd13a60eef08c504",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316901": {
+      "address": "614 Prince Edward Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "fe479bd9eca39e9670dc73ea7d21088cd5ec7c35d1c2a0cbe7b89cd79596d14b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316881": {
+      "address": "315 Wolfe Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "bf44249aae4800c9e67b07a47e94108d76c0c40dd397e2bdd24211df14047724",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312704": {
+      "address": "1109 Winchester Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The duplex has two entrances at opposite ends. The draft pairs them in the center and the two hoods overlap.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "entry",
+      "review_stage": "street review"
+    },
+    "VGIN:2324370": {
+      "address": "207 Fauquier Street",
+      "action": "retain",
+      "category": "Paving conflict",
+      "reason": "Paving enters a curb, gutter or road",
+      "retry": "access",
+      "review_stage": "geometry"
+    },
+    "VGIN:2312625": {
+      "address": "601 Amelia Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "f08d6e1801e989ea258cd60710672c66406d06a82fd4d5fcd85b21d019829b4b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2324393": {
+      "address": "1301 Caroline Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "c55e2881e217372ac9d06a28fc89b195daa80ef65f164d3b913ce5ffd437b482",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312718": {
+      "address": "1115 Winchester Street",
+      "action": "retain",
+      "category": "Entry orientation",
+      "reason": "The street gable has windows. The long walls have multiple entrances. The draft puts a front door in the gable.",
+      "retry": "entry",
+      "review_stage": "site review"
+    },
+    "VGIN:2324367": {
+      "address": "211 Fauquier Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2317101": {
+      "address": "601 Sophia Street",
+      "action": "retain",
+      "category": "Uncertain use",
+      "reason": "Sparse openings and an adjoining parking area leave the use unclear. A five-bay house would be speculative.",
+      "retry": "use",
+      "review_stage": "site review"
+    },
+    "VGIN:2316865": {
+      "address": "612 Prince Edward Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "67cb6bf8eaf2ce331f43df73a37ca87b9e7e1435ba9c38dc512d6780d981cd8b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317542": {
+      "address": "305 Fauquier Street",
+      "action": "retain",
+      "category": "Route blocked",
+      "reason": "The short yard approach passes, but the direct route from the road exceeds the walker’s slope limit.",
+      "retry": "access",
+      "review_stage": "site review"
+    },
+    "VGIN:2317042": {
+      "address": "519 Hanover Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "6aaa7145b168ad0b0221887b48037d892d1fab4890763797f0a9f70a35153730",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316833": {
+      "address": "321 Wolfe Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 0,
+      "mesh_sha256": "f7e4c457d536ca3d0aef2d8b9111203d71a68fb54f3c7e183aa5d7c065bfe377",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316870": {
+      "address": "510 Charlotte Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The roof has a bend, but the broad shed dormer is missing. The upper rooms read as a full second floor.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "shape",
+      "review_stage": "street review"
+    },
+    "VGIN:2312475": {
+      "address": "907 Barton Street",
+      "action": "replace",
+      "roof": "flat",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "f08314f7c1731eb38351692ac5cadc0ffd67856d35076e2c5bfa6386dd1fd3d5",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312722": {
+      "address": "1117 Winchester Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "1072eac84914c131a7663403ad6016b1e11e2bc1a0fb196576e816b8a930e757",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317538": {
+      "address": "307 Fauquier Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": "left",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "30103815204cddcd169a136efa1479925cedd189d5082c6a1578618ff735f467",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312627": {
+      "address": "603 Amelia Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "1de37a0de7292081acf6e949315093efc558b131d9ef032614fb1b8e3e5d380b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "partial",
+        "flagged": false
+      }
+    },
+    "VGIN:2316842": {
+      "address": "610 Prince Edward Street",
+      "action": "replace",
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "5d27264d11a3ab63f56faff370b050c1f9abb3544e41aca56a0230ebffafb4c9",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316825": {
+      "address": "323 Wolfe Street",
+      "action": "retain",
+      "category": "Footprint mismatch",
+      "reason": "Poor fit to the mapped walls",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2312946": {
+      "address": "406 Fauquier Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": true,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "be7c339400f021501e6a973a805edaf7d26fcefe01a5ff74c376aaee2a28e2ef",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2324412": {
+      "address": "1303 Caroline Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "White siding beside a retained blank brick wall loses the salmon facade and stepped red roof.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "no",
+        "earlier_likeness": "partial",
+        "flagged": false
+      },
+      "retry": "finish",
+      "review_stage": "street review"
+    },
+    "VGIN:2312768": {
+      "address": "503 Lewis Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "8bed035214d73892474ecfe462efa5b238b5b9369a4e39a0fa5393677b90da03",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312742": {
+      "address": "510 Lewis Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2317045": {
+      "address": "102 Wolfe Street",
+      "action": "retain",
+      "category": "Route blocked",
+      "reason": "The shallow landing blocks the walker. The joined pair also needs separate end entrances.",
+      "retry": "access",
+      "review_stage": "site review"
+    },
+    "VGIN:2312598": {
+      "address": "605 Amelia Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "A single high gable spans a blank brick projection in place of the two pale front peaks.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "shape",
+      "review_stage": "street review"
+    },
+    "VGIN:2312900": {
+      "address": "1211 Prince Edward Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2316882": {
+      "address": "509 Charlotte Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "958b9e619aac74764164328b8a23de8508e47c07069888ee4eba54c492a6a3b2",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312738": {
+      "address": "512 Lewis Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2311967": {
+      "address": "606 George Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The old front has three upper windows. The new porch leaves only one above it and a conspicuous blank wall.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      },
+      "retry": "shape",
+      "review_stage": "street review"
+    },
+    "VGIN:2312692": {
+      "address": "1108 Winchester Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2316803": {
+      "address": "608 Prince Edward Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "cefc36d30d92323b3475f418f6b4f6c346efb49c67b44db9bf12ff762e93c58b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2311962": {
+      "address": "610 George Street",
+      "action": "retain",
+      "category": "Distinctive form",
+      "reason": "The two upper galleries sit over a garage with a separate pedestrian door. The draft substitutes a porch at grade.",
+      "retry": "terrace",
+      "review_stage": "site review"
+    },
+    "VGIN:2312852": {
+      "address": "1206 Prince Edward Street",
+      "action": "retain",
+      "category": "Distinctive form",
+      "reason": "The diagonal tower, polygonal bays and wrapping porch are distinctive. The rectangular draft loses the corner.",
+      "retry": "individual",
+      "review_stage": "site review"
+    },
+    "VGIN:2312707": {
+      "address": "1110 Winchester Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2316795": {
+      "address": "322 Wolfe Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "e170b235e0f57435dd51318722ded9965574bbcb2bb63051014680ce7d10c46b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2311955": {
+      "address": "612 George Street",
+      "action": "retain",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "retry": "porch",
+      "review_stage": "description"
+    },
+    "VGIN:2316855": {
+      "address": "511 Charlotte Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2324415": {
+      "address": "1310 Caroline Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "d0c8abd63d9cb6b232950e854310393eeda0cf9588be3ff55d744d26686e53a6",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312760": {
+      "address": "507 Lewis Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "e8370074cda43ab3526fb6f0e196fb0653e13c44d6e8d0ea38d6514dbe02b36e",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316994": {
+      "address": "520 Mia Street",
+      "action": "retain",
+      "category": "No street-facing edge",
+      "reason": "No road outside front wall",
+      "retry": "survey",
+      "review_stage": "survey"
+    },
+    "VGIN:2311951": {
+      "address": "614 George Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The retained brick projection conceals much of the facade and leaves competing entrances.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "unclear",
+        "flagged": true
+      },
+      "retry": "porch",
+      "review_stage": "street review"
+    },
+    "VGIN:2316805": {
+      "address": "518 Charlotte Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "d8a37c646cd3a400c87d50241c2dca9bda872eb50861919b77583fc9d33b2c4f",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316826": {
+      "address": "513 Charlotte Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "bc31b66b74f9b2ba95e8cb5acee03c821db1345ef574649dea6a1e588dc69e26",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "partial",
+        "flagged": false
+      }
+    },
+    "VGIN:2324462": {
+      "address": "1306 Sophia Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The left wing grows to two stories and the front steps move from the center to the right.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "entry",
+      "review_stage": "street review"
+    },
+    "VGIN:2312639": {
+      "address": "1101 Douglas Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "b22113d94f26930fac41df09c86f663502477b9b3898a63b5ed3bd775fda178a",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "flag_review": "Camera inside opposite frontage. Clear second angle confirms hip and right steps. Shorter porch retained."
+    },
+    "VGIN:2324397": {
+      "address": "1313 Princess Anne Street",
+      "action": "retain",
+      "category": "Uncertain use",
+      "reason": "Broad shop-like windows and a flat rear roof with skylights make the ordinary house fit doubtful.",
+      "retry": "use",
+      "review_stage": "site review"
+    },
+    "VGIN:2312890": {
+      "address": "1212 Prince Edward Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "e769809371d90a959afa317d1e8695c82058a63ae09529fd7b0aa917c86802b7",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2317000": {
+      "address": "516 Sophia Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "A traditional pediment disrupts this modern brick row. The shared top terrace and metal canopy are missing.",
+      "street_review": {
+        "preferred": "R8i",
+        "likeness": "partial",
+        "earlier_likeness": "partial",
+        "flagged": false
+      },
+      "retry": "terrace",
+      "review_stage": "street review"
+    },
+    "VGIN:2316758": {
+      "address": "501 Wolfe Street",
+      "action": "retain",
+      "category": "Missing terrain samples",
+      "reason": "Incomplete terrain coverage",
+      "retry": "survey",
+      "review_stage": "survey"
+    },
+    "VGIN:2316973": {
+      "address": "524 Mia Street",
+      "action": "retain",
+      "category": "Entry orientation",
+      "reason": "The Mia lane faces garages with recessed terraces above. The draft shows a blank wall and puts the entrance at the rear.",
+      "retry": "entry",
+      "review_stage": "site review"
+    },
+    "VGIN:2312568": {
+      "address": "701 Amelia Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "8f22f67d33924625c524e42f1bbabb0f498afebdc0407837ed0a65fc4b6e3969",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312665": {
+      "address": "1105 Douglas Street",
+      "action": "retain",
+      "category": "No clear stair connection",
+      "reason": "No clear join between sidewalk and stair nosing",
+      "retry": "access",
+      "review_stage": "geometry"
+    },
+    "VGIN:2312685": {
+      "address": "1107 Douglas Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "257b224521612a0d220d92909497661807f3915a99436cbedf9e07f4f537d99e",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316981": {
+      "address": "512 Sophia Street",
+      "action": "retain",
+      "category": "Street review",
+      "reason": "The fourth floor belongs behind a continuous roof terrace. The draft runs it flush with the traditional facade.",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true
+      },
+      "retry": "terrace",
+      "review_stage": "street review"
+    },
+    "VGIN:2312772": {
+      "address": "1205 Winchester Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "118cf422b93af2bfb85db5b38e9e7d5b2441da4913602effee5c2abb16e8f7a1",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316738": {
+      "address": "503 Wolfe Street",
+      "action": "retain",
+      "category": "Paving conflict",
+      "reason": "Paving enters a curb, gutter or road",
+      "retry": "access",
+      "review_stage": "geometry"
+    },
+    "VGIN:2312560": {
+      "address": "703 Amelia Street",
+      "action": "retain",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "retry": "footprint",
+      "review_stage": "description"
+    },
+    "VGIN:2324454": {
+      "address": "1316 Caroline Street",
+      "action": "replace",
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "3d5d1c9d8feda2b5271510fb823204bf45a82b6c89ff23d5895daca0db719a6b",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2312695": {
+      "address": "1109 Douglas Street",
+      "action": "replace",
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "45804a71f84ea5a4c2ec73efd3695feb180ec1f2e60b57ced1e30ab4512c2e20",
+      "street_review": {
+        "preferred": "R12B",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false
+      }
+    },
+    "VGIN:2316948": {
+      "address": "528 Mia Street",
+      "action": "retain",
+      "category": "Entry orientation",
+      "reason": "This unit continues the garage row and rooftop terraces. The draft has no front openings.",
+      "retry": "entry",
+      "review_stage": "site review"
+    }
+  },
+  "review_package_sha256": "039042904d3ca4eecdb0af84cba5c7ef2128eb292969fd2ed8e4e0d78f3ae893",
+  "frozen_transfer_seal": "61abb584a83c237673a0f6bf6c596d7ed68d7046ff1a4aef2e4c927fb71c0bc4",
+  "review_method": "One blind vote per address against the prior model and dated aerial notes. Street review refers to the 59 drafts before final withdrawals."
+}

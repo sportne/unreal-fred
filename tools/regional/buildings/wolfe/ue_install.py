@@ -62,11 +62,13 @@ def children(actor):
     return result
 
 
-def retained(actor, groups, baseline):
+def retained(actor, groups, baseline, *, added_components=None):
     """Fingerprint all existing placements, overrides, UV transforms and collision."""
     records = {}
     comps = actor.get_components_by_class(u.StaticMeshComponent)
-    assert len(comps) == 2 + len(groups) + len(children(actor))
+    if added_components is None:
+        added_components = len(children(actor))
+    assert len(comps) == 2 + len(groups) + added_components
     for key in [*groups, "R3A_Collision_0196"]:
         (c,) = [c for c in comps if c.component_has_tag(key)]
         assert c.get_attach_parent() == actor.root_component

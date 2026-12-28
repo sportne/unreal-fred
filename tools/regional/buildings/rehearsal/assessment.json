@@ -1,0 +1,393 @@
+{
+  "package_sha256": "ec8060558c95352457cc371995cc9e1f26c1cac3784d7551c12089535b313218",
+  "readings": {
+    "block.json": "7d89bbace5eaa1d74739050cdbc03b606085e38340e3a8826046c2bc8dc5ae9c",
+    "observations.json": "55f86b931031f9e8044561a10cc650ee56d46cee5951eff3aef1e77589a21517"
+  },
+  "legend": {
+    "order": [
+      "Astra",
+      "Opus 5.6"
+    ],
+    "blind": "M prefers rehearsal, E prefers earlier, T tie. Paired front ratings follow the blind walk.",
+    "ratings": "P approximate match, R substantial mismatch against written aerial observations. Both rated all 27 prior fronts R.",
+    "accept": "Both prefer the new version and both find it a credible approximate match. Review category only."
+  },
+  "walk": [
+    "EM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM"
+  ],
+  "sites": {
+    "B03": {
+      "accept": false,
+      "critique": "The brick and roof are closer to Willis Street. Both artists preferred the earlier front. The porch spans too far between supports, the uphill walk is at the wrong end, and the base grows conspicuously downhill.",
+      "blind": "EE",
+      "ratings": "PP"
+    },
+    "B04": {
+      "accept": false,
+      "critique": "The dormered wing is present. A single low mass loses the corner’s mixed heights and the upper glazed gallery.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B05": {
+      "accept": false,
+      "critique": "A retained brick projection with its own door obscures the porch. The dormer is missing. Inspect the side return in Close checks.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B06": {
+      "accept": false,
+      "critique": "The buff hip, shaded porch and left steps read well. The reviewers split over the missing dormer and chimney.",
+      "blind": "MM",
+      "ratings": "RP"
+    },
+    "B08": {
+      "accept": false,
+      "critique": "Two broad shuttered bays replace three tall openings. The porch lacks its angled return.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B09": {
+      "accept": true,
+      "critique": "The pale shallow porch and row of upper windows give the left half of the pair the right character.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B11": {
+      "accept": false,
+      "critique": "The upper story and hip work. The enclosed street room under the dark shed roof is missing.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B12": {
+      "accept": true,
+      "critique": "The right wing projects past the recessed entrance and the walk reaches the inside corner. The roof reads shallow and the paint a little blue.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B13": {
+      "accept": false,
+      "critique": "The steep steps, hip and shutters are convincing. The reviewers split over the open porch in place of the sunroom.",
+      "blind": "MM",
+      "ratings": "RP"
+    },
+    "B14": {
+      "accept": false,
+      "critique": "The broad light front and porch work. Both reviewers missed the central peak with twin attic lights.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B15": {
+      "accept": false,
+      "critique": "The three upper windows and left approach fit. The central cross peak is missing and the street roof is very shallow.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B17": {
+      "accept": false,
+      "critique": "The three bays and porch are close. The small white cross peak and twin attic lights are missing.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B18": {
+      "accept": false,
+      "critique": "The left approach and window spacing read well. The missing pale cross peak changes the silhouette.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B20": {
+      "accept": false,
+      "critique": "The short two-bay front loses the upper gallery, long porch and steep turn in the roof.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B22": {
+      "accept": true,
+      "critique": "The hipped volume, broad porch and left steps work. Paired sash and porch rails are simplified.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B23": {
+      "accept": true,
+      "critique": "The pale shuttered core and bare left entrance fit. The roof reads low and the right extension is difficult to see.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B24": {
+      "accept": true,
+      "critique": "The low gable, left door and right window are recognizable. The arch and red shutters are missing.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B25": {
+      "accept": true,
+      "critique": "The narrow gable, three upper windows and left entry fit. The hood reads as a strip and the broad lower window is split.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B26": {
+      "accept": true,
+      "critique": "The broad light gable, close windows and shared porch line read well. The top of the gable is uncut.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B27": {
+      "accept": true,
+      "critique": "The small attic light, two upper openings and full porch distinguish the narrow half of the pair.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B28": {
+      "accept": false,
+      "critique": "The single porch loses a defining second gallery and its upper door.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B29": {
+      "accept": false,
+      "critique": "The walls and shutters fit. The upper projection and deep turn of the porch are missing. One blind reviewer called it a tie.",
+      "blind": "MT",
+      "ratings": "RR"
+    },
+    "B30": {
+      "accept": false,
+      "critique": "A retained blue mass hides the right side where the projecting window pair and peak belong. Both reviewers flagged the blank face.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B31": {
+      "accept": true,
+      "critique": "Three bays, a shallow gable and full porch carry the buff house. The porch rail is missing.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B32": {
+      "accept": true,
+      "critique": "The white gable, three bays and left approach work. The porch roof is red and the chimney is missing.",
+      "blind": "MM",
+      "ratings": "PP"
+    },
+    "B33": {
+      "accept": false,
+      "critique": "Three separate windows lose the wide glazed band above the porch. The tight yellow and white roofs meet at the eaves.",
+      "blind": "MM",
+      "ratings": "RR"
+    },
+    "B34": {
+      "accept": true,
+      "critique": "The end house reads well with three shuttered bays under the gable. Its yellow is strong and the tight roof joint merits a look.",
+      "blind": "MM",
+      "ratings": "PP"
+    }
+  },
+  "holds": {
+    "B01": "No address or independent street front. The aerial suggests a garage.",
+    "B02": "Two vehicle bays and a paved forecourt need a warehouse front. The residential draft supplied nine bays with shutters and a garden walk.",
+    "B07": "No separate street address. This back building shares a yard with 902.",
+    "B10": "No separate street address. The street-facing side of this small rear building is uncertain.",
+    "B16": "No address and no reliable separation from the rear wing at 818.",
+    "B19": "The automatic entrance could not fit a supported stair and landing.",
+    "B21": "Straightening this footprint would carry the shell across its neighbor."
+  },
+  "speeds": {
+    "odd": "Sidewalk",
+    "even": "West",
+    "pad": "East",
+    "sweep": "Overhead",
+    "stream": "Inbound"
+  },
+  "frames_per_run": 220,
+  "statistic": "Median of three per route, totals for late frames, maximum for peak memory.",
+  "gtx": {
+    "base": {
+      "odd": {
+        "fps": 83.809,
+        "mean_ms": 11.932,
+        "p95_ms": 12.623,
+        "maximum_ms": 16.043,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 542.991,
+        "primitives": 2631575.755,
+        "physical_mb": 1847.494,
+        "peak_gpu_mb": 1287.133,
+        "run_fps": [
+          84.39,
+          83.81,
+          83.33
+        ]
+      },
+      "even": {
+        "fps": 85.696,
+        "mean_ms": 11.669,
+        "p95_ms": 12.451,
+        "maximum_ms": 17.797,
+        "over_60_budget": 1,
+        "over_30_budget": 0,
+        "draw_calls": 419.123,
+        "primitives": 1608320.082,
+        "physical_mb": 1863.123,
+        "peak_gpu_mb": 1297.406,
+        "run_fps": [
+          86.52,
+          85.7,
+          85.62
+        ]
+      },
+      "pad": {
+        "fps": 80.423,
+        "mean_ms": 12.434,
+        "p95_ms": 13.324,
+        "maximum_ms": 15.009,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 602.214,
+        "primitives": 3025091.441,
+        "physical_mb": 1844.354,
+        "peak_gpu_mb": 1288.363,
+        "run_fps": [
+          80.52,
+          80.42,
+          80.08
+        ]
+      },
+      "sweep": {
+        "fps": 79.021,
+        "mean_ms": 12.655,
+        "p95_ms": 13.572,
+        "maximum_ms": 14.603,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 572.082,
+        "primitives": 2698673.564,
+        "physical_mb": 1878.053,
+        "peak_gpu_mb": 1300.129,
+        "run_fps": [
+          79.49,
+          79.02,
+          78.59
+        ]
+      },
+      "stream": {
+        "fps": 54.284,
+        "mean_ms": 18.422,
+        "p95_ms": 22.011,
+        "maximum_ms": 28.006,
+        "over_60_budget": 615,
+        "over_30_budget": 0,
+        "draw_calls": 2541.368,
+        "primitives": 6531557.432,
+        "physical_mb": 1823.125,
+        "peak_gpu_mb": 1311.332,
+        "run_fps": [
+          54.79,
+          54.28,
+          53.79
+        ]
+      }
+    },
+    "trial": {
+      "odd": {
+        "fps": 81.984,
+        "mean_ms": 12.198,
+        "p95_ms": 12.854,
+        "maximum_ms": 13.72,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 671.227,
+        "primitives": 2690509.782,
+        "physical_mb": 1857.785,
+        "peak_gpu_mb": 1291.699,
+        "run_fps": [
+          82.2,
+          81.98,
+          81.95
+        ]
+      },
+      "even": {
+        "fps": 84.617,
+        "mean_ms": 11.818,
+        "p95_ms": 12.722,
+        "maximum_ms": 17.381,
+        "over_60_budget": 2,
+        "over_30_budget": 0,
+        "draw_calls": 502.414,
+        "primitives": 1739415.155,
+        "physical_mb": 1875.382,
+        "peak_gpu_mb": 1554.473,
+        "run_fps": [
+          84.67,
+          84.29,
+          84.62
+        ]
+      },
+      "pad": {
+        "fps": 78.849,
+        "mean_ms": 12.682,
+        "p95_ms": 13.509,
+        "maximum_ms": 15.542,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 676.127,
+        "primitives": 3044401.232,
+        "physical_mb": 1861.76,
+        "peak_gpu_mb": 1545.211,
+        "run_fps": [
+          79.12,
+          78.81,
+          78.85
+        ]
+      },
+      "sweep": {
+        "fps": 78.096,
+        "mean_ms": 12.805,
+        "p95_ms": 13.61,
+        "maximum_ms": 20.176,
+        "over_60_budget": 3,
+        "over_30_budget": 0,
+        "draw_calls": 704.355,
+        "primitives": 2769134.909,
+        "physical_mb": 1887.883,
+        "peak_gpu_mb": 1304.633,
+        "run_fps": [
+          78.19,
+          78.1,
+          77.89
+        ]
+      },
+      "stream": {
+        "fps": 53.404,
+        "mean_ms": 18.725,
+        "p95_ms": 23.669,
+        "maximum_ms": 27.566,
+        "over_60_budget": 642,
+        "over_30_budget": 0,
+        "draw_calls": 2668.482,
+        "primitives": 6608441.15,
+        "physical_mb": 1835.795,
+        "peak_gpu_mb": 1318.023,
+        "run_fps": [
+          53.4,
+          52.79,
+          53.46
+        ]
+      }
+    }
+  }
+}

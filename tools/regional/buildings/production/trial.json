@@ -1,0 +1,66 @@
+{
+  "Sunken": {
+    "batch_sha256": "f68bf25518ac9a950f4cf5af32039abd4087807671efa1f0fa55b6c7e9a7ccd5",
+    "ids": [
+      "VGIN:2310651",
+      "VGIN:2310642",
+      "VGIN:2310662",
+      "VGIN:2310678",
+      "VGIN:2310691",
+      "VGIN:2310718",
+      "VGIN:2310733",
+      "VGIN:2310754"
+    ],
+    "decisions": {
+      "VGIN:2310651": {
+        "action": "revert",
+        "reason": "1407 Sunken Road. The generated approach runs through an existing tree trunk."
+      },
+      "VGIN:2310678": {
+        "action": "revert",
+        "reason": "1411 Sunken Road. Retained part VGIN:2310672 hides the proposed house behind a four-story frontage."
+      },
+      "VGIN:2310718": {
+        "action": "hold",
+        "reason": "1417 Sunken Road. The R12A path failed grade checks. Keep the earlier model until the finer R12C path has been walked and reviewed in a later batch."
+      }
+    }
+  },
+  "Franklin": {
+    "batch_sha256": "b943135c6c3ec61b9b847c95ae9ba8fced333d988b0ee8ff40b308b9f6fb20e4",
+    "ids": [
+      "VGIN:2310758",
+      "VGIN:2310790",
+      "VGIN:2310769",
+      "VGIN:2310783",
+      "VGIN:2310896",
+      "VGIN:2310912",
+      "VGIN:2319881",
+      "VGIN:2310858"
+    ],
+    "decisions": {
+      "VGIN:2310758": {
+        "action": "revert",
+        "reason": "1422 Franklin Street. The direct route from the street crosses a retained neighboring building."
+      },
+      "VGIN:2310783": {
+        "action": "revert",
+        "reason": "1426 Franklin Street. The direct route from the street crosses the house at 1428."
+      }
+    }
+  },
+  "Shaw": {
+    "batch_sha256": "6d53d8b6e3ad668423dd11034e6ee88a4d153777b23140d8eb024319fac8de23",
+    "ids": [
+      "VGIN:2317729",
+      "VGIN:2317725",
+      "VGIN:2317722",
+      "VGIN:2317718",
+      "VGIN:2317715",
+      "VGIN:2317713",
+      "VGIN:2317708",
+      "VGIN:2317744"
+    ],
+    "decisions": {}
+  }
+}

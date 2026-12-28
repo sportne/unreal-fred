@@ -1,0 +1,35 @@
+{
+  "B04": {
+    "upper_gallery": "enclosed",
+    "gallery_side": "left"
+  },
+  "B05": {
+    "front_wing": "porch_return_right"
+  },
+  "B06": {
+    "dormer_color": "dark"
+  },
+  "B11": {
+    "front_room": "enclosed",
+    "porch_roof": "dark"
+  },
+  "B13": {
+    "front_room": "glazed",
+    "open_end": "left"
+  },
+  "B20": {
+    "upper_gallery": "enclosed",
+    "porch_roof": "metal",
+    "porch_pitch": "steep"
+  },
+  "B28": {
+    "upper_gallery": "open",
+    "upper_entry": "left"
+  },
+  "B29": {
+    "front_wing": "upper_right"
+  },
+  "B30": {
+    "front_wing": "cross_gable_right"
+  }
+}

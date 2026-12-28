@@ -1,0 +1,52 @@
+{
+  "Core": {
+    "readings": {},
+    "decisions": {
+      "VGIN:2317556": {
+        "action": "draft",
+        "reason": "Retry the earlier wall overlap with this batch."
+      },
+      "VGIN:2312690": {
+        "action": "hold",
+        "reason": "No clear join between sidewalk and stair nosing"
+      },
+      "VGIN:2312692": {
+        "action": "draft",
+        "reason": "Retry the earlier porch fit with this batch."
+      },
+      "VGIN:2312707": {
+        "action": "draft",
+        "reason": "Retry the earlier porch fit with this batch."
+      },
+      "VGIN:2311955": {
+        "action": "hold",
+        "reason": "Observed cover is blocked by a separate mapped structure"
+      },
+      "VGIN:2316855": {
+        "action": "hold",
+        "reason": "Squared walls would enter a neighbor"
+      },
+      "VGIN:2312665": {
+        "action": "draft",
+        "reason": "Retry the earlier access route with this batch."
+      }
+    }
+  },
+  "Ring": {
+    "readings": {},
+    "decisions": {
+      "VGIN:2312600": {
+        "action": "hold",
+        "reason": "No clear entrance and supported grade across the stair"
+      },
+      "VGIN:2321372": {
+        "action": "hold",
+        "reason": "Observed cover is blocked by a separate mapped structure"
+      },
+      "VGIN:2321361": {
+        "action": "draft",
+        "reason": "Retry the earlier porch fit with this batch."
+      }
+    }
+  }
+}

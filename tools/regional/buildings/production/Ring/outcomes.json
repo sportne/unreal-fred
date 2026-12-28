@@ -1,0 +1,1414 @@
+{
+  "task": "R12C first 50",
+  "evaluated": "2026-12-28",
+  "from_level": "R12B",
+  "target_level": "L_RegionalStream",
+  "installed": "Saved/LocalPlaytest",
+  "prior_build_sha256": "8490be785efde7f22400227108232994fa411909c434c68f00c6c580e6d148fc",
+  "build_sha256": "612789f58a69bf701b14050fba8fa7e0abb7dd65a75674f16934ed7b929d817d",
+  "transfer_seal": "a055ff656bdcb845eee9b92629f56e99709f6c3291bcf9f3e44c15f5882d3e70",
+  "frozen_transfer_seal": "7b394a1b7a7e8339084ee830b3cea66086be955a7079ba1e68131100508c2b64",
+  "first_comparison_sha256": "ce9fa870275cb063f36fc880d0b0a9087279c8a8b0036fd4d7bbe78a7eb798fa",
+  "prior_meshes_verified": 47,
+  "selector_sha256": "97e5c789ecec6e121c85fb279866a52b613e6cb123c4896eacb7c549b56afbb2",
+  "new_addresses": {
+    "addresses": 50,
+    "compared": 36,
+    "kept": 32,
+    "preferred": {
+      "R12C": 36
+    },
+    "likeness": {
+      "partial": 20,
+      "yes": 16
+    },
+    "earlier_likeness": {
+      "no": 35,
+      "partial": 1
+    },
+    "flagged": 6
+  },
+  "retry_R12B": {
+    "addresses": 11,
+    "compared": 10,
+    "kept": 9,
+    "preferred": {
+      "R12C": 10
+    },
+    "likeness": {
+      "yes": 5,
+      "partial": 5
+    },
+    "earlier_likeness": {
+      "no": 7,
+      "partial": 3
+    },
+    "flagged": 1
+  },
+  "additional_Wolfe": {
+    "addresses": 1,
+    "compared": 1,
+    "kept": 1,
+    "preferred": {
+      "R12C": 1
+    },
+    "likeness": {
+      "yes": 1
+    },
+    "earlier_likeness": {
+      "no": 1
+    },
+    "flagged": 0
+  },
+  "kept": {
+    "addresses": 42,
+    "compared": 42,
+    "kept": 42,
+    "preferred": {
+      "R12C": 42
+    },
+    "likeness": {
+      "yes": 22,
+      "partial": 20
+    },
+    "earlier_likeness": {
+      "no": 38,
+      "partial": 4
+    },
+    "flagged": 2
+  },
+  "first_review": {
+    "count": 47,
+    "preferred": {
+      "R12C": 47
+    },
+    "likeness": {
+      "partial": 28,
+      "yes": 19
+    },
+    "flagged": 11
+  },
+  "second_review": {
+    "count": 7,
+    "preferred": {
+      "R12C": 7
+    },
+    "likeness": {
+      "yes": 3,
+      "partial": 4
+    },
+    "flagged": 2
+  },
+  "automatic_to_reviewed_new": {
+    "floors": {
+      "comparable": 32,
+      "changed": 3
+    },
+    "roof": {
+      "comparable": 32,
+      "changed": 7
+    },
+    "porch": {
+      "comparable": 32,
+      "changed": 21
+    },
+    "entrance_side": {
+      "comparable": 32,
+      "changed": 4
+    },
+    "bays": {
+      "comparable": 32,
+      "changed": 15
+    },
+    "shutters": {
+      "comparable": 32,
+      "changed": 9
+    }
+  },
+  "review_method": "Each comparison uses an independent blind choice between R12B and a draft, with written aerial notes. Rechecks replace first votes on revised houses. The five withdrawals are described by their first drafts. Close likeness is recorded as yes.",
+  "grounds": {
+    "actors": 5339,
+    "local_trunks": 1602,
+    "nearby_roofs": 1869,
+    "triangles": 212007,
+    "rebuilt_near_meshes": 12,
+    "round_trips": {
+      "walk": {
+        "speed_cm_s": 150,
+        "sidewalk": 80,
+        "yard": 9,
+        "street_extensions": 6,
+        "curb_offsets": 2,
+        "round_trips": 97
+      },
+      "full": {
+        "speed_cm_s": 450,
+        "sidewalk": 80,
+        "yard": 9,
+        "street_extensions": 6,
+        "curb_offsets": 2,
+        "round_trips": 97
+      }
+    },
+    "door_probes": 89,
+    "doors": 89,
+    "ground_windows": 874,
+    "buried": 0,
+    "lowest_openings_m": {
+      "door": 0.062451,
+      "window": 0.239959
+    },
+    "max_ms_mean_abs_rgb": 0.02615
+  },
+  "sites": {
+    "VGIN:2312600": {
+      "address": "1102 Douglas Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "category": "No clear stair connection",
+      "reason": "No clear entrance and supported grade across the stair",
+      "next_check": "R12C"
+    },
+    "VGIN:2312720": {
+      "address": "604 Lewis Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "first"
+      },
+      "category": "Street review",
+      "reason": "At 604 Lewis the grade clips the full porch. Tall wall strips frame a small canopy in the draft. Fit the porch with its end returns together.",
+      "next_check": "R12C"
+    },
+    "VGIN:2311926": {
+      "address": "624 George Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "frontage",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 0,
+      "mesh_sha256": "058d11b8e2e31d4a8ab2cf840d796fc370f60621fdef6ea4fe4c768a0155432b",
+      "estimate_or_limit": "The dark porch runs across the front below two upper windows. Its pale railing is missing.",
+      "included_parts": [
+        "VGIN:2311927"
+      ]
+    },
+    "VGIN:2313002": {
+      "address": "1303 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "geometry",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "5d3aa173d9ccef38c4104600c6f306dc7780b20a761646fc53a97cda177b3ae8",
+      "estimate_or_limit": "Compare how much of the old door the slope hid. The new cottage has a gabled entry and a path clear of the ground."
+    },
+    "VGIN:2316781": {
+      "address": "524 Charlotte Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "cb4e50a76ca3aba30abe7093fc4ee6f71a23228551a669e2d6f59f200d5f325b",
+      "estimate_or_limit": "The door now clears grade but falls right of center. The dormers have flat caps in place of the observed peaks."
+    },
+    "VGIN:2313053": {
+      "address": "1308 Charles Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "912a98093ed4d824ef500a10067aeafe8608e9d503f44b1719a50b7089f4765a",
+      "estimate_or_limit": "Three main windows now face the street. The porch is narrow, and the side wing looks taller than the reference."
+    },
+    "VGIN:2316749": {
+      "address": "605 Kenmore Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 0,
+      "mesh_sha256": "7ade3185aa04a7674c1adf456601067ad8f1da4522527d599c566a2b1683b0f5",
+      "estimate_or_limit": "An open porch on the right replaces the block that hid the cottage. The two dormers have simplified caps.",
+      "included_parts": [
+        "VGIN:2316727"
+      ]
+    },
+    "VGIN:2316962": {
+      "address": "508 Sophia Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "first"
+      },
+      "category": "Street review",
+      "reason": "Treat the Sophia Street row together. The continuous canopy and recessed rooftop terrace break into separate four-storey fronts in this draft.",
+      "next_check": "R13"
+    },
+    "VGIN:2312552": {
+      "address": "705 Amelia Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "fbab3e4abc331ff28368096d6cf633485ed739246e12bda449847175797b855e",
+      "estimate_or_limit": "A full porch and a stair on the right sit below the blue gable. The upper windows are spaced more evenly than in the reference."
+    },
+    "VGIN:2316737": {
+      "address": "607 Kenmore Avenue",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "survey",
+      "category": "No street-facing edge",
+      "reason": "No usable wall facing kenmore ave",
+      "next_check": "R12C"
+    },
+    "VGIN:2312713": {
+      "address": "606 Lewis Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "front_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 0,
+      "mesh_sha256": "0d6288e807bc1131bab34f61ced83aa550b6436ec8104382d8a08537a40c498c",
+      "estimate_or_limit": "The stairs now rise to the left of the front windows. The polygonal bay and its lower roof are still simplified."
+    },
+    "VGIN:2312619": {
+      "address": "1104 Douglas Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "geometry",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C"
+    },
+    "VGIN:2316726": {
+      "address": "505 Wolfe Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "first"
+      },
+      "category": "Street review",
+      "reason": "At 505 Wolfe a closed front block hides the entrance. Fit the glazed central projection with the raised steps before replacing this house.",
+      "next_check": "R12C"
+    },
+    "VGIN:2316954": {
+      "address": "506 Sophia Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "first"
+      },
+      "category": "Street review",
+      "reason": "The end unit shares the recessed terrace and continuous canopy with the rest of the Sophia Street row. Revisit them as a group.",
+      "next_check": "R13"
+    },
+    "VGIN:2312659": {
+      "address": "1108 Douglas Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "a4bbea8fa0efe2f663e2ab6d4f3fcfee51f19bbf5b4dce5c381d4f28868b0397",
+      "estimate_or_limit": "Two shuttered windows sit below the dark roof. The short canopy and right entrance miss the full porch and left approach."
+    },
+    "VGIN:2312643": {
+      "address": "1106 Douglas Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "geometry",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "2ce04b1bbf122665cf08ffd5a2aac11dd865ab86ae4654f2ead4ed28b46185c9",
+      "estimate_or_limit": "The cream front and broad porch are visible. The steps are on the left instead of the observed right, and the paired peaks are simplified."
+    },
+    "VGIN:2324465": {
+      "address": "1320 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "4e7cc4ebf0d686e2f4af99d3f8d29b5c93fb6e5260f63d020988f08d80526797",
+      "estimate_or_limit": "The entrance is centered in the red front. Lower windows look narrow from this angle."
+    },
+    "VGIN:2312539": {
+      "address": "707 Amelia Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "351cdc8675255eb977a72d239919e9b1a00cd46261bd961308ee3f574433c05d",
+      "estimate_or_limit": "The hipped roof, three shuttered windows and full porch define the house. The chimney pair is missing."
+    },
+    "VGIN:2316754": {
+      "address": "611 Kenmore Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "1f88d0e4c2153edb57549ea26cd6bf6e28e6f5b73d15b7278629f0d787a74ccb",
+      "estimate_or_limit": "Flagged for follow-up. The door and window now clear grade. The single pale peak misses the darker house, overlapping gables and right garage.",
+      "follow_up": "R12C"
+    },
+    "VGIN:2316746": {
+      "address": "609 Kenmore Avenue",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "category": "Footprint mismatch",
+      "reason": "Poor fit to the mapped walls",
+      "next_check": "R12C"
+    },
+    "VGIN:2316862": {
+      "address": "507 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "e6820ed4b29d0eefe6f098bcb23e097f8360d9e3a38214859b91c82d00b7a22e",
+      "estimate_or_limit": "The wider half of the red roof carries two of the three dormers. Branches hide the exact division between 505 and 507."
+    },
+    "VGIN:2316759": {
+      "address": "613 Kenmore Avenue",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "category": "Footprint mismatch",
+      "reason": "Poor fit to the mapped walls",
+      "next_check": "R12C"
+    },
+    "VGIN:2312477": {
+      "address": "716 William Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "assembly",
+      "category": "Uncertain use",
+      "reason": "The pin falls on a planted garden with a path and trellis. Confirm the building outline before adding a house.",
+      "next_check": "R12C"
+    },
+    "VGIN:2324396": {
+      "address": "306 Hawke Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "geometry",
+      "category": "Entry orientation",
+      "reason": "The gable toward Hawke has no ground-level door. The entrance appears on the side by the tire yard.",
+      "next_check": "R12C"
+    },
+    "VGIN:2312461": {
+      "address": "718 William Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "assembly",
+      "category": "Service frontage",
+      "reason": "The service building behind the garden shows three side garage bays. It needs a garage front.",
+      "next_check": "R13"
+    },
+    "VGIN:2321372": {
+      "address": "1315 Charles Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "next_check": "R12C"
+    },
+    "VGIN:2316834": {
+      "address": "505 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "d25c0bd76fdd87d94b879ab640f8cf21aed2fd66011416832771ad621e8d154b",
+      "estimate_or_limit": "Pale walls continue the attached row. The third dormer sits here by estimate."
+    },
+    "VGIN:2312541": {
+      "address": "709 Amelia Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C"
+    },
+    "VGIN:2316824": {
+      "address": "503 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "94b4eedd2e233be817086e46f6b2cf7c55485a12dd355500654709f2737b5248",
+      "estimate_or_limit": "One dormer, three shuttered upper windows and a right-hand doorway. The door color differs from the aerial view."
+    },
+    "VGIN:2316813": {
+      "address": "501 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "22ea6a3ff0d1e580e07a2db43a188b727c9375bcc7e1250ddf21667def5085d6",
+      "estimate_or_limit": "The corner gets a central stoop and two dormers. The light siding loses some of the contrast with the neighboring house."
+    },
+    "VGIN:2312897": {
+      "address": "507 Fauquier Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "a9116bcbfeaf31ed019a9e03ebe2a0792f233f232309a1be07831396881ef605",
+      "estimate_or_limit": "The red roof and left stack help identify the house above the long porch."
+    },
+    "VGIN:2316902": {
+      "address": "105 Lafayette Boulevard",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "category": "Distinctive form",
+      "reason": "The street entrance and dormered mansard face the railway, opposite the suggested view. Model them together.",
+      "next_check": "R17"
+    },
+    "VGIN:2312528": {
+      "address": "711 Amelia Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "00c09eedcbb8df110836adcf7c684406f5037a14aace41831e9bdd9acf866d4e",
+      "estimate_or_limit": "The steps sit at the right end of the porch. The three upper windows miss the closer grouping in the middle."
+    },
+    "VGIN:2312513": {
+      "address": "713 Amelia Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "geometry",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "1c4d5f80a300f05e509dab7b7fc6f542c5d837c4025135dc5bf8c208fbbff304",
+      "estimate_or_limit": "The blue-gray house has a dark hip and steps at the right end. Upper windows and porch rails need another look.",
+      "included_parts": [
+        "VGIN:2312501"
+      ]
+    },
+    "VGIN:2312691": {
+      "address": "612 Lewis Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 1,
+      "floor_estimated": true,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 0,
+      "mesh_sha256": "c035270b66f265300a46c17eef54af8b4c0fbd08c0e73df8029401098fadbb51",
+      "estimate_or_limit": "The hip and wide porch are visible here. The floor count is estimated and the glazed roof projection is missing."
+    },
+    "VGIN:2312996": {
+      "address": "1308 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "partial",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "b735390d1858b5f8c42c2daa5d7366998e742f72f9749ff113fe30d4a050c5a0",
+      "estimate_or_limit": "The centered door stays in place, with an exposed stair, white trim and three shuttered windows above."
+    },
+    "VGIN:2312507": {
+      "address": "715 Amelia Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "8f32b6ee4c49c5c62671739f7fa20741b19b6e7c61303de47b747a339b9dfbab",
+      "estimate_or_limit": "The front peak has an attic opening. The porch roof and shutters lack the red accents in the aerial view."
+    },
+    "VGIN:2312682": {
+      "address": "614 Lewis Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "dbfb5756add11c8f28975d7c0d9423dd279c7ab816d5ddf4bdbe0d1001422521",
+      "estimate_or_limit": "The blue front now opens onto a porch at right. The projecting left bay and dormer are missing.",
+      "included_parts": [
+        "VGIN:2312681"
+      ]
+    },
+    "VGIN:2321369": {
+      "address": "405 Hawke Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "81e020350cd1f80e05248db35783f3b4bd9d8fea2cdb807bd22e35f1ac313767",
+      "estimate_or_limit": "A front gable rises above the right-hand approach. The smaller porch peak, rails and chimney are missing."
+    },
+    "VGIN:2312672": {
+      "address": "616 Lewis Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "e9f33a19b2b917b41da1f7309f27841be853ce37906b218a1fea4d4fff1e0331",
+      "estimate_or_limit": "Three upper windows and a short porch replace the blank front. The left bay and hipped roof are indistinct.",
+      "included_parts": [
+        "VGIN:2312671"
+      ]
+    },
+    "VGIN:2312849": {
+      "address": "601 Fauquier Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "c12a9b01bc3b08909a2dc9973dad69a37336deb7c2e97980c8c3b0322c18220f",
+      "estimate_or_limit": "Flagged for follow-up. The porch moved right and the lower windows form a pair. The diagonal approach and crossing gable are still missing.",
+      "follow_up": "R12C"
+    },
+    "VGIN:2324545": {
+      "address": "1408 Sophia Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "category": "Service frontage",
+      "reason": "The footprint is part of a larger building with several garage bays. Fit those bays together.",
+      "next_check": "R13"
+    },
+    "VGIN:2312462": {
+      "address": "724 William Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 0,
+      "mesh_sha256": "fa8ae8dfee67331d3c7cb49555143d99684fe84fda4ebbc6ea2ec9ec7960338d",
+      "estimate_or_limit": "Two storeys replace four. Look for five shuttered windows above the long porch and a central stair."
+    },
+    "VGIN:2313087": {
+      "address": "1401 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "bf9d1ef4ca469b27bea8f2b5a17b9ce55a868eed5db6424340c40336bfe6f8da",
+      "estimate_or_limit": "The broad white peak, attic window and central steps give the house its street silhouette."
+    },
+    "VGIN:2313020": {
+      "address": "502 Hawke Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "647c91926402e3e1f677ddb5bcd5bbb0b0ba21d488d32668ed935699c5acc556",
+      "estimate_or_limit": "The low cottage has groups of shuttered windows on either side of the stair. Its dormer is centered and the right peak is missing."
+    },
+    "VGIN:2312658": {
+      "address": "620 Lewis Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "0bce3390401f5ebb4e89fd0d85d539d176d56ac368f8ec7f323ddf4b09915028",
+      "estimate_or_limit": "The portico now serves one door. The rectangular canopy, paired middle windows and flat left wing remain approximations.",
+      "included_parts": [
+        "VGIN:2312654"
+      ]
+    },
+    "VGIN:2324532": {
+      "address": "1409 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "41c8fb30aebaaa034d9ed6373b8dc54eccfbb177cc2209ed5e29de3ae27af830",
+      "estimate_or_limit": "The enclosed brick section opens up to form a porch. The low roof is hard to see at walking height.",
+      "included_parts": [
+        "VGIN:2324525"
+      ]
+    },
+    "VGIN:2321420": {
+      "address": "1406 Charles Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "c55dcc1e7b79080b368c3e3bb5a731dd691b63e402a9309b901bc93bc085046f",
+      "estimate_or_limit": "White posts now carry a full porch across the narrow cottage. The stair is left of center and the railings are missing.",
+      "included_parts": [
+        "VGIN:2321421"
+      ]
+    },
+    "VGIN:2321361": {
+      "address": "1405 Prince Edward Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C"
+    },
+    "VGIN:2312886": {
+      "address": "1302 Winchester Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "category": "Footprint mismatch",
+      "reason": "Poor fit to the mapped walls",
+      "next_check": "R12C"
+    },
+    "VGIN:2312742": {
+      "address": "510 Lewis Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Porch ownership or fit",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "27bc372350258f8af6d3c7f4d8db549d650beab04d69ef04c3db984409214900",
+      "previous_stage": "description",
+      "estimate_or_limit": "On the green house, the right steps and the porch return around the front room now fit together. The attic detail is simplified.",
+      "included_parts": [
+        "VGIN:2312744"
+      ]
+    },
+    "VGIN:2312738": {
+      "address": "512 Lewis Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Porch ownership or fit",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "2b0c6e4e9cf69dd93dcfb7341b82545aac182abbb437210f6caea8268045be22",
+      "previous_stage": "description",
+      "estimate_or_limit": "The corner porch follows the projecting wall. The crossing roof is hard to see at this angle.",
+      "included_parts": [
+        "VGIN:2312739"
+      ]
+    },
+    "VGIN:2317280": {
+      "address": "1005 Winchester Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Invalid nearby footprint",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "flat",
+      "floors": 3,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "right",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 0,
+      "mesh_sha256": "6ab8748bdf133176f0749903cc8f1a2d3759788e182413318fd276eefde1170e",
+      "previous_stage": "survey",
+      "estimate_or_limit": "The end unit has three floors, a blue door to the left and a dark group of windows above. The landing follows the existing slope.",
+      "entrance_side_frame": "survey"
+    },
+    "VGIN:2312551": {
+      "address": "1009 Winchester Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Invalid nearby footprint",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "partial",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "flat",
+      "floors": 3,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "right",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 0,
+      "mesh_sha256": "48732b4979062f78bc2f779a635d21f53da8d89d9430ab306e5ac18fba440bce",
+      "previous_stage": "survey",
+      "estimate_or_limit": "The left door sits below three upper windows and an arched balcony. The entry head itself is square.",
+      "entrance_side_frame": "survey"
+    },
+    "VGIN:2312547": {
+      "address": "1013 Winchester Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Invalid nearby footprint",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "flat",
+      "floors": 3,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "right",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 0,
+      "mesh_sha256": "edb19eeaccba5f29a34703c439f84087c55fbfa6835a5eb5206ce18b50e1a1ad",
+      "previous_stage": "survey",
+      "estimate_or_limit": "The brick unit has two ground-floor windows beside the door. The projecting window group sits below three top-floor windows.",
+      "entrance_side_frame": "survey"
+    },
+    "VGIN:2312560": {
+      "address": "703 Amelia Street",
+      "group": "R12B retry",
+      "action": "retain",
+      "R12B_category": "Neighbor conflict",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "first"
+      },
+      "category": "Street review",
+      "reason": "The low wraparound part beside 703 Amelia reads as a brick wall in the porch opening. Determine where the open porch meets the enclosed wing.",
+      "next_check": "R12C",
+      "previous_stage": "description"
+    },
+    "VGIN:2324367": {
+      "address": "211 Fauquier Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Neighbor conflict",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 1,
+      "mesh_sha256": "8c79cf27690944308b8c42cb8be9212eeb9b0e529d0d8459d0c50add0082ebbb",
+      "previous_stage": "description",
+      "estimate_or_limit": "The narrow front now has a raised red entry beside the brick neighbor. Its small cover is barely visible."
+    },
+    "VGIN:2316929": {
+      "address": "616 Prince Edward Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Path grade",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "845bacc027af63198cbf4ed353b82f03d8d25d31f7d9f3c0fa7172c749ef7392",
+      "previous_stage": "geometry",
+      "estimate_or_limit": "The door now clears grade and the steps meet the path. The broad gable still misses the narrower offset peak.",
+      "included_parts": [
+        "VGIN:2316922"
+      ]
+    },
+    "VGIN:2312613": {
+      "address": "510 Amelia Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Neighbor conflict",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "partial",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "flat",
+      "floors": 4,
+      "floor_estimated": false,
+      "entry_observed": "left",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "69069375b4112fcf98d1be2e79c5cbc628fa3121abb405a0a66c497529d4244f",
+      "previous_stage": "description",
+      "estimate_or_limit": "The left entry reads clearly on the four-storey front. Middle arches and the low railing are missing."
+    },
+    "VGIN:2312602": {
+      "address": "512 Amelia Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "R12B_category": "Neighbor conflict",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "partial",
+        "earlier_likeness": "partial",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "flat",
+      "floors": 4,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "6a13debdd8ba5480a56a8ddb66e39f3cd01b47ea7e3cc04f9c6c76ba836adc9f",
+      "previous_stage": "description",
+      "estimate_or_limit": "Raised left doors repeat along the brick row. The bands of windows and pale roof edge still need a shared treatment."
+    },
+    "VGIN:2312584": {
+      "address": "1099 Winchester Street",
+      "group": "R12B retry",
+      "action": "retain",
+      "R12B_category": "Neighbor conflict",
+      "category": "Incomplete sidewalk",
+      "reason": "Incomplete sidewalk edge",
+      "next_check": "R12C",
+      "previous_stage": "description"
+    },
+    "VGIN:2316788": {
+      "address": "324 Wolfe Street",
+      "group": "separate",
+      "action": "replace",
+      "street_review": {
+        "preferred": "R12C",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "892e0ffb4c807da9f1deaca740d2e976be2229b8ae75045eb3f02357a5d88d35",
+      "estimate_or_limit": "Check the door and lower windows at 324 beside the earlier fit at 322. The approach is now on the left. The rear remains uncertain."
+    }
+  },
+  "first_150": {
+    "addresses": 150,
+    "installed": 88,
+    "earlier": 62,
+    "original_100_recovered": 9,
+    "original_100_pending": 44,
+    "additional_study_excluded": "324 Wolfe Street"
+  },
+  "analytical_tests": {
+    "ran": 197,
+    "passed": 186,
+    "skipped": 11
+  }
+}

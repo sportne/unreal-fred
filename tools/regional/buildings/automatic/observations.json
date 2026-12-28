@@ -1,0 +1,267 @@
+{
+  "date_utc": "2026-12-28",
+  "source": "City of Fredericksburg Parcel Viewer · EagleView obliques. Coordinates and viewing direction in sample.json.",
+  "url": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx",
+  "terms": "Visual reference only. Observations are approximate. No photographs copied into the project or gallery.",
+  "method": "Astra read the marked street-facing views in a single response after browser setup and targeting by the coordinator. The session included acquisition notes. Confidence concerns identity. Count full stories only. Unseen features omitted.",
+  "readings": {
+    "N01": {
+      "date": "2026-03-26",
+      "look": "W",
+      "confidence": "high",
+      "note": "Wide picture window and offset chimney",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "brick",
+        "bays": 3,
+        "porch": "none",
+        "entry": "left"
+      }
+    },
+    "N02": {
+      "date": "2026-03-26",
+      "look": "W",
+      "confidence": "medium",
+      "note": "Roof terraces and adjoining brick fronts",
+      "cues": {
+        "floors": 3,
+        "roof": "flat",
+        "walls": "brick",
+        "bays": 3,
+        "porch": "canopy",
+        "shutters": false
+      }
+    },
+    "N03": {
+      "date": "2026-01-20",
+      "look": "N",
+      "confidence": "high",
+      "note": "Two dormers and dense front evergreens",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "tan"
+      }
+    },
+    "N04": {
+      "date": "2026-03-20",
+      "look": "W",
+      "confidence": "medium",
+      "note": "Large branches obscure the street wall",
+      "cues": {
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "brick"
+      }
+    },
+    "N05": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Raised stoop and two closely spaced dark openings",
+      "cues": {
+        "floors": 2,
+        "roof": "side_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "porch": "none",
+        "shutters": true
+      }
+    },
+    "N06": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Upper projecting bay beneath a broad triangular gable",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "dark",
+        "walls": "white",
+        "porch": "full",
+        "shutters": false
+      }
+    },
+    "N07": {
+      "date": "2026-01-20",
+      "look": "N",
+      "confidence": "high",
+      "note": "Red door and two narrow dormers",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "bays": 3,
+        "porch": "none",
+        "entry": "center",
+        "shutters": true
+      }
+    },
+    "N08": {
+      "date": "2026-03-17",
+      "look": "W",
+      "confidence": "high",
+      "note": "Prominent cross-gable at right",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "brown",
+        "walls": "brick",
+        "porch": "partial"
+      }
+    },
+    "N09": {
+      "date": "2026-03-26",
+      "look": "W",
+      "confidence": "high",
+      "note": "Pair of attic windows above a long porch",
+      "cues": {
+        "floors": 1,
+        "roof": "front_gable",
+        "roof_color": "gray",
+        "walls": "white",
+        "porch": "full"
+      }
+    },
+    "N10": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Three upper windows and narrow side clearance",
+      "cues": {
+        "floors": 2,
+        "roof": "front_gable",
+        "roof_color": "dark",
+        "walls": "tan",
+        "bays": 3,
+        "porch": "full",
+        "shutters": true
+      }
+    },
+    "N11": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Continuous attached row with alternating façade treatments",
+      "cues": {
+        "floors": 3,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "cream",
+        "porch": "none",
+        "shutters": false
+      }
+    },
+    "N12": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "medium",
+      "note": "Tree obscures nearly the entire front",
+      "cues": {
+        "roof_color": "gray"
+      }
+    },
+    "N13": {
+      "date": "2025-03-01",
+      "look": "N",
+      "confidence": "high",
+      "note": "Two tall dormers and left chimney",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "gray"
+      }
+    },
+    "N14": {
+      "date": "2026-03-26",
+      "look": "W",
+      "confidence": "high",
+      "note": "Paired upper windows and steps at left",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "gray",
+        "walls": "cream",
+        "porch": "full"
+      }
+    },
+    "N15": {
+      "date": "2026-03-21",
+      "look": "S",
+      "confidence": "medium",
+      "note": "Street tree obscures the main wall and entrance",
+      "cues": {
+        "roof_color": "gray"
+      }
+    },
+    "N16": {
+      "date": "2026-01-20",
+      "look": "N",
+      "confidence": "high",
+      "note": "Left window pair and partly hidden right end",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "cream",
+        "porch": "none"
+      }
+    },
+    "N17": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Very large central dormer and right garage bay",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "cream",
+        "porch": "partial"
+      }
+    },
+    "N18": {
+      "date": "2026-03-26",
+      "look": "S",
+      "confidence": "high",
+      "note": "Light roof with two skylights and pitched front edge",
+      "cues": {
+        "floors": 2,
+        "roof": "flat",
+        "walls": "white",
+        "porch": "full",
+        "shutters": false
+      }
+    },
+    "N19": {
+      "date": "2026-03-26",
+      "look": "E",
+      "confidence": "high",
+      "note": "Triangular front roof accent and wide porch",
+      "cues": {
+        "floors": 2,
+        "roof": "hip",
+        "roof_color": "brown",
+        "porch": "full"
+      }
+    },
+    "N20": {
+      "date": "2026-01-20",
+      "look": "N",
+      "confidence": "medium",
+      "note": "Pale stoop and tree across the right end",
+      "cues": {
+        "floors": 1,
+        "roof": "side_gable",
+        "roof_color": "gray",
+        "walls": "tan",
+        "entry": "center"
+      }
+    }
+  }
+}

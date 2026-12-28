@@ -1,0 +1,1567 @@
+{
+  "task": "R12C second 50",
+  "evaluated": "2026-12-28",
+  "from_level": "R12C first 50",
+  "target_level": "L_RegionalStream",
+  "installed": "Saved/LocalPlaytest",
+  "prior_build_sha256": "612789f58a69bf701b14050fba8fa7e0abb7dd65a75674f16934ed7b929d817d",
+  "build_sha256": "a06a04aed8f8647bd28f2b64a11b04cda3db0987fc1be0f9dd7765bc004921dd",
+  "transfer_seal": "790a8a86394abf359b5aae60258e39f48fd9f75e94205eecf19ed2662db3d66a",
+  "frozen_transfer_seal": "684dc1ad7930f92dd24fb2132ceae6fcb64b6167d74a4fbbb6b0987a10c0697c",
+  "second_comparison_sha256": "2278b6d94b9d67ed0bfcefbef1a25714785cc29f33edaed0f7af71c0dd418ff8",
+  "first_comparison_sha256": "fcf7a95bee26872c7bff6aabc1d540f6ff91b86681e1a3f2e5e701ebfb891010",
+  "prior_meshes_verified": 89,
+  "selector_sha256": "89bf617984045b04adb15e0390edc5545a01a242a1b0ae7492adf5ef21394628",
+  "new_addresses": {
+    "addresses": 50,
+    "compared": 41,
+    "kept": 40,
+    "preferred": {
+      "Arc": 41
+    },
+    "likeness": {
+      "yes": 23,
+      "partial": 18
+    },
+    "earlier_likeness": {
+      "no": 41
+    },
+    "flagged": 2
+  },
+  "retries": {
+    "addresses": 10,
+    "compared": 5,
+    "kept": 5,
+    "preferred": {
+      "Arc": 5
+    },
+    "likeness": {
+      "yes": 3,
+      "partial": 2
+    },
+    "earlier_likeness": {
+      "no": 5
+    },
+    "flagged": 0
+  },
+  "earlier_use_only": [
+    "VGIN:2317101",
+    "VGIN:2324397"
+  ],
+  "kept": {
+    "addresses": 45,
+    "compared": 45,
+    "kept": 45,
+    "preferred": {
+      "Arc": 45
+    },
+    "likeness": {
+      "yes": 26,
+      "partial": 19
+    },
+    "earlier_likeness": {
+      "no": 45
+    },
+    "flagged": 1
+  },
+  "first_review": {
+    "count": 46,
+    "preferred": {
+      "Arc": 46
+    },
+    "likeness": {
+      "yes": 22,
+      "partial": 23,
+      "no": 1
+    },
+    "flagged": 3
+  },
+  "second_review": {
+    "count": 7,
+    "preferred": {
+      "Arc": 7
+    },
+    "likeness": {
+      "yes": 5,
+      "partial": 2
+    },
+    "flagged": 2
+  },
+  "upper_window_review": {
+    "count": 1,
+    "preferred": {
+      "Arc": 1
+    },
+    "likeness": {
+      "partial": 1
+    },
+    "flagged": 0
+  },
+  "automatic_to_reviewed_new": {
+    "floors": {
+      "comparable": 39,
+      "changed": 10
+    },
+    "roof": {
+      "comparable": 39,
+      "changed": 10
+    },
+    "porch": {
+      "comparable": 39,
+      "changed": 23
+    },
+    "entrance_side": {
+      "comparable": 39,
+      "changed": 10
+    },
+    "bays": {
+      "comparable": 39,
+      "changed": 22
+    },
+    "shutters": {
+      "comparable": 39,
+      "changed": 13
+    }
+  },
+  "review_method": "Each comparison uses an independent blind choice between the first R12C package (Ring) and this draft (Arc), with written aerial observations. Rechecks replace first votes on revised houses. Withdrawals reflect the last reviewed draft. Close likeness is recorded as yes.",
+  "grounds": {
+    "actors": 5339,
+    "local_trunks": 2551,
+    "nearby_roofs": 2589,
+    "triangles": 319766,
+    "rebuilt_near_meshes": 17,
+    "round_trips": {
+      "walk": {
+        "speed_cm_s": 150,
+        "sidewalk": 121,
+        "yard": 13,
+        "street_extensions": 10,
+        "curb_offsets": 2,
+        "round_trips": 146
+      },
+      "full": {
+        "speed_cm_s": 450,
+        "sidewalk": 121,
+        "yard": 13,
+        "street_extensions": 10,
+        "curb_offsets": 2,
+        "round_trips": 146
+      }
+    },
+    "door_probes": 134,
+    "doors": 134,
+    "ground_windows": 1330,
+    "buried": 0,
+    "lowest_openings_m": {
+      "door": 0.036682,
+      "window": 0.216938
+    },
+    "max_ms_mean_abs_rgb": 0.00442
+  },
+  "sites": {
+    "VGIN:2313064": {
+      "address": "1400 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "description",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "d1629fa3fb5b8f509b4b37392f3c9801d777ef9057499b02d349add45b8d4b74",
+      "estimate_or_limit": "Four upper windows line the blue-gray corner house. Both dormers are too narrow, and the porch posts should come in pairs.",
+      "included_parts": [
+        "VGIN:2313065"
+      ]
+    },
+    "VGIN:2312964": {
+      "address": "1309 Winchester Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "0e051caa60185eb858ab97ff7e43a743a1f8d5423e01c5688a7be7180f076e4b",
+      "estimate_or_limit": "Straight steps lead to the dark central door below three shuttered windows. The porch still needs rails.",
+      "included_parts": [
+        "VGIN:2312956"
+      ]
+    },
+    "VGIN:2312904": {
+      "address": "1304 Winchester Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "left",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "17ae304185d9a805d7fda30215d6d38cda2df12358827cb789909c6654f04fe3",
+      "estimate_or_limit": "The attic window and exposed left steps frame the narrow gable. The door looks navy where the aerial view suggests pale green."
+    },
+    "VGIN:2311782": {
+      "address": "708 Kenmore Avenue",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "guided_stage_before_fixes": "description",
+      "screening_stage": "geometry",
+      "category": "Path overlap",
+      "reason": "Paving enters a curb, gutter or road",
+      "next_check": "R12C"
+    },
+    "VGIN:2321445": {
+      "address": "1410 Charles Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "5ec698f60e51e1e886793a6a79e551d01c5ba5da4e096212d61211c752ac62e9",
+      "estimate_or_limit": "The pale yellow gable has two shuttered windows and steps at right. The dark square attic vent is missing.",
+      "included_parts": [
+        "VGIN:2321446"
+      ]
+    },
+    "VGIN:2311786": {
+      "address": "710 Kenmore Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "flat",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "9c1642063afb08092bd41f8544566dfa6c217102d861d01bf91803dde21c9f42",
+      "estimate_or_limit": "A broad, pale gallery spans three bays. Its height, upper doorway and the extent of the lower deck are estimates."
+    },
+    "VGIN:2316631": {
+      "address": "522 Wolfe Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "hold",
+      "category": "Access and exterior stair",
+      "reason": "522 Wolfe sits in a paved yard behind the street fronts. Verify its access and exterior upper stair before using a conventional house.",
+      "next_check": "R12C"
+    },
+    "VGIN:2324553": {
+      "address": "1413 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "54eeffbefa0c75ea9ba1ef50c0e3051c2311a004d38fbc7d8df3f5f2b2ec6149",
+      "estimate_or_limit": "One broad dormer distinguishes this gray house from its neighbor. The entrance and the shape of the rear roof remain uncertain."
+    },
+    "VGIN:2321390": {
+      "address": "1409 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "d64ec8bc4fa7962f09654332ecf8b83bf03c147ef342002d89f50efba1b9c7e7",
+      "estimate_or_limit": "Pale posts support the broad porch. Three evenly spaced windows approximate two groups partly hidden by a tree."
+    },
+    "VGIN:2321457": {
+      "address": "1412 Charles Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "f16b2a8b0c8d0474bd4a88f197803f60e9fa81c884749c3fedcae4afc9e9f13f",
+      "estimate_or_limit": "Two plain white window frames stand out above the porch and right steps. The narrow gable lacks its horizontal attic vent.",
+      "included_parts": [
+        "VGIN:2321456"
+      ]
+    },
+    "VGIN:2312924": {
+      "address": "1306 Winchester Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "description",
+      "screening_stage": "description",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C"
+    },
+    "VGIN:2316688": {
+      "address": "601 Charlotte Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "geometry",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "c611ec5574b69b270d7e9a9295a76624cb777793911398163075e8d8cbc5f2d4",
+      "estimate_or_limit": "The white gable has two shuttered windows above a full porch. The steps are at right, but the doorway is hard to place in shadow."
+    },
+    "VGIN:2311980": {
+      "address": "728 William Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "6a78260e33d7d1a6fe236eabf4a05df1c9a39821985ffdbc937e935e4ac0e787",
+      "estimate_or_limit": "A shallow porch runs across the little gray house. The main roof looks too pale for the brown seen from above.",
+      "included_parts": [
+        "VGIN:2311981"
+      ]
+    },
+    "VGIN:2324573": {
+      "address": "1412 Sophia Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "9597de4546fb67fa29db501f6b476de7d59e083907b45e54c584430bd9b489a7",
+      "estimate_or_limit": "A single dormer crowns the main hip roof. The lower left wing still lacks its two smaller dormers."
+    },
+    "VGIN:2311789": {
+      "address": "723 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "628b9951b3f46a228561d7ab213f3d6c1817956a6bf60ab3bf1c496ef0ea67f9",
+      "estimate_or_limit": "A left chimney and dark porch frame the brick front. The paired windows belong upstairs on the left.",
+      "included_parts": [
+        "VGIN:2311783"
+      ]
+    },
+    "VGIN:2321494": {
+      "address": "1416 Charles Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "439a9d76174c269f44371cac8804243745ff3879385b6b392790a2ec5128ac1a",
+      "estimate_or_limit": "Three upper windows sit below the pale hip roof. The porch sits too low to show the long left stair."
+    },
+    "VGIN:2321483": {
+      "address": "402 Pitt Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "frontage",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "f6173e40e019afdeb0bb036a2ba09604961f12969a48780bf58c6c69e2af6346",
+      "estimate_or_limit": "The cream front has a full railed porch with steps at right. The brown hip roof and darker porch roof both look pale.",
+      "included_parts": [
+        "VGIN:2321485"
+      ]
+    },
+    "VGIN:2316675": {
+      "address": "603 Charlotte Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "e229a621640cb60d165beec127644ae579e4e6bba667b98353d5721fa63b9566",
+      "estimate_or_limit": "Two windows sit in the pale front gable. The open porch stops short of wrapping around the right corner."
+    },
+    "VGIN:2321378": {
+      "address": "1408 Prince Edward Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "description",
+      "screening_stage": "description",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C"
+    },
+    "VGIN:2321590": {
+      "address": "1501 Princess Anne Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "hold",
+      "category": "Storefront",
+      "reason": "The low corner building has a glazed storefront and display bays. Revisit with the storefront kit.",
+      "next_check": "R13"
+    },
+    "VGIN:2311775": {
+      "address": "719 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": "center",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "974cc6dbb7495bf3fea94e893aed212c6b5fd0d75686bc53f92d21cae817dec8",
+      "estimate_or_limit": "Short steps suit the low gray house. The door sits too close to center, and the windows to its right should form a continuous group."
+    },
+    "VGIN:2312684": {
+      "address": "1200 Washington Avenue",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "survey",
+      "guided_stage_before_fixes": "survey",
+      "screening_stage": "survey",
+      "category": "Terrain coverage",
+      "reason": "Incomplete terrain coverage",
+      "next_check": "R12C"
+    },
+    "VGIN:2311760": {
+      "address": "715 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "geometry",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "677c8da34d658caf3e862076d111daee01106ad45cd4fb5991629130ae322c86",
+      "estimate_or_limit": "White frames stand out against blue siding. The shallow gable lacks the pale detail at its peak.",
+      "included_parts": [
+        "VGIN:2311746"
+      ]
+    },
+    "VGIN:2311766": {
+      "address": "717 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "867a6ea9b231ef095ece4ccc133bf37ba2ca78731c315a74e9b37f7dbf98bf4c",
+      "estimate_or_limit": "The tan hip roof has a central dormer above two widely spaced windows. The right walk guides the placement of the steps."
+    },
+    "VGIN:2313034": {
+      "address": "1403 Winchester Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "4e9db194d490d7ac7e0c6433568b77bbc189efcde67ce244d1a8eb65cf2f1b17",
+      "estimate_or_limit": "The tall left chimney and short right stoop distinguish this brick house. The red door should be blue-gray with a small pale pediment."
+    },
+    "VGIN:2311840": {
+      "address": "701 Hanover Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "e7000874cb9abc48ebf7f2c13271ab7588326b6bc3b2820aaff2909d6376d0de",
+      "estimate_or_limit": "Dark shutters line the long cream front. The model misses the brick end at the corner and the small canopy where the finishes meet."
+    },
+    "VGIN:2324556": {
+      "address": "205 Pitt Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "6ff4fc3f0b18c96ad7fe8e1b9cb35e1b0807cd31f3be9fd41c59deaf85798fbd",
+      "estimate_or_limit": "Broad steps lead to the porch on the right. The main peak sits too near the center, and the left eave should be lower.",
+      "included_parts": [
+        "VGIN:2324551"
+      ]
+    },
+    "VGIN:2321395": {
+      "address": "1410 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "1022e2b1b541f6401274613fab9ecd9b99220c8a8ac286d34cc4f63de02fe182",
+      "estimate_or_limit": "The broad porch picks up the red of the roof. The model leaves out the pale rails and the turn around the right corner."
+    },
+    "VGIN:2311747": {
+      "address": "713 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "geometry",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "891536a356112f944ad1765eaa216c353639e9568a8962e2921976199472a992",
+      "estimate_or_limit": "Dark shutters mark the outer windows under the gray hip roof. A tree hides the middle, so the third window is an estimate.",
+      "included_parts": [
+        "VGIN:2311736"
+      ]
+    },
+    "VGIN:2312945": {
+      "address": "606 Hawke Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "e8489e7a46da3d407313f305a6a7ee7bc605a93b4de73bf0f83d69e6650b43c0",
+      "estimate_or_limit": "A small divided attic window sits high in the gray gable. The street view shows little of the porch along the left side."
+    },
+    "VGIN:2317673": {
+      "address": "401 Sophia Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "hold",
+      "category": "Building absent from imagery",
+      "reason": "Two aerial directions show grass at the mapped building. Reconcile the footprint and imagery dates before changing the site.",
+      "next_check": "Source check"
+    },
+    "VGIN:2312715": {
+      "address": "1204 Washington Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "upper windows"
+      },
+      "reviewed_again": true,
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "5247028b243927775419ccd5e516ae4ed9034badf4301b5573407ed7ec92acaa",
+      "estimated_windows_above_extension": 4,
+      "estimate_or_limit": "Four estimated upper windows line up with the bays below. The house still lacks the cross gables, projecting room and porch return seen from the air."
+    },
+    "VGIN:2321464": {
+      "address": "1417 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "d30fb00869431534d0500195ef068d0b335e7596c7a03860b13a8fd019bd4037",
+      "estimate_or_limit": "A broad three-window dormer tops the white bungalow. The porch has a separate roof where the main slope should extend over it."
+    },
+    "VGIN:2312457": {
+      "address": "715 William Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "f37dd51ded54c5a4ce8651c5aeffb9f8bd974b9dd00b8e5049bc11fde19529b5",
+      "estimate_or_limit": "Five upper openings span the brick front. The roof lacks all three white dormers with paired windows."
+    },
+    "VGIN:2311729": {
+      "address": "711 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "geometry",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "7076c0249522b3b77476369d0b15271e5fe0598fcfa8ae7187b3534bb33af840",
+      "estimate_or_limit": "A right approach leads to the full porch below three shuttered windows. Shadow obscures the doorway, and the small chimney is missing.",
+      "included_parts": [
+        "VGIN:2311721"
+      ]
+    },
+    "VGIN:2316637": {
+      "address": "317 Princess Anne Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "geometry",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "left",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "0577bf94b8b23340d938cd5435d13b586b49c79a2441abdf95b8c5523d897bff",
+      "estimate_or_limit": "Four upper windows and short left steps mark the blue-gray corner house. The smooth red roof lacks its raised seams."
+    },
+    "VGIN:2312934": {
+      "address": "608 Hawke Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "frontage",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "dc65d6ed57016c2e0c63d37309c6019ee8b758bcb3aec543d3daf395e01fbac5",
+      "estimate_or_limit": "A divided attic window crowns the pale gable above three shuttered windows. The porch has left steps but lacks the pale rails.",
+      "included_parts": [
+        "VGIN:2312936"
+      ]
+    },
+    "VGIN:2321404": {
+      "address": "1412 Prince Edward Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "gambrel",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": "right",
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "15e575711d578e4311dc80162fd1bdfcf87c0d47b3ef2381da5360af817ae24c",
+      "estimate_or_limit": "The exposed right entry and shutters stand out on the white house. The gambrel roof lacks both dark dormers and the left chimney."
+    },
+    "VGIN:2316682": {
+      "address": "309 Caroline Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "c2481a6536bfe9f548155e3096ff7ba3baed6c4ca93fd47f93ebcdf77e34bc65",
+      "estimate_or_limit": "The side projection and full porch give the corner house its shape. The steps sit too close to center for the left approach."
+    },
+    "VGIN:2312651": {
+      "address": "702 Cornell Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "canopy",
+      "paths": 0,
+      "mesh_sha256": "080fca9f7b81f6b328dcc92ddbccfe81e29a27f21653adb365c638be83716d13",
+      "estimate_or_limit": "Four narrow upper windows match the white house. The front door is speculative, and separate windows replace the glazed lower room."
+    },
+    "VGIN:2311706": {
+      "address": "707 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "ba1848bcd93ff0fdeaa2d671979b62cb1af26721a477fed0eabe5bbed9594656",
+      "estimate_or_limit": "The new gable and three upper windows sit above a porch with slim posts. The attic opening is missing, and the door position is an estimate."
+    },
+    "VGIN:2311934": {
+      "address": "800 Brompton Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "1867ba20ac4170275b641342c06a17017ff0c77ae30726d85d751a8ede11150d",
+      "estimate_or_limit": "The broad white gable has two upper windows above the left steps. The attic window should be wider than it is tall."
+    },
+    "VGIN:2316654": {
+      "address": "615 Charlotte Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "front_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 1,
+      "mesh_sha256": "742914b75358c786a065a40f779850db3612a789a425a05984dbf6225c87e737",
+      "estimate_or_limit": "A short porch covers the left part of the one-story front. Branches hide the door, so the porch guides the stair placement."
+    },
+    "VGIN:2324571": {
+      "address": "1504 Caroline Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "category": "Approach obstruction",
+      "reason": "The side route to the proposed entrance hits a retained neighboring building. Locate the street-facing entry and porch before retrying.",
+      "next_check": "R12C"
+    },
+    "VGIN:2312623": {
+      "address": "704 Cornell Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "description",
+      "guided_stage_before_fixes": "description",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "partial",
+      "paths": 0,
+      "mesh_sha256": "2dcb7961b6b041834140d1df1165605c827bfc60abf70420993b4c052c620e7f",
+      "estimate_or_limit": "Small windows flank the central porch on the low white house. The hip roof lacks the front and side dormers.",
+      "included_parts": [
+        "VGIN:2312239"
+      ]
+    },
+    "VGIN:2311685": {
+      "address": "703 Lee Avenue",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "description",
+      "guided_stage_before_fixes": "description",
+      "screening_stage": "description",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C"
+    },
+    "VGIN:2311865": {
+      "address": "804 Marye Street",
+      "group": "new",
+      "action": "retain",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "first"
+      },
+      "category": "Street review",
+      "reason": "A shallow main ridge disappears behind the eaves. The observed steep dark roof should dominate the lower right peak. Revisit the upper floor and ridge together.",
+      "next_check": "R12C"
+    },
+    "VGIN:2317669": {
+      "address": "102 Frederick Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "313237a5053c8482470d18a7a53bae9f46a8310c5264c2c619394faabbfa3519",
+      "estimate_or_limit": "Two shuttered windows sit above a broad dark porch with left steps. The pale railings are missing."
+    },
+    "VGIN:2321574": {
+      "address": "1501 Charles Street",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 1,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "none",
+      "paths": 1,
+      "mesh_sha256": "7ded1cc132cc24d4654f962e810dba8794777271bdb2bc7cba592c93895442cb",
+      "estimate_or_limit": "The low blue gable faces Charles without a porch. The middle window should project, and a street entrance remains unconfirmed."
+    },
+    "VGIN:2311774": {
+      "address": "728 Lee Avenue",
+      "group": "new",
+      "action": "replace",
+      "initial_stage": "export",
+      "guided_stage_before_fixes": "export",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": true,
+        "version": "recheck"
+      },
+      "reviewed_again": true,
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 0,
+      "mesh_sha256": "e94e9953a6715fc2bf409838daee0d95979c8912301bdd332a52247f52ed7e36",
+      "estimate_or_limit": "The new peak and broad porch improve the silhouette. The center position is estimated. The angled bay, intersecting ridges and stair rails remain missing.",
+      "follow_up": "R12C"
+    },
+    "VGIN:2312692": {
+      "address": "1108 Winchester Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "previous_category": "Porch ownership or fit",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "167f8404c29b762017f4014d087bf45a7809601e131e7cb12bfa072ae65eeb8a",
+      "previous_batch": "Core",
+      "estimate_or_limit": "Dark shutters and bright right steps stand out against the brick. The walls look redder than the light brown seen from above.",
+      "included_parts": [
+        "VGIN:2312694"
+      ]
+    },
+    "VGIN:2312707": {
+      "address": "1110 Winchester Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "previous_category": "Porch ownership or fit",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "5f8b1a5103f0619d452ecc9483e893198d5ca75d5f10903c7aa10bbe4558a3c1",
+      "previous_batch": "Core",
+      "estimate_or_limit": "Paired attic windows sit left of center in the taupe gable. Slender posts understate the weight of the masonry porch.",
+      "included_parts": [
+        "VGIN:2312708"
+      ]
+    },
+    "VGIN:2321361": {
+      "address": "1405 Prince Edward Street",
+      "group": "R12C first batch retry",
+      "action": "replace",
+      "previous_category": "Porch ownership or fit",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "front_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "67cd4bdad86ed89e43db24eb0025ff9a58894ba6ef5e1d438841bcf0889b8656",
+      "previous_batch": "Ring",
+      "estimate_or_limit": "Left steps lead up to the full porch. The window pair belongs upstairs on the right, and the porch roof lacks its shallow peak.",
+      "included_parts": [
+        "VGIN:2321350"
+      ]
+    },
+    "VGIN:2311955": {
+      "address": "612 George Street",
+      "group": "R12B retry",
+      "action": "retain",
+      "previous_category": "Porch ownership or fit",
+      "screening_stage": "description",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C",
+      "previous_batch": "Core"
+    },
+    "VGIN:2321372": {
+      "address": "1315 Charles Street",
+      "group": "R12C first batch retry",
+      "action": "retain",
+      "previous_category": "Neighbor conflict",
+      "screening_stage": "description",
+      "category": "Porch ownership or fit",
+      "reason": "Observed cover is blocked by a separate mapped structure",
+      "next_check": "R12C",
+      "previous_batch": "Ring"
+    },
+    "VGIN:2317556": {
+      "address": "204 Fauquier Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "previous_category": "Neighbor conflict",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "yes",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "side_gable",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 0,
+      "mesh_sha256": "56270864f03a9d617d33902b13560b3de6cba8c7c99eaff4f096e340171af300",
+      "previous_batch": "Core",
+      "estimate_or_limit": "Three shuttered windows line the narrow front above a low continuous porch roof. The doorway beneath it is an estimate."
+    },
+    "VGIN:2316855": {
+      "address": "511 Charlotte Street",
+      "group": "R12B retry",
+      "action": "retain",
+      "previous_category": "Neighbor conflict",
+      "screening_stage": "description",
+      "category": "Neighbor conflict",
+      "reason": "Squared walls would enter a neighbor",
+      "next_check": "R12C",
+      "previous_batch": "Core"
+    },
+    "VGIN:2312665": {
+      "address": "1105 Douglas Street",
+      "group": "R12B retry",
+      "action": "replace",
+      "previous_category": "No clear stair connection",
+      "screening_stage": "export",
+      "street_review": {
+        "preferred": "Arc",
+        "likeness": "partial",
+        "earlier_likeness": "no",
+        "flagged": false,
+        "version": "first"
+      },
+      "roof": "hip",
+      "floors": 2,
+      "floor_estimated": false,
+      "entry_observed": null,
+      "entrance_side": "front",
+      "entrance_count": 1,
+      "porch": "full",
+      "paths": 1,
+      "mesh_sha256": "a996f3c429fc4e5df096f2c63eea153d92991361dc87a5bd5ad032c298c4592e",
+      "previous_batch": "Core",
+      "estimate_or_limit": "The steps rise on the right beneath a brown hip roof. Three separate upper windows approximate a continuous band of glass.",
+      "included_parts": [
+        "VGIN:2312660"
+      ]
+    },
+    "VGIN:2312600": {
+      "address": "1102 Douglas Street",
+      "group": "R12C first batch retry",
+      "action": "retain",
+      "previous_category": "No clear stair connection",
+      "screening_stage": "description",
+      "category": "No clear stair connection",
+      "reason": "No clear entrance and supported grade across the stair",
+      "next_check": "R12C",
+      "previous_batch": "Ring"
+    },
+    "VGIN:2312690": {
+      "address": "1105 Winchester Street",
+      "group": "R12B retry",
+      "action": "retain",
+      "previous_category": "No clear stair connection",
+      "screening_stage": "geometry",
+      "category": "Sidewalk gap",
+      "reason": "No clear join between sidewalk and stair nosing",
+      "next_check": "R12C",
+      "previous_batch": "Core"
+    }
+  },
+  "new_screening": {
+    "automatic": 41,
+    "guided": 41,
+    "guided_added": [
+      "VGIN:2311729",
+      "VGIN:2311747",
+      "VGIN:2311760",
+      "VGIN:2312934",
+      "VGIN:2321483"
+    ],
+    "guided_removed": [
+      "VGIN:2312924",
+      "VGIN:2313064",
+      "VGIN:2316637",
+      "VGIN:2316688",
+      "VGIN:2321378"
+    ],
+    "after_shared_changes": 42,
+    "additional_drafts": [
+      "VGIN:2312623",
+      "VGIN:2313064",
+      "VGIN:2316637",
+      "VGIN:2316688"
+    ],
+    "installed_of_additional": 4,
+    "manual_holds": [
+      "VGIN:2316631",
+      "VGIN:2321590",
+      "VGIN:2317673"
+    ],
+    "approach_failure": "VGIN:2324571"
+  },
+  "first_200": {
+    "addresses": 200,
+    "installed": 133,
+    "earlier": 67,
+    "original_100_installed": 60,
+    "original_100_pending": 40,
+    "second_50_installed": 33,
+    "third_50_installed": 40,
+    "additional_study_excluded": "324 Wolfe Street"
+  },
+  "analytical_tests": {
+    "ran": 219,
+    "passed": 209,
+    "skipped": 10
+  }
+}

@@ -1,0 +1,1109 @@
+{
+  "date_utc": "2026-12-28",
+  "method": "Polygonize noded named roads. Keep complete playable city faces with 30-50 principals. Exclude protected owners, prior visual studies and M5/M8. No qualifying face free of all previous experiments. Minimize principals exposed to earlier density or mechanical trials, counting families and address aliases. Prefer >=30 addressed, then highest fraction of one-address 55-230 m2 principals with no place tag. Break ties by sorted source IDs. Keep anonymous and shared sites. Protect separate unnamed unaddressed minor buildings (<40 m2) as possible accessories. Linked parts belong with their hosts. No imagery or fits inspected. Screening and unused reserves recorded separately.",
+  "counts": {
+    "size": 60,
+    "city_play": 22,
+    "regional_play": 22,
+    "excluded": 19
+  },
+  "sources": "VGIN 2026 Q4 footprints and Q3 roads (CC0), US NAD 2026-09-30 via Overture (public domain). Overture Places 2026-11-18 for local screening only.",
+  "pins": {
+    "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+    "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7",
+    "Saved/regional-rollout/R3a/buildings/inventory.json": "e6f4762a1513297571ef9dbb80f4e521c333e8554f9a7f161cb0d70ca53c2ddf"
+  },
+  "roads": [
+    [
+      "353152",
+      "Willis St"
+    ],
+    [
+      "353284",
+      "Lafayette Blvd"
+    ],
+    [
+      "353331",
+      "Lafayette Blvd"
+    ],
+    [
+      "353383",
+      "Lafayette Blvd"
+    ],
+    [
+      "625938",
+      "Cobblestone Blvd"
+    ],
+    [
+      "626105",
+      "Cobblestone Blvd"
+    ],
+    [
+      "626106",
+      "Lafayette Blvd"
+    ],
+    [
+      "650640",
+      "Cobblestone Sq"
+    ],
+    [
+      "774991",
+      "Cobblestone Blvd"
+    ],
+    [
+      "778619",
+      "Willis St"
+    ],
+    [
+      "785337",
+      "Lafayette Blvd"
+    ]
+  ],
+  "grade_separated_links": [
+    "626105",
+    "650640"
+  ],
+  "ring_en_m": [
+    [
+      -250.20919068267875,
+      -924.0213367081178
+    ],
+    [
+      -219.96089417736556,
+      -957.0018940929508
+    ],
+    [
+      -294.97591876902163,
+      -1026.097326732244
+    ],
+    [
+      -441.66119014268673,
+      -1161.202335909762
+    ],
+    [
+      -447.1640605574263,
+      -1166.263726259449
+    ],
+    [
+      -506.7687954562125,
+      -1222.2163336535903
+    ],
+    [
+      -508.56227044839216,
+      -1223.637046982188
+    ],
+    [
+      -510.56568387135445,
+      -1224.7469409987493
+    ],
+    [
+      -512.7265434070471,
+      -1225.5016180673244
+    ],
+    [
+      -514.9748622959761,
+      -1225.889982316139
+    ],
+    [
+      -517.2668984027553,
+      -1225.9009362674133
+    ],
+    [
+      -519.5239173682212,
+      -1225.5344849438104
+    ],
+    [
+      -521.6934302429338,
+      -1224.8017319589303
+    ],
+    [
+      -523.7054516824996,
+      -1223.7137821174238
+    ],
+    [
+      -525.5074950321749,
+      -1222.3150397525967
+    ],
+    [
+      -527.064568755396,
+      -1220.627707690712
+    ],
+    [
+      -528.3154396569222,
+      -1218.7183912821042
+    ],
+    [
+      -544.585097096379,
+      -1188.569161927804
+    ],
+    [
+      -575.3918489987898,
+      -1127.2717058604344
+    ],
+    [
+      -588.3371934665594,
+      -1101.518300944495
+    ],
+    [
+      -558.1902573436022,
+      -1086.8792678866173
+    ],
+    [
+      -521.9195702462481,
+      -1068.8660573403224
+    ],
+    [
+      -489.21833730357054,
+      -1052.3953970813502
+    ],
+    [
+      -465.1780709732995,
+      -1041.0080048147156
+    ],
+    [
+      -353.65585080231403,
+      -986.6892426493062
+    ],
+    [
+      -345.65129359677366,
+      -982.7934162728224
+    ],
+    [
+      -298.4464369645365,
+      -959.9177701788803
+    ],
+    [
+      -294.38731892057046,
+      -957.8754808993851
+    ],
+    [
+      -292.18279513447476,
+      -956.6656382989473
+    ],
+    [
+      -290.0220100891383,
+      -955.4113927021252
+    ],
+    [
+      -287.8787196037153,
+      -954.101644865807
+    ],
+    [
+      -285.77916750811767,
+      -952.7363938828969
+    ],
+    [
+      -283.05849484791685,
+      -950.8494543864877
+    ],
+    [
+      -279.6817074240471,
+      -948.3409250976481
+    ],
+    [
+      -277.7221181473691,
+      -946.7758634432885
+    ],
+    [
+      -273.92540788015026,
+      -943.5014318598173
+    ],
+    [
+      -272.09703482698006,
+      -941.7920616934871
+    ],
+    [
+      -250.20919068267875,
+      -924.0213367081178
+    ]
+  ],
+  "accessories": [
+    "VGIN:2309189",
+    "VGIN:2309214",
+    "VGIN:2309216",
+    "VGIN:2309218",
+    "VGIN:2309220",
+    "VGIN:2309224",
+    "VGIN:2309227",
+    "VGIN:2309231",
+    "VGIN:2309235",
+    "VGIN:2309236",
+    "VGIN:2309237",
+    "VGIN:2309240",
+    "VGIN:2309252",
+    "VGIN:2309258",
+    "VGIN:2309289",
+    "VGIN:2315764",
+    "VGIN:2315801",
+    "VGIN:2315804",
+    "VGIN:2316177"
+  ],
+  "accessory_parts": {
+    "VGIN:2315777": "VGIN:2309289"
+  },
+  "all_units": [
+    "VGIN:2309188",
+    "VGIN:2309189",
+    "VGIN:2309193",
+    "VGIN:2309197",
+    "VGIN:2309214",
+    "VGIN:2309216",
+    "VGIN:2309217",
+    "VGIN:2309218",
+    "VGIN:2309220",
+    "VGIN:2309221",
+    "VGIN:2309224",
+    "VGIN:2309225",
+    "VGIN:2309226",
+    "VGIN:2309227",
+    "VGIN:2309229",
+    "VGIN:2309230",
+    "VGIN:2309231",
+    "VGIN:2309232",
+    "VGIN:2309233",
+    "VGIN:2309234",
+    "VGIN:2309235",
+    "VGIN:2309236",
+    "VGIN:2309237",
+    "VGIN:2309239",
+    "VGIN:2309240",
+    "VGIN:2309242",
+    "VGIN:2309243",
+    "VGIN:2309244",
+    "VGIN:2309245",
+    "VGIN:2309247",
+    "VGIN:2309248",
+    "VGIN:2309251",
+    "VGIN:2309252",
+    "VGIN:2309253",
+    "VGIN:2309254",
+    "VGIN:2309255",
+    "VGIN:2309256",
+    "VGIN:2309258",
+    "VGIN:2309261",
+    "VGIN:2309263",
+    "VGIN:2309265",
+    "VGIN:2309268",
+    "VGIN:2309272",
+    "VGIN:2309274",
+    "VGIN:2309275",
+    "VGIN:2309281",
+    "VGIN:2309283",
+    "VGIN:2309284",
+    "VGIN:2309286",
+    "VGIN:2309288",
+    "VGIN:2309289",
+    "VGIN:2309291",
+    "VGIN:2309293",
+    "VGIN:2309295",
+    "VGIN:2309298",
+    "VGIN:2309301",
+    "VGIN:2309302",
+    "VGIN:2315764",
+    "VGIN:2315777",
+    "VGIN:2315781",
+    "VGIN:2315782",
+    "VGIN:2315783",
+    "VGIN:2315787",
+    "VGIN:2315788",
+    "VGIN:2315789",
+    "VGIN:2315790",
+    "VGIN:2315791",
+    "VGIN:2315795",
+    "VGIN:2315801",
+    "VGIN:2315803",
+    "VGIN:2315804",
+    "VGIN:2315806",
+    "VGIN:2315808",
+    "VGIN:2315809",
+    "VGIN:2315812",
+    "VGIN:2315815",
+    "VGIN:2315816",
+    "VGIN:2315818",
+    "VGIN:2315821",
+    "VGIN:2315823",
+    "VGIN:2315824",
+    "VGIN:2315826",
+    "VGIN:2315827",
+    "VGIN:2315832",
+    "VGIN:2315836",
+    "VGIN:2315837",
+    "VGIN:2316177",
+    "VGIN:2316180",
+    "VGIN:2316182",
+    "VGIN:2316185",
+    "VGIN:2316186",
+    "VGIN:2316188",
+    "VGIN:2316189",
+    "VGIN:2316191",
+    "VGIN:2316192",
+    "VGIN:2316196",
+    "VGIN:2316198"
+  ],
+  "sites": [
+    {
+      "ref": "B01",
+      "id": "VGIN:2309254",
+      "address": null,
+      "aliases": [],
+      "pin_latlon": [
+        38.29417902,
+        -77.46407771
+      ],
+      "view": {
+        "road": "Cobblestone Blvd",
+        "looking": "N",
+        "bearing": 317.4
+      },
+      "house_proxy": false,
+      "area_m2": 58.5,
+      "prior": [
+        "R9"
+      ],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309256"
+      ]
+    },
+    {
+      "ref": "B02",
+      "id": "VGIN:2309188",
+      "address": "401 Willis Street",
+      "aliases": [
+        "403 Willis Street"
+      ],
+      "pin_latlon": [
+        38.29310672,
+        -77.46538523
+      ],
+      "view": {
+        "road": "Willis St",
+        "looking": "E",
+        "bearing": 61.6
+      },
+      "house_proxy": false,
+      "area_m2": 602.3,
+      "prior": [],
+      "screened": [
+        "Manhattan reserve"
+      ],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B03",
+      "id": "VGIN:2309197",
+      "address": "409 Willis Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29328016,
+        -77.46584614
+      ],
+      "view": {
+        "road": "Willis St",
+        "looking": "E",
+        "bearing": 63.3
+      },
+      "house_proxy": true,
+      "area_m2": 129.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309193"
+      ]
+    },
+    {
+      "ref": "B04",
+      "id": "VGIN:2309226",
+      "address": "912 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29371,
+        -77.46606253
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": false,
+      "area_m2": 323.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309225"
+      ]
+    },
+    {
+      "ref": "B05",
+      "id": "VGIN:2309230",
+      "address": "910 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29377784,
+        -77.4658199
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 153.6
+      },
+      "house_proxy": false,
+      "area_m2": 102.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309221",
+        "VGIN:2309229"
+      ]
+    },
+    {
+      "ref": "B06",
+      "id": "VGIN:2309234",
+      "address": "906 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.2938705,
+        -77.46567472
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 153.6
+      },
+      "house_proxy": true,
+      "area_m2": 147.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B07",
+      "id": "VGIN:2309217",
+      "address": null,
+      "aliases": [],
+      "pin_latlon": [
+        38.29365819,
+        -77.46529052
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": false,
+      "area_m2": 71.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B08",
+      "id": "VGIN:2309239",
+      "address": "902 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29390292,
+        -77.4653426
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": false,
+      "area_m2": 219.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309232"
+      ]
+    },
+    {
+      "ref": "B09",
+      "id": "VGIN:2309242",
+      "address": "900 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29396999,
+        -77.46525411
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": true,
+      "area_m2": 100.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309243"
+      ]
+    },
+    {
+      "ref": "B10",
+      "id": "VGIN:2309233",
+      "address": null,
+      "aliases": [],
+      "pin_latlon": [
+        38.29386741,
+        -77.46483662
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.7
+      },
+      "house_proxy": false,
+      "area_m2": 48.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B11",
+      "id": "VGIN:2309248",
+      "address": "826 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.2941575,
+        -77.46500294
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.7
+      },
+      "house_proxy": true,
+      "area_m2": 100.7,
+      "prior": [
+        "R9"
+      ],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309244",
+        "VGIN:2309245"
+      ]
+    },
+    {
+      "ref": "B12",
+      "id": "VGIN:2309251",
+      "address": "824 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29416983,
+        -77.464888
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.7
+      },
+      "house_proxy": true,
+      "area_m2": 78.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B13",
+      "id": "VGIN:2309261",
+      "address": "822 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29422209,
+        -77.46474796
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 78.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309263"
+      ]
+    },
+    {
+      "ref": "B14",
+      "id": "VGIN:2309265",
+      "address": "820 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29428513,
+        -77.46463871
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 105.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309253",
+        "VGIN:2309255",
+        "VGIN:2309268"
+      ]
+    },
+    {
+      "ref": "B15",
+      "id": "VGIN:2309274",
+      "address": "818 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29433393,
+        -77.4645137
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 136.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309275"
+      ]
+    },
+    {
+      "ref": "B16",
+      "id": "VGIN:2309247",
+      "address": null,
+      "aliases": [],
+      "pin_latlon": [
+        38.29414626,
+        -77.4643534
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": false,
+      "area_m2": 40.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B17",
+      "id": "VGIN:2309283",
+      "address": "816 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29438259,
+        -77.46438752
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 82.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309284"
+      ]
+    },
+    {
+      "ref": "B18",
+      "id": "VGIN:2309286",
+      "address": "814 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29441552,
+        -77.46425569
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 97.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309272",
+        "VGIN:2309288"
+      ]
+    },
+    {
+      "ref": "B19",
+      "id": "VGIN:2309295",
+      "address": "812 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29443831,
+        -77.46410837
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 81.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309281",
+        "VGIN:2309298"
+      ]
+    },
+    {
+      "ref": "B20",
+      "id": "VGIN:2309301",
+      "address": "810 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29452767,
+        -77.46403679
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 108.2,
+      "prior": [
+        "R9"
+      ],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2309291",
+        "VGIN:2309293"
+      ]
+    },
+    {
+      "ref": "B21",
+      "id": "VGIN:2309302",
+      "address": "808 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29454129,
+        -77.46390676
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 109.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": []
+    },
+    {
+      "ref": "B22",
+      "id": "VGIN:2315789",
+      "address": "806 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29459437,
+        -77.46378908
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 79.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315781",
+        "VGIN:2315782",
+        "VGIN:2315783",
+        "VGIN:2315790"
+      ]
+    },
+    {
+      "ref": "B23",
+      "id": "VGIN:2315795",
+      "address": "804 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29465289,
+        -77.46364511
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.0
+      },
+      "house_proxy": true,
+      "area_m2": 77.7,
+      "prior": [
+        "R9"
+      ],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315791"
+      ]
+    },
+    {
+      "ref": "B24",
+      "id": "VGIN:2315803",
+      "address": "714 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.2947129,
+        -77.46342244
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 163.4,
+      "prior": [],
+      "screened": [
+        "Manhattan reserve"
+      ],
+      "auxiliary_ids": [
+        "VGIN:2315787",
+        "VGIN:2315788"
+      ]
+    },
+    {
+      "ref": "B25",
+      "id": "VGIN:2315809",
+      "address": "710 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29479702,
+        -77.46324275
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 76.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315808"
+      ]
+    },
+    {
+      "ref": "B26",
+      "id": "VGIN:2315816",
+      "address": "706 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29486182,
+        -77.46310845
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 95.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315818"
+      ]
+    },
+    {
+      "ref": "B27",
+      "id": "VGIN:2315821",
+      "address": "704 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29491333,
+        -77.46305091
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 71.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315806",
+        "VGIN:2315823"
+      ]
+    },
+    {
+      "ref": "B28",
+      "id": "VGIN:2315824",
+      "address": "702 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29492984,
+        -77.46297301
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 72.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315812",
+        "VGIN:2315827"
+      ]
+    },
+    {
+      "ref": "B29",
+      "id": "VGIN:2315832",
+      "address": "700 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29492668,
+        -77.46286277
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 151.2
+      },
+      "house_proxy": true,
+      "area_m2": 144.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315815"
+      ]
+    },
+    {
+      "ref": "B30",
+      "id": "VGIN:2315837",
+      "address": "670 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29500705,
+        -77.46276608
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 145.3
+      },
+      "house_proxy": true,
+      "area_m2": 98.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2315826",
+        "VGIN:2315836"
+      ]
+    },
+    {
+      "ref": "B31",
+      "id": "VGIN:2316182",
+      "address": "662 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29510132,
+        -77.46270561
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 139.2
+      },
+      "house_proxy": true,
+      "area_m2": 67.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316185"
+      ]
+    },
+    {
+      "ref": "B32",
+      "id": "VGIN:2316186",
+      "address": "658 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.2951374,
+        -77.46264358
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 140.9
+      },
+      "house_proxy": true,
+      "area_m2": 64.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316189"
+      ]
+    },
+    {
+      "ref": "B33",
+      "id": "VGIN:2316191",
+      "address": "656 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29513953,
+        -77.46254358
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 140.9
+      },
+      "house_proxy": true,
+      "area_m2": 77.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316180",
+        "VGIN:2316192"
+      ]
+    },
+    {
+      "ref": "B34",
+      "id": "VGIN:2316196",
+      "address": "654 Lafayette Boulevard",
+      "aliases": [],
+      "pin_latlon": [
+        38.29521234,
+        -77.46252445
+      ],
+      "view": {
+        "road": "Lafayette Blvd",
+        "looking": "S",
+        "bearing": 140.9
+      },
+      "house_proxy": true,
+      "area_m2": 63.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316188",
+        "VGIN:2316198"
+      ]
+    }
+  ]
+}

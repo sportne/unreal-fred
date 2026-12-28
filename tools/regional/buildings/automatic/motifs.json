@@ -1,0 +1,49 @@
+{
+  "method": "The second correction pass codes cues from the original views and notes. Sides refer to the street view. Dimensions and construction are estimated.",
+  "observations": {
+    "N01": {
+      "picture": "center",
+      "chimney": "offset"
+    },
+    "N03": {
+      "chimney": "left"
+    },
+    "N06": {
+      "upper_bay": true
+    },
+    "N07": {
+      "door_paint": "red"
+    },
+    "N08": {
+      "front_peak": "right",
+      "peak_color": "tan"
+    },
+    "N10": {
+      "upper_count": 3
+    },
+    "N13": {
+      "chimney": "left"
+    },
+    "N14": {
+      "upper_pairs": true
+    },
+    "N16": {
+      "left_pair": true
+    },
+    "N19": {
+      "front_peak": "center"
+    }
+  },
+  "evidence": {
+    "N01": "A wide picture window and chimney just right of center.",
+    "N03": "A stack at the left end beside the paired dormers.",
+    "N06": "A projecting upper bay below the street gable.",
+    "N07": "A central red door.",
+    "N08": "A tan cross gable on the right above the brick front.",
+    "N10": "Three upper openings on a narrow wall.",
+    "N13": "A stack at the left end beside the dormers.",
+    "N14": "Grouped upper windows.",
+    "N16": "A left-hand pair.",
+    "N19": "A small triangular front peak above a wide porch."
+  }
+}

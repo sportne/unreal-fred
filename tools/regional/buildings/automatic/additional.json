@@ -1,0 +1,40 @@
+{
+  "method": "Additional fields encoded once from existing oblique notes after the first run. Steps locate an approach, not a confirmed door. No new photographs or site-specific dimensions.",
+  "observations": {
+    "N03": {
+      "dormers": "pair"
+    },
+    "N05": {
+      "steps": "right"
+    },
+    "N07": {
+      "dormers": "pair"
+    },
+    "N08": {
+      "projection": "right"
+    },
+    "N09": {
+      "attic_pair": true
+    },
+    "N13": {
+      "dormers": "pair"
+    },
+    "N14": {
+      "steps": "left"
+    },
+    "N17": {
+      "garage": "right",
+      "dormers": "wide"
+    }
+  },
+  "evidence": {
+    "N03": "Two visible dormers.",
+    "N05": "The raised entry platform is on the right. The survey also records a small projection.",
+    "N07": "Two narrow dormers.",
+    "N08": "Right cross-gable opposite a recessed section of the front.",
+    "N09": "Two openings in the attic gable.",
+    "N13": "Two tall dormers.",
+    "N14": "Steps rise on the left side of the porch.",
+    "N17": "A broad central dormer and a vehicle bay on the right."
+  }
+}

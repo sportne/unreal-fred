@@ -20,6 +20,8 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 
 At [Wolfe Street](../tools/regional/buildings/wolfe/README.md) each panel carried its own texture scale and offset. Apply them once before converting V and use fixed-UV finishes on the combined mesh. Leave instance data intact on pieces that still use the instance shader. Compare the source faces exactly. When Unreal merges coincident corners during build, check face count, order around each face, material and UVs against submitted corners. Verify shading in oblique views separately.
 
+**Unreal shows a different distant mesh.** In the [Wolfe runtime trial](../tools/regional/buildings/runtime/README.md), Geometry Script in UE 5.9 imported 516 authored triangles at LOD1 but rendered 568, exactly half the near model. For an authored LOD1, set its reduction base to itself and its triangle fraction to 1. Reopen the asset and compare the rendered faces and material sections with the supplied mesh. Keep the lower fraction and source base when automatic reduction is intentional.
+
 ## Instances shift after reopening a level
 
 Compare the saved world transforms with the intended positions after loading the level in a fresh process. A whole group displaced by the negative of its actor origin points to a lost parent offset. A correct readback during import can miss this.
@@ -27,6 +29,14 @@ Compare the saved world transforms with the intended positions after loading the
 In the [landscape trial](../tools/phase4roads/landscape_tree_ue.py), the static actor and its instanced mesh component could both use identity transforms. Supplying explicit local transforms then preserved all 109 trees and 109 trunk colliders. Verify rotation and scale as well as position. For a moving parent or an offset level, convert the intended world transforms into the actual parent space instead. Check terrain contact and blocking independently of visible foliage.
 
 ## Check a streamed copy
+
+**A render mesh differs slightly on reload.** In [the neighborhood test](../tools/regional/buildings/rehearsal/ue_weld.py), Unreal merged coincident corners in the rendered mesh. First verify the source faces exactly. Then compare the same material, pigment, winding and face count using existing position and UV pairs. A newly combined position and UV still fails, even if both values are close.
+
+**A regional collision check reports a missing actor or sidewalk.** Around the map origin, three partition helpers had missing or repeated labels. The [probe](../tools/regional/buildings/rehearsal/ue_probe.py) resolves loaded objects by path and checks the package. For a material mismatch, check the importer before editing paving. C1 and C2 map `SiteBrick` to `M_MS_Brick`. Keep the original hit and check the joint height even when the name is expected.
+
+**A walk fails at a tile boundary.** At 321 Wolfe and 510 Charlotte the player crossed two ground meshes between the road and the landing. Compare the [recorded walk](../tools/regional/buildings/rehearsal/walk.py) with the ordered surfaces from the route probe, then reverse that order on return. A single unexpected surface still matters. Mesh names alone cannot distinguish duplicate colliders or a shifted boundary.
+
+**Two selections touch one regional mesh.** Rebuild its cut from the original owner ranges with the entire active set. Test adding a second street, withdrawing a house and restoring it. Check all linked parts and surviving neighbors midway, then compare the final cut with the initial one. A separate, untouched actor should remain byte-identical. In [R12A](../tools/regional/buildings/production/README.md), Sunken and Franklin shared actor 0118. Checking Shaw alone on 0221 would have missed a lost sibling.
 
 **A building changed but the placement map looks identical.** In the regional kit rollout, all 203 affected cell sections still contained buildings after the swap. A cell flag cannot tell you which footprint is present. Pin the site list, per-instance assignments and geometry to the installed revision. Remove only the old face ranges for each replaced ID. Query the new faces and check that the old ranges are absent and neighbors still match. For buildings spanning a zone line, count the site once and test its footprint on both sides. Check the unloaded and reloaded level separately for rendering and collision.
 
@@ -80,13 +90,19 @@ Compare the exported placements, texture hashes and buffers before retiring the 
 
 ## Local playtests
 
+**An editor plugin is missing from the packaged game.** In UE 5.9, the default-enabled project plugin produced a generic UnrealGame cook. Explicitly enable the runtime plugin in the project, disable implicit loading in its descriptor and build the project editor and game targets. Check the packaged command in game. The older content-only projects still use UnrealGame. Match captures to the current input receipt as well as the package hash, since a finish change can leave every camera pose identical.
+
 Use an existing project for ordinary tests. When a packaged Win64 test is useful, run `python -B tools/regional/playtest.py plan` at the project root. Check the project and default map first. Substitute `cook` to build and `play` to launch. The [helper](../tools/regional/playtest.py) accepts `--project <path>` for a different working source. A cook can write project settings. Keep the protected R8i reference unchanged.
 
 Successive cooks reuse `Saved/LocalPlaytest/Windows`. The helper checks the previous package before replacement, stores play data outside it and blocks a second session during use. For a failed cook, inspect the pending marker and output before clearing the failed stage. Retire extra projects and comparison builds when the experiment ends.
 
 [Windows application rules](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules) use the executable path. Reuse helps avoid repeat prompts. Standalone tests pass `-NoTraceServer -UDPMESSAGING_TRANSPORT_ENABLE=false` to reduce background services. UE 5.9 Development still opened trace control on TCP 1985 during an R8i test. A new path can still prompt. Omit these options when testing tracing or messaging.
 
+For unattended menu checks, start with the [offscreen Slate test](../Plugins/FredDevMenu/README.md#check-a-regional-development-game). R12A reused the same playtest folder yet changed the inner executable from UnrealGame to Fredericksburg. Windows asked for network access. The Slate test exercised focus and movement without a desktop click. It cannot confirm a physical mouse click or eliminate Windows prompts for a new executable.
+
 ## Check a packaged regional build
+
+**A better fit can silently change an older selection.** Finer path segments made 1417 Sunken eligible after the R12A review. Record earlier exclusions explicitly and compare the accepted IDs and mesh hashes when rebuilding. Release a held address separately so it gets its own visual and access review.
 
 **A cut removes the right number of triangles but leaves the wrong wall.** Compare the full owner array to the pinned triangle ranges for each ID before applying either the old or new mask. A one-triangle shift can preserve the total. The [R11E tests](../tools/regional/buildings/r11/test_trial_transfer.py) reject displaced owners and compare every surviving triangle, including its material and UVs. Re-exported meshes with reordered triangles need a fresh ownership map.
 

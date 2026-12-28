@@ -1,0 +1,1505 @@
+{
+  "name": "Arc",
+  "pins": {
+    "Saved/phase4c/references/inventory/buildings.json": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+    "Saved/roads6/plan/region.json": "3eae4bec7ecc030e04840fd1b68eb71e89c0163b52f33dcdfe898f2851d50dd7",
+    "Saved/regional-rollout/R3a/index.json": "acfa20c00c1f281bf0e5f74dcd57e66aebec1a3958eed374d67c42a639680152",
+    "Saved/regional-rollout/R3a/buildings/inventory.json": "e6f4762a1513297571ef9dbb80f4e521c333e8554f9a7f161cb0d70ca53c2ddf",
+    "Saved/regional-rollout/R11/queue/tickets.json": "8d30c6fd1f11dbae2c7c1d05b568b2639a712180d1d71d9246bf376fa0ab4551"
+  },
+  "sites": [
+    {
+      "ref": "Arc_2313064",
+      "id": "VGIN:2313064",
+      "address": "1400 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30630788,
+        -77.46541527
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 98.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2313047",
+        "VGIN:2313055",
+        "VGIN:2313065"
+      ],
+      "batch": "SM_Regional02_0145",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1400 prince edward street"
+      ]
+    },
+    {
+      "ref": "Arc_2312964",
+      "id": "VGIN:2312964",
+      "address": "1309 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30560896,
+        -77.46602458
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 145.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312956"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1309 winchester street"
+      ]
+    },
+    {
+      "ref": "Arc_2312904",
+      "id": "VGIN:2312904",
+      "address": "1304 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30529774,
+        -77.4662189
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 115.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312893"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1304 winchester street"
+      ]
+    },
+    {
+      "ref": "Arc_2311782",
+      "id": "VGIN:2311782",
+      "address": "708 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29846723,
+        -77.46390621
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "S",
+        "bearing": 195.4
+      },
+      "house_proxy": true,
+      "area_m2": 106.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "708 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2321445",
+      "id": "VGIN:2321445",
+      "address": "1410 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30709991,
+        -77.46462154
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "W",
+        "bearing": 243.3
+      },
+      "house_proxy": true,
+      "area_m2": 75.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321435",
+        "VGIN:2321446"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1410 charles street"
+      ]
+    },
+    {
+      "ref": "Arc_2311786",
+      "id": "VGIN:2311786",
+      "address": "710 Kenmore Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29848491,
+        -77.46407033
+      ],
+      "view": {
+        "road": "Kenmore Ave",
+        "looking": "S",
+        "bearing": 196.4
+      },
+      "house_proxy": true,
+      "area_m2": 186.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "710 kenmore avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2316631",
+      "id": "VGIN:2316631",
+      "address": "522 Wolfe Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29744005,
+        -77.460819
+      ],
+      "view": {
+        "road": "Wolfe St",
+        "looking": "E",
+        "bearing": 129.0
+      },
+      "house_proxy": true,
+      "area_m2": 143.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0170",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "522 wolfe street"
+      ]
+    },
+    {
+      "ref": "Arc_2324553",
+      "id": "VGIN:2324553",
+      "address": "1413 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30832634,
+        -77.46223328
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 127.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324554"
+      ],
+      "batch": "SM_Regional02_0176",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1413 caroline street"
+      ]
+    },
+    {
+      "ref": "Arc_2321390",
+      "id": "VGIN:2321390",
+      "address": "1409 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30678182,
+        -77.46516595
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 98.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321393"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1409 prince edward street"
+      ]
+    },
+    {
+      "ref": "Arc_2321457",
+      "id": "VGIN:2321457",
+      "address": "1412 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30718115,
+        -77.46466853
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "W",
+        "bearing": 243.3
+      },
+      "house_proxy": true,
+      "area_m2": 71.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321456"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1412 charles street"
+      ]
+    },
+    {
+      "ref": "Arc_2312924",
+      "id": "VGIN:2312924",
+      "address": "1306 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30538438,
+        -77.46632241
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "W",
+        "bearing": 243.4
+      },
+      "house_proxy": true,
+      "area_m2": 133.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312905",
+        "VGIN:2312906",
+        "VGIN:2312907",
+        "VGIN:2312912",
+        "VGIN:2312927"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1306 winchester street"
+      ]
+    },
+    {
+      "ref": "Arc_2316688",
+      "id": "VGIN:2316688",
+      "address": "601 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29800801,
+        -77.46331864
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "W",
+        "bearing": 309.5
+      },
+      "house_proxy": true,
+      "area_m2": 92.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2316687"
+      ],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "601 charlotte street"
+      ]
+    },
+    {
+      "ref": "Arc_2311980",
+      "id": "VGIN:2311980",
+      "address": "728 William Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30076552,
+        -77.46651013
+      ],
+      "view": {
+        "road": "William St",
+        "looking": "S",
+        "bearing": 152.8
+      },
+      "house_proxy": true,
+      "area_m2": 73.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311981"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "728 william street"
+      ]
+    },
+    {
+      "ref": "Arc_2324573",
+      "id": "VGIN:2324573",
+      "address": "1412 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30864797,
+        -77.46173426
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "W",
+        "bearing": 243.2
+      },
+      "house_proxy": true,
+      "area_m2": 144.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324570"
+      ],
+      "batch": "SM_Regional02_0176",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1412 sophia street"
+      ]
+    },
+    {
+      "ref": "Arc_2311789",
+      "id": "VGIN:2311789",
+      "address": "723 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.2985481,
+        -77.46461493
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 143.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311783",
+        "VGIN:2311793"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "723 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2321494",
+      "id": "VGIN:2321494",
+      "address": "1416 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30743002,
+        -77.46477296
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "W",
+        "bearing": 243.3
+      },
+      "house_proxy": true,
+      "area_m2": 106.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1416 charles street"
+      ]
+    },
+    {
+      "ref": "Arc_2321483",
+      "id": "VGIN:2321483",
+      "address": "402 Pitt Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30732604,
+        -77.46499355
+      ],
+      "view": {
+        "road": "Pitt St",
+        "looking": "S",
+        "bearing": 153.3
+      },
+      "house_proxy": true,
+      "area_m2": 108.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321458",
+        "VGIN:2321460",
+        "VGIN:2321467",
+        "VGIN:2321485"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "402 pitt street"
+      ]
+    },
+    {
+      "ref": "Arc_2316675",
+      "id": "VGIN:2316675",
+      "address": "603 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29788741,
+        -77.46356174
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "W",
+        "bearing": 309.5
+      },
+      "house_proxy": true,
+      "area_m2": 169.0,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "603 charlotte street"
+      ]
+    },
+    {
+      "ref": "Arc_2321378",
+      "id": "VGIN:2321378",
+      "address": "1408 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3067044,
+        -77.46569103
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 108.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321367",
+        "VGIN:2321380"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1408 prince edward street"
+      ]
+    },
+    {
+      "ref": "Arc_2321590",
+      "id": "VGIN:2321590",
+      "address": "1501 Princess Anne Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30815382,
+        -77.46355303
+      ],
+      "view": {
+        "road": "Princess Anne St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 72.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0174",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1501 princess anne street"
+      ]
+    },
+    {
+      "ref": "Arc_2311775",
+      "id": "VGIN:2311775",
+      "address": "719 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29838602,
+        -77.46453902
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 102.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "719 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2312684",
+      "id": "VGIN:2312684",
+      "address": "1200 Washington Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.30340122,
+        -77.46734591
+      ],
+      "view": {
+        "road": "Washington Ave",
+        "looking": "W",
+        "bearing": 242.2
+      },
+      "house_proxy": true,
+      "area_m2": 224.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312670"
+      ],
+      "batch": "SM_Regional02_0141",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "1200 washington avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2311760",
+      "id": "VGIN:2311760",
+      "address": "715 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.2982249,
+        -77.46437611
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 130.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311746",
+        "VGIN:2311761"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "715 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2311766",
+      "id": "VGIN:2311766",
+      "address": "717 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29829137,
+        -77.46446146
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 94.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311769"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "717 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2313034",
+      "id": "VGIN:2313034",
+      "address": "1403 Winchester Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30610808,
+        -77.46634412
+      ],
+      "view": {
+        "road": "Winchester St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 121.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2313027",
+        "VGIN:2313030",
+        "VGIN:2313031",
+        "VGIN:2313038"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1403 winchester street"
+      ]
+    },
+    {
+      "ref": "Arc_2311840",
+      "id": "VGIN:2311840",
+      "address": "701 Hanover Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29895874,
+        -77.46548397
+      ],
+      "view": {
+        "road": "Hanover St",
+        "looking": "N",
+        "bearing": 319.5
+      },
+      "house_proxy": true,
+      "area_m2": 154.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311820",
+        "VGIN:2311822",
+        "VGIN:2311839"
+      ],
+      "batch": "SM_Regional02_0139",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "701 hanover street"
+      ]
+    },
+    {
+      "ref": "Arc_2324556",
+      "id": "VGIN:2324556",
+      "address": "205 Pitt Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30837599,
+        -77.46327313
+      ],
+      "view": {
+        "road": "Pitt St",
+        "looking": "N",
+        "bearing": 333.2
+      },
+      "house_proxy": true,
+      "area_m2": 139.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324551"
+      ],
+      "batch": "SM_Regional02_0176",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "205 pitt street"
+      ]
+    },
+    {
+      "ref": "Arc_2321395",
+      "id": "VGIN:2321395",
+      "address": "1410 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.306817,
+        -77.46571359
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 130.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1410 prince edward street"
+      ]
+    },
+    {
+      "ref": "Arc_2311747",
+      "id": "VGIN:2311747",
+      "address": "713 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29814479,
+        -77.46436085
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 119.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311736",
+        "VGIN:2311752"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "713 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2312945",
+      "id": "VGIN:2312945",
+      "address": "606 Hawke Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30550142,
+        -77.46684921
+      ],
+      "view": {
+        "road": "Hawke St",
+        "looking": "S",
+        "bearing": 153.2
+      },
+      "house_proxy": true,
+      "area_m2": 178.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "606 hawke street"
+      ]
+    },
+    {
+      "ref": "Arc_2317673",
+      "id": "VGIN:2317673",
+      "address": "401 Sophia Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29843588,
+        -77.45479966
+      ],
+      "view": {
+        "road": "Sophia St",
+        "looking": "E",
+        "bearing": 63.6
+      },
+      "house_proxy": true,
+      "area_m2": 109.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0198",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "401 sophia street"
+      ]
+    },
+    {
+      "ref": "Arc_2312715",
+      "id": "VGIN:2312715",
+      "address": "1204 Washington Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.30365061,
+        -77.46746451
+      ],
+      "view": {
+        "road": "Washington Ave",
+        "looking": "W",
+        "bearing": 242.2
+      },
+      "house_proxy": true,
+      "area_m2": 205.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0141",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "1204 washington avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2321464",
+      "id": "VGIN:2321464",
+      "address": "1417 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3071998,
+        -77.46538166
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "E",
+        "bearing": 63.7
+      },
+      "house_proxy": true,
+      "area_m2": 153.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321462"
+      ],
+      "batch": "SM_Regional02_0145",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1417 prince edward street"
+      ]
+    },
+    {
+      "ref": "Arc_2312457",
+      "id": "VGIN:2312457",
+      "address": "715 William Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.3009473,
+        -77.46707042
+      ],
+      "view": {
+        "road": "William St",
+        "looking": "N",
+        "bearing": 332.8
+      },
+      "house_proxy": true,
+      "area_m2": 167.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312448"
+      ],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "715 william street"
+      ]
+    },
+    {
+      "ref": "Arc_2311729",
+      "id": "VGIN:2311729",
+      "address": "711 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29806295,
+        -77.46431883
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 75.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311721",
+        "VGIN:2311728"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "711 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2316637",
+      "id": "VGIN:2316637",
+      "address": "317 Princess Anne Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29743745,
+        -77.45673335
+      ],
+      "view": {
+        "road": "Princess Anne St",
+        "looking": "E",
+        "bearing": 63.8
+      },
+      "house_proxy": true,
+      "area_m2": 135.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "317 princess anne street"
+      ]
+    },
+    {
+      "ref": "Arc_2312934",
+      "id": "VGIN:2312934",
+      "address": "608 Hawke Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30540774,
+        -77.46693411
+      ],
+      "view": {
+        "road": "Hawke St",
+        "looking": "S",
+        "bearing": 153.2
+      },
+      "house_proxy": true,
+      "area_m2": 134.5,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312936"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "608 hawke street"
+      ]
+    },
+    {
+      "ref": "Arc_2321404",
+      "id": "VGIN:2321404",
+      "address": "1412 Prince Edward Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30687654,
+        -77.46586179
+      ],
+      "view": {
+        "road": "Prince Edward St",
+        "looking": "W",
+        "bearing": 243.7
+      },
+      "house_proxy": true,
+      "area_m2": 139.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321392"
+      ],
+      "batch": "SM_Regional02_0144",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1412 prince edward street"
+      ]
+    },
+    {
+      "ref": "Arc_2316682",
+      "id": "VGIN:2316682",
+      "address": "309 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29785746,
+        -77.45561025
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "E",
+        "bearing": 63.4
+      },
+      "house_proxy": true,
+      "area_m2": 192.7,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0197",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "309 caroline street"
+      ]
+    },
+    {
+      "ref": "Arc_2312651",
+      "id": "VGIN:2312651",
+      "address": "702 Cornell Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30319264,
+        -77.46760668
+      ],
+      "view": {
+        "road": "Cornell St",
+        "looking": "S",
+        "bearing": 152.6
+      },
+      "house_proxy": true,
+      "area_m2": 151.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312644"
+      ],
+      "batch": "SM_Regional02_0141",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "702 cornell street"
+      ]
+    },
+    {
+      "ref": "Arc_2311706",
+      "id": "VGIN:2311706",
+      "address": "707 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29794253,
+        -77.46417659
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 103.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311708"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "707 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2311934",
+      "id": "VGIN:2311934",
+      "address": "800 Brompton Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29986006,
+        -77.46657625
+      ],
+      "view": {
+        "road": "Brompton St",
+        "looking": "S",
+        "bearing": 154.1
+      },
+      "house_proxy": true,
+      "area_m2": 168.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0142",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "800 brompton street"
+      ]
+    },
+    {
+      "ref": "Arc_2316654",
+      "id": "VGIN:2316654",
+      "address": "615 Charlotte Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29764341,
+        -77.46372557
+      ],
+      "view": {
+        "road": "Charlotte St",
+        "looking": "W",
+        "bearing": 309.5
+      },
+      "house_proxy": true,
+      "area_m2": 93.2,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0169",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy"
+      ],
+      "address_keys": [
+        "615 charlotte street"
+      ]
+    },
+    {
+      "ref": "Arc_2324571",
+      "id": "VGIN:2324571",
+      "address": "1504 Caroline Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30866492,
+        -77.46300323
+      ],
+      "view": {
+        "road": "Caroline St",
+        "looking": "W",
+        "bearing": 243.6
+      },
+      "house_proxy": true,
+      "area_m2": 114.9,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2324568",
+        "VGIN:2324572"
+      ],
+      "batch": "SM_Regional02_0176",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1504 caroline street"
+      ]
+    },
+    {
+      "ref": "Arc_2312623",
+      "id": "VGIN:2312623",
+      "address": "704 Cornell Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30312846,
+        -77.46770396
+      ],
+      "view": {
+        "road": "Cornell St",
+        "looking": "S",
+        "bearing": 152.8
+      },
+      "house_proxy": true,
+      "area_m2": 97.6,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2312239"
+      ],
+      "batch": "SM_Regional02_0141",
+      "zone": "playable",
+      "flags": [
+        "linked parts"
+      ],
+      "address_keys": [
+        "704 cornell street"
+      ]
+    },
+    {
+      "ref": "Arc_2311685",
+      "id": "VGIN:2311685",
+      "address": "703 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29777529,
+        -77.4640842
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "E",
+        "bearing": 62.2
+      },
+      "house_proxy": true,
+      "area_m2": 91.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2311676",
+        "VGIN:2311688"
+      ],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "703 lee avenue"
+      ]
+    },
+    {
+      "ref": "Arc_2311865",
+      "id": "VGIN:2311865",
+      "address": "804 Marye Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29916818,
+        -77.46604049
+      ],
+      "view": {
+        "road": "Marye St",
+        "looking": "S",
+        "bearing": 153.9
+      },
+      "house_proxy": true,
+      "area_m2": 135.8,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0138",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "804 marye street"
+      ]
+    },
+    {
+      "ref": "Arc_2317669",
+      "id": "VGIN:2317669",
+      "address": "102 Frederick Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.29803007,
+        -77.45511526
+      ],
+      "view": {
+        "road": "Frederick St",
+        "looking": "S",
+        "bearing": 153.9
+      },
+      "house_proxy": true,
+      "area_m2": 82.1,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0198",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "102 frederick street"
+      ]
+    },
+    {
+      "ref": "Arc_2321574",
+      "id": "VGIN:2321574",
+      "address": "1501 Charles Street",
+      "aliases": [],
+      "pin_latlon": [
+        38.30798417,
+        -77.46456607
+      ],
+      "view": {
+        "road": "Charles St",
+        "looking": "E",
+        "bearing": 63.3
+      },
+      "house_proxy": true,
+      "area_m2": 112.4,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [
+        "VGIN:2321571"
+      ],
+      "batch": "SM_Regional02_0173",
+      "zone": "playable",
+      "flags": [
+        "workshop proxy",
+        "linked parts"
+      ],
+      "address_keys": [
+        "1501 charles street"
+      ]
+    },
+    {
+      "ref": "Arc_2311774",
+      "id": "VGIN:2311774",
+      "address": "728 Lee Avenue",
+      "aliases": [],
+      "pin_latlon": [
+        38.29838213,
+        -77.46513143
+      ],
+      "view": {
+        "road": "Lee Ave",
+        "looking": "W",
+        "bearing": 242.2
+      },
+      "house_proxy": true,
+      "area_m2": 178.3,
+      "prior": [],
+      "screened": [],
+      "auxiliary_ids": [],
+      "batch": "SM_Regional02_0168",
+      "zone": "playable",
+      "flags": [],
+      "address_keys": [
+        "728 lee avenue"
+      ]
+    }
+  ]
+}

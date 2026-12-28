@@ -1,0 +1,925 @@
+{
+  "method": "Each vote pair lists Astra then Opus 5.6. The same panel compared both likenesses against the original written cues. The M9 acceptance flag is historical. In blind and walk votes M favors M10, E favors M9, T ties and U is unjudgeable. In vs_region E favors R8i. Initial is the blind vote before the two adjustments. In likeness ratings P is a plausible match, R needs changes, U insufficient evidence. Accept requires two P votes for M10 and two blind preferences over R8i. No promotion.",
+  "inputs": {
+    "block.json": "7d89bbace5eaa1d74739050cdbc03b606085e38340e3a8826046c2bc8dc5ae9c",
+    "observations.json": "55f86b931031f9e8044561a10cc650ee56d46cee5951eff3aef1e77589a21517"
+  },
+  "cues_sha256": "55ed064f3c02de3d15af17b7e58d4490978a08198924824ba1759b6f4118d1a3",
+  "walk": [
+    "MM",
+    "MM",
+    "TT",
+    "TT",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "ME",
+    "MM",
+    "TT",
+    "TT",
+    "TT",
+    "MM",
+    "MM",
+    "TT",
+    "TT"
+  ],
+  "initial_walk": [
+    "TM",
+    "MM",
+    "TT",
+    "TT",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "MM",
+    "TT",
+    "TT",
+    "TT",
+    "MM",
+    "MM",
+    "TT",
+    "TT"
+  ],
+  "sites": {
+    "B03": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1834,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1834,
+      "m10_tri": 1834,
+      "initial": "TT",
+      "address": "409 Willis Street"
+    },
+    "B04": {
+      "blind": "TT",
+      "before": "RR",
+      "after": "RR",
+      "vs_region": "MM",
+      "accept": false,
+      "changed": false,
+      "ordinary": false,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 2180,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 2180,
+      "m10_tri": 2180,
+      "initial": "TT",
+      "address": "912 Lafayette Boulevard"
+    },
+    "B05": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": false,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": false,
+        "triangles": 1844,
+        "applied": [
+          "dormers"
+        ]
+      },
+      "features": [
+        "front_wing",
+        "dormers"
+      ],
+      "m9_tri": 1728,
+      "m10_tri": 2004,
+      "initial": "MM",
+      "address": "910 Lafayette Boulevard"
+    },
+    "B06": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": false,
+        "triangles": 2390,
+        "applied": [
+          "dormers",
+          "chimney"
+        ]
+      },
+      "features": [
+        "dormers",
+        "chimney"
+      ],
+      "m9_tri": 2242,
+      "m10_tri": 2390,
+      "initial": "ME",
+      "address": "906 Lafayette Boulevard"
+    },
+    "B08": {
+      "blind": "TT",
+      "before": "RR",
+      "after": "RR",
+      "vs_region": "MM",
+      "accept": false,
+      "changed": false,
+      "ordinary": false,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 2856,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 2856,
+      "m10_tri": 2856,
+      "initial": "TT",
+      "address": "902 Lafayette Boulevard"
+    },
+    "B09": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 2458,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 2458,
+      "m10_tri": 2458,
+      "initial": "TT",
+      "address": "900 Lafayette Boulevard"
+    },
+    "B11": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": false,
+        "triangles": 1982,
+        "applied": []
+      },
+      "features": [
+        "front_room"
+      ],
+      "m9_tri": 1982,
+      "m10_tri": 2040,
+      "initial": "MM",
+      "address": "826 Lafayette Boulevard"
+    },
+    "B12": {
+      "blind": "TT",
+      "before": "PR",
+      "after": "PR",
+      "vs_region": "MM",
+      "accept": false,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 2714,
+        "applied": [
+          "chimney"
+        ]
+      },
+      "features": [
+        "chimney"
+      ],
+      "m9_tri": 2682,
+      "m10_tri": 2714,
+      "initial": "TT",
+      "address": "824 Lafayette Boulevard"
+    },
+    "B13": {
+      "blind": "EE",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": false,
+        "triangles": 2608,
+        "applied": []
+      },
+      "features": [
+        "front_room"
+      ],
+      "m9_tri": 2608,
+      "m10_tri": 3066,
+      "initial": "EE",
+      "address": "822 Lafayette Boulevard"
+    },
+    "B14": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 2679,
+        "applied": [
+          "front_peak",
+          "attic_pair"
+        ]
+      },
+      "features": [
+        "front_peak",
+        "attic_pair"
+      ],
+      "m9_tri": 2458,
+      "m10_tri": 2679,
+      "initial": "MM",
+      "address": "820 Lafayette Boulevard"
+    },
+    "B15": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 2803,
+        "applied": [
+          "front_peak"
+        ]
+      },
+      "features": [
+        "front_peak"
+      ],
+      "m9_tri": 2772,
+      "m10_tri": 2803,
+      "initial": "MM",
+      "address": "818 Lafayette Boulevard"
+    },
+    "B17": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 2573,
+        "applied": [
+          "front_peak",
+          "attic_pair"
+        ]
+      },
+      "features": [
+        "front_peak",
+        "attic_pair"
+      ],
+      "m9_tri": 2358,
+      "m10_tri": 2573,
+      "initial": "MM",
+      "address": "816 Lafayette Boulevard"
+    },
+    "B18": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 2233,
+        "applied": [
+          "front_peak",
+          "attic_pair"
+        ]
+      },
+      "features": [
+        "front_peak",
+        "attic_pair"
+      ],
+      "m9_tri": 2018,
+      "m10_tri": 2233,
+      "initial": "MM",
+      "address": "814 Lafayette Boulevard"
+    },
+    "B20": {
+      "blind": "EE",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": false,
+        "triangles": 2502,
+        "applied": []
+      },
+      "features": [
+        "upper_gallery"
+      ],
+      "m9_tri": 2502,
+      "m10_tri": 2608,
+      "initial": "MM",
+      "address": "810 Lafayette Boulevard"
+    },
+    "B22": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1866,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1866,
+      "m10_tri": 1866,
+      "initial": "TT",
+      "address": "806 Lafayette Boulevard"
+    },
+    "B23": {
+      "blind": "TT",
+      "before": "RR",
+      "after": "RR",
+      "vs_region": "MM",
+      "accept": false,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1754,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1754,
+      "m10_tri": 1754,
+      "initial": "TT",
+      "address": "804 Lafayette Boulevard"
+    },
+    "B24": {
+      "blind": "TT",
+      "before": "RP",
+      "after": "RP",
+      "vs_region": "MM",
+      "accept": false,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1742,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1742,
+      "m10_tri": 1742,
+      "initial": "TT",
+      "address": "714 Lafayette Boulevard"
+    },
+    "B25": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 2344,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 2344,
+      "m10_tri": 2344,
+      "initial": "TT",
+      "address": "710 Lafayette Boulevard"
+    },
+    "B26": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1928,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1928,
+      "m10_tri": 1928,
+      "initial": "TT",
+      "address": "706 Lafayette Boulevard"
+    },
+    "B27": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1242,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1242,
+      "m10_tri": 1242,
+      "initial": "TT",
+      "address": "704 Lafayette Boulevard"
+    },
+    "B28": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": false,
+        "triangles": 1394,
+        "applied": [
+          "chimney"
+        ]
+      },
+      "features": [
+        "upper_gallery",
+        "chimney"
+      ],
+      "m9_tri": 1362,
+      "m10_tri": 1988,
+      "initial": "MM",
+      "address": "702 Lafayette Boulevard"
+    },
+    "B29": {
+      "blind": "EM",
+      "before": "PR",
+      "after": "PP",
+      "vs_region": "ME",
+      "accept": false,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": false,
+        "triangles": 1994,
+        "applied": []
+      },
+      "features": [
+        "front_wing"
+      ],
+      "m9_tri": 1994,
+      "m10_tri": 2086,
+      "initial": "TT",
+      "address": "700 Lafayette Boulevard"
+    },
+    "B30": {
+      "blind": "MM",
+      "before": "RR",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": false,
+        "triangles": 2062,
+        "applied": []
+      },
+      "features": [
+        "front_wing"
+      ],
+      "m9_tri": 2062,
+      "m10_tri": 2547,
+      "initial": "MM",
+      "address": "670 Lafayette Boulevard"
+    },
+    "B31": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 2038,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 2038,
+      "m10_tri": 2038,
+      "initial": "TT",
+      "address": "662 Lafayette Boulevard"
+    },
+    "B32": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 1254,
+        "applied": [
+          "chimney"
+        ]
+      },
+      "features": [
+        "chimney"
+      ],
+      "m9_tri": 1222,
+      "m10_tri": 1254,
+      "initial": "TT",
+      "address": "658 Lafayette Boulevard"
+    },
+    "B33": {
+      "blind": "TT",
+      "before": "RR",
+      "after": "RR",
+      "vs_region": "MM",
+      "accept": false,
+      "changed": false,
+      "ordinary": true,
+      "m9_accept": false,
+      "original_cues_only": {
+        "changed": false,
+        "identical_to_final": true,
+        "triangles": 1362,
+        "applied": []
+      },
+      "features": [],
+      "m9_tri": 1362,
+      "m10_tri": 1362,
+      "initial": "TT",
+      "address": "656 Lafayette Boulevard"
+    },
+    "B34": {
+      "blind": "TT",
+      "before": "PP",
+      "after": "PP",
+      "vs_region": "MM",
+      "accept": true,
+      "changed": true,
+      "ordinary": true,
+      "m9_accept": true,
+      "original_cues_only": {
+        "changed": true,
+        "identical_to_final": true,
+        "triangles": 1876,
+        "applied": [
+          "chimney"
+        ]
+      },
+      "features": [
+        "chimney"
+      ],
+      "m9_tri": 1844,
+      "m10_tri": 1876,
+      "initial": "TT",
+      "address": "654 Lafayette Boulevard"
+    }
+  },
+  "holds": {
+    "B01": "No NAD address to identify a street. View is a targeting estimate only.",
+    "B02": "The reference shows a warehouse with two loading bays and a paved forecourt. The residential fit proposes a row of nine shuttered openings and a single garden walk. Retain the earlier owner.",
+    "B07": "No NAD address to identify a street. View is a targeting estimate only.",
+    "B10": "No NAD address to identify a street. View is a targeting estimate only.",
+    "B16": "No NAD address to identify a street. View is a targeting estimate only.",
+    "B19": "No clear entrance and supported grade across the stair",
+    "B21": "Squared walls would enter a neighbor"
+  },
+  "checks": [
+    {
+      "speed_cm_s": 150,
+      "trips": 30,
+      "issues": 0
+    },
+    {
+      "speed_cm_s": 450,
+      "trips": 30,
+      "issues": 0
+    }
+  ],
+  "M9": {
+    "sites": 27,
+    "owners": 41,
+    "raw_triangles": 55438,
+    "removed_triangles": 10304,
+    "remaining_triangles": 151648,
+    "material_sections": 65,
+    "palette_size": 25,
+    "windows": 445,
+    "doors": 27,
+    "street_starts": 3,
+    "neighbours": 483,
+    "trunks": 236,
+    "kept_upgrades": 5,
+    "min_foundation_m": 0.1702,
+    "spatial_actors": 5339,
+    "bytes": 1737258652,
+    "sha": "473c4a032e1fc4daa286daa146e3b5489e8b7c9a7aeadb1039d4ed2d58377bfa"
+  },
+  "M10": {
+    "sites": 27,
+    "owners": 43,
+    "raw_triangles": 58465,
+    "removed_triangles": 10571,
+    "remaining_triangles": 151381,
+    "material_sections": 71,
+    "palette_size": 25,
+    "windows": 461,
+    "doors": 27,
+    "street_starts": 3,
+    "neighbours": 481,
+    "trunks": 236,
+    "kept_upgrades": 5,
+    "min_foundation_m": 0.1702,
+    "spatial_actors": 5339,
+    "bytes": 1737516844,
+    "sha": "4b17df21d820db77125d5369e9dcd8102ca343df79613b4ab79261120cac499f"
+  },
+  "original_comparison": {
+    "reference_views": 109,
+    "max_mean_rgb_delta": 0.727,
+    "unique_view_pairs": 131,
+    "camera_matches": 144
+  },
+  "protocol": {
+    "fps": "Median across three launches per route, 220 of 240 poses scored in each. Over-budget frame counts use all 660.",
+    "settings": "GTX 1650 SUPER DX11 Epic 1080p TSR 100%, M9 followed by initial M10 then revised M10.",
+    "labels": {
+      "odd": "Sidewalk 1.5 m/s",
+      "even": "West 15 m/s",
+      "pad": "East 15 m/s",
+      "sweep": "39 m overhead",
+      "stream": "Inbound 90 m/s"
+    }
+  },
+  "controls": {
+    "MS01": 0.003758519804526749,
+    "MS02": 0,
+    "MS03": 0.03774209104938272,
+    "MS04": 0,
+    "MS05": 0,
+    "MS06": 0
+  },
+  "gtx": {
+    "M9": {
+      "odd": {
+        "fps": 82.214,
+        "p95_ms": 13.028,
+        "over_60_budget": 2,
+        "over_30_budget": 0,
+        "draw_calls": 670.532,
+        "primitives": 2692342.164,
+        "peak_gpu_mb": 1314.949,
+        "physical_mb": 1854.975,
+        "verified_poses": 720,
+        "run_fps": [
+          82.92,
+          82.21,
+          81.83
+        ]
+      },
+      "even": {
+        "fps": 84.781,
+        "p95_ms": 12.571,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 497.723,
+        "primitives": 1742814.282,
+        "peak_gpu_mb": 1554.41,
+        "physical_mb": 1871.967,
+        "verified_poses": 720,
+        "run_fps": [
+          85.56,
+          84.78,
+          84.71
+        ]
+      },
+      "pad": {
+        "fps": 79.199,
+        "p95_ms": 13.449,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 676.059,
+        "primitives": 3045630.173,
+        "peak_gpu_mb": 1293.461,
+        "physical_mb": 1855.908,
+        "verified_poses": 720,
+        "run_fps": [
+          79.75,
+          79.2,
+          78.76
+        ]
+      },
+      "sweep": {
+        "fps": 78.35,
+        "p95_ms": 13.612,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 703.027,
+        "primitives": 2764997.082,
+        "peak_gpu_mb": 1556.82,
+        "physical_mb": 1891.767,
+        "verified_poses": 720,
+        "run_fps": [
+          78.63,
+          78.35,
+          78.11
+        ]
+      },
+      "stream": {
+        "fps": 53.86,
+        "p95_ms": 22.965,
+        "over_60_budget": 633,
+        "over_30_budget": 0,
+        "draw_calls": 2673.823,
+        "primitives": 6609864.495,
+        "peak_gpu_mb": 1317.898,
+        "physical_mb": 1832.423,
+        "verified_poses": 720,
+        "run_fps": [
+          55.54,
+          51.55,
+          53.86
+        ]
+      }
+    },
+    "M10": {
+      "odd": {
+        "fps": 81.997,
+        "p95_ms": 12.927,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 681.964,
+        "primitives": 2698235.677,
+        "peak_gpu_mb": 1315.359,
+        "physical_mb": 1854.411,
+        "verified_poses": 720,
+        "run_fps": [
+          82.39,
+          82.0,
+          81.79
+        ]
+      },
+      "even": {
+        "fps": 84.61,
+        "p95_ms": 12.598,
+        "over_60_budget": 0,
+        "over_30_budget": 0,
+        "draw_calls": 503.323,
+        "primitives": 1752521.545,
+        "peak_gpu_mb": 1302.633,
+        "physical_mb": 1871.785,
+        "verified_poses": 720,
+        "run_fps": [
+          84.99,
+          84.61,
+          84.36
+        ]
+      },
+      "pad": {
+        "fps": 78.636,
+        "p95_ms": 13.47,
+        "over_60_budget": 1,
+        "over_30_budget": 0,
+        "draw_calls": 685.818,
+        "primitives": 3052266.495,
+        "peak_gpu_mb": 1545.996,
+        "physical_mb": 1859.599,
+        "verified_poses": 720,
+        "run_fps": [
+          78.95,
+          78.51,
+          78.64
+        ]
+      },
+      "sweep": {
+        "fps": 78.078,
+        "p95_ms": 13.698,
+        "over_60_budget": 2,
+        "over_30_budget": 0,
+        "draw_calls": 718.527,
+        "primitives": 2781264.759,
+        "peak_gpu_mb": 1328.105,
+        "physical_mb": 1887.236,
+        "verified_poses": 720,
+        "run_fps": [
+          78.3,
+          78.08,
+          77.51
+        ]
+      },
+      "stream": {
+        "fps": 53.83,
+        "p95_ms": 22.067,
+        "over_60_budget": 632,
+        "over_30_budget": 0,
+        "draw_calls": 2681.459,
+        "primitives": 6616071.582,
+        "peak_gpu_mb": 1341.449,
+        "physical_mb": 1834.689,
+        "verified_poses": 720,
+        "run_fps": [
+          55.8,
+          53.83,
+          52.72
+        ]
+      }
+    }
+  }
+}

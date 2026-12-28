@@ -110,10 +110,12 @@ def plan(data, speed):
 
 
 def run(log, commands, frames):
+    from playtest import game_command
+
     log.parent.mkdir(parents=True, exist_ok=True)
+    launch = game_command(pilot.stage.LOCAL_PLAYTEST / "Windows")
     cmd = [
-        GAME,
-        PROJECT,
+        *launch,
         *pilot.stage.STANDALONE_FLAGS,
         "-nullRHI",
         "-NoSplash",
@@ -132,7 +134,7 @@ def run(log, commands, frames):
     ]
     subprocess.run(
         cmd,
-        cwd=GAME.parent,
+        cwd=launch[0].parent,
         creationflags=subprocess.CREATE_NO_WINDOW,
         timeout=240,
         check=True,
@@ -217,7 +219,7 @@ def score(p, trace):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=("light", "mixed", "detailed"))
+    parser.add_argument("profile", choices=("light", "mixed", "detailed", "palette", "pairs", "lod", "pairlod"))
     parser.add_argument(
         "--read", action="store_true", help="Rescore without running the game"
     )

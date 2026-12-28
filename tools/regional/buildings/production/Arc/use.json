@@ -1,0 +1,22 @@
+{
+  "VGIN:2317101": {
+    "address": "601 Sophia Street",
+    "date": "2025-02-26",
+    "look": "E",
+    "confidence": "high",
+    "use_confidence": "unknown",
+    "note": "Tan side gable opposite the parking deck. Two eastward exposures show a largely blank street wall and small central opening. North on 2026-01-20 and south on 2026-03-17 show small end windows, a side canopy and a drive to rear parking. No identifiable display front, business sign or loading bay. Residential versus commercial use unresolved.",
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  },
+  "VGIN:2324397": {
+    "address": "1313 Princess Anne Street",
+    "date": "2026-03-26",
+    "look": "E",
+    "confidence": "high",
+    "use_confidence": "unknown",
+    "note": "Low pale front with two broad dark openings flanking a central doorway, bare ground and materials by the approach. North on the same date shows a white flat roof with multiple skylights and a partly unfinished side behind the brown slope. The red awnings belong next door. A shopfront is possible but construction obscures the final treatment and use.",
+    "source": "City of Fredericksburg Parcel Viewer, EagleView",
+    "terms": "Visual reference only"
+  }
+}
