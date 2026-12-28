@@ -1,0 +1,111 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 2,
+    "decisions": "Face Sophia. Test the disputed left projection over an open entry. Step the roof behind the deck, stop coping at the party wall and extend the path onto the sidewalk.",
+    "limits": "VGIN:2317003 is associated with 516 in the inventory. Hold for review. Brick tint, keys and deck guard are approximate. Rear garage and balcony omitted."
+  },
+  "evidence": {
+    "ref": "T03",
+    "id": "VGIN:2317008",
+    "address": "518 Sophia Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29977289&x=-77.45604126",
+    "source": "City EagleView obliques dated 2026-03-17, 2026-03-26, 2026-01-20 and 2025-02-26, reference only. VGIN Q4 2026 footprints under CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Warm rosy brick row end. Steps and dark posts beneath a short hood lead to the recessed left entrance on Sophia. One window to the right. Two rows of three dark sashes above, cream keys on the second story, dark belts above the first and third.",
+      "Two columns of narrow sashes face Mia. A railed roof deck fronts a fourth story with a pale flat roof. Garage and balcony at the rear."
+    ],
+    "estimates": [
+      "Compare the front projection VGIN:2317003 with 518 for this trial only. Its inventory parent is VGIN:2317000. Preserve the separate rear outline VGIN:2316993.",
+      "The roof returns support levels near 10.6 and 13.9 m above the sill with the break near Y 3.9 m. Squared wall corners, sash and post stations, entry detailing, deck access, fourth-story finish and paving are inferred."
+    ]
+  },
+  "surround": {
+    "ground": "lot",
+    "paving": [[0.52, -4.02, 2.52, 0]],
+    "focus": "entry", "left": "corner", "right": "return", "roof": "front"
+  },
+  "finishes": {
+    "front": "toast_brick", "right": "toast_brick", "rear": "toast_brick", "left": "toast_brick",
+    "roof": "membrane", "cornice": "ink", "trim": "ink", "sash": "ink", "sill": "cast", "leaf": "ink"
+  },
+  "patterns": {
+    "entry": {
+      "kind": "door", "width": 1.58, "height": 2.54, "depth": 0.21, "paneled": true,
+      "sidelites": 0.245, "transom": 0.33, "casing": true,
+      "landing": {"depth": 1.22, "extra": 0.37, "tread": 0.315, "finish": "cast", "rails": true}
+    },
+    "sash": {"kind": "sash", "width": 1.04, "height": 1.94, "depth": 0.125, "pattern": "one_over_one", "casing": false},
+    "end": {"kind": "sash", "width": 0.84, "height": 1.86, "depth": 0.125, "pattern": "one_over_one", "casing": false},
+    "deck": {"kind": "door", "width": 1.86, "height": 2.30, "depth": 0.12, "leaves": 2, "level": 3}
+  },
+  "volumes": [
+    {
+      "id": "entry", "box": [0, 0, 3.048, 8.07], "z": -0.91, "top": 3.32,
+      "walls": {"front": [{"use": "entry", "at": [1.52], "z": 0}]}
+    },
+    {
+      "id": "corner", "box": [3.048, -1.524, 6.096, 8.07], "z": -0.91, "top": 3.32,
+      "walls": {
+        "front": [{"use": "sash", "at": [4.91], "z": 0.65}],
+        "right": [{"use": "end", "at": [0.5, 6.62], "z": 0.7}]
+      }
+    },
+    {
+      "id": "upper", "box": [0, -1.524, 6.096, 8.07], "z": 3.32, "top": 10.59,
+      "walls": {
+        "front": [{"use": "sash", "run": [1.186, 4.91, 3], "z": 4.07, "repeat": [2, 3.43]}],
+        "right": [{"use": "end", "at": [0.5, 6.62], "z": 4.12, "repeat": [2, 3.43]}]
+      }
+    },
+    {
+      "id": "setback", "box": [0, 3.89, 6.096, 8.07], "z": 10.59, "top": 13.92,
+      "walls": {
+        "front": [
+          {"use": "deck", "at": [3.048], "z": 10.62},
+          {"use": "end", "at": [1.186, 4.91], "z": 11.25, "set": {"height": 1.67}}
+        ]
+      }
+    },
+    {"id": "rear", "box": [1.82, 8.07, 6.096, 10.36], "z": -0.46, "top": 13.92}
+  ],
+  "roofs": {
+    "terrace": {
+      "box": [0, -1.524, 6.096, 3.89], "eave": 10.59,
+      "shape": {
+        "kind": "flat", "parapet": 0.18, "flush": ["rear", "left"],
+        "cornice": {"sides": ["front", "right"], "height": 0.31, "depth": 0.17},
+        "finishes": {"roof": "cast"}
+      }
+    },
+    "upper": {
+      "box": [0, 3.89, 6.096, 10.36], "eave": 13.92,
+      "shape": {
+        "kind": "flat", "parapet": 0.095, "flush": ["left"],
+        "outline": [[0, 3.89], [6.096, 3.89], [6.096, 10.36], [1.82, 10.36], [1.82, 8.07], [0, 8.07]],
+        "cornice": {"sides": ["front", "right"], "depth": 0.11, "height": 0.16}
+      }
+    }
+  },
+  "attachments": {
+    "hood": {"kind": "canopy", "at": [0.17, 0], "width": 2.71, "depth": 1.94, "z": 2.76, "rise": 0.16, "skin": "ink"},
+    "street_guard": {"kind": "rail", "at": [0.13, -1.39], "width": 5.836, "z": 10.65, "finish": "ink"},
+    "end_guard": {"kind": "rail", "at": [5.966, -1.39], "width": 5.28, "yaw": 90, "z": 10.65, "finish": "ink"},
+    "party_guard": {"kind": "rail", "at": [0.13, -1.39], "width": 5.28, "yaw": 90, "z": 10.65, "finish": "ink"}
+  },
+  "courses": {
+    "soffit": {"finish": "cast", "boxes": [[0, -1.524, 3.075, 3.048, 0, 3.32]]},
+    "posts": {
+      "finish": "ink", "solid": true,
+      "boxes": [[0.28, -1.83, -0.68, 0.415, -1.695, 2.785], [2.635, -1.83, -0.68, 2.77, -1.695, 2.785]]
+    },
+    "belt": {
+      "finish": "ink",
+      "boxes": [[0, -1.628, 3.06, 6.194, -1.524, 3.37], [6.096, -1.524, 3.06, 6.194, 10.36, 3.37], [6.096, 3.89, 10.4, 6.194, 10.36, 10.71]]
+    },
+    "keys": {
+      "finish": "trim",
+      "boxes": [[1.061, -1.589, 6.01, 1.311, -1.524, 6.24], [2.923, -1.589, 6.01, 3.173, -1.524, 6.24], [4.785, -1.589, 6.01, 5.035, -1.524, 6.24]]
+    }
+  }
+}

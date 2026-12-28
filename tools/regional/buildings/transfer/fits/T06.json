@@ -1,0 +1,95 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 2,
+    "decisions": "Set the front wall behind the porch at the break in roof returns. Use a transverse street slope and a long rear ridge. Place a service door and steps toward the rear of the right wall.",
+    "limits": "The urban kit gives the roof gable ends instead of hips. The side walls are squared and the rear falls are level. The center opening has dark glazing. Weathering and concealed openings are unresolved."
+  },
+  "evidence": {
+    "ref": "T06",
+    "id": "VGIN:2316788",
+    "address": "324 Wolfe Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.2987422&x=-77.45947271",
+    "source": "City EagleView obliques dated 2026-01-20, 2026-03-17 and 2026-03-26, reference only. VGIN Q4 2026 footprints under CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Two stories in weathered white. Three evenly spaced tall upper openings, the middle one dark or empty. Low dark porch across the front on slender white posts. Walk toward the left.",
+      "Dark gray front hip, long ridge and a lower roof toward the right rear. One opening and small stairs near the back of the otherwise plain right wall."
+    ],
+    "estimates": [
+      "The porch hides the lower row. Assume a left entry and two sashes below the upper bays. Post spacing, sash divisions, service door, grade and paving are estimates.",
+      "Porch returns near 2.8 to 3.3 m give way to a higher street slope near 3.3 m inside the mapped front. The ridge moves left at the rear. Approximate the rear break with two short additions."
+    ]
+  },
+  "surround": {
+    "ground": "grass", "paving": [[0.51, -3.85, 2.05, 0.86]],
+    "focus": "entry", "left": "corner", "right": "return", "roof": "front"
+  },
+  "finishes": {
+    "front": "white", "right": "white", "rear": "white", "left": "white",
+    "roof": "slate", "cornice": "warm_white", "sash": "warm_white",
+    "leaf": "lead", "trim": "warm_white", "sill": "warm_white"
+  },
+  "patterns": {
+    "entry": {
+      "kind": "door", "width": 1.02, "height": 2.16, "depth": 0.135, "paneled": true, "casing": true,
+      "landing": {"depth": 2.69, "extra": 0.52, "tread": 0.31, "finish": "cast", "nose": "step_edge"}
+    },
+    "service": {
+      "kind": "door", "width": 0.97, "height": 2.08, "depth": 0.12, "paneled": true, "casing": true, "leaf": "warm_white",
+      "landing": {"depth": 0.87, "extra": 0.27, "tread": 0.27, "finish": "cast", "nose": "step_edge", "rails": true}
+    },
+    "sash": {"kind": "sash", "pattern": "one_over_one", "width": 0.89, "height": 1.49, "depth": 0.1},
+    "dark": {"kind": "glass", "width": 0.89, "height": 1.49, "depth": 0.15, "panes": 1, "rows": 1, "casing": true, "glazing": "ink", "sash": "ink"}
+  },
+  "volumes": [
+    {
+      "id": "house", "box": [0, 3.55, 6.92, 16.16], "z": -1.44, "top": 5.23,
+      "walls": {
+        "front": [
+          {"use": "entry", "at": [1.28], "z": 0},
+          {"use": "sash", "id": "lower", "at": [3.46, 5.64], "z": 0.66},
+          {"use": "sash", "id": "upper", "at": [1.28, 5.64], "z": 3.49},
+          {"use": "dark", "at": [3.46], "z": 3.49}
+        ],
+        "right": [{"use": "service", "at": [13.78], "z": 0}]
+      }
+    },
+    {"id": "left_rear", "box": [0, 16.16, 3.8, 17.165], "z": -1.44, "top": 3.15},
+    {"id": "right_rear", "box": [3.8, 16.16, 6.92, 18.005], "z": -1.44, "top": 5.21}
+  ],
+  "roofs": {
+    "main": {
+      "box": [0, 3.55, 6.92, 16.16], "eave": 5.23,
+      "shape": {"kind": "gable", "axis": "x", "ridge": 6.84, "rise": 2.45, "overhang": 0.25, "rear_start": 10.48, "rear_ridge": 3.1, "flush": ["rear"]}
+    },
+    "left_rear": {
+      "box": [0, 16.16, 3.8, 17.165], "eave": 3.15,
+      "shape": {"kind": "flat", "parapet": 0, "cornice": {"sides": ["left", "rear"], "height": 0.13, "depth": 0.11}, "finishes": {"roof": "lead"}}
+    },
+    "right_rear": {
+      "box": [3.8, 16.16, 6.92, 18.005], "eave": 5.21,
+      "shape": {"kind": "flat", "parapet": 0, "flush": ["front"], "cornice": {"height": 0.13, "depth": 0.11}, "finishes": {"roof": "lead"}}
+    }
+  },
+  "attachments": {
+    "porch": {"kind": "canopy", "at": [-0.07, 3.55], "width": 7.06, "depth": 2.92, "z": 2.58, "rise": 0.64, "skin": "ink", "fascia": "lead"}
+  },
+  "courses": {
+    "porch_deck": {
+      "finish": "cast", "solid": true,
+      "boxes": [[0, 0.86, -0.75, 0.51, 3.55, -0.012], [2.05, 0.86, -0.75, 6.92, 3.55, -0.012]]
+    },
+    "posts": {
+      "finish": "warm_white", "solid": true,
+      "boxes": [
+        [0.15, 0.99, -0.012, 0.28, 1.12, 2.47],
+        [2.31, 0.99, -0.012, 2.44, 1.12, 2.47],
+        [4.48, 0.99, -0.012, 4.61, 1.12, 2.47],
+        [6.64, 0.99, -0.012, 6.77, 1.12, 2.47]
+      ]
+    },
+    "beam": {"finish": "warm_white", "boxes": [[0.09, 0.96, 2.47, 6.83, 1.15, 2.695]]},
+    "frieze": {"finish": "warm_white", "boxes": [[0, 3.5, 5.11, 6.92, 3.55, 5.23], [6.92, 3.55, 5.11, 6.97, 16.16, 5.23]]},
+    "foundation": {"finish": "cast", "boxes": [[6.92, 3.55, -1.44, 6.95, 18.005, -0.056], [-0.03, 3.55, -1.44, 0, 17.165, -0.056]]}
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 2,
+    "decisions": "Join the left corner to the main house and project one four-light bay. Extend the brick approach 0.35 m into the surveyed walk for full-width contact.",
+    "limits": "The kit pairs door leaves under a fanlight. Buff brick is approximate. Solar panels and the rear decks and loggia are omitted."
+  },
+  "evidence": {
+    "ref": "T01",
+    "id": "VGIN:2312556",
+    "address": "1087 Winchester Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30272021&x=-77.4642484",
+    "source": "City EagleView obliques dated 2026-03-26, 2026-03-20 and 2026-03-17, reference only. VGIN Q4 2026 footprints under CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Four stories of buff brick with dark trim. A cream arch frames the recessed left entry beside two sashes. Above them a single sash and a shallow dark four-light bay sit below two rows of four sashes.",
+      "The exposed right wall has a high opening near the rear. White flat roof with low parapet and solar panels."
+    ],
+    "estimates": [
+      "VGIN:2312542 completes the left front of the house. The simplified plan stays inside the neighboring party wall. The flat roof follows the median return. Bay projection, frames, fanlight, brick approach and threshold height are estimates."
+    ]
+  },
+  "surround": {
+    "ground": "grass",
+    "brick": [[-2.35, -2.57, -0.05, 0.1]],
+    "focus": "entry",
+    "left": "corner",
+    "right": "return",
+    "roof": "front"
+  },
+  "finishes": {
+    "front": "toast_brick",
+    "left": "toast_brick",
+    "right": "toast_brick",
+    "rear": "toast_brick",
+    "roof": "membrane",
+    "sash": "ink",
+    "leaf": "ink",
+    "trim": "ink",
+    "cornice": "ink",
+    "sill": "cast",
+    "lintel": "trim"
+  },
+  "patterns": {
+    "entry": {
+      "kind": "fanlight", "width": 1.58, "height": 3.08, "depth": 0.31,
+      "hood": true, "stained": [], "trim": "trim", "reveal": "cast",
+      "landing": {"depth": 0.59, "extra": 0.43, "finish": "fired", "pavers": "brick"}
+    },
+    "sash": {
+      "kind": "sash", "pattern": "one_over_one", "width": 1.03, "height": 1.96, "depth": 0.115
+    },
+    "group": {
+      "kind": "glass", "width": 4.04, "height": 2.22, "depth": 0.082,
+      "panes": 4, "rows": 1, "casing": true, "sill": "ink"
+    }
+  },
+  "volumes": [
+    {
+      "id": "house", "box": [-2.45, 0, 4.908, 15.45], "z": -0.88, "top": 14.45,
+      "walls": {
+        "front": [
+          {"use": "entry", "at": [-1.2], "z": -0.23},
+          {"use": "sash", "id": "ground", "at": [1.12, 3.22], "z": 0.49, "set": {"height": 2.04}},
+          {"use": "sash", "id": "single", "at": [-1.2], "z": 4.04, "set": {"height": 2.08}},
+          {"use": "sash", "id": "upper", "run": [-1.36, 3.8, 4], "z": 7.63, "repeat": [2, 3.47]}
+        ],
+        "right": [
+          {"use": "sash", "at": [13.73], "z": 11.1}
+        ]
+      }
+    },
+    {
+      "id": "bay", "box": [0, -0.38, 4.34, 0], "z": 3.54, "top": 6.47, "finish": "navy",
+      "walls": {"front": [{"use": "group", "at": [2.17], "z": 3.94}]}
+    }
+  ],
+  "roofs": {
+    "main": {
+      "box": [-2.45, 0, 4.908, 15.45], "eave": 14.45,
+      "shape": {"kind": "flat", "parapet": 0.27, "cornice": {"depth": 0.17, "height": 0.24}}
+    }
+  },
+  "courses": {
+    "bay_edges": {
+      "finish": "ink",
+      "boxes": [
+        [-0.055, -0.445, 3.34, 4.395, 0, 3.54],
+        [-0.055, -0.445, 6.47, 4.395, 0, 6.61]
+      ]
+    }
+  }
+}

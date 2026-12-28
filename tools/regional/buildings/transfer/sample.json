@@ -1,0 +1,226 @@
+{
+  "date_utc": "2026-12-28",
+  "scope": "Eight held-street cases and two separate commercial leads, chosen before visual review. Keep failed fits and uncertain identities in the sample.",
+  "screening": "Exclude prior trials, screens, linked imagery, development sites and reviewed divisions. Compare street and unit aliases, parent groups, mapped parts and positive-area overlaps in the source inventory and regional02. Verify each earlier body using its owner spans.",
+  "evidence": {
+    "inventory_sha256": "96fccd8f0276540c71dd1e3df50dba7e16af037afd2b13127f9a592eb2835612",
+    "plan_sha256": "455e16c1b65b5860969f81782208fc94726e6538c63c63059b0523fc4661ef69",
+    "owners_sha256": "acfa20c00c1f281bf0e5f74dcd57e66aebec1a3958eed374d67c42a639680152",
+    "batches_sha256": "429c64f35ff4df3f7141a87d05743262eba9d24f49cb44fa77c857b2a56ecfbd",
+    "prior_selection_sha256": "51d4ed0257d2e92079aa321fcb8c2cc5c54f5aa8dd35a4c9a787b74285431f6c"
+  },
+  "sources": "VGIN 2026 Q4 outlines and Q3 roads (CC0), USGS 3DEP 2022-12-27 (public domain), US NAD 2026-09-30 via Overture (public domain). Overture Places 2026-11-18 used only for local screening. Addresses and uses are hints. No imagery used for selection.",
+  "sites": [
+    {
+      "ref": "T01",
+      "id": "VGIN:2312556",
+      "address": "1087 Winchester Street",
+      "pin_latlon": [
+        38.30272021,
+        -77.4642484
+      ],
+      "purpose": "Tall Winchester row end with several small associated outlines",
+      "auxiliary_ids": [
+        "VGIN:2312542",
+        "VGIN:2312558",
+        "VGIN:2312566"
+      ],
+      "earlier": {
+        "batch": "SM_Regional02_0171",
+        "tier": "simplified",
+        "style": "sash",
+        "road": "Winchester St",
+        "triangles": 838,
+        "windows": 23,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T02",
+      "id": "VGIN:2312535",
+      "address": "1083 Winchester Street",
+      "pin_latlon": [
+        38.30263745,
+        -77.46419121
+      ],
+      "purpose": "Narrow Winchester frontage beside a different group of projections",
+      "auxiliary_ids": [
+        "VGIN:2312526"
+      ],
+      "earlier": {
+        "batch": "SM_Regional02_0171",
+        "tier": "simplified",
+        "style": "sash",
+        "road": "Winchester St",
+        "triangles": 706,
+        "windows": 19,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T03",
+      "id": "VGIN:2317008",
+      "address": "518 Sophia Street",
+      "pin_latlon": [
+        38.29977289,
+        -77.45604126
+      ],
+      "purpose": "Sophia row end with an earlier entrance toward Mia",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0199",
+        "tier": "simplified",
+        "style": "sash",
+        "road": "Mia St",
+        "triangles": 864,
+        "windows": 23,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T04",
+      "id": "VGIN:2316871",
+      "address": "317 Wolfe Street",
+      "pin_latlon": [
+        38.29915029,
+        -77.45957998
+      ],
+      "purpose": "Simple Wolfe outline with an unresolved access classification",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0196",
+        "tier": "simplified",
+        "style": "sash",
+        "road": "Wolfe St",
+        "triangles": 312,
+        "windows": 7,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T05",
+      "id": "VGIN:2316941",
+      "address": "504 Sophia Street",
+      "pin_latlon": [
+        38.2994243,
+        -77.45578884
+      ],
+      "purpose": "Small, lower Sophia frontage",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0200",
+        "tier": "simplified",
+        "style": "sash",
+        "road": "Sophia St",
+        "triangles": 386,
+        "windows": 9,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T06",
+      "id": "VGIN:2316788",
+      "address": "324 Wolfe Street",
+      "pin_latlon": [
+        38.2987422,
+        -77.45947271
+      ],
+      "purpose": "Six-edge Wolfe plan with an exposed side",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0196",
+        "tier": "simplified",
+        "style": "cottage",
+        "road": "Wolfe St",
+        "triangles": 1138,
+        "windows": 17,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T07",
+      "id": "VGIN:2316844",
+      "address": "319 Wolfe Street",
+      "pin_latlon": [
+        38.299015,
+        -77.45960318
+      ],
+      "purpose": "Irregular Wolfe plan with a unit alias",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0196",
+        "tier": "simplified",
+        "style": "sash",
+        "road": "Wolfe St",
+        "triangles": 234,
+        "windows": 3,
+        "doors": 1
+      },
+      "aliases": [
+        "319 Wolfe Street #UNIT 1/2"
+      ]
+    },
+    {
+      "ref": "T08",
+      "id": "VGIN:2316799",
+      "address": "320 Wolfe Street",
+      "pin_latlon": [
+        38.2987686,
+        -77.45922951
+      ],
+      "purpose": "Minimum Wolfe shell without indexed walls",
+      "auxiliary_ids": [
+        "VGIN:2316783"
+      ],
+      "earlier": {
+        "batch": "SM_Regional02_0196",
+        "tier": "minimum",
+        "style": "cottage",
+        "road": null,
+        "triangles": 42,
+        "windows": 0,
+        "doors": 0
+      }
+    },
+    {
+      "ref": "T09",
+      "id": "VGIN:2316931",
+      "address": "520 Caroline Street",
+      "pin_latlon": [
+        38.29935711,
+        -77.4570875
+      ],
+      "purpose": "Small commercial lead on Caroline with a workshop proxy",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0199",
+        "tier": "simplified",
+        "style": "workshop",
+        "road": "Caroline St",
+        "triangles": 280,
+        "windows": 9,
+        "doors": 1
+      }
+    },
+    {
+      "ref": "T10",
+      "id": "VGIN:2321872",
+      "address": "2010 Princess Anne Street",
+      "pin_latlon": [
+        38.31261436,
+        -77.46802954
+      ],
+      "purpose": "Broader commercial lead with a previous entrance toward Bunker Hill",
+      "auxiliary_ids": [],
+      "earlier": {
+        "batch": "SM_Regional02_0148",
+        "tier": "simplified",
+        "style": "workshop",
+        "road": "Bunker Hill St",
+        "triangles": 378,
+        "windows": 12,
+        "doors": 1
+      }
+    }
+  ]
+}

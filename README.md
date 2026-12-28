@@ -14,13 +14,15 @@ For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Gam
 
 ## World expansion
 
-The [regional rollout](REGIONAL_BACKLOG.md) uses [R8i](tools/regional/rollout/R8i.md) as its local performance reference. The [R10 review](tools/regional/rollout/R10.md) covers what is included, rollback and source recovery. On the build machine, run `Saved/regional-rollout/R8i/Launch.cmd` for native 1080p TSR, or `Saved/regional-rollout/R8a/Launch.cmd` for rollback. These packages and the geographic inputs stay local. The [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md) are in Git.
+The [regional rollout](REGIONAL_BACKLOG.md) uses [R8i](tools/regional/rollout/R8i.md) as its local working build. Run `Saved/regional-rollout/R8i/Launch.cmd` for native 1080p TSR. See [R10](tools/regional/rollout/R10.md) for scope and source recovery. The package and geographic inputs stay local. The [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md) are in Git.
 
 Open **Content → World → Regional → L_RegionalStream** after pulling Git LFS. This [streamed level](tools/phase4b/streaming/README.md) is the earlier version in Git. The R8i package uses the same map name and includes the later regional changes. Press **Play** to start at Market Square. The editor may show only the always-loaded parts until you load a region. The game streams nearby buildings and shows simplified silhouettes farther away. Market Square remains the startup level.
 
 Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) and 37 individually editable exteriors on the [Germania–Progress](Art/World/GermaniaPilot/README.md) and [Germania–Elm](Art/World/ElmPilot/README.md) blocks take precedence over the original procedural buildings in the streamed level. The optional historical import and batch update tools use additional local inputs.
 
 The [building maturity guide](BLOCK_WORKFLOW.md#building-maturity) outlines how individual greyboxes progress to detailed exteriors. For new houses, see [when to use shared panels or a custom shell](BLOCK_WORKFLOW.md#choose-the-residential-assembly).
+
+The [parametric building studies](REGIONAL_BACKLOG.md#next-procedural-work) include the [48-building catalog](tools/regional/buildings/catalog/README.md), [ten example descriptions](tools/regional/buildings/transfer/README.md) and [four-house Unreal comparison](tools/regional/buildings/wolfe/README.md). Git contains the generators, editable descriptions, tests and results. The Wolfe Street houses were tested in a temporary build. Neither the editor level nor the local R8i reference includes those replacements.
 
 Open **Content → World → C3 → L_Fredericksburg** in Unreal and press **Play** to explore the [full greybox](PHASE_4C.md) between Route 1, Route 3 and the far bank of the Rappahannock.
 

@@ -16,6 +16,10 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 
 **Unused batch slots.** Trace the unused finish to its source mesh. Remove only empty slots in the owned copy, preserving shared finishes. Re-export and compare per-face material names and geometry outside the intended change. Slot numbers can shift.
 
+## Baking a modular house into one mesh
+
+At [Wolfe Street](../tools/regional/buildings/wolfe/README.md) each panel carried its own texture scale and offset. Apply them once before converting V and use fixed-UV finishes on the combined mesh. Leave instance data intact on pieces that still use the instance shader. Compare the source faces exactly. When Unreal merges coincident corners during build, check face count, order around each face, material and UVs against submitted corners. Verify shading in oblique views separately.
+
 ## Instances shift after reopening a level
 
 Compare the saved world transforms with the intended positions after loading the level in a fresh process. A whole group displaced by the negative of its actor origin points to a lost parent offset. A correct readback during import can miss this.
@@ -74,7 +78,21 @@ Open it in a clean checkout with Git LFS. A successful open can hide missing mat
 
 Compare the exported placements, texture hashes and buffers before retiring the old path. Use the documented NumPy version for binary comparisons. Switching from 2.5.5 to Blender's bundled 2.3.4 changed 20 of 158 building array hashes through rounding below 0.000000000001 m.
 
+## Local playtests
+
+Use an existing project for ordinary tests. When a packaged Win64 test is useful, run `python -B tools/regional/playtest.py plan` at the project root. Check the project and default map first. Substitute `cook` to build and `play` to launch. The [helper](../tools/regional/playtest.py) accepts `--project <path>` for a different working source. A cook can write project settings. Keep the protected R8i reference unchanged.
+
+Successive cooks reuse `Saved/LocalPlaytest/Windows`. The helper checks the previous package before replacement, stores play data outside it and blocks a second session during use. For a failed cook, inspect the pending marker and output before clearing the failed stage. Retire extra projects and comparison builds when the experiment ends.
+
+[Windows application rules](https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules) use the executable path. Reuse helps avoid repeat prompts. Standalone tests pass `-NoTraceServer -UDPMESSAGING_TRANSPORT_ENABLE=false` to reduce background services. UE 5.9 Development still opened trace control on TCP 1985 during an R8i test. A new path can still prompt. Omit these options when testing tracing or messaging.
+
 ## Check a packaged regional build
+
+**A cut removes the right number of triangles but leaves the wrong wall.** Compare the full owner array to the pinned triangle ranges for each ID before applying either the old or new mask. A one-triangle shift can preserve the total. The [R11E tests](../tools/regional/buildings/r11/test_trial_transfer.py) reject displaced owners and compare every surviving triangle, including its material and UVs. Re-exported meshes with reordered triangles need a fresh ownership map.
+
+**Siding stretches after transfer.** Check the material parent and read the instance data back from Unreal. R11E found the same mist finish on `M_Relief` and `M_Panel`. Only the panel path consumed the four UV values per instance. Solid colors and fixed UV meshes do not need those values.
+
+**A ray misses at a shared edge.** Check either side of the join and sweep a character-sized capsule. Compare with the untouched build. In [R11E](../tools/regional/rollout/R11.md), eight destination rays missed the exact terrain and road junction in both builds. Both surfaces supported the capsule. A wide gap, a height discontinuity or a blocked approach still warrants investigation. A static hit alone cannot establish walkability.
 
 **A material appears to have been replaced.** Compare the exact paths in the UnrealPak listings first. In the Windows [R9 trial](../tools/regional/rollout/R9.md), eight shared assets changed case alone, including `MI_Zinc` and `MI_zinc`. Check that each case-insensitive package name is unique on each side and the content hashes match before accepting a spelling difference. Investigate collisions or changed hashes separately. Keep original filenames for source control and case-sensitive targets.
 

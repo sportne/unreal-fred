@@ -7,3 +7,5 @@
 4. Repeat the flagged view and [block review](../BLOCK_WORKFLOW.md#integrate-and-review) in the reloaded level. Walk both approaches with neighboring buildings, fixtures and collision active. For each deferred check, record the build, paired views or route and outcome in the local review. Carry unresolved issues forward, including pre-existing gaps.
 
 For settled comparisons, check the first overhead frames for unloaded materials. At Germania two slate roofs showed checkerboards that cleared after warmup at the same camera poses. Keep cold-start evidence separately when assessing streaming. Investigate the material if the pattern persists.
+
+For procedural alternatives, judge the street view before reading measurements. A plausible draft can still lose to the existing building. In [R11](../tools/regional/rollout/R11.md#walking-height-review), Kenmore lost its upper windows despite a close roof fit. The Charles entrance improved even though the roof still differed from the scan by 1.59 m. Use measurements to diagnose the issue a player sees. A picture alone cannot establish collision or access.

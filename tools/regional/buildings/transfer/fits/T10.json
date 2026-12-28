@@ -1,0 +1,84 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 3,
+    "decisions": "Face the two shop entrances toward the paved forecourt. Use repeated arched heads above glazed doors and shorten the pads across the slope. Use wall sections for the brick base to keep brick sizes consistent.",
+    "limits": "Bay counts, glass proportions, colors and entrance heights are estimates. The freestanding pump canopy, sign lettering, merchandise and edge equipment are outside this comparison."
+  },
+  "evidence": {
+    "ref": "T10",
+    "id": "VGIN:2321872",
+    "address": "2010 Princess Anne Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.31261436&x=-77.46802954",
+    "source": "City EagleView obliques dated 2026-03-21 and 2026-03-26, reference only. VGIN Q4 2026 outlines, CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Long pale single-story strip facing the open lot. Dark masonry along the base, isolated left opening, two colored arch surrounds and wider banks of glass to the right.",
+      "Low light parapet, two flat roof fields separated near the midpoint, scattered equipment and a separate open forecourt canopy."
+    ],
+    "estimates": [
+      "Divide the roof at about 15 m with similar deck heights around 4.2 m. Roof equipment, sill and panel widths are approximate.",
+      "The kit uses a shallow fan above each glazed shop door as a stand-in for the curved trim. The far left opening reads as a single door. The interior layout and exact use of each bay are unknown."
+    ]
+  },
+  "surround": {
+    "ground": "lot", "focus": "market", "left": "corner", "right": "corner", "roof": "front"
+  },
+  "finishes": {
+    "front": "limewash", "left": "limewash", "right": "limewash", "rear": "limewash",
+    "sash": "ink", "trim": "ink", "leaf": "ink", "roof": "membrane", "cornice": "warm_white",
+    "glazing": "street_glass", "sill": "ink"
+  },
+  "patterns": {
+    "shop": {
+      "kind": "door", "width": 2.17, "height": 2.35, "depth": 0.21, "sidelites": 0.47,
+      "leaves": 1, "casing": true, "landing": {"depth": 0.6, "extra": 0.085, "finish": "cast"}
+    },
+    "fan": {
+      "kind": "round", "width": 2.17, "height": 0.94, "rise": 0.64, "panes": 3, "rows": 1,
+      "depth": 0.21, "hood": true, "casing": true, "sill": "ink", "trim": "barn_red", "lintel_finish": "barn_red"
+    },
+    "service": {"kind": "door", "width": 1.06, "height": 2.11, "depth": 0.13, "paneled": true},
+    "glass": {
+      "kind": "glass", "width": 2.07, "height": 1.57, "depth": 0.085, "panes": 2, "rows": 1,
+      "casing": false, "sill": "ink"
+    }
+  },
+  "volumes": [
+    {
+      "id": "shops", "box": [0, 0, 30.38, 8.8], "z": -1.24, "top": 4.19,
+      "walls": {
+        "front": [
+          {"use": "service", "at": [1.32], "z": 0.06},
+          {"use": "shop", "id": "market", "at": [7.24], "z": -0.18},
+          {"use": "shop", "id": "dining", "at": [26.66], "z": -0.18},
+          {"use": "fan", "at": [7.24, 26.66], "z": 2.35},
+          {"use": "glass", "at": [4.21, 10.25, 13.1], "z": 0.6},
+          {"use": "glass", "id": "display", "at": [18.66, 21.21, 23.76, 29.02], "z": 0.60, "set": {"width": 2.25, "panes": 2}}
+        ]
+      }
+    },
+    {"id":"base_end", "box":[0, -0.085, 0.77, 0], "z":-0.75, "top":0.47, "finish":"old_brick"},
+    {"id":"base_left", "box":[1.87, -0.085, 6.07, 0], "z":-0.75, "top":0.47, "finish":"old_brick"},
+    {"id":"base_center", "box":[8.41, -0.085, 25.49, 0], "z":-0.75, "top":0.47, "finish":"old_brick"},
+    {"id":"base_right", "box":[27.83, -0.085, 30.38, 0], "z":-0.75, "top":0.47, "finish":"old_brick"}
+  ],
+  "roofs": {
+    "strip": {
+      "box": [0, 0, 30.38, 8.8], "eave": 4.19,
+      "shape": {"kind": "flat", "parapet": 0.31,
+        "equipment": [[2.23, 4.92, 1.08, 1.36, 0.91], [7.78, 4.24, 1.57, 1.28, 0.92], [18.09, 4.29, 1.20, 1.48, 0.86], [22.31, 5.55, 1.68, 1.37, 1.05], [26.6, 5.61, 0.76, 0.78, 0.56]]}
+    }
+  },
+  "courses": {
+    "coping": {"finish": "brownstone", "boxes": [
+      [0, -0.095, 0.47, 0.77, 0, 0.513], [1.87, -0.095, 0.47, 6.07, 0, 0.513],
+      [8.41, -0.095, 0.47, 25.49, 0, 0.513], [27.83, -0.095, 0.47, 30.38, 0, 0.513]
+    ]},
+    "header": {"finish": "cast", "boxes": [[0, -0.072, 3.85, 30.38, 0, 4.045]]},
+    "divider": {"finish": "lead", "boxes": [[15.26, 0.18, 4.19, 15.46, 8.62, 4.41]]},
+    "arch_piers": {"finish": "barn_red", "boxes": [
+      [5.91, -0.112, -0.55, 6.07, 0, 2.66], [8.41, -0.112, -0.55, 8.57, 0, 2.66],
+      [25.33, -0.112, -0.56, 25.49, 0, 2.66], [27.83, -0.112, -0.56, 27.99, 0, 2.66]
+    ]}
+  }
+}

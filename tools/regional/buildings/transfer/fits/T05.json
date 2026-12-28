@@ -1,0 +1,80 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 2,
+    "decisions": "Use white siding, board shutters and a simple right stoop. Fit a dark flat cap to the shallow fall. Extend the path until its full width meets the measured sidewalk.",
+    "limits": "No single-pitch roof control. The shallow rear fall is lost. The skewed plan is squared. Rear openings, rooftop outliers and fine shutter detail are unresolved."
+  },
+  "evidence": {
+    "ref": "T05",
+    "id": "VGIN:2316941",
+    "address": "504 Sophia Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.2994243&x=-77.45578884",
+    "source": "City EagleView obliques dated 2026-03-17, 2026-03-26 and 2026-01-20, reference only. VGIN Q4 2026 footprints under CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Small two-story white sided house between a low garage at left and taller brick row at right. Black shutters, three upper sashes, two lower sashes and a plain off-white door on the right with a short stoop.",
+      "Dark nearly flat roof slopes back. Small side windows near mid-depth."
+    ],
+    "estimates": [
+      "Roof returns fall from about 5.8 m to 5.25 m above the sill. Estimate a level cap at 5.53 m with the raised edge toward Sophia. Model the narrow mapped tail as a lower addition. Its height, side window positions, sash divisions, shutter construction, foundation and path finish are provisional."
+    ]
+  },
+  "surround": {
+    "ground": "grass", "paving": [[3.78, -1.73, 5.27, 0]],
+    "focus": "entry", "left": "side", "right": "corner", "roof": "front"
+  },
+  "finishes": {
+    "front": "white", "right": "white", "rear": "white", "left": "white", "roof": "ink",
+    "cornice": "ink", "sash": "warm_white", "trim": "warm_white", "leaf": "trim", "sill": "warm_white"
+  },
+  "patterns": {
+    "entry": {
+      "kind": "door", "paneled": true, "width": 1.04, "height": 2.18, "casing": true, "depth": 0.12,
+      "landing": {"depth": 0.65, "extra": 0.36, "tread": 0.31, "finish": "cast", "rails": false}
+    },
+    "sash": {"kind": "sash", "pattern": "two_over_two", "width": 0.8, "height": 1.46, "depth": 0.085},
+    "side": {"kind": "sash", "pattern": "one_over_one", "width": 0.68, "height": 1.12, "depth": 0.085}
+  },
+  "volumes": [
+    {
+      "id": "house", "box": [0, 0, 5.489, 10.83], "z": -0.56, "top": 5.53,
+      "walls": {
+        "front": [
+          {"use": "entry", "at": [4.525], "z": 0},
+          {"use": "sash", "id": "lower", "at": [0.965, 2.745], "z": 0.69},
+          {"use": "sash", "id": "upper", "run": [0.965, 4.525, 3], "z": 3.47}
+        ],
+        "left": [{"use": "side", "at": [5.24], "z": 0.98, "repeat": [2, 2.78]}]
+      }
+    },
+    {"id": "tail", "box": [0.35, 10.83, 1.82, 13.39], "z": -0.25, "top": 2.63}
+  ],
+  "roofs": {
+    "house": {
+      "box": [0, 0, 5.489, 10.83], "eave": 5.53,
+      "shape": {
+        "kind": "flat", "parapet": 0.25, "flush": ["left", "right", "rear"],
+        "cornice": {"height": 0.155, "depth": 0.138}
+      }
+    },
+    "tail": {
+      "box": [0.35, 10.83, 1.82, 13.39], "eave": 2.63,
+      "shape": {"kind": "flat", "parapet": 0, "cornice": {"sides": ["left", "right", "rear"], "height": 0.13, "depth": 0.11}}
+    }
+  },
+  "attachments": {
+    "lower_1_l": {"kind": "board_shutter", "at": [0.167, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 0.69, "count": 3, "finish": "ink", "back": "dark"},
+    "lower_1_r": {"kind": "board_shutter", "at": [1.453, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 0.69, "count": 3, "finish": "ink", "back": "dark"},
+    "lower_2_l": {"kind": "board_shutter", "at": [1.947, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 0.69, "count": 3, "finish": "ink", "back": "dark"},
+    "lower_2_r": {"kind": "board_shutter", "at": [3.233, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 0.69, "count": 3, "finish": "ink", "back": "dark"},
+    "upper_1_l": {"kind": "board_shutter", "at": [0.167, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 3.47, "count": 3, "finish": "ink", "back": "dark"},
+    "upper_1_r": {"kind": "board_shutter", "at": [1.453, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 3.47, "count": 3, "finish": "ink", "back": "dark"},
+    "upper_2_l": {"kind": "board_shutter", "at": [1.947, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 3.47, "count": 3, "finish": "ink", "back": "dark"},
+    "upper_2_r": {"kind": "board_shutter", "at": [3.233, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 3.47, "count": 3, "finish": "ink", "back": "dark"},
+    "upper_3_l": {"kind": "board_shutter", "at": [3.727, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 3.47, "count": 3, "finish": "ink", "back": "dark"},
+    "upper_3_r": {"kind": "board_shutter", "at": [5.013, 0], "width": 0.31, "height": 1.46, "depth": 0.046, "z": 3.47, "count": 3, "finish": "ink", "back": "dark"}
+  },
+  "courses": {
+    "foundation": {"finish": "cast", "boxes": [[0, -0.024, -0.56, 5.489, 0, -0.045]]}
+  }
+}

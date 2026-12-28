@@ -1,0 +1,104 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 1,
+    "decisions": "Use a transverse slope toward Wolfe with a crossing rear ridge to keep the front eave low. Split the main house and lower rear extension at the measured drop near 14 m.",
+    "limits": "The roof has gabled sides in place of the main hip. The tree hides the entrance. Ground openings, post spacing and stack positions are estimates."
+  },
+  "evidence": {
+    "ref": "T04",
+    "id": "VGIN:2316871",
+    "address": "317 Wolfe Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29915029&x=-77.45957998",
+    "source": "City EagleView obliques dated 2026-01-20 on Wolfe and 2026-03-26 on the other side and roof, reference only. VGIN Q4 2026 footprints under CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Two-story white clapboard house with three upper sashes, black shutters and a full dark porch on light posts. Steps at the left lead toward an entrance partly screened by a tree.",
+      "The gray hipped roof has two brick stacks. A dark gable and a smaller stack cover a lower extension at the back."
+    ],
+    "estimates": [
+      "The porch extends toward the sidewalk from the main roof edge. A left door and two ground sashes follow the upper rhythm. A transverse gable approximates the street slope of the hip. Stack dimensions and locations, shutters, siding and porch details are inferred. Side and rear openings are unresolved."
+    ]
+  },
+  "surround": {
+    "ground": "grass",
+    "paving": [[0.56, -4.17, 1.92, -1.56]],
+    "focus": "entry",
+    "left": "corner",
+    "right": "corner",
+    "roof": "front"
+  },
+  "finishes": {
+    "front": "white", "left": "white", "right": "white", "rear": "white",
+    "roof": "slate", "sash": "ink", "leaf": "ink", "trim": "warm_white",
+    "cornice": "warm_white", "sill": "warm_white"
+  },
+  "patterns": {
+    "entry": {
+      "kind": "door", "width": 1.08, "height": 2.29, "depth": 0.165, "paneled": true, "casing": true,
+      "landing": {"depth": 1.62, "extra": 0.78, "tread": 0.295, "nose": "step_edge"}
+    },
+    "sash": {
+      "kind": "sash", "pattern": "one_over_one", "width": 0.98, "height": 1.78, "depth": 0.105
+    }
+  },
+  "volumes": [
+    {
+      "id": "house", "box": [0, 0, 6.926, 13.95], "z": -0.85, "top": 6.14,
+      "walls": {"front": [
+        {"use": "entry", "at": [1.24], "z": 0},
+        {"use": "sash", "id": "porch", "at": [3.46, 5.68], "z": 0.56},
+        {"use": "sash", "id": "upper", "run": [1.24, 5.68, 3], "z": 3.83}
+      ]}
+    },
+    {"id": "rear", "box": [0, 13.95, 6.926, 22.3], "z": -0.85, "top": 2.98},
+    {"id": "front_stack", "box": [1.18, 3.9, 1.72, 4.58], "z": 6.14, "top": 8.06, "finish": "brick"},
+    {"id": "middle_stack", "box": [4.67, 9.62, 5.23, 10.3], "z": 6.14, "top": 7.86, "finish": "brick"},
+    {"id": "rear_stack", "box": [2.04, 17.3, 2.49, 17.81], "z": 2.98, "top": 4.78, "finish": "brick"}
+  ],
+  "roofs": {
+    "main": {
+      "box": [0, 0, 6.926, 13.95], "eave": 6.14,
+      "shape": {"kind": "gable", "axis": "x", "rise": 1.41, "ridge": 4.8, "rear_start": 9.3, "rear_ridge": 3.18, "overhang": 0.235}
+    },
+    "rear": {
+      "box": [0, 13.95, 6.926, 22.3], "eave": 2.98,
+      "shape": {"kind": "gable", "axis": "y", "rise": 1.3, "ridge": 3.41, "overhang": 0.18, "flush": ["front"], "finishes": {"roof": "ink"}}
+    }
+  },
+  "attachments": {
+    "porch": {
+      "kind": "canopy", "at": [-0.04, 0], "z": 2.67, "width": 7.006, "depth": 1.775,
+      "rise": 0.43, "skin": "lead", "fascia": "warm_white"
+    },
+    "left_a": {"kind": "board_shutter", "at": [0.245, 0], "z": 3.83, "width": 0.4, "height": 1.78, "count": 4, "finish": "ink"},
+    "left_b": {"kind": "board_shutter", "at": [1.835, 0], "z": 3.83, "width": 0.4, "height": 1.78, "count": 4, "finish": "ink"},
+    "middle_a": {"kind": "board_shutter", "at": [2.465, 0], "z": 3.83, "width": 0.4, "height": 1.78, "count": 4, "finish": "ink"},
+    "middle_b": {"kind": "board_shutter", "at": [4.055, 0], "z": 3.83, "width": 0.4, "height": 1.78, "count": 4, "finish": "ink"},
+    "right_a": {"kind": "board_shutter", "at": [4.685, 0], "z": 3.83, "width": 0.4, "height": 1.78, "count": 4, "finish": "ink"},
+    "right_b": {"kind": "board_shutter", "at": [6.275, 0], "z": 3.83, "width": 0.4, "height": 1.78, "count": 4, "finish": "ink"}
+  },
+  "courses": {
+    "deck": {
+      "finish": "cast", "solid": true,
+      "boxes": [[0.03, -1.62, -0.85, 0.31, 0, -0.012], [2.17, -1.62, -0.85, 6.896, 0, -0.012]]
+    },
+    "posts": {
+      "finish": "warm_white",
+      "boxes": [
+        [0.115, -1.54, -0.012, 0.255, -1.4, 2.52],
+        [2.29, -1.54, -0.012, 2.43, -1.4, 2.52],
+        [4.5, -1.54, -0.012, 4.64, -1.4, 2.52],
+        [6.67, -1.54, -0.012, 6.81, -1.4, 2.52],
+        [0.04, -1.56, 2.52, 6.886, -1.38, 2.751]
+      ]
+    },
+    "stack_caps": {
+      "finish": "stone",
+      "boxes": [
+        [1.135, 3.855, 8.06, 1.765, 4.625, 8.165],
+        [4.625, 9.575, 7.86, 5.275, 10.345, 7.965],
+        [2, 17.26, 4.78, 2.53, 17.85, 4.875]
+      ]
+    }
+  }
+}

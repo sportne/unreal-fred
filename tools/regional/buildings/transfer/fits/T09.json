@@ -1,0 +1,84 @@
+{
+  "family": "urban",
+  "effort": {
+    "attempts": 1,
+    "decisions": "Use the front gable and centered entry seen from Caroline. Fit the square loft light and three small dormers on each slope.",
+    "limits": "Dormer caps use the kit's shed form. The long rear volume beyond the footprint is excluded. Unseen side and rear walls have no inferred openings."
+  },
+  "evidence": {
+    "ref": "T09",
+    "id": "VGIN:2316931",
+    "address": "520 Caroline Street",
+    "viewer": "https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.29935711&x=-77.4570875",
+    "source": "City EagleView obliques dated 2026-03-26, 2026-03-17 and 2026-01-20, reference only. VGIN Q4 2026 footprints under CC0. USGS 3DEP 2022-12-27, public domain.",
+    "observed": [
+      "Pale clapboard, one story and an attic. A small square divided light sits on the centerline of the steep gray front gable. Three small white dormers line each slope.",
+      "A dark door with a transom stands between two white-trimmed multipane sashes. Dark rails flank the steps to a shallow landing at the brick walk."
+    ],
+    "estimates": [
+      "Both main slopes in the 2022 returns suggest a ridge near local X 2.04 m, about 1.2 m left of the mapped center. The centered gable stays on the VGIN plan to preserve the narrower gap at right seen in 2026. The ridge height follows the high returns.",
+      "Dormer stations follow groups of elevated returns. Opening sizes, pane divisions, door panels, roof finish, stair dimensions, brick extent and threshold elevation are estimates."
+    ]
+  },
+  "surround": {
+    "ground": "lot",
+    "brick": [[2.22, -3.21, 4.261, 0]],
+    "focus": "entry",
+    "left": "corner",
+    "right": "corner",
+    "roof": "front"
+  },
+  "finishes": {
+    "front": "white",
+    "left": "white",
+    "right": "white",
+    "rear": "white",
+    "roof": "zinc",
+    "dormer": "white",
+    "sash": "warm_white",
+    "leaf": "rut",
+    "trim": "warm_white",
+    "cornice": "warm_white",
+    "sill": "warm_white"
+  },
+  "patterns": {
+    "entry": {
+      "kind": "door", "width": 1.12, "height": 2.45, "depth": 0.15,
+      "paneled": true, "transom": 0.36, "panes": 4, "casing": true, "sill": "cast",
+      "landing": {"depth": 0.79, "extra": 0.63, "tread": 0.32, "finish": "fired", "pavers": "brick", "rails": true}
+    },
+    "sash": {
+      "kind": "sash", "pattern": "six_over_six", "width": 1.04, "height": 1.8, "depth": 0.105
+    }
+  },
+  "volumes": [
+    {
+      "id": "front", "box": [0, 0, 6.481, 13.382], "z": -0.52, "top": 3.085,
+      "walls": {
+        "front": [
+          {"use": "entry", "at": [3.2405], "z": 0.37},
+          {"use": "sash", "at": [1.165, 5.316], "z": 1.02}
+        ]
+      }
+    }
+  ],
+  "roofs": {
+    "main": {
+      "box": [0, 0, 6.481, 13.382], "eave": 3.085,
+      "shape": {
+        "kind": "gable", "axis": "y", "rise": 3.925, "overhang": 0.165,
+        "loft": [
+          {"side": "front", "centers": [3.2405], "sill": 1.08, "width": 0.94, "height": 0.94, "pattern": "nine"}
+        ],
+        "dormers": [
+          {"side": "left", "center": 2.24, "level": 1, "width": 0.68, "height": 0.90, "inset": 1.03, "sill": 1.71, "pitch": 0.16, "pattern": "six"},
+          {"side": "left", "center": 7.10, "level": 1, "width": 0.68, "height": 0.90, "inset": 1.03, "sill": 1.71, "pitch": 0.16, "pattern": "six"},
+          {"side": "left", "center": 11.75, "level": 1, "width": 0.68, "height": 0.90, "inset": 1.03, "sill": 1.71, "pitch": 0.16, "pattern": "six"},
+          {"side": "right", "center": 2.24, "level": 1, "width": 0.68, "height": 0.90, "inset": 1.03, "sill": 1.71, "pitch": 0.16, "pattern": "six"},
+          {"side": "right", "center": 7.10, "level": 1, "width": 0.68, "height": 0.90, "inset": 1.03, "sill": 1.71, "pitch": 0.16, "pattern": "six"},
+          {"side": "right", "center": 11.75, "level": 1, "width": 0.68, "height": 0.90, "inset": 1.03, "sill": 1.71, "pitch": 0.16, "pattern": "six"}
+        ]
+      }
+    }
+  }
+}
