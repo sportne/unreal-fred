@@ -1,0 +1,28 @@
+{
+  "status": "R16 visual proposal only. Pair with the Lee wells. No automatic planting approval or trunk collision.",
+  "reference": "foliage.md",
+  "placements": [
+    {
+      "id": "Lee_713_tree",
+      "site": "VGIN:2311747",
+      "mesh": "/Game/Streetscape/SM_Fred_StreetTree",
+      "xyz_m": [-422.885327, -620.627927, 15.979809],
+      "yaw_deg": 240,
+      "scale": [1, 1, 1.04],
+      "observed": "2026-03-26 east view records a tree crossing the middle of the porch. USGS 2022 high returns extend over the sidewalk.",
+      "inferred": "Summer crown, height and base. A curbside grass strip appears in March 2026 views and is absent from the model.",
+      "proposed": "Move the stem inland of the high returns to preserve the walk and leave the left approach open."
+    },
+    {
+      "id": "Lee_715_tree",
+      "site": "VGIN:2311760",
+      "mesh": "/Game/Streetscape/SM_Fred_StreetTree",
+      "xyz_m": [-427.379598, -611.393112, 15.420782],
+      "yaw_deg": 30,
+      "scale": [0.96, 0.96, 1],
+      "observed": "USGS 2022 high returns form a separate cluster near the north end of the frontage. March 2026 visual checks show dense foliage left of the front and steps at right.",
+      "inferred": "One tree for this cluster. Stem, species, height and summer canopy are uncertain.",
+      "proposed": "Test a slightly narrower tree left of the gable and retain the right approach."
+    }
+  ]
+}

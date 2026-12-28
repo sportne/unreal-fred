@@ -1,0 +1,61 @@
+{
+  "status": "R16 Lee Avenue visual proposal only. Pair with foliage.json. No new collision.",
+  "reference": "street.md",
+  "road": "VGIN_RCL:353652",
+  "placements": [
+    {
+      "id": "Lee_south_post",
+      "mesh": "/Game/Streetscape/SM_Fred_TimberPole",
+      "xyz_m": [-413.689573, -643.811224, 16.562772],
+      "yaw_deg": 62.249678,
+      "scale": [1, 1, 0.78],
+      "station_m": 86,
+      "observed": "Roadside lamp by 707–709, south of the large tree."
+    },
+    {
+      "id": "Lee_south_arm",
+      "host": "Lee_south_post",
+      "mesh": "/Game/Streetscape/SM_Fred_RoadwayArm",
+      "xyz_m": [-413.784266, -643.861045, 24.162772],
+      "yaw_deg": 62.249678,
+      "scale": [1, 1, 1]
+    },
+    {
+      "id": "Lee_north_post",
+      "mesh": "/Game/Streetscape/SM_Fred_TimberPole",
+      "xyz_m": [-432.314353, -608.411823, 15.505514],
+      "yaw_deg": 62.249678,
+      "scale": [1, 1, 0.78],
+      "station_m": 126,
+      "observed": "Roadside lamp near the south end of 717."
+    },
+    {
+      "id": "Lee_north_arm",
+      "host": "Lee_north_post",
+      "mesh": "/Game/Streetscape/SM_Fred_RoadwayArm",
+      "xyz_m": [-432.409046, -608.461644, 23.105514],
+      "yaw_deg": 62.249678,
+      "scale": [1, 1, 1]
+    },
+    {
+      "id": "Lee_713_soil",
+      "host": "Lee_713_tree",
+      "mesh": "/Game/Streetscape/SM_Fred_TreeWellStrip",
+      "xyz_m": [-422.885327, -620.627927, 15.980737],
+      "pitch_deg": -1.717563,
+      "yaw_deg": -117.750322,
+      "roll_deg": 1.649999,
+      "scale": [1, 1, 1]
+    },
+    {
+      "id": "Lee_715_soil",
+      "host": "Lee_715_tree",
+      "mesh": "/Game/Streetscape/SM_Fred_TreeWellStrip",
+      "xyz_m": [-427.379598, -611.393112, 15.421282],
+      "pitch_deg": -3.298768,
+      "yaw_deg": -117.750322,
+      "roll_deg": 4.395417,
+      "scale": [1, 1, 1]
+    }
+  ]
+}

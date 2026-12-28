@@ -7,12 +7,16 @@ The [1.22-hectare block](data/market-square.geojson) lies between William, Carol
 ## Open the project
 
 1. Install Git LFS and run `git lfs install`. After cloning, run `git lfs pull` at the repository root to fetch Blender scenes and Unreal packages.
-2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**.
+2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**. The [developer menu](Plugins/FredDevMenu/README.md) uses a native project plugin. Building it on a fresh checkout needs the Unreal Windows C++ toolchain.
 3. Press **Play** and use **WASD** and the mouse. The sky runs an eight-minute day and a separate three-minute cloud cover cycle. To fly in the editor, hold the right mouse button and use **WASD** and **Q/E**.
+
+Press **F10** during local play to travel, switch between walking and flight, hold the sky at a preset, or inspect timing and visibility. **Esc** closes the panel. These controls are available in new development builds. The existing R8i executable is unchanged.
 
 For the latest [Market Square surroundings](tools/phase4b/README.md), open `/Game/World/MarketStreets/Context/L_MarketContext` and press **Play**. This separate level combines the street fixtures with the revised building greyboxes. Main remains the default.
 
 ## World expansion
+
+The [regional roadmap](REGIONAL_BACKLOG.md#production-and-city-systems) tracks residential production. The [R12C playtest](tools/regional/buildings/production/Arc/README.md) includes upgrades at 133 of the first 200 addresses plus 324 Wolfe. After staging it, run `python -B tools/regional/playtest.py play` and use **F10** in `L_RegionalStream`. The [recovery plan](tools/regional/buildings/production/Core/recovery.md) covers the 67 remaining addresses. The [Lee Avenue planting and lamp trial](tools/regional/streetscene/street.md) uses a separate visual comparison. The installed levels and R8i reference remain intact.
 
 The [regional rollout](REGIONAL_BACKLOG.md) uses [R8i](tools/regional/rollout/R8i.md) as its local working build. Run `Saved/regional-rollout/R8i/Launch.cmd` for native 1080p TSR. See [R10](tools/regional/rollout/R10.md) for scope and source recovery. The package and geographic inputs stay local. The [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md) are in Git.
 

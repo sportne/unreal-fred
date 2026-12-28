@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downtown Fredericksburg</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  --ink:#163e34; --muted:#596962; --paper:#f9f7ef; --line:#c8cec2; --rust:#994329;
+  --serif:Georgia,"Times New Roman",serif;
+  font:15px/1.45 "Segoe UI",Arial,sans-serif;
+  color:var(--ink); background:var(--paper)
+}
+body { margin:0 auto; max-width:2100px; padding:0 clamp(16px,3vw,60px) 26px }
+h1, p { margin:0 }
+button, select { cursor:pointer; color:inherit; font:inherit }
+button { border:0; background:none; padding:0 }
+button, .arrows, .switch, header, nav, .tools, .legend, .bar, .brand, .under {
+  display:flex; align-items:center
+}
+button { justify-content:center }
+button:focus-visible, .picker:focus-within { outline:3px solid #ce7632; outline-offset:3px }
+svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.65 }
+.caps { text-transform:uppercase; font-weight:650; font-size:11px; letter-spacing:.14em }
+header, nav, .legend, .bar, .under { justify-content:space-between; gap:16px }
+header { padding:16px 0; border-bottom:1px solid var(--ink) }
+.brand { gap:12px; font:24px var(--serif); letter-spacing:-.035em }
+.map { width:26px; height:30px; display:grid; grid-template-columns:1fr 1fr; gap:3px }
+.map i { background:var(--ink) }
+.map i:nth-child(3) { background:none; border:1px solid }
+.map i.active { background:var(--rust); border:none }
+header .caps { color:var(--muted); text-align:right }
+nav { padding:19px 0 15px }
+.place { min-width:0 }
+.region { color:var(--muted); font-size:13px }
+#block { color:var(--rust); margin-right:12px }
+.picker { width:fit-content; max-width:100%; position:relative; display:flex; align-items:center; gap:13px }
+.picker:hover { color:var(--rust) }
+.picker svg { flex:none; width:24px; height:24px }
+h1 { font:normal clamp(30px,3.2vw,56px)/1.2 var(--serif); letter-spacing:-.04em }
+select { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+.tools { gap:clamp(10px,2vw,36px); flex:none }
+.arrows { gap:12px; font-size:14px; font-variant-numeric:tabular-nums }
+.arrows button, #close { width:40px; height:40px; border:1px solid var(--line); border-radius:50% }
+.switch { border-radius:5px; border:1px solid var(--line); padding:3px }
+.switch button { padding:0 15px; height:32px; font-size:14px; font-weight:550; border-radius:3px }
+button:hover { background:#72847422 }
+.switch [aria-pressed=true] { color:var(--paper); background:var(--ink) }
+#pictures { display:grid; margin:auto; grid-template-columns:1fr; max-width:calc((100svh - 225px) * var(--ratio)) }
+#pictures.pair { grid-template-columns:1fr 1fr; gap:14px; max-width:calc((100svh - 225px) * var(--ratio) * 2 + 14px) }
+.frame { display:block; width:100%; min-width:0; cursor:zoom-in; text-align:left }
+.frame[hidden] { display:none }
+.frame:hover { color:var(--rust); background:none }
+.legend { margin-bottom:6px; font-size:13px }
+.legend b { margin-right:8px }
+.legend svg { width:16px; height:16px }
+.frame img { display:block; width:100%; height:auto; background:#dbddd5 }
+.under { padding:14px 0 21px; font:clamp(17px,1.35vw,23px)/1.35 var(--serif) }
+.hint { font:13px/1.5 "Segoe UI",Arial,sans-serif; color:var(--muted); flex:none }
+.route { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; padding:4px 0 17px }
+.route a { text-underline-offset:4px; color:inherit; font-weight:500; text-decoration-color:var(--line) }
+.route a:hover, .route a[aria-current=true] { color:var(--rust); text-decoration-color:currentColor }
+footer { display:grid; grid-template-columns:1fr 1fr; gap:4vw; border-top:1px solid var(--line);
+  padding:16px 0; font-size:14px; color:var(--muted); text-wrap:pretty }
+footer strong { font-weight:600; color:var(--ink) }
+body:has(dialog[open]) { overflow:hidden }
+dialog {
+  --ink:#f9f7ef; --paper:#122821; --line:#537168; color:var(--ink); background:var(--paper);
+  width:100%; max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0
+}
+dialog[open] { display:flex; flex-direction:column }
+.bar { padding:12px 20px }
+#detail { font:22px var(--serif); margin-right:auto }
+#close { flex:none }
+#viewport { background:#091b15; flex:1; min-height:0; overflow:auto; scrollbar-color:#677c73 #091b15 }
+#viewport:not(.zoomed) { overflow:hidden }
+#viewport.zoomed { cursor:grab; touch-action:none }
+#viewport.grabbing { cursor:grabbing }
+#canvas { width:max-content; min-width:100%; min-height:100%; display:grid; place-items:center }
+#large { display:block; user-select:none }
+dialog p { text-align:center; color:#cedbd3; font-size:13px; padding:8px }
+@media (max-width:980px) {
+  nav { display:grid; gap:10px; grid-template-columns:100% }
+  .tools { justify-content:space-between }
+  #pictures, #pictures.pair { max-width:none }
+  .under { align-items:start; flex-direction:column; gap:6px }
+  .bar { flex-wrap:wrap; gap:8px }
+  #detail { width:100%; font-size:18px }
+}
+@media (max-width:700px) {
+  header { padding:12px 0 }
+  .brand { font-size:19px; line-height:1.05; gap:9px }
+  .map { flex:none; width:20px; height:24px }
+  header .caps { font-size:10px; letter-spacing:.08em }
+  nav { padding:12px 0 }
+  .region { font-size:12px }
+  h1 { font-size:27px }
+  .arrows { gap:6px; font-size:12px }
+  .arrows button, #close { width:36px; height:36px }
+  .tools { flex-wrap:wrap }
+  .switch button { font-size:13px; padding:0 9px }
+  #pictures.pair, footer { grid-template-columns:1fr }
+  .legend { margin-bottom:3px }
+  .bar { padding:8px }
+  #detail { width:calc(100% - 46px); order:-2 }
+  #close { order:-1 }
+  dialog .arrows span { display:none }
+  .hint { display:none }
+}
+@media (max-height:500px) {
+  #pictures, #pictures.pair { max-width:none }
+  dialog p { display:none }
+  .bar { padding:6px }
+}
+</style>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <path id="expand" d="M3 10V3h7m11 11v7h-7M3 3l7 7m11 11-7-7"/>
+    <path id="arrow" d="M3 12h18m-8-8 8 8-8 8"/>
+  </defs>
+</svg>
+<header>
+  <div class="brand">
+    <span class="map" aria-hidden="true"><i data-area="A"></i><i data-area="B"></i><i data-area="MS"></i><i data-area="C"></i></span>
+    Downtown Fredericksburg
+  </div>
+  <div class="caps">R12C &nbsp; / &nbsp; Blocks01 · <span id="trial"></span></div>
+</header>
+<main>
+  <nav aria-label="View selection">
+    <div class="place">
+      <div class="region"><span class="caps" id="block"></span><span id="bounds"></span></div>
+      <div class="picker">
+        <h1 id="title" aria-live="polite"></h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8"/></svg>
+        <select id="locations" aria-label="Choose a viewpoint"></select>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="arrows">
+        <button data-step="-1" aria-label="Previous view" title="Previous view (←)"><svg viewBox="0 0 24 24"><use href="#arrow" transform="rotate(180 12 12)"/></svg></button>
+        <span class="counter"></span>
+        <button data-step="1" aria-label="Next view" title="Next view (→)"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="switch" role="group" aria-label="Comparison">
+        <button data-mode="pair" title="Side by side (P)">Pair</button>
+        <button data-mode="before" title="Before (B)">Before</button>
+        <button data-mode="after" title="After (A)">After</button>
+      </div>
+    </div>
+  </nav>
+  <div id="pictures">
+    <button class="frame" id="before">
+      <span class="legend"><span><b class="caps">Before</b>R12C</span><svg viewBox="0 0 24 24"><use href="#expand"/></svg></span>
+      <img alt="">
+    </button>
+    <button class="frame" id="after">
+      <span class="legend"><span><b class="caps">After</b>Blocks01</span><svg viewBox="0 0 24 24"><use href="#expand"/></svg></span>
+      <img alt="">
+    </button>
+  </div>
+  <div class="under">
+    <p id="caption"></p>
+    <span class="hint">← → Change view &nbsp; · &nbsp; Click an image to enlarge</span>
+  </div>
+  <div class="route" aria-label="Jump to another part of the walk" role="navigation"></div>
+</main>
+<footer>
+  <p><strong>Three blocks near Market Square.</strong> 57 address records span 22 footprint IDs.
+    The team revised <span id="exteriors"></span> building groups and kept one gallery and nine smaller structures.
+    The streets gained <span id="planting"></span> and <span id="fixtures"></span> fixtures.</p>
+  <p><strong>Unreal preview.</strong> Each pair shares a camera. Clouds and shadows move during the tour.
+    City EagleView observations from March 17 and 26, 2026 informed the layout. Signs and merchandise are illustrative.
+    The installed playtest and collision are unchanged.</p>
+</footer>
+<dialog aria-labelledby="detail">
+  <div class="bar">
+    <div id="detail" aria-live="polite"></div>
+    <div class="switch" role="group" aria-label="Enlarged image">
+      <button data-side="before">Before</button>
+      <button data-side="after">After</button>
+    </div>
+    <div class="switch" role="group" aria-label="Zoom">
+      <button data-scale="0" autofocus>Fit</button>
+      <button data-scale="1">100%</button>
+      <button data-scale="2">200%</button>
+    </div>
+    <button id="close" aria-label="Close enlarged view" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="viewport" tabindex="0" aria-label="Zoomed view, drag or use Shift and arrows to pan">
+    <div id="canvas"><img id="large" alt="" draggable="false"></div>
+  </div>
+  <p>Drag to pan when zoomed &nbsp; · &nbsp; B / A to switch &nbsp; · &nbsp; Esc to close</p>
+</dialog>
+<script>
+"use strict";
+const data = /*GALLERY*/;
+const { views, groups, size:[w,h] } = data;
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+const picker = $("#locations"), dialog = $("dialog"), port = $("#viewport"), image = $("#large");
+let index, mode, side, scale = 0;
+$("#trial").textContent = views.length + " views";
+$("#exteriors").textContent = data.exteriors;
+$("#planting").textContent = data.trees + " trees, " + data.plants + " low plants";
+$("#fixtures").textContent = data.fixtures;
+$("#pictures").style.setProperty("--ratio", w / h);
+$(".bar").prepend($(".arrows").cloneNode(true));
+const stops = [
+  ["RiverHigh","Overview"],["William","William shops"],["GardenHigh","Amelia garden"],
+  ["Caroline","Caroline north"],["LotHigh","Sophia lot"],["Exchange","Caroline south"],
+  ["Wharf","Garage row"],["MS01","Market Square"]];
+for (const [id,label] of stops) {
+  if (!views.some(v => v[1] === id)) continue;
+  const link = document.createElement("a");
+  link.dataset.anchor = id;
+  link.textContent = label;
+  $(".route").append(link);
+}
+for (const [key, [label,bounds]] of Object.entries(groups)) {
+  const group = document.createElement("optgroup");
+  group.label = label + " · " + bounds;
+  for (const [area,id,name] of views) {
+    if (area === key) group.append(new Option(name, id));
+  }
+  if (group.children.length) picker.append(group);
+}
+function pressed(attribute, value) {
+  for (const button of all("[data-" + attribute + "]")) {
+    button.setAttribute("aria-pressed", button.dataset[attribute] === String(value));
+  }
+}
+function render() {
+  const [key, comparison] = location.hash.slice(1).split("/");
+  index = Math.max(0, views.findIndex(row => row[1] === key));
+  mode = ["after","before"].includes(comparison) ? comparison : "pair";
+  const [area,id,name,caption] = views[index];
+  picker.value = id;
+  document.title = name + " · Downtown Fredericksburg";
+  $("#block").textContent = groups[area][0];
+  $("#bounds").textContent = groups[area][1];
+  $("#title").textContent = name;
+  $("#caption").textContent = caption;
+  for (const link of all("[data-anchor]")) {
+    link.href = "#" + link.dataset.anchor + "/" + mode;
+    link.setAttribute("aria-current", String(link.dataset.anchor === id));
+  }
+  for (const cell of all("[data-area]")) {
+    cell.classList.toggle("active", area === "all" ? cell.dataset.area !== "MS" : area === cell.dataset.area);
+  }
+  for (const count of all(".counter")) {
+    count.textContent = String(index + 1).padStart(2,"0") + " / " + views.length;
+  }
+  pressed("mode", mode);
+  $("#pictures").className = mode;
+  for (const frame of all(".frame")) {
+    frame.hidden = mode !== "pair" && mode !== frame.id;
+    frame.setAttribute("aria-label", "Enlarge " + name + ", " + frame.id);
+    const img = frame.querySelector("img");
+    img.width = w;
+    img.height = h;
+    img.src = frame.id + "/" + id + ".png";
+  }
+  if (dialog.open) showSide(side);
+}
+function jump(id, comparison) {
+  location.hash = id + "/" + comparison;
+}
+function step(n) {
+  jump(views[(index + n + views.length) % views.length][1], mode);
+}
+window.addEventListener("hashchange", render);
+picker.onchange = () => {
+  jump(picker.value, mode);
+  picker.blur();
+};
+for (const b of all("[data-step]")) b.onclick = () => step(Number(b.dataset.step));
+for (const b of all("[data-mode]")) b.onclick = () => jump(views[index][1], b.dataset.mode);
+
+// The two captures share one scroll position and identical dimensions.
+function showSide(value) {
+  side = value;
+  pressed("side", side);
+  $("#detail").textContent = views[index][2];
+  image.alt = views[index][2] + ", " + side;
+  image.src = $("#" + side + " img").src;
+}
+function zoom(value) {
+  const x = (port.scrollLeft + port.clientWidth / 2) / port.scrollWidth;
+  const y = (port.scrollTop + port.clientHeight / 2) / port.scrollHeight;
+  scale = value;
+  pressed("scale", scale);
+  port.classList.toggle("zoomed", scale > 0);
+  const factor = scale || Math.min(port.clientWidth / w, port.clientHeight / h);
+  image.width = Math.floor(w * factor);
+  image.height = Math.floor(h * factor);
+  port.scrollTo(x * port.scrollWidth - port.clientWidth / 2, y * port.scrollHeight - port.clientHeight / 2);
+}
+for (const frame of all(".frame")) {
+  frame.onclick = () => {
+    showSide(frame.id);
+    dialog.showModal();
+    zoom(0);
+  };
+}
+for (const b of all("[data-side]")) b.onclick = () => showSide(b.dataset.side);
+for (const b of all("[data-scale]")) b.onclick = () => zoom(Number(b.dataset.scale));
+$("#close").onclick = () => dialog.close();
+window.onresize = () => { if (dialog.open && !scale) zoom(0) };
+port.onpointerdown = event => {
+  if (!scale || event.button !== 0) return;
+  port.setPointerCapture(event.pointerId);
+  port.classList.add("grabbing");
+  const x = port.scrollLeft + event.clientX, y = port.scrollTop + event.clientY;
+  port.onpointermove = e => port.scrollTo(x - e.clientX, y - e.clientY);
+};
+port.onlostpointercapture = () => {
+  port.classList.remove("grabbing");
+  port.onpointermove = null;
+};
+document.onkeydown = event => {
+  if (event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
+  const key = event.key.toLowerCase();
+  if (dialog.open && event.shiftKey && key.startsWith("arrow")) {
+    port.scrollBy(({arrowleft:-80,arrowright:80})[key] || 0, ({arrowup:-80,arrowdown:80})[key] || 0);
+  } else if (key === "arrowleft" || key === "arrowright") {
+    step(key === "arrowleft" ? -1 : 1);
+  } else if (["a","b","p"].includes(key)) {
+    const next = {a:"after",b:"before",p:"pair"}[key];
+    if (dialog.open && key !== "p") showSide(next);
+    else {
+      dialog.close();
+      jump(views[index][1], next);
+    }
+  } else if (dialog.open && ["0","1","2"].includes(key)) zoom(Number(key));
+  else return;
+  event.preventDefault();
+};
+render();
+</script>
+</html>

@@ -12,6 +12,8 @@
 
 Start with [StreetTree and BroadTree plus the two well shapes](../phase4a/placements.json). Add a spreading mature shade tree, tall irregular woodland tree, forked river tree, evergreen, young tree, hedge and loose shrub forms as evidence warrants. Vary branching and crown outline before tint. The [watershed plan, §3.1](https://www.fredericksburgva.gov/DocumentCenter/View/394/Fredericksburg-Watershed-Property-Management-Plan#page=18) suggests river birch, sycamore and rocky bars as regional references. Verify the reach and water stage before marking exposed rock. Keep sand, gravel finishes and low vegetation with [ground cover](ground-cover.md).
 
+**A hedge floats even though its lowest vertex touches the soil.** An overhanging leaf can set the bottom of the bounding box. When fitting the [Lee planting forms](../regional/streetscene/lowplants.md), check the woody stem bases separately and limit the downward reach of folded leaf cards. Removing that limit raised stems by 2.72 cm in hedge seed 10. The seed 16 shrub alone hid the problem. [Test several seeds](../regional/streetscene/test_lowplants.py). Grass blades and trailing leaves can touch soil by design.
+
 ## What the sources can locate
 
 - [Phase 4C](../phase4c/greybox.py) estimates cover from tall returns in 20 m cells. The 23,599 `canopy:i:j` IDs in the C1–C3 registries have deliberately offset crown centers. Each may represent several trees, part of one crown or a false detection.
@@ -21,6 +23,8 @@ Start with [StreetTree and BroadTree plus the two well shapes](../phase4a/placem
 - The [city's March 2025 Tree Viewer announcement](https://www.fredericksburgva.gov/DocumentCenter/View/29428/News-Release-Fredericksburg-Launches-Public-Tree-Inventory-Management-Program-31725) describes city-maintained trees and vacant planting sites. Private trees can be missing. Use the viewer and obliques only to flag questions. Sidewalk permission excludes tree data. Keep city records out of placement inputs. Record independent, permitted evidence, capture date, rights and confidence per feature or stand.
 
 ## Choose a placement
+
+**Check the trunk independently of the crown.** At [713 Lee](../regional/streetscene/foliage.md), dropping a stem straight down from the highest return would put it on concrete. The visible planting strip is missing from the modeled street. The preview tests a position behind the walk and records that offset as an estimate. At 715 the peak falls off the concrete, but it still cannot prove the stem position. Recheck the scaled branches against the walk and facade in either case.
 
 1. **Lock** authored planting first. Convert [4A street coordinates](../phase3m/pilot.py) to local east/north metres. Preserve existing IDs and every reviewed move or deletion.
 2. **Screen individuals.** Start with every well, row, isolated crown and conspicuous silhouette, plus features within 5 m of a path, entrance or street edge or overhanging one. Check dated ground views against corners, well centers and curb stations. Confirm a base by a field measurement or a second independent view. Fit crown width and height separately. Flag hidden bases and conflicting dates for review. Leave uncertain pinch points empty. A distant tree framing a landmark still qualifies.
