@@ -31,14 +31,31 @@ def plan(project):
     asset = project.parent / "Content" / (level.removeprefix("/Game/") + ".umap")
     if not asset.is_file():
         raise FileNotFoundError(asset)
-    return stage.playtest_command(project, level)
+    cmd = stage.playtest_command(project, level)
+    if (project.parent / "Plugins/FredDevMenu/FredDevMenu.uplugin").is_file():
+        # Project runtime modules require a native game target. Keep the
+        # content-only path available for the original regional experiments.
+        cmd.remove("-nocompileeditor")
+        cmd.extend(["-build", "-UbtArgs=-NoUBA -WaitMutex"])
+    return cmd
+
+
+def game_command(root):
+    """Launch the inner game directly, with the project only for generic UnrealGame."""
+    native = root / "Fredericksburg/Binaries/Win64/Fredericksburg.exe"
+    content = root / "Engine/Binaries/Win64/UnrealGame.exe"
+    if native.is_file() and native.stat().st_size:
+        return [native]
+    if content.is_file() and content.stat().st_size:
+        return [content, r"..\..\..\Fredericksburg\Fredericksburg.uproject"]
+    raise FileNotFoundError(f"No Development game executable under {root}")
 
 
 def fingerprint():
     root = stage.LOCAL_PLAYTEST / "Windows"
+    game_command(root)
     required = [
         "Fredericksburg.exe",
-        "Engine/Binaries/Win64/UnrealGame.exe",
         "Fredericksburg/Content/Paks/Fredericksburg-Windows.utoc",
         "Fredericksburg/Content/Paks/Fredericksburg-Windows.ucas",
         "Fredericksburg/Content/Paks/Fredericksburg-Windows.pak",
@@ -71,14 +88,26 @@ def exclusive():
 def cook(project):
     cmd = plan(project)
     marker = stage.current_playtest()
+    previous = marker.read_text().strip() if marker.exists() else None
     marker.write_text("pending local cook\n")
     print("Staging in", stage.LOCAL_PLAYTEST, flush=True)
-    subprocess.run(
-        cmd, cwd=stage.REPO, check=True, creationflags=subprocess.CREATE_NO_WINDOW
-    )
+    try:
+        subprocess.run(
+            cmd, cwd=stage.REPO, check=True, creationflags=subprocess.CREATE_NO_WINDOW
+        )
+    except subprocess.CalledProcessError:
+        # A compile failure can precede staging. Only restore the marker if the
+        # verified package is still entirely intact, or no output ever appeared.
+        root = stage.LOCAL_PLAYTEST / "Windows"
+        if previous and root.is_dir() and stage.digest(stage.inventory(root, True)) == previous:
+            marker.write_text(previous + "\n")
+        elif previous is None and not root.exists():
+            marker.unlink()
+        raise
     value = fingerprint()
     marker.write_text(value + "\n")
     print("Ready", value[:16])
+    return value
 
 
 @exclusive()

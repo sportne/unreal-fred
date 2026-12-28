@@ -5,6 +5,7 @@
     "Description": "Fredericksburg, Virginia | Market Square",
     "Plugins": [
         { "Name": "ArchVisCharacter", "Enabled": true },
+        { "Name": "FredDevMenu", "Enabled": true, "Optional": true, "PlatformAllowList": ["Win64"], "TargetAllowList": ["Editor", "Game"], "TargetConfigurationDenyList": ["Shipping", "Test"] },
         { "Name": "AndroidFileServer", "Enabled": false },
         { "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"] },
         { "Name": "EditorToolset", "Enabled": true, "TargetAllowList": ["Editor"] },

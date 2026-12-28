@@ -1,0 +1,20 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0",
+    "FriendlyName": "Fredericksburg Developer Menu",
+    "Description": "Local F10 exploration controls for the Fredericksburg game viewport.",
+    "Category": "Development",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Modules": [
+        {
+            "Name": "FredDevMenu",
+            "Type": "RuntimeNoCommandlet",
+            "LoadingPhase": "PostEngineInit",
+            "PlatformAllowList": ["Win64"],
+            "TargetAllowList": ["Editor", "Game"],
+            "TargetConfigurationDenyList": ["Shipping", "Test"]
+        }
+    ]
+}
