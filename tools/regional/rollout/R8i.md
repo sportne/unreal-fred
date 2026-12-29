@@ -1,6 +1,6 @@
 # R8i · Regional performance reference
 
-Run `Saved/regional-rollout/R8i/Launch.cmd` on the build machine. The packaged map is `/Game/World/Regional/L_RegionalStream`. The [R8b measurements](R8b.md) provide the comparison for collision and terrain. The main project still opens Market Square. The [R10 review](R10.md) covers source recovery and the scope of a future integration.
+**Historical benchmark.** The [combined city](../baseline/README.md) includes this work. Launch it with `python -B tools/regional/playtest.py play --city`. The numbers below compare the original R8i build with [R8b](R8b.md).
 
 ## What changed
 
@@ -8,7 +8,7 @@ Run `Saved/regional-rollout/R8i/Launch.cmd` on the build machine. The packaged m
 - [R8d](R8d.md) loads generated trunk collision in 150 m cells within 180 m of the player. Distant simulation that depends on trunks will need its own streaming sources or collision model.
 - [R8g](R8g.md) streams 120 visible sections on a 252 m grid with a 1 km range on C314 and C320 only. Original continuous terrain collision stays loaded. Thirty coarse patches preserve the distant ground and riverbed. Keep full curbs and gutters. [R8h](R8h.md) is the resident alternative if distant road changes become distracting.
 
-The cooked build preserved all 5,219 streaming assignments from R8d and all 1,078 persistent assignments. The 120 terrain cell IDs matched R8g. The package has 41 files, 1,726,780,545 bytes, 71.14 MiB more than R8b. File manifest digest starts with `323d2031c3d3b3c2`. The local staged source is `Saved/regional-rollout/R8i/region`. Keep the source and package separate from scratch captures.
+The cooked build preserved all 5,219 streaming assignments from R8d and all 1,078 persistent assignments. The 120 terrain cell IDs matched R8g. The package has 41 files, 1,726,780,545 bytes, 71.14 MiB more than R8b. File manifest digest starts with `323d2031c3d3b3c2`. The standalone source, game and launcher were retired after integration.
 
 ## Movement and appearance
 

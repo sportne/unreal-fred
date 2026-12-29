@@ -38,14 +38,6 @@ def check_build(cook, package, source):
     assert cook["menu_sha"] == seal(playtest_menu(source)), "Developer menu changed since cook"
 
 
-def with_menu(original, checkout):
-    """Only the explicit development plugin may differ from the pinned descriptor."""
-    (plugin,) = [p for p in checkout["Plugins"] if p["Name"] == "FredDevMenu"]
-    assert plugin["Enabled"] and set(plugin["TargetConfigurationDenyList"]) == {"Test", "Shipping"}
-    assert all(p["Name"] != plugin["Name"] for p in original["Plugins"])
-    return dict(original, Plugins=original["Plugins"] + [plugin])
-
-
 def inputs(root, inventory, check_owners):
     if not __debug__:
         raise RuntimeError("Run with checks enabled")

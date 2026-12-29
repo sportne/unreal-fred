@@ -18,7 +18,7 @@ Plain `play` starts Market Square. The city launch uses R8i’s 1080p DX11, 100%
 
 | Source | Installed work | How to edit it |
 |---|---|---|
-| [R8i](../rollout/R8i.md) | Roads, sidewalks, terrain, ground finishes, trees and regional buildings | Work from the [regional sources](../rollout/README.md). The standalone R8i package is a historical measurement reference. |
+| [R8i](../rollout/R8i.md) | Roads, sidewalks, terrain, ground finishes, trees and regional buildings | Work from the [regional sources](../rollout/README.md). The [R8i measurements](../rollout/R8i.md#gtx-comparison) describe the earlier standalone game. |
 | [R12C Arc](../buildings/production/Arc/README.md) | 134 homes on 17 existing streamed actors | Keep the stable building IDs, individual house descriptions and the untouched portions of each shared mesh together. The [67 open addresses](../buildings/production/Core/recovery.md) retain their earlier exteriors. |
 | [Three downtown blocks](../blocks/README.md) | Both sides of Caroline north of William and the river side opposite the square | Edit the block descriptions and sources. The three existing downtown actors keep their identities. Their exterior meshes, street furniture and planting use dedicated assets under `Content/World/Regional/Downtown`. |
 
@@ -30,7 +30,7 @@ The downtown actors stay loaded as in the earlier city. Component draw distances
 
 Run `python -B tools/regional/baseline/increment.py final check` to compare loaded Git LFS files against [the installation inventory](content.json). It needs no original test projects or captures. It identifies a specific snapshot, so later edits will change the result.
 
-The installation was a one-time transfer. The [PowerShell runner](region.ps1) checks the earlier checkout against R8i, then applies the house and downtown changes in that order. It requires the original local inputs and an unmodified starting state. It is unnecessary for ordinary editing and play. The original [comparison](../blocks/README.md) used temporary actors, so the final checks also examine saved components, collision and a packaged game.
+The combined source is in Git and Git LFS at `d2919d66`. The [one-time transfer](region.ps1) used temporary projects that have been retired along with the standalone R8i game, launcher, source ZIP and promotion backups. Start new work in the main project. See [house staging](../buildings/production/README.md#recheck-locally) for the small set of inputs used to regenerate residential groups.
 
 The [block source notes](../blocks/README.md#what-to-look-for) cover the street, planting and façade estimates, including the March 2026 oblique views. The [geographic notes](../../../data/README.md) document source dates and permitted uses. The game contains modeled geometry and materials. No aerial photographs were added.
 

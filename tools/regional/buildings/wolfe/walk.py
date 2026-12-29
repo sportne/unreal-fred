@@ -116,6 +116,7 @@ def run(log, commands, frames):
     launch = game_command(pilot.stage.LOCAL_PLAYTEST / "Windows")
     cmd = [
         *launch,
+        probe.LEVEL,
         *pilot.stage.STANDALONE_FLAGS,
         "-nullRHI",
         "-NoSplash",

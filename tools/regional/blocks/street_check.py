@@ -334,10 +334,8 @@ def main():
     for a in actors:
         if a["mesh"] in street.geometry():
             continue
-        path = (
-            ROLL / "R8i/region/Content" / (a["mesh"].removeprefix("/Game/") + ".uasset")
-        )
-        require(path.stat().st_size > 1024, "Unstaged asset " + str(path))
+        path = ROOT / "Content" / (a["mesh"].removeprefix("/Game/") + ".uasset")
+        require(path.stat().st_size > 1024, "Missing or unhydrated asset " + str(path))
     results = [(r, *check(r, indexed["Street_" + r["id"]])) for r in rows]
     plants = json.loads(street.LAYOUT.with_name("plants.json").read_bytes())["trees"]
     for row, lane, _ in results:

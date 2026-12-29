@@ -10,7 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from production import receipt
-from rehearsal import ue_probe
+from rehearsal import stage, ue_probe
 import playtest
 
 
@@ -98,14 +98,20 @@ class Handoff(unittest.TestCase):
         self.assertLess(a[1], b[0])
         self.assertEqual(ue_probe.trunk_clearances({"a": ([0, 0, 0], [1, 1, 1])}, []), {})
 
-    def test_explicit_opt_in_preserves_every_other_setting(self):
-        pin = {"Plugins": [{"Name": "ArchVisCharacter"}], "Level": "Regional"}
-        menu = {"Name": "FredDevMenu", "Enabled": True, "TargetConfigurationDenyList": ["Test","Shipping"]}
-        main = {"Plugins": [menu], "Level": "MarketSquare"}
-        self.assertEqual(receipt.with_menu(pin, main), {"Plugins": pin["Plugins"] + [menu], "Level": "Regional"})
-        menu["TargetConfigurationDenyList"] = []
-        with self.assertRaises(AssertionError):
-            receipt.with_menu(pin, main)
+    def test_trial_matches_current_descriptor_and_keeps_menu_development_only(self):
+        current = stage.common.REPO / stage.PROJECT.name
+        with TemporaryDirectory() as folder, patch.object(stage, "PROJECT", Path(folder) / current.name):
+            stage.PROJECT.write_bytes(current.read_bytes())
+            stage.check_project()
+            trial = receipt.read(current)
+            stage.PROJECT.write_text(json.dumps(dict(trial, Unknown=True)))
+            with self.assertRaises(AssertionError):
+                stage.check_project()
+            menu = next(p for p in trial["Plugins"] if p["Name"] == "FredDevMenu")
+            menu["TargetConfigurationDenyList"] = []
+            stage.PROJECT.write_text(json.dumps(trial))
+            with patch.object(stage.common, "REPO", Path(folder)), self.assertRaises(AssertionError):
+                stage.check_project()
 
     def test_both_development_package_layouts(self):
         with TemporaryDirectory() as folder:

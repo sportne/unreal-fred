@@ -1,7 +1,7 @@
-"""Milestone 9. Use an independent, pinned R8i project for the block only.
+"""Rehearse new houses in a private copy of the city without the installed R12 homes.
 
-Run from the checkout with desktop Python -B: seed, install, verify, probe.
-Cook the verified region with tools/regional/playtest.py, then use snapshot.
+Run from the checkout with desktop Python -B: seed, menu, install, verify, probe.
+Cook the verified region with tools/regional/playtest.py cook --city --project <trial>, then snapshot.
 Restore only the changed actor packages before another install. Audit the
 reference and production project after the trial.
 """
@@ -20,11 +20,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parent))
+from production import receipt
 from approaches import stage as common
 
 ROLL = common.REPO / "Saved/regional-rollout"
 BASE = ROLL / "R8i"
-# Lafayette exports share M9. Each neighborhood starts from its own R8i copy.
+# Lafayette exports share M9. Each neighborhood starts from its own city copy.
 PRODUCTION = "FRED_NEIGHBORHOOD" in os.environ
 if PRODUCTION:
     PROFILE = os.environ["FRED_NEIGHBORHOOD"]
@@ -44,10 +46,11 @@ GEOMETRY = TRANSFER / "geometry"
 RESIDUAL = TRANSFER / "residual"
 DEST = "/Game/R12" if PRODUCTION else "/Game/M9"
 LOCK = (TRANSFER if PRODUCTION else HERE) / "block.json"
-PINS = {
-    "packaged.json": "37a6480527fc8b2f1feded8972f31f8dfd1e3670913405beb56c3c823c98c94d",
-    "package_files.json": "2a5c68318f518d8e38ef91af233342057685bb850abe5ebe92d92a1285a2bb94",
-}
+BASELINE = HERE.parents[1] / "baseline/content.json"
+PLUGIN = Path("Plugins/FredDevMenu")
+R8I_MANIFEST = "37a6480527fc8b2f1feded8972f31f8dfd1e3670913405beb56c3c823c98c94d"
+# The 17 original external actor packages replaced by the 134-house Arc transfer.
+HOUSE_ACTORS = "725d6a3a28286fffe2df314eb7c9a318c9586572032a992945a3304d078fd890"
 PROTECTED = {"0122", "0123", "0149", "0201"}
 read = common.read
 
@@ -61,10 +64,38 @@ def write(path, data):
     )
 
 
-def pins(name="packaged.json"):
-    path = BASE / name
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == PINS[name]
+def pins():
+    path = BASE / "packaged.json"
+    assert common.sha(path) == R8I_MANIFEST
     return read(path)
+
+
+def house_actors(original):
+    actors = common.inventory(BASE / "house-seed", True)
+    assert common.digest(actors) == HOUSE_ACTORS, "Expected the 17 pre-R12 actor packages"
+    assert all(original[name] == sha for name, sha in actors.items())
+    return actors
+
+
+def seed_plan():
+    """Keep the integrated downtown, both maps and current project settings."""
+    original = pins()
+    actors = house_actors(original)
+    checkout = common.inventory(common.REPO)
+    content = {k: v for k, v in checkout.items() if k.startswith("Content/")}
+    assert dict(files=len(content), sha256=common.digest(content)) == read(BASELINE)["Content/"], (
+        "Expected the installed city baseline before resetting the houses"
+    )
+    files = {k: v for k, v in checkout.items() if not k.startswith("Content/R12/")} | actors
+    # Keep a small delta against the old manifest for subsequent trial audits.
+    overlay = {k: v for k, v in files.items() if original.get(k) != v}
+    assert original | overlay == files
+    record = dict(protected=common.digest(checkout), reference=common.digest(files), overlay=overlay)
+    return files, actors, record
+
+
+def source(name, actors):
+    return (BASE / "house-seed" if name in actors else common.REPO) / name
 
 
 def check_owners(sites, manifest, plans):
@@ -106,8 +137,6 @@ def check_owners(sites, manifest, plans):
 def inputs():
     assert __debug__
     if PRODUCTION:
-        from production import receipt
-
         return receipt.inputs(TRANSFER, OUT / "inventory", check_owners)
     block = read(LOCK)
     manifest, plans = read(GEOMETRY / "manifest.json"), read(RESIDUAL / "plans.json")
@@ -154,9 +183,7 @@ def actor_file(package):
 
 def seed():
     assert (PRODUCTION or PROFILE == "M9") and TRIAL.resolve() == TRIAL and not (SHARED / "seed.json").exists()
-    original = pins()
-    assert common.inventory(BASE / "region") == original
-    protected = common.digest(common.inventory(common.REPO))
+    original, actors, record = seed_plan()
     TRIAL.mkdir(parents=True, exist_ok=True)
     # Resume a partial copy only when every existing file is a pinned input.
     assert all(p.relative_to(TRIAL).as_posix() in original for p in TRIAL.rglob("*") if p.is_file())
@@ -166,7 +193,7 @@ def seed():
         assert folder.resolve(strict=True) == folder, folder
 
     def copy(name):
-        src, dst = BASE / "region" / name, TRIAL / name
+        src, dst = source(name, actors), TRIAL / name
         assert dst.resolve() == dst and dst.is_relative_to(TRIAL), dst
         if dst.exists():
             assert common.sha(dst) == original[name], dst
@@ -178,7 +205,7 @@ def seed():
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(copy, original))
     assert common.inventory(TRIAL) == original
-    write(SHARED / "seed.json", {"protected": protected, "reference": common.digest(original)})
+    write(SHARED / "seed.json", record)
     print("Independent copy verified", len(original), "files", PROJECT)
 
 
@@ -200,21 +227,16 @@ def allowed_config(original, saved):
 
 
 def audit_trial(installed=None):
-    original = pins()
-    assert read(SHARED / "seed.json")["reference"] == common.digest(original)
+    record = read(SHARED / "seed.json")
+    original = pins() | record["overlay"]
+    assert record["reference"] == common.digest(original)
     current = common.inventory(TRIAL)
     assert original.keys() <= current.keys()
     changed = {key for key in original if original[key] != current[key]}
-    if PRODUCTION and PROJECT.name in changed:
-        from production.receipt import with_menu
-
-        assert read(PROJECT) == with_menu(
-            read(BASE / "region" / PROJECT.name), read(common.REPO / PROJECT.name)
-        )
-        changed.remove(PROJECT.name)
     config = common.CONFIG
     if config in changed:
-        assert allowed_config((BASE / "region" / config).read_bytes(), (TRIAL / config).read_bytes())
+        assert common.sha(common.REPO / config) == original[config]
+        assert allowed_config((common.REPO / config).read_bytes(), (TRIAL / config).read_bytes())
         changed.remove(config)
     expected = {actor_file(b["package"]) for b in installed["batches"].values()} if installed else set()
     assert changed == expected, changed ^ expected
@@ -225,7 +247,54 @@ def audit_trial(installed=None):
     return {name: current[name] for name in changed | added}
 
 
+def menu_inputs():
+    files = receipt.playtest_menu(common.REPO / PLUGIN)
+    assert "FredDevMenu.uplugin" in files and any(k.startswith("Source/") for k in files)
+    return files
+
+
+def check_project():
+    assert common.sha(PROJECT) == common.sha(common.REPO / PROJECT.name)
+    (plugin,) = [p for p in read(PROJECT)["Plugins"] if p["Name"] == "FredDevMenu"]
+    assert plugin["Enabled"] and set(plugin["TargetConfigurationDenyList"]) == {"Test", "Shipping"}
+
+
+def check_menu():
+    files = menu_inputs()
+    assert receipt.read(SHARED / "menu.json") == files, "Stage the current menu first"
+    check_project()
+    staged = receipt.menu_files(TRIAL / PLUGIN)
+    assert staged == files, "Unexpected or outdated source in the staged developer menu"
+
+
+def menu():
+    """Sync source only, touching changed files so the local build sees every update."""
+    assert SHARED == OUT, "Compile the shared Lafayette menu under M9"
+    source = common.REPO / PLUGIN
+    target = TRIAL / PLUGIN
+    assert PROJECT.is_file() and target.resolve() == target
+    check_project()
+    files = menu_inputs()
+    for name in files:
+        path = source / name
+        dest = target / path.relative_to(source)
+        assert dest.resolve() == dest and dest.is_relative_to(target)
+        assert not dest.exists() or dest.stat().st_nlink == 1
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists() or receipt.sha(dest) != receipt.sha(path):
+            shutil.copyfile(path, dest)
+        assert receipt.sha(dest) == files[name]
+    assert receipt.menu_files(target) == files, "Unrecognized plug-in source"
+    cmd = [common.ENGINE / "Build/BatchFiles/Build.bat",
+           "FredericksburgEditor", "Win64", "Development", "-Project=" + str(PROJECT),
+           "-WaitMutex", "-NoHotReloadFromIDE", "-NoUBA", "-MaxParallelActions=6",
+           "-Log=" + str(SHARED / "editor-build.log")]
+    subprocess.run(cmd, cwd=common.REPO, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+    write(SHARED / "menu.json", files)
+
+
 def commandlet(mode, retained=None):
+    check_menu()
     _, _, signature = inputs()
     assert PROJECT.is_file() and PROJECT.resolve() == PROJECT
     verify = mode != "install"
@@ -296,9 +365,10 @@ def restore():
     changes = audit_trial(installed)
     assert changes == read(OUT / "changes.json")
     original = pins()
+    actors = house_actors(original)
     for batch in installed["batches"].values():
         name = actor_file(batch["package"])
-        src, dst = BASE / "region" / name, TRIAL / name
+        src, dst = source(name, actors), TRIAL / name
         assert common.sha(src) == original[name] and common.sha(dst) == changes[name]
         shutil.copyfile(src, dst)
     audit_trial()
@@ -313,81 +383,41 @@ def checked_trial():
     return install, probe
 
 
-def assignments(root):
-    """Read the latest cook in a reused scratch world. Keep actor-to-cell identity."""
-    logs = (root / "region/Saved/Logs/WorldPartition").glob(
-        "StreamingGeneration-Cook_L_RegionalStream-*.log"
-    )
-    log = max(logs, key=lambda p: p.stat().st_mtime_ns)
-    header, body = log.read_text(errors="replace").split("L_RegionalStream - Runtime Spatial Hash", 1)
-    labels = dict(re.findall(r" Name:(\S+) Label:(\S+) SpatiallyLoaded:", header))
-    rows = {}
-    for entry in body.split("Content of Cell ")[1:]:
-        cell = entry.splitlines()[0]
-        names = re.findall(
-            r"\[\+\] /Game/World/Regional/L_RegionalStream.L_RegionalStream:PersistentLevel\.(\w+)",
-            entry,
-        )
-        assert len(names) == int(re.search(r"Actor Count: (\d+)", entry)[1])
-        for name in names:
-            assert name not in rows
-            rows[name] = (labels.get(name), cell, "Always Loaded: True" in entry)
-    assert rows
-    return rows
-
-
-def cooked(root, install):
+def cooked(install):
     """A valid playtest marker alone can refer to a different trial."""
-    original, rows = assignments(BASE), assignments(SHARED)
-    assert original == rows, "Unexpected world partition changes"
-    owners = {label: cell for label, cell, _ in rows.values() if label in install["batches"]}
+    from baseline import package
+
+    rows = package.verified_partition(package.latest(TRIAL))
+    owners = {}
+    for label, actor, cell in rows.values():
+        if label in install["batches"]:
+            assert cell and actor == install["batches"][label]["package"] and label not in owners
+            owners[label] = f"{cell[0]} ({cell[1]})"
     assert owners.keys() == install["batches"].keys()
-    toc = root / "Fredericksburg/Content/Paks/Fredericksburg-Windows.utoc"
-    path = OUT / "contents.csv"
-    if path.exists():
-        assert path.resolve() == path and path.stat().st_nlink == 1
-        path.unlink()
-    cmd = [
-        common.ENGINE / "Binaries/Win64/UnrealPak.exe",
-        toc,
-        "-List",
-        "-Csv=" + str(path),
-        "-abslog=" + str(OUT / "list.log"),
-    ]
-    with (OUT / "list.out").open("wb") as stream:
-        subprocess.run(
-            cmd,
-            cwd=OUT,
-            stdout=stream,
-            stderr=subprocess.STDOUT,
-            check=True,
-            creationflags=subprocess.CREATE_NO_WINDOW,
-        )
-    files = common.listing(path)
+    files = package.listing()
     meshes = {item["mesh"] for kind in ("sites", "batches") for item in install[kind].values()}
     materials = {m for row in install["sites"].values() for m in row["materials"].values()}
     required = {obj.split(".")[0].casefold() + ".uasset" for obj in meshes | materials}
+    required.update(level.casefold() + ".umap" for level in (LEVEL, package.MAIN))
     assert required <= files.keys(), required - files.keys()
     actual = {f for f in files if f.startswith(DEST.casefold() + "/sm_") and f.endswith(".uasset")}
     assert actual == {m.split(".")[0].casefold() + ".uasset" for m in meshes}
-    return {"spatial_actors": len(rows), "owner_cells": owners, "checked_assets": len(required)}
+    return dict(spatial_actors=sum(bool(row[2]) for row in rows.values()),
+                owner_cells=owners, checked_assets=len(required))
 
 
 def snapshot():
-    from playtest import exclusive
+    from playtest import exclusive, fingerprint, verify_city
 
     with exclusive():
+        check_menu()
         install, probe = checked_trial()
         root = common.LOCAL_PLAYTEST / "Windows"
         files = common.inventory(root, True)
         digest = common.digest(files)
         assert digest == common.current_playtest().read_text().strip()
-        if PRODUCTION:
-            from playtest import fingerprint
-
-            assert fingerprint() == digest
-        else:
-            assert files.keys() == pins("package_files.json").keys()
+        assert fingerprint() == digest
+        verify_city(PROJECT, digest)
         record = dict(
             profile=PROFILE,
             input_sha=install["input_sha"],
@@ -395,7 +425,7 @@ def snapshot():
             doors=len(probe["doors"]),
             sites=len(install["sites"]),
             bytes=sum((root / k).stat().st_size for k in files),
-            **cooked(root, install),
+            **cooked(install),
         )
         write(OUT / "package_files.json", files)
         write(OUT / "snapshot.json", record)
@@ -403,16 +433,15 @@ def snapshot():
 
 
 def audit():
-    assert common.inventory(BASE / "region") == pins()
-    assert common.inventory(BASE / "package/Windows", True) == pins("package_files.json")
-    assert common.digest(common.inventory(common.REPO)) == read(SHARED / "seed.json")["protected"]
-    print("R8i source, package and production inputs unchanged")
+    assert seed_plan()[2] == read(SHARED / "seed.json")
+    check_menu()
+    print("City, developer menu and original house actors verified")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Checks must be enabled")
-    actions = {"seed": seed, "snapshot": snapshot, "restore": restore, "audit": audit}
+    actions = {"seed": seed, "menu": menu, "snapshot": snapshot, "restore": restore, "audit": audit}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=[*actions, "install", "verify", "probe"])
     action = parser.parse_args().action

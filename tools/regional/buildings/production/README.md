@@ -2,7 +2,7 @@
 
 28 December 2026 · [Roadmap](../../../../REGIONAL_BACKLOG.md) · [Selection and sources](inventory.md) · [Drafts and corrections](pipeline.md) · [Developer controls](../../../../Plugins/FredDevMenu/README.md)
 
-**[R12C · Second expansion](Arc/README.md)** covers the current local playtest. It adds 40 houses and recovers five earlier addresses. All 89 upgrades from the [first expansion](Ring/README.md) remain in place. R8i remains the regional reference and Market Square remains the startup map. Run `python -B tools/regional/playtest.py play` and press **F10** for travel, flight and lighting controls.
+The [combined city](../../baseline/README.md) includes all 134 houses through [R12C](Arc/README.md) and three downtown blocks. Launch the shared playtest with `python -B tools/regional/playtest.py play --city` and use **F10** for travel, flight and lighting controls. Plain `play` opens Market Square.
 
 ## R12A · Workflow trial
 
@@ -36,7 +36,11 @@ The Windows Development playtest kept all 5,339 spatial actors in the same cells
 
 ## Recheck locally
 
-Use desktop Python with the [R10 inputs](../../rollout/R10.md), UE 5.9, its C++ toolchain and the original R8i source and package. Keep one writer for the trial. Run the selection commands in [inventory.md](inventory.md) once. For this trial only, restore the recorded decisions to a fresh draw as follows. The snippet will refuse to replace local work.
+Use desktop Python, UE 5.9 and its C++ toolchain. The trial starts from the [installed city](../../baseline/README.md). In the disposable project only, staging leaves out `Content/R12` and resets 17 shared actors before installing the selected houses. This prevents duplicate homes and keeps the downtown blocks. For an expansion, include all active groups in the [cumulative export](Arc/README.md#continue-the-neighborhood).
+
+The original 17 actor files under `Saved/regional-rollout/R8i/house-seed/` are local inputs for rebuilding these groups. Staging checks them against `R8i/packaged.json`. The region also uses `trunks.bin` and the camera poses in `bench/ViewsI.json`. The retired R8i game and project are unnecessary.
+
+Keep one writer for the trial. Run the selection commands in [inventory.md](inventory.md) once. For this trial only, restore the recorded decisions to a fresh draw as follows. The snippet will refuse to replace local work.
 
 ```powershell
 $tools = 'tools/regional/buildings/production'
@@ -59,7 +63,7 @@ for name, row in json.loads(pathlib.Path('tools/regional/buildings/production/tr
 '@ | python -B
 ```
 
-For a fresh scratch world seed once, then compile the menu. A successful cook replaces the **one** local playtest. Close any running copy first. Run commands in order and stop if one fails.
+A successful cook replaces the **one** local playtest. For a comparison, run `views.py before` with the main city still installed, after `run.py` and before `stage.py cook`. Run `views.py after` once the trial has replaced it. Use fresh output paths and the same ordered list of site references for both. Close any running game first.
 
 ```powershell
 python -B "$tools/run.py" Sunken Franklin Shaw
@@ -76,7 +80,7 @@ python -B tools/regional/buildings/rehearsal/walk.py --full
 Remove-Item Env:FRED_NEIGHBORHOOD
 ```
 
-Repeat the cumulative export and `sync` through `audit` after an edit. Repeat `menu` if its source changes. Use `views.py before` and `views.py after` for matched local comparisons. Each expects fresh output paths. Supply the same ordered list of site references to both commands to include a reverted site. The second command checks the package, menu sources, transfer and camera poses. Review alongside the six Market Square controls.
+Repeat the cumulative export and `sync` through `audit` after an edit. Repeat `menu` if its source changes. The `after` command checks the package, menu sources, transfer and camera poses. Review alongside the six Market Square controls.
 
 The disposable project lives at `Saved/regional-rollout/R12A/region`. If an interruption leaves a partially changed actor, preserve the selection, readings, decisions and verified `live/` transfer. Retire the disposable project together with its staging records, including `seed.json` and `active.json`, before reseeding. Never restore an actor over an unknown local change. An incomplete cook needs a separate check of the local playtest marker and files. See [local playtests](../../../../practices/transfer.md#local-playtests).
 

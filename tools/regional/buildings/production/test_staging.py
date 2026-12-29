@@ -13,6 +13,61 @@ from rehearsal import stage, ue_probe, walk
 
 
 class Staging(unittest.TestCase):
+    def test_seed_reverts_only_the_integrated_houses(self):
+        house, downtown = "Content/House.uasset", "Content/Shop.uasset"
+        actor = {house: "pre-upgrade"}
+        original = actor | {downtown: "old", stage.common.CONFIG: "regional", stage.PROJECT.name: "old"}
+        content = {house: "upgraded", downtown: "new", "Content/R12/Mesh.uasset": "integrated"}
+        checkout = content | {stage.common.CONFIG: "two maps", stage.PROJECT.name: "menu"}
+        baseline = {"Content/": dict(files=len(content), sha256=stage.common.digest(content))}
+        with (patch.object(stage, "pins", return_value=original),
+              patch.object(stage, "HOUSE_ACTORS", stage.common.digest(actor)),
+              patch.object(stage, "read", return_value=baseline) as read,
+              patch.object(stage.common, "inventory") as inventory):
+            inventory.side_effect = [actor, checkout]
+            files, actors, record = stage.seed_plan()
+            self.assertEqual(files, original | record["overlay"])
+            self.assertEqual(files, actor | {downtown: "new", stage.common.CONFIG: "two maps",
+                                            stage.PROJECT.name: "menu"})
+            self.assertEqual(stage.source(house, actors), stage.BASE / "house-seed" / house)
+            self.assertEqual(stage.source(downtown, actors), stage.common.REPO / downtown)
+            inventory.side_effect = [{house: "other"}]
+            with self.assertRaisesRegex(AssertionError, "pre-R12"):
+                stage.seed_plan()
+            inventory.side_effect = [actor, checkout | {downtown: "other"}]
+            with self.assertRaisesRegex(AssertionError, "city baseline"):
+                stage.seed_plan()
+            read.return_value = record
+            inventory.side_effect = [files, files | {downtown: "old"}]
+            self.assertEqual(stage.audit_trial(), {})
+            with self.assertRaises(AssertionError):
+                stage.audit_trial()
+
+    def test_trial_requires_both_maps_and_a_matching_streamed_actor(self):
+        from baseline import package
+
+        mesh = stage.DEST + "/SM_Near"
+        install = dict(sites={}, batches={"A": dict(package="actor", mesh=mesh)})
+        rows = {"a": ("A", "actor", ("cell", "key")), "b": ("B", "other", None)}
+        files = {name.casefold() + ".umap": 1 for name in (package.MAIN, stage.LEVEL)}
+        files[mesh.casefold() + ".uasset"] = 1
+        with (patch.object(package, "latest") as latest,
+              patch.object(package, "verified_partition", return_value=rows),
+              patch.object(package, "listing", return_value=files)):
+            result = stage.cooked(install)
+            latest.assert_called_once_with(stage.TRIAL)
+            self.assertEqual(result["owner_cells"], {"A": "cell (key)"})
+            self.assertEqual(result["spatial_actors"], 1)
+            for level in (package.MAIN, stage.LEVEL):
+                name = level.casefold() + ".umap"
+                files.pop(name)
+                with self.assertRaises(AssertionError):
+                    stage.cooked(install)
+                files[name] = 1
+            install["batches"]["A"]["package"] = "other"
+            with self.assertRaises(AssertionError):
+                stage.cooked(install)
+
     def test_prior_view_checks_the_marker_and_the_installed_files(self):
         from production import views
 

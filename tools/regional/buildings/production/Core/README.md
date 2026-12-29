@@ -54,7 +54,7 @@ The first inspection took about 14 minutes of wall time with three agents workin
 
 ## Repeat or extend the selection
 
-From the repository root use desktop Python, the [local geographic inputs](../../../rollout/R10.md) and the pinned R8i source and package. The original imagery is unnecessary for replay. Each stable owner has a [ticket](batch.json), [observation and editable controls](readings.json) and [outcome](outcomes.json). The [decisions](decisions.json) hold all 53 exceptions. The earlier trial is excluded by its ordered IDs. Its 15 experimental houses are not part of this selection.
+Use desktop Python, the [local geographic inputs](../../../../../data/README.md) and the [house staging inputs](../README.md#recheck-locally) from the repository root. The original imagery is unnecessary for replay. Each stable owner has a [ticket](batch.json), [observation and editable controls](readings.json) and [outcome](outcomes.json). The [decisions](decisions.json) hold all 53 exceptions. The earlier trial is excluded by its ordered IDs. Its 15 experimental houses are not part of this selection.
 
 The commands below start from an empty R12B working directory. They copy the small text inputs once, then build the accepted set. If you already have a working selection, use the [incremental process](../pipeline.md) with that selection. Keep reading edits with the relevant house and preserve deliberate withdrawals.
 

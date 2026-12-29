@@ -20,7 +20,7 @@ The [city baseline](tools/regional/baseline/README.md) combines [R8i](tools/regi
 
 The [regional roadmap](REGIONAL_BACKLOG.md#production-and-city-systems) tracks residential production. The upgrades cover 133 of the first 200 addresses plus 324 Wolfe. The [recovery plan](tools/regional/buildings/production/Core/recovery.md) covers the 67 remaining addresses. The [Lee Avenue planting and lamp trial](tools/regional/streetscene/street.md) is a separate study.
 
-See [R10](tools/regional/rollout/R10.md) for the earlier regional build and source recovery. Packages and geographic inputs stay local. Project sources include the [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md).
+See [R10](tools/regional/rollout/R10.md) for the earlier regional build and measurements. Git and Git LFS hold the integrated city. Packages and geographic inputs stay local. Project sources include the [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md).
 
 Use the [Blender scene lookup](Art/World/Regional/Exteriors/README.md) to find an exterior by stable ID. The [Sophia Street correction](Art/World/Regional/decision.json) and 37 individually editable exteriors on the [Germania–Progress](Art/World/GermaniaPilot/README.md) and [Germania–Elm](Art/World/ElmPilot/README.md) blocks take precedence over the original procedural buildings in the streamed level. The optional historical import and batch update tools use additional local inputs.
 

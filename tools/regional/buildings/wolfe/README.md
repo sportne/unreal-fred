@@ -53,7 +53,7 @@ python -B -m unittest discover -s "$b/transfer"
 python -B -m unittest discover -s "$b/wolfe"
 ```
 
-Preserve the reference package and main project. Use a temporary staging project with independent copies of the files verified by `Saved/regional-rollout/R8i/packaged.json` under `Saved/regional-rollout/Wolfe6/region`. All paths below start in the repository root.
+The original Wolfe experiment used a temporary copy of the retired R8i project under `Saved/regional-rollout/Wolfe6/region`. The commands below record that experiment. For current work use [house staging](../production/README.md#recheck-locally).
 
 1. Use the buffers from the commands above. For a Wolfe-only build, add `--refs T04 T06 T07 T08` to the build command and omit the ten-site transfer tests.
 2. Set `WOLFE6_PROFILE` to `light` or `mixed`. Run [ue_install.py](ue_install.py) on that copy via separate Unreal Python commandlets with `WOLFE6_MODE` set to `install`, then `verify`. Run [ue_probe.py](ue_probe.py) on the reopened level. Keep the Light probe for the matched entry poses.
