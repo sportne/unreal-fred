@@ -1,0 +1,22 @@
+{
+  "Content/": {
+    "files": 9657,
+    "sha256": "899ead670c4edcd232e35c1490a19759656cc7df08706704dc0ffd925e9ca5b4"
+  },
+  "Content/MarketSquare/": {
+    "files": 487,
+    "sha256": "18fd55477a2b94f4d558aba7ed5b833bedee59e6db82b1c7aa091b96a6d93552"
+  },
+  "Content/__ExternalActors__/World/Regional/L_RegionalStream/": {
+    "files": 6449,
+    "sha256": "59e876f46ab6a5601ef82ab6012e23f07c6552a08b55a153f678f8799f014aa8"
+  },
+  "Content/R12/": {
+    "files": 172,
+    "sha256": "9e4f54e3db523e12b50f7a68e183e2fa12b7521b91374df4fa0c6b1edcc0998b"
+  },
+  "Content/World/Regional/Downtown/": {
+    "files": 111,
+    "sha256": "98800b7c625551fd2964529ad88bdc11cccc556c0bb905aa6462748ac1392d0a"
+  }
+}

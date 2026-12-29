@@ -1,6 +1,6 @@
 # Regional integration sources
 
-The scripts here built and checked the isolated [R1–R6 rollout](../../../REGIONAL_BACKLOG.md). The release used UE 5.9 on Windows, Blender 5.2.1 and Python 3.12.10. To edit the actual buildings and tree meshes, use the [building](../buildings/) and [tree](../trees/) exporters. The current regional reference is [R8i](R10.md). Use [one local staging location](../../../practices/transfer.md#local-playtests) for routine tests.
+The scripts here built and checked the isolated [R1–R6 rollout](../../../REGIONAL_BACKLOG.md). The release used UE 5.9 on Windows, Blender 5.2.1 and Python 3.12.10. To edit the actual buildings and tree meshes, use the [building](../buildings/) and [tree](../trees/) exporters. Use the [city baseline](../baseline/README.md) for current work and [R8i](R10.md) for the earlier performance measurements. Use [one local staging location](../../../practices/transfer.md#local-playtests) for routine tests.
 
 ## Check a checkout
 

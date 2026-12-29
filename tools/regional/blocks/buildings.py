@@ -665,8 +665,15 @@ class Joinery:
                 )
 
 
-def detail(key, faces):
+def detail(key, faces, *, fittings=None, showcases=None):
+    """Optionally separate fine detail and showcase interiors from solid shells.
+
+    The transient trial keeps all three in one mesh. Permanent installations
+    close display fronts with their original C1 glass planes for collision.
+    """
     mesh = defaultdict(list)
+    trim_mesh = mesh if fittings is None else fittings
+    cases_mesh = mesh if showcases is None else showcases
     ps = list(panels(faces))
     paints = finishes(key, faces)
     glazing = {}
@@ -677,7 +684,8 @@ def detail(key, faces):
         if p.indices[0] in selected:
             cases.update(p.indices)
             display(
-                mesh, p, selected[p.indices[0]], p.indices[0] in OPEN.get(number, set())
+                cases_mesh, p, selected[p.indices[0]], p.indices[0] in OPEN.get(number, set()),
+                fittings=trim_mesh,
             )
             continue
         x, _y, z = street(p.origin)
@@ -709,16 +717,16 @@ def detail(key, faces):
                 glazing[i] = "RetailDark"
         add(mesh, glazing.get(i) or paints[i], *t)
     for p in ps:
-        frame = Joinery(mesh, p)
+        frame = Joinery(trim_mesh, p)
         if p.mat in DOORS:
             frame.door(key)
         else:
             frame.window(key)
     if key == "VGIN:2317350":
-        caroline_south(mesh)
+        caroline_south(mesh, fittings=trim_mesh)
         for index in REAR:
-            repanel(mesh, faces, index)
-    trim(mesh, key, faces)
+            repanel(mesh, faces, index, fittings=trim_mesh)
+    trim(trim_mesh, key, faces, structure=mesh)
     service_trim(mesh, number, faces)
     return dict(mesh)
 
@@ -753,7 +761,8 @@ def east(u, v, z, w=1, h=1, depth=0.16, arch=()):
 
 
 def upper_row(
-    mesh, u, left, right, bays, base, top, width, sill, head, paint, arch=0.0
+    mesh, u, left, right, bays, base, top, width, sill, head, paint, arch=0.0,
+    *, fittings=None,
 ):
     """A contiguous perforated wall, returned to every glass edge.
 
@@ -819,7 +828,7 @@ def upper_row(
             0.21,
             tuple((x - center, z - sill) for x, z in reversed(crown)),
         )
-        frame = Joinery(mesh, p)
+        frame = Joinery(mesh if fittings is None else fittings, p)
         frame.window("VGIN:2317350")
         if arch:
             for side in (-1, 1):
@@ -881,7 +890,7 @@ def canopy(mesh, p, width, reach, fall, mat, *, curve=False, stripe=None):
         )
 
 
-def caroline_south(mesh):
+def caroline_south(mesh, *, fittings=None):
     # 2317350, 1046-1048. Irregular perimeter retained at both party walls.
     upper_row(
         mesh,
@@ -896,6 +905,7 @@ def caroline_south(mesh):
         18.53,
         "sage",
         0.61,
+        fittings=fittings,
     )
     add(
         mesh,
@@ -917,6 +927,7 @@ def caroline_south(mesh):
         20.64,
         22.96,
         "Whitewash",
+        fittings=fittings,
     )
     J = Joinery(mesh, east(-11.48, 68.49, 19.6))
     for low, high in ((0.058, 0.128), (0.934, 1.004)):
@@ -927,7 +938,7 @@ def caroline_south(mesh):
         J.box("Sash", a - size, a + size, -0.005, 0.995, 0.039)
     for center, w in ((65.18, 6.04), (72.015, 6.65)):
         p = east(-12.25, center, 16.22, w, 2.55, 1.05)
-        Joinery(mesh, p).window("VGIN:2317350")
+        Joinery(mesh if fittings is None else fittings, p).window("VGIN:2317350")
     canopy(mesh, east(-11.015, 30.92, 15.87), 8.2, 0.94, 0.72, "Sash", curve=True)
     canopy(mesh, east(-10.86, 79.0, 14.89), 5.61, 0.74, 0.53, "Sash")
     canopy(mesh, east(-11.07, 90, 15.13), 15.1, 0.85, 0.5, "Sash")
@@ -1061,7 +1072,8 @@ def inscription(j, text, mat):
                 j.bar(mat, *a, *b, size * 0.95, 0.058)
 
 
-def trim(mesh, key, faces):
+def trim(mesh, key, faces, *, structure=None):
+    structure = mesh if structure is None else structure
     k = int(key[5:])
     for index, mat in CORNICES.get(k, ()):
         p = plane(faces, index)
@@ -1122,7 +1134,7 @@ def trim(mesh, key, faces):
                 )
             if index in (477, 1123, 2593, 3357):
                 canopy(
-                    mesh,
+                    structure,
                     p,
                     p.w - 0.22,
                     0.79,
@@ -1131,14 +1143,14 @@ def trim(mesh, key, faces):
                     stripe=("Ivory" if index == 477 else None),
                 )
     if k == 2317424:
-        canopy(mesh, plane(faces, 3798), 6.19, 0.81, 0.49, "Sash")
-        northern_roofs(mesh)
+        canopy(structure, plane(faces, 3798), 6.19, 0.81, 0.49, "Sash")
+        northern_roofs(structure)
     if k == 2317343:
-        canopy(mesh, plane(faces, 1360), 12.75, 0.65, 0.47, "redroof")
+        canopy(structure, plane(faces, 1360), 12.75, 0.65, 0.47, "redroof")
     if k == 2317360:
-        canopy(mesh, plane(faces, 2223), 4.26, 0.76, 0.47, "navy")
+        canopy(structure, plane(faces, 2223), 4.26, 0.76, 0.47, "navy")
     if k == 2317388:
-        fire_escape(mesh, faces)
+        fire_escape(structure, faces)
 
 
 # These rectangular returns had no inset detail in the C1 transfer. Use the
@@ -1166,7 +1178,7 @@ REAR = {
 }
 
 
-def repanel(mesh, faces, index):
+def repanel(mesh, faces, index, *, fittings=None):
     paint, cuts = REAR[index]
     p = plane(faces, index)
 
@@ -1230,7 +1242,7 @@ def repanel(mesh, faces, index):
                 tuple((x - center, z - sill) for x, z in reversed(ring[2:])),
                 -d,
             )
-            J = Joinery(mesh, cap)
+            J = Joinery(mesh if fittings is None else fittings, cap)
             if kind == "sash":
                 J.window("")
                 J.box(
@@ -1477,7 +1489,7 @@ OPEN = {
 }
 
 
-def display(mesh, p, style, placard):
+def display(mesh, p, style, placard, *, fittings=None):
     """Recess the opaque reflective backing. Leave high transoms in place."""
     r = p.w / 2
     H = p.h - 0.435 if p.h > 1.78 else p.h
@@ -1491,6 +1503,8 @@ def display(mesh, p, style, placard):
         prev = ring[i - 1]
         add(mesh, "Bronze", q(*prev, 0), q(*v, 0), q(*v, -0.57), q(*prev, -0.57))
     add(mesh, "RetailDark", *(q(*v, -0.57) for v in ring))
+    if fittings is not None:
+        mesh = fittings
     J = Joinery(mesh, p)
     J.box("Mahogany", -r, r, 0.005, 0.117, -0.049, -0.571)
     J.box("Gold", -r, r, 0.104, 0.125, -0.042, -0.07)

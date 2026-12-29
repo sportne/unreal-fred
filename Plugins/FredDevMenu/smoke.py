@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 CAPTURES = ("panel", "night")
+REGIONAL_MAP = "/Game/World/Regional/L_RegionalStream"
 PLAN = {
     65: "open", 90: "noon", 96: "clear", 125: "status", 130: "@panel",
     144: "night", 150: "overcast", 185: "status", 190: "@night",
@@ -32,6 +33,7 @@ def arguments(out):
         actions.append(f"{frame}:{command}")
     actions.append("1354:quit")
     return [
+        REGIONAL_MAP,
         "-RenderOffscreen", "-windowed", "-ResX=1280", "-ResY=720", "-ForceRes",
         "-NoScreenMessages", "-NoVSync", "-d3d11", "-NoTraceServer",
         "-UDPMESSAGING_TRANSPORT_ENABLE=false", "-unattended", "-NoSound",
@@ -50,6 +52,7 @@ def require(valid, detail):
 def check(out):
     lines = (out / "smoke.log").read_text(encoding="utf-8-sig", errors="replace").splitlines()
     events = [s.split("action=", 1)[1] for s in lines if "LogFredDev:" in s and "action=" in s]
+    require(events and all(" map=L_RegionalStream " in e for e in events), "Expected the streamed city")
     names = [s.split(" map=")[0] for s in events]
     require(names.count("landed") == 10 and "landing-failed" not in names, names)
     commands = [s for s in events if s.split(" map=")[0] not in ("ready", "landed")]
@@ -100,7 +103,8 @@ if __name__ == "__main__":
         require(game.is_file() and game.name.lower() == "fredericksburg.exe", f"Missing inner game executable at {game}")
         args.out.mkdir(parents=True, exist_ok=False)
         (args.out / "user").mkdir()
-        subprocess.run([str(game), *params], cwd=game.parent, check=True, timeout=240)
+        subprocess.run([str(game), *params], cwd=game.parent, check=True, timeout=240,
+                       creationflags=subprocess.CREATE_NO_WINDOW)
     if args.run or args.check:
         check(args.out)
     else:

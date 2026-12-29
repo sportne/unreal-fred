@@ -1,6 +1,6 @@
 # R12C · Lee Avenue and the second expansion
 
-The [selection](batch.json) adds 50 new addresses across 19 streets. **40 new houses and five recovered houses** bring the local playtest to 134. All 89 earlier meshes are unchanged. Launch it with `python -B tools/regional/playtest.py play` and use **F10** in `L_RegionalStream`. The [Lee Avenue planting and lamps](../../../streetscene/street.md) appear in a separate visual trial. Market Square remains the startup map and R8i remains the regional reference.
+The [selection](batch.json) adds 50 new addresses across 19 streets. **40 new houses and five recovered houses** bring the total to 134. All 89 earlier meshes are unchanged. The [city baseline](../../../baseline/README.md) includes these homes. Launch it with `python -B tools/regional/playtest.py play --city` and use **F10** in `L_RegionalStream`. The [Lee Avenue planting and lamps](../../../streetscene/street.md) appear in a separate visual trial. Market Square remains the startup map.
 
 | Group | Candidates | In-game comparisons | Kept | Close | Partial |
 | --- | ---: | ---: | ---: | ---: | ---: |

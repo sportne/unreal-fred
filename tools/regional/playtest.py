@@ -1,10 +1,13 @@
 """Stage successive local Win64 tests at one path, from an existing project.
 
 Run python -B tools/regional/playtest.py plan, cook or play.
+Add --city to include L_RegionalStream in the cook or launch it with the
+regional 1080p TSR settings. The startup map remains available in that cook.
 The default project is the working checkout. A plan does not write files.
 """
 
 import argparse
+import json
 import msvcrt
 import re
 import subprocess
@@ -17,7 +20,21 @@ else:
     from approaches import stage
 
 
-def plan(project):
+CITY = "/Game/World/Regional/L_RegionalStream"
+CITY_COMMANDS = [
+    *(f"sg.{group}Quality 3" for group in (
+        "ViewDistance", "AntiAliasing", "Shadow", "GlobalIllumination",
+        "Reflection", "PostProcess", "Texture", "Effects", "Foliage",
+        "Shading", "Landscape",
+    )),
+    "r.AntiAliasingMethod 4", "r.ScreenPercentage 100",
+    "r.DynamicRes.OperationMode 0", "r.TSR.History.ScreenPercentage 100",
+    "r.Shadow.CSM.MaxCascades 2", "r.Shadow.MaxCSMResolution 1024",
+    "t.MaxFPS 0",
+]
+
+
+def plan(project, *, city=False):
     project = project.resolve(strict=True)
     if (
         project.name != "Fredericksburg.uproject"
@@ -28,10 +45,14 @@ def plan(project):
         raise ValueError("Use an existing Fredericksburg project inside this checkout")
     config = (project.parent / stage.CONFIG).read_text(encoding="utf-8-sig")
     (level,) = re.findall(r"(?m)^GameDefaultMap=(/Game/[\w/]+)(?:\.\w+)?\s*$", config)
-    asset = project.parent / "Content" / (level.removeprefix("/Game/") + ".umap")
-    if not asset.is_file():
-        raise FileNotFoundError(asset)
-    cmd = stage.playtest_command(project, level)
+    maps = [level]
+    if city and level != CITY:
+        maps.append(CITY)
+    for name in maps:
+        asset = project.parent / "Content" / (name.removeprefix("/Game/") + ".umap")
+        if not asset.is_file():
+            raise FileNotFoundError(asset)
+    cmd = stage.playtest_command(project, "+".join(maps))
     if (project.parent / "Plugins/FredDevMenu/FredDevMenu.uplugin").is_file():
         # Project runtime modules require a native game target. Keep the
         # content-only path available for the original regional experiments.
@@ -66,6 +87,29 @@ def fingerprint():
     return stage.digest(stage.inventory(root, True))
 
 
+def city_inputs(project):
+    """Bind the dual-map test to its source project, including native menu code."""
+    project = project.resolve(strict=True)
+    root = project.parent
+    files = stage.inventory(root)
+    sources = [root / "Source"]
+    for plugin in (root / "Plugins").glob("*/*.uplugin"):
+        files[plugin.relative_to(root).as_posix()] = stage.sha(plugin)
+        sources.extend(plugin.parent / name for name in ("Source", "Config", "Content", "Shaders"))
+    for path in sources:
+        if path.is_dir():
+            prefix = path.relative_to(root).as_posix()
+            files.update({f"{prefix}/{p}": h for p, h in stage.inventory(path, True).items()})
+    return dict(project=str(project), sources=stage.digest(files))
+
+
+def verify_city(project, package):
+    """Require an unchanged checkout for a measured run, even if the maps share a name."""
+    report = stage.read(stage.LOCAL_PLAYTEST / "city.json")
+    if report != dict(city_inputs(project), package=package):
+        raise RuntimeError("City playtest does not match this project and its current sources")
+
+
 @contextmanager
 def exclusive():
     """Do not replace the package while another local test is using it."""
@@ -85,8 +129,9 @@ def exclusive():
 
 
 @exclusive()
-def cook(project):
-    cmd = plan(project)
+def cook(project, *, city=False):
+    cmd = plan(project, city=city)
+    inputs = city_inputs(project) if city else None
     marker = stage.current_playtest()
     previous = marker.read_text().strip() if marker.exists() else None
     marker.write_text("pending local cook\n")
@@ -105,13 +150,35 @@ def cook(project):
             marker.unlink()
         raise
     value = fingerprint()
+    if city:
+        if inputs != city_inputs(project):
+            raise RuntimeError("Source changed during city cook")
+        receipt = stage.LOCAL_PLAYTEST / "city.json"
+        if receipt.exists():
+            stage.ordinary(receipt)
+        receipt.write_text(json.dumps(dict(inputs, package=value), indent=2) + "\n")
     marker.write_text(value + "\n")
     print("Ready", value[:16])
     return value
 
 
+def launch_args(city=False):
+    root = stage.LOCAL_PLAYTEST / "Windows"
+    return [
+        root / "Fredericksburg.exe",
+        *([CITY] if city else []),
+        *stage.STANDALONE_FLAGS,
+        "-NoSplash",
+        "-windowed",
+        "-d3d11",
+        "-UserDir=" + str(stage.LOCAL_PLAYTEST / "User"),
+        *(["-ResX=1920", "-ResY=1080", "-ForceRes", "-NoVSync",
+           "-ExecCmds=" + ",".join(CITY_COMMANDS)] if city else []),
+    ]
+
+
 @exclusive()
-def play():
+def play(*, city=False):
     marker = stage.current_playtest()
     if not marker.is_file() or not re.fullmatch(
         "[0-9a-f]{64}", marker.read_text().strip()
@@ -119,28 +186,24 @@ def play():
         raise RuntimeError("No completed local cook")
     if fingerprint() != marker.read_text().strip():
         raise RuntimeError("The staged files have changed")
-    root = stage.LOCAL_PLAYTEST / "Windows"
-    args = [
-        root / "Fredericksburg.exe",
-        *stage.STANDALONE_FLAGS,
-        "-NoSplash",
-        "-windowed",
-        "-d3d11",
-        "-UserDir=" + str(stage.LOCAL_PLAYTEST / "User"),
-    ]
-    subprocess.run(args, cwd=root, check=True)
+    if city:
+        receipt = stage.LOCAL_PLAYTEST / "city.json"
+        if not receipt.is_file() or stage.read(receipt)["package"] != marker.read_text().strip():
+            raise RuntimeError("Run cook --city before play --city")
+    subprocess.run(launch_args(city), cwd=stage.LOCAL_PLAYTEST / "Windows", check=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "cook", "play"))
+    parser.add_argument("--city", action="store_true", help="Include or launch the streamed city")
     parser.add_argument(
         "--project", type=Path, default=stage.REPO / "Fredericksburg.uproject"
     )
     args = parser.parse_args()
     if args.action == "plan":
-        print(subprocess.list2cmdline(plan(args.project)))
+        print(subprocess.list2cmdline(plan(args.project, city=args.city)))
     elif args.action == "cook":
-        cook(args.project)
+        cook(args.project, city=args.city)
     else:
-        play()
+        play(city=args.city)

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredericksburg · Before and after</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  --ink:#173934; --dim:#546760; --line:#cdd2c7; --paper:#f9f8f2; --brick:#993f27;
+  --serif:Georgia,"Times New Roman",serif;
+  font:15px/1.45 "Segoe UI",Arial,sans-serif;
+  color:var(--ink); background:var(--paper);
+}
+body { margin:0 auto; padding:0 clamp(14px,2.7vw,68px) 24px; max-width:2720px }
+button, select, input { font:inherit; color:inherit; cursor:pointer }
+button { background:none; border:none; padding:0; display:flex; align-items:center; justify-content:center }
+button:hover, a:hover, .picker:hover { color:var(--brick) }
+button:disabled { color:#9aa19d; cursor:default }
+:focus-visible, .picker:focus-within { outline:3px solid #da864d; outline-offset:2px }
+[hidden] { display:none !important }
+svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.6; fill:none; flex:none }
+p, h1 { margin:0 }
+header, nav, .brand, .heading, .paging, .controls, .modes, .picker, .labels, .labels a,
+.notes, .zoom, .scope, footer { display:flex; align-items:center }
+header, .heading, .labels, .notes, footer { justify-content:space-between; gap:14px }
+header { border-bottom:1px solid var(--ink) }
+.brand { font:26px var(--serif); letter-spacing:-.045em; gap:12px; padding:12px 0 }
+.brand svg { width:53px; height:36px; stroke:none; fill:currentColor }
+nav { gap:clamp(12px,2vw,38px); font-weight:550; overflow:auto; scrollbar-width:thin }
+nav button { flex:none; border-block:3px solid transparent; padding:18px 0 }
+nav button[aria-pressed=true] { border-bottom-color:var(--brick); color:var(--brick) }
+nav button:nth-child(3)::before { content:""; height:18px; width:1px; background:var(--line); margin-right:clamp(12px,2vw,38px) }
+.heading { padding:clamp(14px,2.2vh,28px) 0; flex-wrap:wrap }
+.meta { display:flex; gap:12px; align-items:center; color:var(--dim); font-size:13px }
+.meta strong { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--brick) }
+.meta span { border-left:1px solid var(--line); padding-left:12px }
+.picker { position:relative; width:fit-content; gap:10px }
+.picker svg { width:25px; height:25px }
+.picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+h1 { font:normal clamp(30px,3.15vw,54px)/1.2 var(--serif); letter-spacing:-.045em }
+.controls { gap:clamp(16px,2.6vw,52px) }
+.modes { border:1px solid var(--line); padding:3px; border-radius:6px; font-size:14px; font-weight:550 }
+.modes button { gap:7px; border-radius:3px; padding:7px 12px }
+.modes button[aria-pressed=true] { color:white; background:var(--ink) }
+.modes svg { width:16px; height:16px }
+.paging { gap:12px; font-variant-numeric:tabular-nums }
+.paging button { width:42px; height:42px; border:1px solid var(--line); border-radius:50% }
+.paging button:hover, .zoom button:enabled:hover { background:#e7eae2 }
+#viewer { margin:auto; max-width:min(1280px, max(640px, (100svh - 248px)*16/9)) }
+#viewer[data-mode=pair] { max-width:min(2574px, max(1000px, (100svh - 248px)*32/9)) }
+.labels { margin-bottom:8px }
+.labels a { gap:8px; font-size:13px; text-decoration:none; color:var(--dim); min-width:0 }
+.labels a:hover { text-decoration:underline }
+.labels b { font-size:14px; color:var(--ink) }
+.labels .before b { color:var(--brick) }
+.labels svg { width:15px; height:15px }
+.stage { position:relative; background:#dde1d8; aspect-ratio:16/9 }
+.frame { position:absolute; inset:0; overflow:hidden; cursor:zoom-in; user-select:none; touch-action:pan-y }
+.frame img { display:block; width:100%; height:100%; pointer-events:none; transform-origin:0 0 }
+.stage.magnified .frame { cursor:grab; touch-action:none }
+.stage.magnified .frame:active { cursor:grabbing }
+[data-mode=pair] .labels, [data-mode=pair] .stage { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+[data-mode=pair] .stage { aspect-ratio:auto; background:none }
+[data-mode=pair] .frame { position:relative; width:100%; min-width:0; aspect-ratio:16/9; background:#dde1d8 }
+[data-mode=before] .after, [data-mode=after] .before { display:none }
+[data-mode=slide] .before.frame { z-index:1; clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+#divider { position:absolute; left:var(--split); top:0; bottom:0; z-index:2; width:34px;
+  transform:translateX(-50%); cursor:ew-resize; touch-action:none; display:grid; place-items:center }
+#divider::before { content:""; position:absolute; width:2px; inset-block:0; background:white; box-shadow:0 0 4px #0007 }
+#divider svg { width:34px; height:34px; background:white; border-radius:50%; position:relative; box-shadow:0 1px 6px #0004 }
+.notes { padding:13px 0 17px }
+.notes p { font:clamp(17px,1.35vw,22px)/1.35 var(--serif) }
+.scope, .zoom { flex:none; font-size:14px }
+.scope { gap:7px; font-weight:550; cursor:pointer }
+.scope input { accent-color:var(--ink); width:17px; height:17px; margin:0 }
+.zoom { border:1px solid var(--line); border-radius:5px; margin-left:auto }
+.zoom button { height:34px; width:35px; font-size:20px }
+#fit { font-size:13px; font-variant-numeric:tabular-nums; width:46px }
+#strip { display:flex; gap:12px; overflow-x:auto; padding:6px 4px 12px; margin:0 -4px; scrollbar-width:thin; scrollbar-color:#a5afa5 transparent }
+#strip button { display:block; text-align:left; flex:0 0 clamp(132px,11.8vw,214px); font-size:13px; color:var(--dim); min-width:0 }
+#strip span { display:block; text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
+#strip img { display:block; width:100%; aspect-ratio:16/9; background:#dde1d8; margin-bottom:7px }
+#strip button:hover, #strip [aria-current] { color:var(--brick) }
+#strip [aria-current] { font-weight:650 }
+#strip [aria-current] img { outline:2px solid; outline-offset:2px }
+footer { flex-wrap:wrap; padding:14px 0; margin-top:10px; border-top:1px solid var(--line); color:var(--dim); font-size:13px }
+@media (max-width:1000px) {
+  header { flex-direction:column; align-items:stretch; gap:0 }
+  .brand { padding-bottom:0 }
+  nav button { padding:11px 0 }
+  .controls { justify-content:space-between }
+  .notes { flex-wrap:wrap }
+  .notes p { flex:1 0 100% }
+}
+@media (max-width:700px) {
+  .brand { font-size:22px; padding-top:6px }
+  nav { font-size:14px; gap:16px }
+  .heading { display:block; padding:10px 0 }
+  h1 { font-size:26px }
+  .controls { margin-top:12px; gap:5px }
+  .modes { font-size:13px }
+  .modes button { padding:7px }
+  .modes svg { display:none }
+  .paging { gap:6px; font-size:13px }
+  .paging button { width:32px; height:32px }
+  #viewer[data-mode=pair] { display:grid; grid-template-rows:auto auto auto auto; gap:6px }
+  [data-mode=pair] .labels, [data-mode=pair] .stage { display:contents }
+  [data-mode=pair] .labels .after { grid-row:3; margin-top:4px }
+  [data-mode=slide] .labels a { display:block }
+  .labels svg { display:none }
+  .labels b { margin-right:4px }
+  .notes { gap:10px; padding:10px 0 }
+}
+@media (max-width:380px) {
+  .controls { flex-wrap:wrap }
+  .paging { margin-left:auto }
+}
+</style>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 54 36" aria-hidden="true">
+      <path d="M1 30V19l7-5 7 5v-5h2L20 1l3 13h2v8h3v-5l7-4 7 4v5h3v-4h7v12H1Z"/>
+      <path fill="var(--paper)" d="M5 21h2v4H5zm5 0h2v4h-2zm8-3a2 2 0 1 1 4 0 2 2 0 0 1-4 0M18 30v-5a2 2 0 0 1 4 0v5zm13-10h2v5h-2zm6 0h2v5h-2z"/>
+      <path stroke="var(--brick)" stroke-width="2" fill="none" d="M1 34Q13 31 26 34T52 33"/>
+    </svg>
+    Fredericksburg
+  </div>
+  <nav id="routes" aria-label="Browse views"></nav>
+</header>
+<main>
+  <div class="heading">
+    <div>
+      <div class="meta"><strong id="area"></strong><span id="detail"></span></div>
+      <div class="picker">
+        <h1 id="title" aria-live="polite"></h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        <select id="jump" aria-label="Jump to any view"></select>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="modes" role="group" aria-label="Comparison mode">
+        <button data-mode="pair"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h6v14H2zm10 0h6v14h-6z"/></svg>Side by side</button>
+        <button data-mode="slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M6 6l-4 4 4 4m8-8 4 4-4 4"/></svg>Slider</button>
+        <button data-mode="before">Before</button>
+        <button data-mode="after">After</button>
+      </div>
+      <div class="paging">
+        <button id="prev" aria-label="Previous view" title="Previous view (←)"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+        <span id="count"></span>
+        <button id="next" aria-label="Next view" title="Next view (→)"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <section id="viewer" data-mode="pair" aria-label="Matched game views">
+    <div class="labels">
+      <a class="before" target="_blank" rel="noopener" title="Open left image in a new tab"><b>Before</b><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16 16 3M5 3h11v11"/></svg></a>
+      <a class="after" target="_blank" rel="noopener" title="Open right image in a new tab"><b>After</b><span>Integrated city</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16 16 3M5 3h11v11"/></svg></a>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frame before"><img alt="" draggable="false"></div>
+      <div class="frame after"><img alt="" draggable="false"></div>
+      <div id="divider" hidden tabindex="0" role="slider" aria-label="Left image reveal" aria-valuemin="0" aria-valuemax="100">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><path d="m14 12-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+    </div>
+  </section>
+  <div class="notes">
+    <p id="caption"></p>
+    <label class="scope" id="scope" hidden><input type="checkbox" id="isolate">Isolate this change</label>
+    <div class="zoom" role="group" aria-label="Linked zoom">
+      <button id="out" aria-label="Zoom out">−</button>
+      <button id="fit" title="Fit images (0)">Fit</button>
+      <button id="in" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div id="strip" role="group" aria-label="Views on this route"></div>
+</main>
+<footer>
+  <span id="credit"></span>
+  <span>← → Move between views &nbsp; · &nbsp; B / A Switch images &nbsp; · &nbsp; S Side by side &nbsp; · &nbsp; Click to zoom, then drag to pan</span>
+</footer>
+<script>
+"use strict"
+const {views, highlights, ext} = /*GALLERY*/
+const byKey = new Map(views.map(v => [v.key, v]))
+const $ = id => document.getElementById(id)
+const routes = new Map([
+  ["highlights", Object.keys(highlights).map(k => byKey.get(k))],
+  ["all", views]
+])
+const sections = {
+  "Region": ["Terrain, trees and streets", "Look for changes in the tree cover, street edges and terrain."],
+  "Homes": ["134 houses updated", "Compare the shape of the house and the depth of its doors and windows."],
+  "Downtown": ["Three blocks around William Street", "Look at the storefronts, street trees and crossings around William Street."],
+  "Market Square": ["Preserved block", "The original square stays in place as the surrounding streets change."]
+}
+for (const section of Object.keys(sections)) {
+  const group = document.createElement("optgroup")
+  group.label = section
+  const list = views.filter(v => v.section === section)
+  for (const v of list) group.append(new Option(v.title, v.key))
+  $("jump").append(group)
+  routes.set(section.split(" ")[0].toLowerCase(), list)
+}
+let route, view, mode, isolated
+const modes = [...document.querySelectorAll(".modes button")]
+const frames = [...document.querySelectorAll(".frame")]
+const source = (v, run) => run + "/" + v.group + "/" + v.key + "." + ext
+$("credit").textContent = "L_RegionalStream  ·  Matched game cameras  ·  1280 × 720 " + ext.toUpperCase()
+
+function visit(v, nextRoute=route, nextMode=mode, single=isolated && v.section===view.section) {
+  const fragment = [nextRoute, v.key, nextMode]
+  if (single && v.extra) fragment.push("isolate")
+  location.hash = fragment.join("/")
+}
+for (const [id, list] of routes) {
+  const button = document.createElement("button")
+  button.textContent = id==="highlights" ? "Highlights" : id==="all" ? "All " + views.length + " views" : list[0].section
+  button.dataset.route = id
+  button.onclick = () => visit(list.includes(view) ? view : list[0], id)
+  $("routes").append(button)
+}
+function makeStrip(list) {
+  $("strip").replaceChildren()
+  for (const v of list) {
+    const button = document.createElement("button")
+    const image = new Image()
+    image.loading = "lazy"
+    image.alt = ""
+    image.src = source(v, "Final")
+    const title = document.createElement("span")
+    title.textContent = v.title
+    button.title = v.section + " · " + v.title
+    button.append(image, title)
+    button.onclick = () => visit(v)
+    $("strip").append(button)
+  }
+}
+function render() {
+  const [id, key, style, scope] = location.hash.slice(1).split("/")
+  const nextRoute = routes.has(id) ? id : "highlights"
+  const list = routes.get(nextRoute)
+  const nextView = list.find(v => v.key===key) || list[0]
+  if (route!==nextRoute) makeStrip(list)
+  if (view!==nextView) {
+    zoom(1)
+    split(50)
+  }
+  route = nextRoute
+  view = nextView
+  mode = modes.some(b => b.dataset.mode===style) ? style : "pair"
+  isolated = Boolean(view.extra && scope==="isolate")
+  const index = list.indexOf(view)
+  const [detail, note] = sections[view.section]
+  const left = isolated ? (view.extra==="Region" ? "Region only" : "Region + houses") : "Previous editor version"
+  $("area").textContent = view.section
+  $("detail").textContent = detail
+  $("title").textContent = view.title
+  document.title = view.title + " · Fredericksburg"
+  $("jump").value = view.key
+  $("count").textContent = (index+1) + " / " + list.length
+  $("scope").hidden = !view.extra
+  $("isolate").checked = isolated
+  $("caption").textContent = isolated
+    ? (view.extra==="Region" ? "Before shows the regional update alone. After adds the houses and downtown blocks."
+                             : "Both views include the regional update and the houses. After adds the downtown blocks.")
+    : highlights[view.key] || note
+  $("viewer").dataset.mode = mode
+  $("divider").hidden = mode!=="slide"
+  for (const b of modes) b.setAttribute("aria-pressed", b.dataset.mode===mode)
+  for (const b of $("routes").children) b.setAttribute("aria-pressed", b.dataset.route===route)
+  document.querySelector(".labels .before span").textContent = left
+  frames.forEach((frame, i) => {
+    const link = $("viewer").querySelectorAll("a")[i]
+    const img = frame.firstElementChild
+    const file = source(view, i ? "Final" : isolated ? view.extra : "Before")
+    link.href = file
+    img.alt = view.title + " · " + (i ? "Integrated city" : left)
+    if (img.getAttribute("src")!==file) img.src = file
+  })
+  const strip = $("strip")
+  strip.querySelector("[aria-current]")?.removeAttribute("aria-current")
+  const thumb = strip.children[index]
+  thumb.setAttribute("aria-current", "true")
+  strip.scrollLeft += thumb.getBoundingClientRect().left - strip.getBoundingClientRect().left
+                    - (strip.clientWidth - thumb.clientWidth)/2
+}
+function step(delta) {
+  const list = routes.get(route)
+  visit(list[(list.indexOf(view)+delta+list.length)%list.length])
+}
+$("prev").onclick = () => step(-1)
+$("next").onclick = () => step(1)
+$("jump").onchange = e => {
+  const v = byKey.get(e.target.value)
+  visit(v, routes.get(route).includes(v) ? route : "all")
+  e.target.blur()
+}
+for (const b of modes) b.onclick = () => visit(view, route, b.dataset.mode)
+$("isolate").onchange = e => visit(view, route, mode==="after" ? "pair" : mode, e.target.checked)
+
+// Fractional offsets keep both views aligned through zoom, resizing and mode changes.
+let scale=1, x=0, y=0
+const clamp = (v, low, high) => Math.min(high, Math.max(low, v))
+function pan(dx, dy) {
+  x = clamp(dx, 1-scale, 0)
+  y = clamp(dy, 1-scale, 0)
+  for (const f of frames) f.firstElementChild.style.transform = "translate("+x*100+"%,"+y*100+"%) scale("+scale+")"
+}
+function zoom(to, cx=.5, cy=.5) {
+  const old = scale
+  scale = clamp(to, 1, 6)
+  pan(cx-(cx-x)*scale/old, cy-(cy-y)*scale/old)
+  $("stage").classList.toggle("magnified", scale>1)
+  $("fit").textContent = scale===1 ? "Fit" : Math.round(100*scale)+"%"
+  $("out").disabled = scale===1
+  $("in").disabled = scale===6
+}
+$("in").onclick = () => zoom(scale*1.5)
+$("out").onclick = () => zoom(scale/1.5)
+$("fit").onclick = () => zoom(1)
+for (const f of frames) {
+  f.onpointerdown = e => {
+    if (e.button!==0 || !e.isPrimary) return
+    const r = f.getBoundingClientRect()
+    const sx=x, sy=y
+    let dragged=false
+    f.setPointerCapture(e.pointerId)
+    f.onpointermove = p => {
+      const dx=p.clientX-e.clientX, dy=p.clientY-e.clientY
+      if (Math.hypot(dx, dy)>4) dragged=true
+      if (dragged) pan(sx+dx/r.width, sy+dy/r.height)
+    }
+    f.onpointerup = () => {
+      if (!dragged) zoom(scale===1 ? 2 : 1, (e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height)
+    }
+    f.onlostpointercapture = () => { f.onpointermove = f.onpointerup = null }
+  }
+}
+let position
+function split(value) {
+  position = clamp(value, 0, 100)
+  $("stage").style.setProperty("--split", position+"%")
+  $("divider").setAttribute("aria-valuenow", Math.round(position))
+}
+$("divider").onpointerdown = e => {
+  const bar = $("divider")
+  const r = $("stage").getBoundingClientRect()
+  bar.setPointerCapture(e.pointerId)
+  bar.onpointermove = p => split(100*(p.clientX-r.left)/r.width)
+  bar.onlostpointercapture = () => { bar.onpointermove = null }
+}
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target===$("jump")) return
+  const key = e.key.toLowerCase()
+  if (key==="arrowleft" || key==="arrowright") {
+    const dir = key==="arrowleft" ? -1 : 1
+    if (e.target===$("divider")) split(position+dir*2)
+    else step(dir)
+  } else if (["b","a","s"].includes(key)) {
+    visit(view, route, {b:"before", a:"after", s:"pair"}[key])
+  } else if (key==="+" || key==="=") zoom(scale*1.5)
+  else if (key==="-") zoom(scale/1.5)
+  else if (key==="0" || key==="escape") zoom(1)
+  else return
+  e.preventDefault()
+})
+window.addEventListener("hashchange", render)
+render()
+</script>
+</html>

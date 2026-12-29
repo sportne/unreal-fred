@@ -1,6 +1,6 @@
 # Three blocks around Market Square
 
-**Visual trial · 28 December 2026.** Compare the staged [R12C Arc](../buildings/production/Arc/README.md) game with the same 134 upgrades plus the three surrounding blocks. The original Market Square occupies the fourth block. The installed playtest, regional reference, levels, Blender edits and collision are unchanged.
+**Visual trial · 28 December 2026.** The trial compared [R12C Arc](../buildings/production/Arc/README.md) with the same 134 upgrades plus three surrounding blocks. The original Market Square occupies the fourth block. The [city baseline](../baseline/README.md) now includes the three blocks with saved actors and collision. This page describes the original visual study.
 
 [District coverage](district.py) follows the street centerlines. Multiple addresses share one mesh. Some footprint IDs represent wings or canopies.
 
