@@ -1,0 +1,20 @@
+{
+  "groups": {
+    "LWest": "Small canopy islands within the west lot.",
+    "LCenter": "Two shade islands between the rear wings.",
+    "LRow": "Planting beside the narrow divide between the rear buildings.",
+    "LW": "Large shade tree at William shops, shown in leaf."
+  },
+  "lawns": {
+    "LWest": {"boxes":[[-276,43,-266,48],[-276,53,-266,59]]},
+    "LCenter": {"boxes":[[-255,52,-247,59],[-248.16,38.9,-243.7,46.81]]},
+    "LRow": {"boxes":[[-266.6,63,-258.65,79.95]],"hedges":[[-259.44,68.11,7,0.84,90]]}
+  },
+  "trees": [
+    ["LWest01",-269.21,45.62,92,1.24,1.08,1.31,"broad"],
+    ["LCenter01",-250.21,55.32,73,1.1,1.05,1.27,"broad"],
+    ["LCenter02",-245.58,44.12,92,0.91,0.74,1.08,"street"],
+    ["LRow01",-262.35,67.48,11,0.9,0.82,1.17,"broad"],
+    ["LW01",-248.75,7.33,7,0.91,0.56,1.4,"broad"]
+  ]
+}

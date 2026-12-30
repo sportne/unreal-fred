@@ -1,0 +1,9 @@
+{
+  "groups": {"GPGreen":"Low garden planting and small trees beside the houses."},
+  "lawns": {"GPGreen":{"bank":true,"boxes":[[-481,1630,-372,1782]],"drifts":[[-435.44,1668.96],[-422,1710,90]],"cuts":[[-397.95,1694.53,-394.91,1704.01]]}},
+  "trees": [["GPGreen01",-423.4,1715,37,0.91,0.87,1.07,"street"],["GPGreen02",-411.3,1679.7,104,1.06,1.02,1.25,"broad"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320356,2320362,2320372,2320388,2320399,2320400,2320402,2320409,2320412,2320416,2320424,2320444]
+}

@@ -1,0 +1,15 @@
+{
+  "groups": {"HRGreen":"Limited turf around the existing roofs. Preserve the dirt lanes and adjoining woodland."},
+  "lawns": {"HRGreen":{"bank":true,"boxes":[[11,2289,311,2768]],"drifts":[[74,2443,90,0.98],[77.12,2444.22,0,0.83],[107.0,2424.32,90,0.82]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "February 26, 2025",
+  "reserve": [2322308,2322312,2322314,2322316,2322326,2322327,2322331,2322335,2322336,2322340,2322344,2322353,2322360,2322372,2322382,2322384,2322390],
+  "garden_depth": 6,
+  "muted": true,
+  "turf_warp": 1.52,
+  "wooded_verge": true,
+  "turf_tint": [0.75,0.7,0.8],
+  "commons": [[[36,2473],[108,2367],[127,2357],[138,2366],[129,2395],[114,2411],[110,2434],[93,2436],[81,2453],[83,2464],[72,2479],[55,2471]]]
+}

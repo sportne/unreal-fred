@@ -1,0 +1,23 @@
+# Streets and parking between Charles and Princess Anne
+
+The [public group](public.py) fits temporary surfaces and fixtures over the existing city. The [layout](street.json) uses the same metre grid as [Blocks01](../street.md). Start at William and Caroline, with X toward Sophia and Y toward Amelia. Block F lies north of William and G lies south. The second letter in a fixture key gives its street.
+
+## What the references support
+
+The coordinator inspected private Fredericksburg Parcel Viewer EagleView imagery from 17, 20 and 26 March 2026. Written observations guided the design. No photographs enter the project. [Geographic sources and reuse](../../../../data/README.md) cover the VGIN road centerlines and footprints from Q3 and Q4 2026 (CC0) and the USGS 3DEP flight of 27 December 2022 (public domain). Dimensions, counts, materials and fixture identities remain estimates.
+
+| Street | Observed | Modeled interpretation |
+| --- | --- | --- |
+| William | Brick on both walks, dark light standards, signals, curbside parking and a pale drive beside 300 | Continue the Market Square divider pitch and parking ticks. Fit 16 parallel bays around the approaches and lower the visual curb at the concrete drive. The signal is static. Blank signs stand in for parking notices. |
+| Charles | Mixed pale and brick paving, marked junctions at William and Amelia, stop bar near George | Continue the walks to the corners. Omit a ladder at George. Estimate the brick limits and post positions. |
+| Amelia and Princess Anne | Two Amelia lot entrances, striped path through the planted median, rows of cars facing Princess Anne, crossings at both ends of Amelia | Four main rows and six perpendicular spaces behind William give 47 estimated stalls. The smaller Charles courts include a row of ten. The paths meet the openings between planted beds. |
+| George and lower Princess Anne | Wide brick walk, marked crossings at the junction, a side drive south of 904 and a lot with faint ochre markings behind the houses | Fit the walk to the steps. Paint 36 estimated bays behind George and twelve white bays in the separate court off William. Leave the portico approach clear. |
+
+The [street recipe](street.py) adds 13 ladder crossings. It keeps the existing stripes at Market Square and the two existing approaches at Amelia and Princess Anne. The two road finishes follow both widths of the installed William and George surfaces. [Parking and courts](yards.py) use the same triangles as the terrain. Five shallow driveway bevels meet the existing Charles and Amelia gutters. The 15 walk sections, two additional crosswalk landings, 33 lanterns, seven poles, three notices, two baskets, signal mast and five sloping pedestal shoes reuse the [Market Square](../../../phase3m/README.md), [Phase 4A](../../../phase4a/README.md) and Blocks01 assets and fitting methods. The ochre paint uses the project R12 palette. No new blocking collision, active lighting or traffic simulation is included.
+
+## Check the group
+
+Run `python -B tools/regional/blocks/charles/public_check.py` and `python -B tools/regional/blocks/charles/plants_check.py` with the local rollout and Market Square sources. The checks cover 99 street and court placements, 37 generated shapes and 9,571 generated triangles. They check the packed surface winding and heights, plan overlap, continuity across the eight walk faces, fitting contacts and clearance at the 56 modeled entrances. Each fixture reserves a 1.2 m strip behind its base. The smallest additional clearance to a door approach was 0.933 m. Raising a basket 20 cm failed the test.
+
+The original planting check found only 0.173 m between FW01 and a parking sign. Moving the sign toward the marquee increased the minimum distance between a fixture center and a projected crown to 1.022 m. The walk checks establish paving coverage and local space around fixtures. They do not certify an accessible route or vehicle maneuvering space. Aprons and the 8 mm finish lift are visual only.
+In the first Charles comparison, the ten Court stalls ended close to the doors of 1011 Charles. The revised layout moves them 1.25 m away and reduces their depth from 5.10 to 4.95 m. A continuous concrete strip reaches all four stoops, including the deeper recesses. The checker tests the emitted walk for a continuous 1.40 m span, coverage at each door and separation from the paint. At the Charles and William crossing the two west landings now continue onto the existing walks. A 10.2 m long asphalt face closes the exposed edge of the overlay in Turn. The stair on George retains a narrow gray border along the base.

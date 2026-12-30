@@ -1,0 +1,9 @@
+{
+  "groups": {"GNGreen":"Broad crowns confined to grassy outer edges of the garage lots."},
+  "lawns": {"GNGreen":{"bank":true,"boxes":[[-657,1591,-533,1717]]}},
+  "trees": [["GNGreen01",-630.6,1627.6,37,1.25,1.2,1.47,"broad"],["GNGreen02",-575.9,1679.1,104,1.28,1.23,1.51,"broad"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320267,2320289,2320295,2320301,2320304,2320320]
+}

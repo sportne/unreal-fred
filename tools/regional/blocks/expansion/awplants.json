@@ -1,0 +1,8 @@
+{
+  "groups": {"AWGreen":"Small green returns against the parking court."},
+  "lawns": {"AWGreen":{"bank":true,"boxes":[[-553,-417,-510,-370]],"drifts":[[-548.68,-379.9],[-516.77,-401.15]]}},
+  "trees": [],
+  "source": "January 20, 2026",
+  "grounds": true,
+  "reserve": [2316704,2316707,2316717,2316720]
+}

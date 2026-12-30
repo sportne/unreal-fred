@@ -1,0 +1,11 @@
+{
+  "groups": {"JKGreen":"Parking margins."},
+  "lawns": {"JKGreen":{"bank":true,"boxes":[[-1686,798,-1602,886]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2307502],
+  "garden_depth": 5,
+  "wooded_verge": true
+}

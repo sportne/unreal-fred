@@ -1,0 +1,7 @@
+"""Block AP planting in local metres."""
+
+from .planting import planting
+
+group = planting("AP")
+DATA = group.data
+lawns, placements, geometry = group.lawns, group.placements, group.geometry

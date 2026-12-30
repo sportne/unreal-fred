@@ -8,6 +8,7 @@
 - [Flat openings, floating thresholds or uneven stairs](entrances.md)
 - [Missing fixes, merged mesh folds, open seams or unused material slots](transfer.md)
 - [Tree or prop instances shift after a level reload](transfer.md#instances-shift-after-reopening-a-level)
+- [Combine neighboring previews without duplicating buildings or leaving invisible walls](transfer.md#combine-adjoining-previews)
 - [A camera suggests a defect or a fix needs integrated review](views.md)
 - [Screen and batch street greyboxes for comparison](street.md)
 - [Fit sidewalks to existing ground and preserve street edits](../tools/phase4roads/README.md#preserve-edits-and-check-the-finished-grade)

@@ -1,0 +1,11 @@
+{
+  "groups": {"HNGreen":"Narrow turf and a low shrub group around the gravel yard."},
+  "lawns": {"HNGreen":{"bank":true,"boxes":[[-1940,-168,-1838,-79]],"drifts":[[-1866,-114]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2308675,2308679],
+  "muted": true,
+  "turf_warp": 1
+}

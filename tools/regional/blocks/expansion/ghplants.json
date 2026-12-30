@@ -1,0 +1,9 @@
+{
+  "groups": {"GHGreen":"Short beds within the thin grassy verge."},
+  "lawns": {"GHGreen":{"bank":true,"boxes":[[-1611,899,-1515,1002]],"drifts":[[-1540.4,988.8,90],[-1557.32,969.14,90]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2307544,2307545,2307547]
+}

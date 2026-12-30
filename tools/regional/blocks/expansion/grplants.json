@@ -1,0 +1,9 @@
+{
+  "groups": {"GRGreen":"Blossom and low shrub groups in the open grass by the billboard."},
+  "lawns": {"GRGreen":{"bank":true,"boxes":[[-273,1672,-206,1769]],"drifts":[[-232,1735],[-241,1747],[-253,1742,90]],"hedges":[[-261.48,1688.65,3,0.72,97]],"cuts":[[-263.12,1692.56,-260.31,1698.5]]}},
+  "trees": [["GRGreen01",-250.4,1737.8,37,1.22,1.17,1.44,"white"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2322048]
+}

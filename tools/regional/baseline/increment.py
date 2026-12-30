@@ -140,7 +140,10 @@ def final(mode):
         raise ValueError("Use final record or final check with assertions enabled")
     files = {"Content/" + k: v for k, v in stage.inventory(region.ROOT / "Content", True).items()}
     receipt = {}
-    for prefix in ("Content/", "Content/MarketSquare/", ACTORS, *PREFIX.values()):
+    prefixes = ["Content/", "Content/MarketSquare/", ACTORS, *PREFIX.values()]
+    if (region.ROOT / "Content/World/Regional/CityBlocks").is_dir():
+        prefixes.append("Content/World/Regional/CityBlocks/")
+    for prefix in prefixes:
         group = {k: v for k, v in files.items() if k.startswith(prefix)}
         if not group:
             raise ValueError(f"Missing installed packages under {prefix}")

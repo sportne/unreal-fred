@@ -1,0 +1,12 @@
+{
+  "groups": {"HHGreen":"Subdued verge at the trailer yard, preserving the wooded utility corridor."},
+  "lawns": {"HHGreen":{"bank":true,"boxes":[[-1985,616,-1756,895]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2307462,2307469,2307470,2307472,2307474],
+  "garden_depth": 12,
+  "muted": true,
+  "turf_warp": 1
+}

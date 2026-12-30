@@ -1,0 +1,9 @@
+{
+  "groups": {"GIGreen":"Mature pine and a smaller companion in two islands."},
+  "lawns": {"GIGreen":{"bank":true,"boxes":[[-1766,795,-1627,899]]}},
+  "trees": [["GIGreen01",-1718.86,861.87,37,2.46,2.36,2.9,"spruce"],["GIGreen02",-1708.49,876.98,104,0.91,0.87,1.07,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2307492,2307494,2307496,2307500,2307507,2307512]
+}

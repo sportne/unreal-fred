@@ -1,0 +1,11 @@
+{
+  "groups": {"JBGreen":"Short grass outside the industrial yard."},
+  "lawns": {"JBGreen":{"bank":true,"boxes":[[-2647,-248,-2116,98]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2306389,2306417,2306423,2306444,2306460,2306469,2306470,2306471,2306474,2306476,2306479,2306480,2306487,2306494],
+  "garden_depth": 4,
+  "wooded_verge": true
+}

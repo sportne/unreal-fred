@@ -1,0 +1,12 @@
+{
+  "groups": {"IHGreen":"Open grass on the former building plot with a low clipped edge along the woods."},
+  "lawns": {"IHGreen":{"bank":true,"boxes":[[97,-980,185,-614]],"hedges":[[123,-728,11,0.78,90],[123,-713,5,0.7,90]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20 and March 20, 2026",
+  "reserve": [2317671,2317672,2317674],
+  "garden_depth": 7,
+  "wooded_verge": true,
+  "commons": [[[125.0,-730.0],[125.0,-685.0],[103.0,-685.0],[103.0,-730.0],[125.0,-730.0]]]
+}

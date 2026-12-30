@@ -1,0 +1,9 @@
+{
+  "groups": {"ESGreen":"Garden borders and shade at the Progress end."},
+  "lawns": {"ESGreen":{"bank":true,"boxes":[[-268,1507,-169,1609]],"drifts":[[-208.4,1572.7],[-202.9,1574.8],[-205.1,1573.7]],"cuts":[[-247.29,1560.63,-240.63,1586.1],[-250.9,1539.22,-246.43,1555.0]]}},
+  "trees": [["ESGreen01",-202.3,1569.3,37,1.33,1.28,1.57,"broad"],["ESGreen02",-222.2,1571.5,104,1.14,1.09,1.35,"street"],["ESGreen03",-229.6,1584.9,171,1.09,1.05,1.29,"broad"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2321984,2321989,2321995,2322001]
+}

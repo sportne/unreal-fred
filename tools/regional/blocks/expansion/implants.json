@@ -1,0 +1,13 @@
+{
+  "groups": {"IMGreen":"Clipped garden borders by the covered pool and a narrow verge along Pitt."},
+  "lawns": {"IMGreen":{"bank":true,"boxes":[[0,582,139,704]],"drifts":[[71,638],[42,683.5],[30,597.3]],"hedges":[[49,669.5,11,0.82,0],[69.7,671,8,0.91,90]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17, 2026",
+  "reserve": [2324569,2324575,2324577,2324580,2324581,2324582,2324586,2324587,2324588,2324590,2324592,2324593,2324594,2324595,2324596,2324597,2324598,2324599,2324603,2324605,2324606,2324608],
+  "garden_depth": 7,
+  "wooded_verge": true,
+  "published": [2324601],
+  "commons": [[[74.0,661.0],[74.0,690.0],[37.0,690.0],[37.0,661.0],[74.0,661.0]]]
+}

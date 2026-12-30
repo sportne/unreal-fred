@@ -1,0 +1,71 @@
+{
+  "streets": {
+    "AV": [-353120,353082,353280]
+  },
+  "faces": {
+    "AVK": [
+      [-0.7605132,-0.6493225],
+      "Kenmore Ave"
+    ],
+    "AVE": [
+      [1,0],
+      "Prince Edward St"
+    ],
+    "AVW": [
+      [-0.446608,0.8947297],
+      "Wolfe St"
+    ]
+  },
+  "walks": {
+    "AVK": [
+      "slab",
+      {
+        "links": [-353120],
+        "offset": [4.57,7.27],
+        "trim": [12,15.600000000000001]
+      }
+    ],
+    "AVE": [
+      "slab",
+      {
+        "links": [353082],
+        "offset": [5.1,7.8],
+        "trim": [15.600000000000001,12]
+      }
+    ],
+    "AVW": [
+      "slab",
+      {
+        "links": [353280],
+        "offset": [4.57,7.27],
+        "trim": [8,8]
+      }
+    ]
+  },
+  "yards": {},
+  "clear": {
+    "AVK": {
+      "links": [-353120],
+      "offset": [5.58,6.81],
+      "trim": [16,19.6]
+    },
+    "AVE": {
+      "links": [353082],
+      "offset": [6.11,7.34],
+      "trim": [19.6,16]
+    },
+    "AVW": {
+      "links": [353280],
+      "offset": [5.58,6.81],
+      "trim": [16,16]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 January and 17, 20 and 26 March 2026, private visual reference. Positions, fittings and finish limits estimated.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  }
+}

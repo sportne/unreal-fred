@@ -1,0 +1,12 @@
+{
+  "groups": {"INGreen":"Low garden shrubs among existing tree groups. Keep the bank and utility entrances clear."},
+  "lawns": {"INGreen":{"bank":true,"boxes":[[-1,701,121,1008]],"drifts":[[19,751.6],[23,766,90],[36,751],[18,797]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17, 2026",
+  "reserve": [2321783,2321802,2321809,2321821,2324611,2324612,2324613,2324614,2324615,2324616],
+  "garden_depth": 7,
+  "wooded_verge": true,
+  "commons": [[[52.0,722.0],[52.0,800.0],[13.0,800.0],[13.0,722.0],[52.0,722.0]]]
+}

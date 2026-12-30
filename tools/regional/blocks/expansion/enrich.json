@@ -1,0 +1,255 @@
+{
+  "policy": "Proposed planting for the visual preview. Retain the original gardens. Place at most one new low group per building near a clear entrance, with individually located trees and borders elsewhere.",
+  "source": "Use the matching dated area brief in README.md and the source date in each planting recipe. The Fredericksburg Parcel Viewer obliques are visual references only. Geometry reuses original project plants. Individual species, positions, size and density are design estimates.",
+  "intent": {
+    "AA AJ": "Shade the George side of the park and the Washington parking bank. Keep the diagonal paths and dry lawn on William open.",
+    "CM CX": "Set flowering crowns back from the porch rows.",
+    "EE": "Continue the screen between the Bunker Hill forecourt and the houses. Keep the broad lawn between existing trees open.",
+    "CQ DU DX DY EB ED EE": "Vary the porch gardens by building. Leave small lawns open between flowering specimens and short hedges.",
+    "CQ JH": "Use irregular low grass near the canal and river-facing garden. Keep the bank and walking surface intact.",
+    "DK": "Center the clipped pair under the projecting Shepherd window without moving the three foreground tufts.",
+    "EL EQ FI": "Shade the ends of parking courts. Preserve the axial view of the school and the approach to each drop-off.",
+    "GE GF GG GU GX": "Plant in the fitted islands and shade selected lot edges. Leave the highway verge and the open circle clear.",
+    "HF HI HS": "Keep the apartment courts and campus greens open. Favor parking margins, the Cowan blossom group and the larger school turning island. Exclude the baseball diamond.",
+    "JC JD": "Group short hedges, flowering shrubs and grass along the pool approach and apartment wings. Keep the paved walks, loading bays and Alum Spring work yard clear."
+  },
+  "hold": {
+    "already planted or clipped formal grounds": "H I J K M N O P Q R S T U V W X Y AB AC AD AE AG AH AI AK AL AM AN AV AZ CA FN HL HM HV",
+    "no lawn, service access or spare industrial ground": "AF AX BC BD CV GO GW HH HN HR HX ID IW JB JE JG JJ JO JP",
+    "open greens, sports grounds, cemetery, monument or fields": "AS BQ BR BS CP DP DT EM HT IH IK JF JQ JR",
+    "retained woods or utility strip": "IN II"
+  },
+  "entrances": {
+    "mixed": "AO AP AQ AR AU BA BB BE BG BO BT BU BV BW BY CB CC CD CE CF CG CH CJ CK CL CM CN CR CS CX CY CZ DA DB DC DD DE DF DG DH DI DJ DK DN DO DU DV DW DY EA EB ED EF EG EH EI EJ ER ES ET EV EW EX EY EZ FA FB FC FD FE FF FG FH FO FP FQ FR FT FU FV FW FX FZ GA GC GS GT GZ HA HB HD HG HQ HU HY IB IC IL IO IP IR IX IY JL JM JN",
+    "formal": "AT BZ CI DS DZ EK EO EQ FS FY GB GD GJ GK HC HE HF HS IE IM JC JH",
+    "light": "AA AJ AY BF BH BJ BL BN BP BX CO CQ CT CU CW DL DM DQ DR DX EC EE EL EN EP EU FI FJ FK FL FM GP GQ GR GL GM HI HJ HK HO HP HW HZ IA IF IG IJ IQ IT IU IZ JA JD JI",
+    "grass": "L AW BI BK BM GE GF GG GH GI GN GU GV GX GY IS IV JK JS"
+  },
+  "hedge_offsets_m": {
+    "DK": {"Walk_2311411_5_0_0": [1.0, -0.34]}
+  },
+  "front_gardens": {
+    "CQ": {"VGIN:2320759": "open"},
+    "DK": {"VGIN:2311411": "box"},
+    "DU": {"VGIN:2320778": "specimen"},
+    "DX": {"VGIN:2321083": "specimen"},
+    "DY": {"VGIN:2321171": "box", "VGIN:2321164": "specimen", "VGIN:2321148": "open"},
+    "EB": {"VGIN:2310745": "specimen", "VGIN:2310760": "open"},
+    "ED": {"VGIN:2310896": "box", "VGIN:2319881": "specimen"},
+    "EE": {"VGIN:2321344": "specimen"}
+  },
+  "islands": "L AO AW AY BA BI BL CJ DQ DR DS EL EN EQ EY FI GE GF GG GI GU GY HE HF HG HI HW IA IE IF IG IY IZ JC JD",
+  "keep": {
+    "AJ": [[-538, 9, -500, 47]],
+    "BK": [[-116, -671, -106, -654]],
+    "BP": [[-642, -715, -628, -695]],
+    "HI": [[-1982, 850, -1726, 1000]],
+    "JD": [[-2110, -815, -1800, -453]]
+  },
+  "tree_fields": ["name", "u", "v", "habit", "width_scale", "height_scale", "clockwise_degrees"],
+  "group_fields": ["name", "u", "v", "counterclockwise_degrees", "style"],
+  "trees": {
+    "AA": [
+      ["George",-355.06,-101.78,"broad",1.19,1.42,90],
+      ["Corner",-378.47,-94.98,"broad",0.95,1.14,159]
+    ],
+    "AJ": [["Drive",-572.24,76.65,"street",0.75,0.98,250]],
+    "AR": [["Back",-493.52,392.61,"cedar",1.17,1.48,185]],
+    "AT": [["Court",-359.83,-260.43,"cedar",1.21,1.52,34]],
+    "CM": [
+      ["Stairs",-846,-568.46,"white",0.75,0.93,163],
+      ["Wolfe",-787.19,-569,"street",0.83,0.97,352]
+    ],
+    "CX": [["Dixon",-156.42,-965.21,"white",0.76,0.95,209]],
+    "CZ": [
+      ["Lane",-1025,-33,"cedar",1.23,1.55,50],
+      ["Side",-965.47,-38.98,"cedar",1.12,1.42,63]
+    ],
+    "DH": [
+      ["Row",-953.28,468.29,"cedar",1.22,1.54,27],
+      ["Side",-924.3,487.78,"street",0.81,0.95,256]
+    ],
+    "DM": [
+      ["Shop",-906.59,-669.4,"street",0.85,1,151],
+      ["Apron1",-935.87,-661.32,"street",0.98,1.18,54]
+    ],
+    "DR": [["Lane",-608,-843,"white",0.79,0.98,118]],
+    "EE": [
+      ["Screen",-238,1215,"spruce",1.45,1.8,267],
+      ["ScreenSouth",-235.89,1208.75,"cedar",1.13,1.43,156]
+    ],
+    "EI": [["Posts",-681.37,1104.42,"white",0.8,1,294]],
+    "EL": [
+      ["West1",-630.99,1363.91,"street",0.86,1.04,80],
+      ["West3",-667.05,1259.74,"street",0.95,1.14,74]
+    ],
+    "EN": [["Lot1",-271.9,1387.96,"street",0.91,1.1,14]],
+    "EQ": [
+      ["Access1",-505.16,1475.15,"street",0.98,1.18,252],
+      ["Access3",-542.28,1466.75,"street",0.93,1.12,174]
+    ],
+    "EW": [["Walk",-517.54,1585.86,"white",0.77,0.96,232]],
+    "EY": [
+      ["College",-1322.71,-158.06,"broad",1.08,1.29,83],
+      ["Court",-1272.96,-163.46,"broad",0.99,1.19,241],
+      ["Garden",-1242.59,-173.42,"broad",0.99,1.19,41]
+    ],
+    "EZ": [["College",-1378.15,-137.78,"white",0.81,1.02,107]],
+    "FI": [
+      ["Lots1",-372.5,-977.7,"street",0.92,1.11,112],
+      ["Lots3",-464.79,-980.01,"street",0.93,1.12,192]
+    ],
+    "FK": [["Play",-1047,-828.76,"street",0.83,0.97,212]],
+    "GE": [
+      ["Parking1",-1484.96,867.22,"street",0.89,1.07,60],
+      ["Parking2",-1472.33,848.3,"street",0.82,0.99,282]
+    ],
+    "GF": [
+      ["Parking1",-1482.4,925.1,"street",0.86,1.04,188],
+      ["Parking2",-1439.23,980.08,"street",0.98,1.18,207],
+      ["Parking3",-1468.65,949.36,"street",0.65,0.8,159]
+    ],
+    "GR": [["Parking1",-254.05,1716.8,"street",0.91,1.1,248]],
+    "GT": [
+      ["Line",-169.04,1855.18,"broad",1,1.2,294],
+      ["Porch",-166.59,1812.6,"street",0.83,0.97,172]
+    ],
+    "GY": [
+      ["Parking1",-672.2,1850.01,"street",0.96,1.15,262],
+      ["Parking2",-725.55,1826.01,"street",0.89,1.07,24]
+    ],
+    "HE": [
+      ["Lot1",-1110.13,1464.59,"street",0.91,1.1,266],
+      ["Lot3",-1112.62,1519.68,"cedar",1.51,1.82,193]
+    ],
+    "HF": [
+      ["Parking1",-1474.6,1426.01,"street",0.93,1.12,264],
+      ["Parking2",-1564.8,1396.48,"street",0.88,1.06,16],
+      ["Homes2",-1343.5,1326.85,"street",0.96,1.15,352],
+      ["Homes3",-1333.22,1308.65,"street",0.91,1.1,131],
+      ["Garage2",-1382.9,1187.48,"street",0.93,1.12,291],
+      ["Garage3",-1390.5,1308.1,"street",0.86,1.04,278]
+    ],
+    "HG": [
+      ["Suites1",-1179.33,1581.58,"street",0.95,1.14,83],
+      ["Suites2",-1192.12,1627.88,"spruce",1.56,1.88,160],
+      ["Center2",-914.77,1537.13,"street",0.89,1.07,42],
+      ["West1",-998.28,1554.68,"street",0.88,1.06,34],
+      ["West2",-1081.37,1625.98,"street",0.88,1.06,142]
+    ],
+    "HI": [
+      ["Cowan",-2011.05,1121.53,"white",0.77,0.96,242],
+      ["Lane",-2030.24,1149.75,"pink",0.74,0.94,331],
+      ["Loop1",-1742.61,1290.09,"street",0.95,1.14,137],
+      ["Loop2",-1612.28,1335.74,"street",0.92,1.11,310],
+      ["Lot3",-1696.49,1260.32,"street",0.83,1.01,70],
+      ["Retail2",-1486.96,1134.23,"street",0.91,1.1,140],
+      ["Retail3",-1534.45,1172.16,"street",0.88,1.06,88],
+      ["Cowan2",-2072.21,1272.13,"street",0.95,1.14,263]
+    ],
+    "HJ": [
+      ["Depot",-2005.98,-710.34,"street",0.84,0.99,78],
+      ["Trestle",-2030.06,-706.78,"street",0.83,0.97,32]
+    ],
+    "HO": [
+      ["Bend",-2318.52,437.26,"street",0.88,1.04,220],
+      ["Corner",-2306.87,414.31,"street",0.88,1.04,330]
+    ],
+    "HS": [
+      ["School2",-792.93,1306.7,"street",0.96,1.15,190],
+      ["Turning",-732,1303,"broad",1.06,1.34,29]
+    ],
+    "HW": [["Side",-1965.36,-747.76,"street",0.87,1.03,127]],
+    "HY": [
+      ["Edge",513.69,-399.09,"street",0.87,1.03,307],
+      ["Side",558.54,-407.58,"street",0.85,1,281]
+    ],
+    "IA": [
+      ["North1",-115.42,-1167.5,"street",0.96,1.15,307],
+      ["North2",-158.75,-1050.5,"street",0.93,1.12,237],
+      ["West2",-243.15,-1161.5,"street",0.89,1.07,348],
+      ["South1",-99.09,-1263.83,"street",0.91,1.1,59]
+    ],
+    "IB": [
+      ["Entry",-16.83,-1169.22,"street",0.84,0.99,118],
+      ["Dixon",-24.05,-1034.47,"street",0.84,0.98,325]
+    ],
+    "IC": [["Caroline",28.63,-1168.58,"street",0.84,0.98,355]],
+    "IE": [
+      ["Gunnery1",-463.5,-932.32,"street",0.95,1.14,290],
+      ["Prince",-321.96,-870.46,"street",0.75,0.98,150],
+      ["Side",-318,-881,"street",0.75,0.98,108]
+    ],
+    "IF": [["Median1",-681.26,-1082.76,"street",0.89,1.1,9]],
+    "IG": [
+      ["Parking1",-709.53,-867.36,"street",0.88,1.06,97],
+      ["Parking2",-766.74,-888.98,"street",0.77,0.94,240]
+    ],
+    "IO": [
+      ["East",626.04,-436.84,"street",0.86,1.01,334],
+      ["Rear",472.54,-432.96,"street",0.84,0.99,348]
+    ],
+    "IY": [
+      ["Pharmacy1",-1930.03,660.29,"street",0.86,1.04,116],
+      ["Shops1",-2133.65,501.69,"street",0.91,1.1,347]
+    ],
+    "IZ": [["Deck",-2385.24,349.65,"street",0.88,1.04,250]],
+    "JA": [
+      ["Turn",-2360.76,459.23,"street",0.81,0.95,156],
+      ["Side",-2378.68,429.66,"street",0.81,0.95,56]
+    ],
+    "JC": [
+      ["Court",-2242.28,-403.71,"street",0.83,0.97,22],
+      ["PoolRoad",-2269.1,-225,"street",0.83,1.02,136],
+      ["PoolEast",-2228.12,-207.38,"street",0.69,0.88,116]
+    ],
+    "JD": [
+      ["WingWest",-2346,-505.8,"street",0.83,1.02,307],
+      ["WingEast",-2319,-514.2,"street",0.83,1.02,157],
+      ["BalconyEdge",-2179.96,-492.31,"street",0.74,0.93,41],
+      ["BalconySide",-2198.11,-507.84,"street",0.74,0.93,243]
+    ]
+  },
+  "groups": {
+    "CQ": [
+      ["Bank",-500.06,724.84,183,"sedge"],
+      ["Water",-480,726,150,"sedge"],
+      ["Path",-456.09,721.91,31,"sedge"]
+    ],
+    "HE": [
+      ["DriveEnd",-1110.9,1466.53,7,"pocket"]
+    ],
+    "HS": [
+      ["TurnLime",-735.76,1301.63,290,"shrub"],
+      ["TurnLow",-733.49,1299.29,338,"box"],
+      ["TurnTufts",-730.45,1299.21,22,"sedge"]
+    ],
+    "IG": [
+      ["ParkingEdge",-707.72,-868.65,53,"pocket"],
+      ["WalkEdge",-766.78,-891.04,4,"sedge"]
+    ],
+    "JC": [
+      ["PoolFront",-2265,-211,72,"box"],
+      ["PoolEdge",-2266,-214.8,72,"shrub"],
+      ["PoolFlank",-2267,-217.3,72,"sedge"],
+      ["PoolWest",-2268,-220.5,72,"box"],
+      ["PoolTurn",-2270.8,-229,72,"shrub"],
+      ["PoolBack",-2230,-210,72,"box"]
+    ],
+    "JD": [
+      ["WingHedge",-2354,-504.75,-18,"box"],
+      ["WingLeft",-2349,-506.5,-18,"shrub"],
+      ["WingSide",-2342,-508.9,-18,"pocket"],
+      ["WingShort",-2334,-511.2,-18,"box"],
+      ["WingTurf",-2331,-512.2,-18,"sedge"],
+      ["WingGroup",-2325,-514,-18,"shrub"],
+      ["WingWall",-2316,-517,-18,"box"],
+      ["BalconyLeft",-2195,-506.5,45,"box"],
+      ["BalconyWalk",-2191,-502,45,"shrub"],
+      ["BalconyHedge",-2184,-495,45,"box"],
+      ["BalconyTip",-2178,-494,-45,"shrub"],
+      ["BalconyBase",-2175,-497,-45,"box"]
+    ],
+    "JH": [["Water",123.13,523.31,239,"sedge"]]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "groups": {"IVGreen":"Thin margins outside work yards."},
+  "lawns": {"IVGreen":{"bank":true,"boxes":[[-1853,-1060,-1410,-804]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2308079,2308273,2308277,2308316,2308337,2308453,2308518,2308524,2308569,2308578,2308844,2308845,2308846,2308847,2308848,2308849,2308850,2308851,2308852,2308853],
+  "garden_depth": 5,
+  "wooded_verge": true
+}

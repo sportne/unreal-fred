@@ -35,3 +35,29 @@ class CityPackage(unittest.TestCase):
                      "/Game/Streetscape/SM_Fred_CurbLantern.uasset"):
             with self.assertRaises(AssertionError):
                 package.check_files(files - {name.casefold()}, {"cell"})
+
+    def test_new_street_cells_do_not_exempt_other_actors_from_comparison(self):
+        original = {"house": ("House", "/Game/House", ("old", "housecell"))}
+        pin = package.stage.digest({"actors": original, "grids": []})
+        extra = ("CityBlocks_X99Y100", "/Game/New", ("new", "streetcell"))
+        rows = dict(original, street=extra)
+        with patch.object(package, "R8I_PARTITION", pin), patch.object(package, "partition") as parse:
+            parse.return_value = rows, []
+            self.assertEqual(package.verified_partition("cook"), rows)
+            for bad in (dict(rows, street=("CityBlocks_X99Y100_Backup", *extra[1:])),
+                        dict(rows, house=("House", "/Game/House", extra[2]))):
+                parse.return_value = bad, []
+                with self.assertRaises(ValueError):
+                    package.verified_partition("cook")
+
+    def test_expanded_package_includes_new_materials_and_cells(self):
+        new = "/Game/World/Regional/CityBlocks/"
+        assets = {new + "SM_Solid.uasset", new + "M_Instanced.uasset"}
+        paths = {package.MAIN + ".umap", package.CITY + ".umap",
+                 package.CITY + "/_Generated_/street.umap"} | assets
+        files = {path.casefold() for path in paths}
+        with patch.object(package, "expansion_packages", return_value=assets):
+            self.assertEqual(package.check_files(files, {"street"}, expanded=True), 1)
+            for name in paths:
+                with self.assertRaises(AssertionError):
+                    package.check_files(files - {name.casefold()}, {"street"}, expanded=True)

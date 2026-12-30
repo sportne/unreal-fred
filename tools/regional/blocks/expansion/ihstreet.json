@@ -1,0 +1,104 @@
+{
+  "streets": {
+    "IH": [
+      -354426,
+      -354529,
+      -354436,
+      {
+        "close_xy": [
+          [558.12,-816.61],
+          [546.05,-736.56],
+          [454.37,-521.9],
+          [440.95,-468.23]
+        ]
+      }
+    ]
+  },
+  "faces": {
+    "IHS": [
+      [-1.0,-0.0],
+      "Sophia St"
+    ]
+  },
+  "walks": {
+    "IHS": [
+      "slab",
+      {
+        "links": [-354529,-354436],
+        "offset": [4.57,7.88],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "IHS": {
+      "links": [-354529,-354436],
+      "offset": [5.58,6.81],
+      "trim": [9,9]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["IHS_Walk2","lamp",104.61,-811.74],
+    ["IHS_Walk4","lamp",104.36,-940.32]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 March 2026, private visual reference. Paving, fixtures, boundaries and striping inferred.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  },
+  "yards": {
+    "IH_Paths": {
+      "finish": "slab",
+      "boxes": [
+        [137.55,-749.28,140.01,-747.59]
+      ],
+      "polygons": []
+    },
+    "IH_Lot": {
+      "finish": "asphalt",
+      "inset": 6.72,
+      "boxes": [
+        [106,-637.3,128,-631],
+        [115,-637.3,131,-620]
+      ],
+      "polygons": [],
+      "wells": []
+    },
+    "IH_Gravel": {
+      "finish": "gravel",
+      "inset": 6.72,
+      "boxes": [],
+      "polygons": [
+        [
+          [124.0,-743.55],
+          [124.428,-743.615],
+          [135.219,-746.95],
+          [140.0,-746.95],
+          [140.0,-749.85],
+          [135.0,-749.85],
+          [134.572,-749.785],
+          [123.781,-746.45],
+          [106.0,-746.45],
+          [106.0,-743.55]
+        ]
+      ],
+      "wells": [
+        [132.152,-745.281,1.17]
+      ]
+    }
+  },
+  "fences": [
+    [
+      "rail",
+      [130,-736],
+      [130,-712]
+    ],
+    [
+      "rail",
+      [127,-693],
+      [127,-670]
+    ]
+  ]
+}

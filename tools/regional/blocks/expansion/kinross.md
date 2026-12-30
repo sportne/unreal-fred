@@ -1,0 +1,11 @@
+# Lafayette and the southern edge
+
+Separate the white projecting bays from the trim when judging the townhouses. The preview uses smoother paint on the bays of 51 homes. Each rear balcony has a door, a bearing slab and brackets above the garage. The cut in the light strip below the trees in IWHigh appears in both versions of the regional model. Its grade remains unresolved.
+
+[Reference method](README.md). City obliques viewed December 29, 2026. Individual openings, grades, dimensions, materials, planting, secondary uses and hidden façades include estimates.
+
+- IS · January 20 and March 26, 2026. The long, low row at 1103 Lafayette has a dark flat roof interrupted by one grey hip. The tan service wing and much lighter shallow metal gable at 1209 face a striped court. The metal half has small high windows above a low dark green porch and little gable. A tiny brick building with a light roof sits toward the road. Neighbours mix white, dark and red roofs with broad loading openings. The triangular site at 1101 has one long muted red metal gable on pale brick, with a large parking apron behind it.
+- IT and IU · January 20. Kinross and Moray have recent three-storey townhouses with short runs of paired gables, light siding, darker bays and occasional solar panels. Front doors face narrow garden beds and walkways. High white-railed decks and garage doors face the paved rear lane. Planted strips are young and narrow. The woodland edge and downhill trail are distinct.
+- IV · January 20. The long white shed at 200 Central has a stepped, shallow grey metal roof and an open yard. White shops toward Summit have black flat roofs, dark loading openings and gravel work yards.
+- IW · March 17. A pale metal-clad warehouse with four wide openings and a long grey ridge sits between a wooded service lane and a clear apron. Keep the grade break to the parkway.
+- IX · March 17 and January 20. Myrick has short walks, deep lawns, an older brick cross-gabled house with a light roof and a simpler cream house with a brown ridge. The back of Dixon has a close line of narrow light units with independent brown and grey roofs and paved parking. The interior plot near 915–917 contains fences, small sheds and rear decks. The mapped extra footprint there does not read as a house.

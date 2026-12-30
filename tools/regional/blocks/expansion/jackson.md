@@ -1,0 +1,8 @@
+# The small blocks by Jackson and Kenmore
+
+City oblique views January 20, 2026, read December 28. Numbers of openings and roof subdivisions are estimates.
+
+- AV. Very small return where three roads meet. Keep clear.
+- AW. Triangular lot. Single narrow, fairly tall cream and buff brick building tight to Charlotte. Pale trimmed light gray gable, two cross gables and projecting smaller gables at narrow end. Asphalt lot west side, short row of marked parking against back, small planted islands, pale concrete margins, a few poles.
+- AX. Along Kenmore from Charlotte, low white black-roof corner with broad pale metal skirt on parking side. Asphalt court with white angled stalls. Then four industrial blocks with high square fronts, low black flat roofs with rooftop vents, pale and brick sides, white flat roof at east. Very narrow driveways, tan unmarked larger yard with vehicles before one dark flat workshop against Wolfe. Long single-storey tan and brick warehouse pair on Wolfe with gray gables. Along Jackson one large long complex of five close parallel gray sawtooth roofs with a small centered entry gable. West a small row of similar garages opens on the curved striped parking aisle by Jackson. Open asphalt and storage strips behind fronts, pale concrete at street, timber fences, few shrubs, deciduous street trees.
+- AY. White flat with low parapet and three mechanical boxes. Low single-storey pale cream sides with a projecting entry and small lower square flat canopy, asphalt parking with striped spaces and loop drive on south and west, planted islands, a few street trees and open grass on west point. White parallel bar crossings west. Looking east, long workshops in AT display four gray sawtooth roofs and a prominent brick chimney.

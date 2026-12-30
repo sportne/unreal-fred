@@ -1,0 +1,6 @@
+# The island and Liberty Street
+
+City viewer January 20, March 20 and 26, 2026. Estimates from the oblique views, including locations of minor features.
+
+- AH. Memorial island. Brick walk follows rounded ends, branches to the center. On west a curved pale colonnade open toward the flag pole, medium gray segmented curved roof with eight or so light supports, paved apron. Arc of tight dark rounded hedges behind it. Tall flagpole in east half with low dark metal artifact on a stone base beyond. Grass, deciduous trees and a few flowering trees, denser evergreens near western tip. No road cut through the island or sizeable building. Low lamps and short benches by walks. Keep road shapes as provided.
+- AI. South tip a long single-storey pale gable with little rear projection, dark gray roof and fenced patch of lawn. Moving north along Barton are a pale tall gable and a dark gray or blue multi-part flat, black roofs with fine pale coping and raised vents, then open asphalt parking strip by William. Along Liberty is a small yard with pale lean-to canopy, fence, stalls fronting Liberty, low service wings to the flat. Two dark flat sheds or shops with gravel parking, pale walls, short lights and light gray side gable or row at William. Retain existing work at 616 and 600 wherever protected. Few street trees, very little lawn or extra planting at this end.

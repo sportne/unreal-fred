@@ -1,0 +1,205 @@
+{
+  "spacing": {"lantern": 21, "steel": 29, "timber": 32},
+  "lights": {
+    "lantern": [
+      "Q", "R", "S", "U", "V", "W", "X", "Y", "AC", "AD", "AE", "AG",
+      "AI", "AJD", "AJA", "AKD", "AKA", "AKL", "ALL", "ALF", "AM", "AN",
+      "AO", "AP", "AQ", "ARF", "ARW", "ARH", "AS", "AT", "AU", "AZ", "BA",
+      "BEH", "BEW", "BET", "BF", "BG", "BH", "BI", "BJ", "BK", "BLF",
+      "BLR", "BLP", "BM", "BN", "BO", "BP", "BQK", "BQS", "BU", "BV", "BW",
+      "BX", "BY", "BZ", "CA", "CB", "CC", "CD", "CE", "CK", "CL", "CM",
+      "CN", "CO", "CQ", "CS", "CT", "CU", "CV", "CW", "CX", "CY"
+    ],
+    "steel": [
+      "ASW", "ASK", "ATK", "AUK", "AY", "AZL", "BAL", "BBL", "BBT", "BKL",
+      "BLL", "BML", "BPL", "CNL", "COL", "CRF", "DML", "DPL", "DQL",
+      "DTF", "DUF", "ELF", "FVS", "FVW", "FXS", "GBS", "GE", "GF", "GG",
+      "GI", "GMS", "GU", "GX", "GY", "HE", "HF", "HG", "HH", "HI", "HKL",
+      "HLL", "HLL2", "HP", "HQ", "HR", "HSE", "HSW", "HSFA", "HTL", "HTL2",
+      "HUW", "HUE", "HUS3", "HXE", "IDL", "IPK", "IQ", "IRK", "ISL", "IV",
+      "IXB2", "IY", "JB", "JJ", "JK", "JO"
+    ],
+    "timber": [
+      "ASD", "ASN", "ATJ", "AW", "AX", "BBW", "BD", "BNJ", "BNL", "BOJ",
+      "BOW", "BPJ", "BPW", "CBL",
+      "EOC", "EU", "EV", "EW", "EX", "FJ", "FKL", "FO", "FQ", "FR", "GN",
+      "GO", "GP", "GQ", "GR", "GS", "GTF", "GW", "GZ", "HA", "HB", "HC",
+      "HJA", "HKA", "HLA", "HM", "IDF", "IX", "JD", "JI", "JN", "JP"
+    ]
+  },
+  "pole_arms": [
+    "IA_Row", "JA_Court", "JS_End", "KL_Garden", "KA_West", "KC_Mid",
+    "LP_South", "MC_Ends", "NP_House", "YW_Walk2", "YW_Walk5", "YW_Walk7"
+  ],
+  "retain": [
+    "SC_Walk6", "SF_Walk5", "WP_Walk4", "XS_Walk2", "YP_Walk6",
+    "ACD_Walk11", "AIW_Walk2", "AJA_Walk4", "AKA_Walk2", "ALL_Walk4", "AQR_Walk4"
+  ],
+  "omit": ["MW_Canopy", "PH_East", "AWJ_Walk1", "BAR_Walk3", "BAR_Walk6"],
+  "stops": {
+    "H": [
+      ["GeorgeSchool", "rack", -161, -128, -90],
+      ["CharlesCorner", "hydrant", -194.85, -147, 0]
+    ],
+    "I": [
+      ["AmeliaShops", "rack", -5.55, 150.05, -180]
+    ],
+    "J": [
+      ["CarolineStores", "hydrant", 6.95, 183, 0]
+    ],
+    "L": [
+      ["WilliamStores", "rack", -270, 6.74, 90],
+      ["WilliamLoft", "bin", -285.5, 6.74, 90]
+    ],
+    "M": [
+      ["MallEntry", "bin", -275.65, -5.58, -90]
+    ],
+    "N": [
+      ["GeorgePortico", "bench", -238.95, -126.4, -90],
+      ["GeorgeWest", "bin", -266, -126.4, -90]
+    ],
+    "O": [
+      ["CivicSteps", "rack", -94.43, -301.9, 0],
+      ["CourtEntry", "bin", -94.43, -336, 0],
+      ["CarolineSouth", "hydrant", -6.31, -330.7, -180]
+    ],
+    "P": [
+      ["HanoverCorner", "bin", 6.09, -269.35, 0],
+      ["CarolineRow", "rack", 6.44, -311, 0],
+      ["CharlotteStores", "bench", 6.09, -340, 0]
+    ],
+    "Q": [
+      ["ChapelGarden", "bench", -106.79, -275.55, -180],
+      ["CharlotteOffices", "hydrant", -106.79, -342, -180]
+    ],
+    "T": [
+      ["LibraryCycles", "rack", 6.9, 262.3, 0],
+      ["LibrarySteps", "bin", 6.9, 285, 0],
+      ["LibraryNorth", "bench", 13.86, 283, 0]
+    ],
+    "W": [
+      ["PrincessAnneHalls", "rack", -94.53, -409.3, 0],
+      ["HallsEntry", "bin", -94.53, -418, 0],
+      ["CharlotteStores", "bin", -6.36, -400, -180]
+    ],
+    "X": [
+      ["Office", "rack", 5.89, -432.7, 0],
+      ["SophiaDeck", "bin", 93.64, -460.8, -180]
+    ],
+    "Y": [
+      ["PrincessOffice", "bin", -106.72, -394, -180]
+    ],
+    "AA": [
+      ["GreenSouth", "bench", -365.32, -91.22, 133],
+      ["GreenEast", "bench", -329.3, -96.18, 48],
+      ["GreenCrossing", "bin", -312.02, -106.99, -0.2],
+      ["WilliamShops", "rack", -393, -7.77, 90.02]
+    ],
+    "AB": [
+      ["WilliamStores", "bench", -360.05, 11.1, -89.98],
+      ["RetailBin", "bin", -357, 11.24, -89.98],
+      ["PrinceEdwardStores", "rack", -331.04, 11.23, -90.09]
+    ],
+    "AF": [
+      ["WilliamRetail", "rack", -447, 8.74, -89.99],
+      ["AmeliaBench", "bin", -464.73, 113.64, 90.41]
+    ],
+    "AJ": [
+      ["WashingtonShops", "rack", -552.05, 8.46, -89.98],
+      ["RetailCorner", "bin", -549.3, 8.46, -89.98]
+    ],
+    "AS": [
+      ["SchoolCorner", "rack", -517.24, -70.2, -0.36],
+      ["FieldEntry", "bin", -517.59, -125.19, -0.36]
+    ],
+    "AZ": [
+      ["Church", "bin", -94.9, -512.29, 0.06]
+    ],
+    "BA": [
+      ["RailwayApproach", "bin", 7.76, -587.35, -179.95],
+      ["Lofts", "rack", 7.72, -536, -179.95]
+    ],
+    "BD": [
+      ["JacksonShops", "bin", -454.99, -587.22, 29.63]
+    ],
+    "BK": [
+      ["CharlesTower", "hydrant", -195.11, -701.95, -0.18]
+    ],
+    "BL": [
+      ["DropOffWest", "bench", -43, -668.35, 90],
+      ["DropOffEast", "bench", -40, -668.35, 90],
+      ["DropOffBin", "bin", -37.75, -668.35, 90],
+      ["CarolineNorth", "rack", -5.64, -668.7, 180],
+      ["CarolineSouth", "rack", -5.64, -671.25, 180]
+    ],
+    "BT": [
+      ["ParkEntrance", "bench", -760.44, 515.19, 179.12]
+    ],
+    "CA": [
+      ["Garden", "bench", 9.05, -819.98, 179.71]
+    ],
+    "DP": [
+      ["MemorialEast", "bench", -1047.35, -401, 180],
+      ["VisitorGarden", "bench", -1102.09, -709, 0],
+      ["VisitorSteps", "bin", -1064, -684.43, 90]
+    ],
+    "DR": [
+      ["WestCircle", "bench", -707.4, -839.87, 90],
+      ["WestPath", "bin", -711.89, -835.3, 0]
+    ],
+    "EO": [
+      ["HallLawn", "bench", -55.31, 966, 0],
+      ["FordCorner", "bin", -62.7, 940.91, 89.73]
+    ],
+    "FI": [
+      ["SchoolApproach", "rack", -431.99, -1070.95, -66.01],
+      ["SchoolOffice", "bin", -381.14, -958.02, 90.18]
+    ],
+    "FK": [
+      ["PlayEdge", "bench", -1106, -858.85, -90],
+      ["PlayBin", "bin", -1109, -858.86, -90]
+    ],
+    "GE": [
+      ["BusinessFront", "rack", -1556.09, 812.34, -87.7]
+    ],
+    "GF": [
+      ["StoreEntry", "bin", -1496.71, 912.76, -87.67]
+    ],
+    "GG": [
+      ["ShopCorner", "bin", -1667.48, 792.49, 92.04],
+      ["ThorntonCycles", "rack", -1652.5, 793.03, 92.04]
+    ],
+    "GU": [
+      ["DinerPatio", "bench", -270.91, 1811.5, -7],
+      ["DinerBin", "bin", -271.01, 1806.99, -7],
+      ["ArcadeBin", "bin", -312.25, 1805.57, 24],
+      ["ArcadeCycles", "rack", -352.29, 1799.65, -66],
+      ["WestStores", "bin", -382.41, 1786.17, -66]
+    ],
+    "HI": [
+      ["ArrivalBin", "bin", -1661.45, 1337.5, -94.6],
+      ["ShoppingWalk", "rack", -1647.11, 1114.39, -60]
+    ],
+    "HJ": [
+      ["AlumWalk", "bench", -2017.16, -657.04, 66.92]
+    ],
+    "HS": [
+      ["CampusWalk", "bench", -1300, 415, 64],
+      ["CampusBin", "bin", -1303.1, 416.55, 64],
+      ["ArenaEntrance", "bin", -1283, 1057, 180],
+      ["ArenaCycles", "rack", -1288, 1048, 90]
+    ],
+    "IJ": [
+      ["RiverView", "bench", 117.5, 90.65, -29],
+      ["OverlookBin", "bin", 115.1, 91.4, -90],
+      ["Towers", "rack", 115.65, -238.32, 90]
+    ],
+    "IY": [
+      ["Shops", "bin", -2014.71, 470.53, -42.71],
+      ["Pharmacy", "rack", -1909.45, 585.16, -42.95]
+    ],
+    "JC": [
+      ["PoolWalk", "bin", -2276.19, -226.33, -19.07]
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "groups": {"AVGreen":"Light flowering group toward Wolfe on the triangle."},
+  "lawns": {"AVGreen":{"bank":true,"boxes":[[-348,-554,-307,-497]],"cuts":[[-350,-522,-342.1,-515.9],[-311.25,-500,-307,-497]]}},
+  "trees": [["AVGreen01",-336.68,-515.96,32,0.89,0.91,1.02,"white"],["AVGreen02",-328.5,-519.16,164,1.02,1.06,1.17,"pink"],["AVGreen03",-316.67,-510.58,243,0.92,0.88,1.08,"white"]],
+  "source": "January and March 2026",
+  "grounds": true,
+  "reserve": []
+}

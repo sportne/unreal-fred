@@ -1,0 +1,11 @@
+{
+  "groups": {"IQGreen":"Narrow grass and low planting along the residential end of the highway strip."},
+  "lawns": {"IQGreen":{"bank":true,"boxes":[[107,2213,251,2319]],"drifts":[[148.7,2265.7,90]],"cuts":[[156.72,2268.88,157.13,2269.32]]}},
+  "trees": [["IQGreen01",153.8,2255.3,37,1.07,1.03,1.26,"street"],["IQGreen02",135.9,2241.8,104,1.19,1.14,1.4,"broad"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "December 21, 2025 and March 21, 2026",
+  "reserve": [2322282,2322285,2322292],
+  "garden_depth": 9,
+  "wooded_verge": true
+}

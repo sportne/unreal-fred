@@ -1,0 +1,9 @@
+{
+  "groups": {"BRGreen":"Open grass around the circular walk and memorial."},
+  "lawns": {"BRGreen":{"bank":true,"boxes":[[-591,287,-566,388]]}},
+  "trees": [["BRGreen01",-584.81,303.62,37,1.21,1.16,1.43,"broad"],["BRGreen02",-572.27,313.4,104,0.91,0.87,1.07,"street"],["BRGreen03",-583.57,329.14,171,1.21,1.16,1.43,"broad"],["BRGreen04",-573.1,347.74,238,1.21,1.16,1.43,"broad"]],
+  "grounds": "terrain",
+  "source": "January 20 and March 26, 2026",
+  "reserve": [],
+  "open_turf": true
+}

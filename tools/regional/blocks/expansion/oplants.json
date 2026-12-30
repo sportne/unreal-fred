@@ -1,0 +1,19 @@
+{
+  "groups": {
+    "OCourt": "Canopy in the garden between the two wings, retaining two regional trees.",
+    "OHanover": "Short green strip at the Hanover entrance.",
+    "OC": "Small deciduous trees on Caroline where tall 2022 returns cluster."
+  },
+  "lawns": {
+    "OCourt": {"boxes":[[-53,-319.61,-43.38,-303.8],[-43.38,-313.98,-30.55,-302.74],[-44,-303.8,-35,-296.5]],"drifts":[[-52.1,-306.6],[-39.08,-312.6,0,1.17],[-32.4,-305.12,180]],"hedges":[[-31.21,-311.41,6,0.91,90]]},
+    "OHanover": {"boxes":[[-65.41,-254.92,-52.37,-250.3]],"drifts":[[-64.42,-252.32],[-55.83,-251.73]]}
+  },
+  "trees": [
+    ["OCourt01",-34.14,-309.6,32,0.94,1.07,1.18,"broad"],
+    ["OHanover01",-59.85,-252.56,36,0.91,0.87,1.04,"street"],
+    ["OC01",-6.43,-261.9,262,0.7,0.5,1.39,"broad"],
+    ["OC02",-6.43,-305.7,266,0.72,0.5,1.38,"broad"],
+    ["OC03",-6.43,-340.5,265,0.81,0.5,1.41,"broad"],
+    ["OCourt02",-39.63,-299.48,237,0.89,0.78,1.09,"street"]
+  ]
+}

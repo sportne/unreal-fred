@@ -1,0 +1,11 @@
+{
+  "groups": {"IWGreen":"Preserve woodland and parkway grade around the loading apron."},
+  "lawns": {"IWGreen":{"bank":true,"boxes":[[-1131,-1459,-408,-992]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17, 2026",
+  "reserve": [2308855,2308856,2308936,2308957,2308981,2315698,2315699,2315700],
+  "garden_depth": 5,
+  "wooded_verge": true
+}

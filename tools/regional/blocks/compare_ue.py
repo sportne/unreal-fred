@@ -39,6 +39,29 @@ def unpack(blob, entries, assets):
     return groups
 
 
+def find_originals(world, names, *, initial=False):
+    wanted = set(names)
+    originals = {}
+    for actor in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor):
+        c = actor.static_mesh_component
+        if c and c.static_mesh:
+            name = c.static_mesh.get_name()
+            if name in wanted:
+                if name in originals or (initial and not c.is_visible()):
+                    raise ValueError("Invalid source actor " + name)
+                originals[name] = actor
+    return originals
+
+
+def hide_original(actor):
+    c = actor.static_mesh_component
+    mode = c.get_collision_enabled()
+    # An installed base may have separate, still needed trim components.
+    c.set_visibility(False, False)
+    if c.is_visible() or c.get_collision_enabled() != mode:
+        raise ValueError("Unexpected change to existing collision")
+
+
 def setup(world, folder, data, after):
     assets = {}
     for path, digest in data["packages"].items():
@@ -52,15 +75,7 @@ def setup(world, folder, data, after):
             raise TypeError("Missing or unexpected game asset: " + path)
         assets[path] = a
     game = u.get_default_object(u.GameplayStatics)
-    originals = {}
-    for actor in u.GameplayStatics.get_all_actors_of_class(world, u.StaticMeshActor):
-        c = actor.static_mesh_component
-        if c and c.static_mesh:
-            name = c.static_mesh.get_name()
-            if name in data["hide"]:
-                if name in originals or not c.is_visible():
-                    raise ValueError("Invalid source actor " + name)
-                originals[name] = actor
+    originals = find_originals(world, data["hide"], initial=True)
     u.log("BLOCKBASE " + json.dumps(sorted(originals)))
     if set(originals) != set(data["hide"]):
         raise ValueError(
@@ -114,11 +129,7 @@ def setup(world, folder, data, after):
             raise ValueError("Placement readback: " + key)
         placed.append(key)
     for actor in originals.values():
-        c = actor.static_mesh_component
-        mode = c.get_collision_enabled()
-        c.set_visibility(False)
-        if c.is_visible() or c.get_collision_enabled() != mode:
-            raise ValueError("Unexpected change to existing collision")
+        hide_original(actor)
     u.log("BLOCKADDED " + json.dumps(placed))
     return len(placed)
 
@@ -126,17 +137,21 @@ def setup(world, folder, data, after):
 def sample(key):
     folder = Path(os.environ["BLOCK_TRIAL"])
     side = os.environ["BLOCK_VERS"]
+    city_trial = folder.parent in (preview.ROLL / "Blocks02", preview.ROLL / "Blocks03", preview.ROLL / "Blocks04")
+    if city_trial:
+        preview.PROJECT = preview.ROLL.parents[1] / "Fredericksburg.uproject"
+        preview.CONTENT = preview.PROJECT.parent / "Content"
     project = Path(
         u.Paths.convert_relative_path_to_full(u.Paths.project_dir())
     ).resolve()
     if (
         folder.resolve() != folder
-        or folder.parent != preview.ROLL / "Blocks01"
+        or not (city_trial or folder.parent == preview.ROLL / "Blocks01")
         or side not in ("before", "after")
         or project != preview.PROJECT.parent
         or "-game" not in u.SystemLibrary.get_command_line().split()
     ):
-        raise ValueError("Expected the temporary R12C standalone game")
+        raise ValueError("Expected the matching standalone game")
     world = u.find_object(None, preview.LEVEL + ".L_RegionalStream")
     if not world:
         raise RuntimeError("Missing regional game world")
@@ -144,6 +159,14 @@ def sample(key):
         return setup(
             world, folder, preview.read(folder / "inputs.json"), side == "after"
         )
+    if side == "after" and folder.parent == preview.ROLL / "Blocks04":
+        # A long teleport can unload a hidden cell and bring back fresh components.
+        # This sample runs one frame before Shot. Distant cells may still be absent.
+        names = preview.read(folder / "inputs.json")["hide"]
+        for name, actor in find_originals(world, names).items():
+            if actor.static_mesh_component.is_visible():
+                hide_original(actor)
+                u.log("BLOCKREHIDE " + json.dumps([key, name]))
     camera = u.GameplayStatics.get_player_camera_manager(world, 0)
     pos = camera.get_camera_location()
     rot = camera.get_camera_rotation()

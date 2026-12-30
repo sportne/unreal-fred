@@ -1,0 +1,9 @@
+{
+  "groups": {"GXGreen":"Low vegetation and shade within the narrow parking islands."},
+  "lawns": {"GXGreen":{"bank":true,"boxes":[[-726,1645,-556,1798]],"cuts":[[-610.6,1725.83,-578.02,1742.06],[-653.58,1704.09,-609.29,1725.63]]}},
+  "trees": [["GXGreen01",-660.3,1659.7,37,0.91,0.87,1.07,"street"],["GXGreen02",-674.4,1680,104,0.91,0.87,1.07,"street"],["GXGreen03",-571.5,1719.5,171,0.91,0.87,1.07,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320366,2320384]
+}

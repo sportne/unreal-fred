@@ -1,0 +1,11 @@
+{
+  "groups": {"EMGreen":"Open grass between the new drives."},
+  "lawns": {"EMGreen":{"bank":true,"boxes":[[-520,1284,-299,1410]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [],
+  "muted": true,
+  "turf_warp": 1
+}

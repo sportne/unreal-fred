@@ -1,0 +1,9 @@
+{
+  "groups": {"GWGreen":"Isolated grass verge outside the showroom and service yard."},
+  "lawns": {"GWGreen":{"bank":true,"boxes":[[-595,1715,-418,1867]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320385,2320398,2320407,2320414,2320430,2320452,2320494]
+}

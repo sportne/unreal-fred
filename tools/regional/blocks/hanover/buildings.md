@@ -1,0 +1,27 @@
+# George to Hanover · Exterior preview
+
+[buildings.py](buildings.py) reads the 16 December 2026 William Pilot publication from `Saved/phase4c/c1/blender/publish/current.json`. The editable scene and all existing actors remain in place. Run `python -B tools/regional/blocks/hanover/building_check.py` from the project root before using the transient comparison.
+
+## Evidence and scope
+
+These are exterior estimates for 2026. The C1 work gives the openings, grades and roof breaks. See [geographic sources](../../../../data/README.md) for the CC0 Virginia outlines and the public-domain 27 December 2022 USGS flight. The coordinator compared city Parcel Viewer EagleView obliques from the south on 17 March 2026 and east and west on 26 March 2026. The private images inform silhouettes, colors and street-facing details. Only original geometry and existing project materials from Context, 3L, Caroline Brick and Old Town Hall enter this preview.
+
+| Block and VGIN owner | What the preview changes |
+| --- | --- |
+| D · 2317223 | Retains the Princess Anne stairs, Hanover-side foundation and upper roof. Adds paired leaf detailing with the original smooth white paint, arches, brick courses and a cornice. |
+| D · 2317228 | The tall Hanover corner keeps the five upper arches on Caroline, pilasters, quoins and stone shop base. A projecting dark cornice, long skylight and recessed cases emphasize the observed building form. |
+| D · 2317238, 2317244, 2317255 | Keeps the church’s pointed openings, octagonal lantern and cross roof, rendered in whitewash and the original C1 copper green. The pointed entry surround and louver blades are estimated. Adds divided lights, door details and two short service steps behind the smaller building. Retains the dark hip roof over a warm lime finish at 817 Princess Anne. |
+| D · 2317271 | Twenty address records share the long row. Use painted brick on the light piers and upper walls. Preserve separate shop openings, the buff upper arches, pitched roof and paint breaks. Add a stepped crown, party-wall stacks and canvas hoods. Three George leaves clear the uphill grade with raised stone thresholds. The original upper window count differs from the interpretation of the broad buff front in the oblique. |
+| E · 2317268 | Thirteen address records share the Caroline row and Hanover return. Keep the three pairs of gabled dormers. Set a warm gray center roof between slate pitches. Add shutters, industrial grids on white walls, dark green display arches and shop interiors. The court’s roof flashing and bonded brick strips are estimates. The C1 mint setback and narrower upper bays remain estimates. |
+| E · 2317291 | Reuse the existing storefronts, blue and green awnings, loading dock and sparse upper windows. Add a cream return, lighter trim and framed signs. The rear coping, blind pilasters, dock nosing and lintels are estimated. |
+| E · 2317249, 2317256, 2317296, 2317302, 2317303 | Keep the Sophia corner’s inset screen grid, low neighbor, separate porch, George gable and shuttered house. Refine cornices, doors, finishes and sash divisions. |
+
+Six unaddressed procedural outbuildings retain their existing regional meshes. D contains 2317229, 2317239, 2317241, 2317242 and 2317246. E contains 2317252. The two blocks total 19 modeled footprints and 54 address records. Neither count describes the number of distinct premises.
+
+## Checks and limits
+
+- The generator verifies all five C1 batches against the [regional index](../../../phase4b/streaming/source/batches.json) and a separate pin on IDs, triangle counts, pivots, materials and digests. The four old C1 render meshes numbered 0, 10, 20 and 30 still have their earlier names. The installed provisional batch is now `SM_A_Base_88d13d0cb41f`. Hide only these five components. Keep all child components visible as before.
+- Twenty-nine unrelated C1 owners retain all corners at transfer precision, material assignments and UVs. The additional shared owner 2317388 uses the [previous detailing](../buildings.py) without the fittings already drawn by the installed A trim child. The offline test compares their combined triangles to the earlier approved geometry.
+- The 13 revised owners total 127,938 triangles. The transient transfer including shared owners contains 165,008. C1 face 2426 on 2317268 collapses to a line at export precision and is omitted. The test checks all float32 triangles for finite coordinates, duplicates, area and local material availability.
+- The 726 automatically selected panels include 84 door leaves. Eight additional lancet panes above the main church steps have unequal jamb heights. A separate ray check verifies all 24 horizontal rails fitted to those panes. A divided or paired opening can contribute multiple panels. Forty-two displays receive 57 cm recesses beyond the existing glazing plane. Ray checks verify the removed glass and inset backing. The 22 boards, lettering, trade motifs, merchandise and OPEN signs are illustrative. Exact lettering, tenants, stock and opening hours are unknown.
+- Across 252 samples, the visible threshold is about 2–22 cm above the surrounding C1/C2 ground or stoop, sampled 8 cm outside the wall before surface overlays. Positions and sill heights are estimates. Some rear walls remain plain. The visual changes leave installed collision untouched. Check approach, steps, deep recesses, overhangs, streaming and frame cost before an installation.

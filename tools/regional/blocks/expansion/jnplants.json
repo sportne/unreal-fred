@@ -1,0 +1,11 @@
+{
+  "groups": {"JNGreen":"Short grass by the house."},
+  "lawns": {"JNGreen":{"bank":true,"boxes":[[-265,1758,-224,1850]],"cuts":[[-239.1,1787.12,-238.7,1787.51],[-239.52,1788.8,-239.11,1789.18]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2322088],
+  "garden_depth": 7,
+  "wooded_verge": true
+}

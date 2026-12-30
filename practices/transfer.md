@@ -84,6 +84,14 @@ In [the three downtown blocks](../tools/regional/baseline/ue_downtown.py), a ren
 
 Unreal can append CSV counters mid-run. At Germania the first header had 310 columns and the last had 316. Verify the shorter header is an exact prefix. Keep valid frame times and report coverage for each late counter, treating absent fields as unavailable. Repeat the run if columns move or core timings are missing.
 
+## Combine adjoining previews
+
+Collect the active building IDs by original Unreal mesh before cutting the [remaining faces](../tools/regional/baseline/blocks_source.py). Seven previews shared batch 0122. Their individual remainders held 38,595 to 64,125 triangles, yet only 4,812 belonged in the combined remainder. For a partial installation include only the selected groups. An edited exterior takes precedence over another group's retained copy. When a site was reviewed twice, check the geometry and transforms before counting a repeated placement once.
+
+Compare the collision cuts with the visual cuts. At JQ the merged pavilion kept one of two old IDs. Removing the other left a wall across the path. [Substituting the open shell](../tools/regional/baseline/blocks_collision.py) kept the columns and removed that wall. Check a route across the former obstruction and an unchanged neighboring solid.
+
+Some street meshes share an origin across distant lots. At HV a single surface spanned 1.86 km. [Group whole triangles by their world centers](../tools/regional/baseline/blocks_pack.py) before rebasing to a local pivot. Keep shared fixture instances intact. A tiny edge can collapse when Unreal stores the local coordinates as floats. Check those edges after rebasing if the render triangle count falls short.
+
 ## Relocate an editable scene
 
 Open it in a clean checkout with Git LFS. A successful open can hide missing materials. Resolve each image relative to its owning library. The [tree scenes](../Art/World/R5a/README.md) kept their relative link to `Planting.blend` at the same directory depth. Moving one level higher broke it. The [houses](../Art/World/R3a/README.md) needed new links to the existing Elm maps because the old paths pointed into a sibling folder under `Saved/`.

@@ -1,0 +1,34 @@
+{
+  "streets": {
+    "JG": [
+      -783034,
+      {
+        "close_xy": [
+          [-474.49,1036.19],
+          [-528.16,1241.91],
+          [-431.11,1340.75],
+          [-486.57,1433.77],
+          [-671.71,1390.39]
+        ]
+      }
+    ]
+  },
+  "faces": {},
+  "walks": {},
+  "clear": {},
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [],
+  "source": "Fredericksburg Parcel Viewer EagleView 26 March 2026. Exposed pad VGIN:2322024 in an open field. Private visual reference.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  },
+  "yards": {},
+  "pad": [
+    [144.993,1459.047],
+    [142.157,1443.698],
+    [151.222,1442.018],
+    [154.058,1457.368]
+  ]
+}

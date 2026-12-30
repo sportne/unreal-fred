@@ -1,0 +1,26 @@
+{
+  "groups": {
+    "PShade": "Enclosed green near the south end of the alley. Keep the old pair of trees.",
+    "PRow": "Back edge of the Sophia service row.",
+    "PCharlotte": "Retain mature canopy at the Charlotte corner.",
+    "PC": "Caroline shade at gaps between shop doors.",
+    "PH": "Pair on the Hanover frontage.",
+    "PHotel": "White planter edge alongside the pale hotel. Set clipped greenery between gaps for pedestrians."
+  },
+  "lawns": {
+    "PShade": {"boxes":[[30,-322.82,45.4,-315.04]],"drifts":[[36,-321.53],[38.52,-320.22]]},
+    "PRow": {"boxes":[[45.4,-324.53,65,-315.87]],"drifts":[[46.38,-322.77,90],[55.3,-317.24,0,1.14],[60.1,-322.42]],"hedges":[[49.74,-323.85,8,0.89,0]]},
+    "PCharlotte": {"boxes":[[69.42,-354.96,89.56,-347.38]],"drifts":[[70.82,-353.74,90,1.17],[78.45,-349.05],[85.26,-353.61]],"hedges":[[79.01,-354.17,5,0.83,0]]},
+    "PHotel": {"boxes":[[67.66,-297.62,71.53,-255.36]],"cuts":[[67,-283,72,-280],[67,-267,72,-264]],"drifts":[[68.89,-295.43,90],[68.89,-288.06,90],[68.89,-276.81,90,1.11],[68.89,-262.68,90,1.22]],"hedges":[[70.73,-296.38,9,0.77,90],[70.73,-279.22,9,0.79,90],[70.73,-263.08,6,0.78,90]]}
+  },
+  "trees": [
+    ["PRow01",50.84,-319.39,12,1.01,0.89,1.13,"white"],
+    ["PRow02",60.39,-319.56,168,0.91,0.93,1.24,"white"],
+    ["PCharlotte01",83.71,-351.54,26,0.92,0.86,1.12,"street"],
+    ["PC01",6.23,-262.16,84,0.72,0.51,1.39,"broad"],
+    ["PC02",6.23,-308.6,85,0.85,0.51,1.38,"broad"],
+    ["PC03",6.23,-351.9,87,0.74,0.51,1.41,"broad"],
+    ["PH01",18.47,-248.69,175,0.71,0.54,1.38,"broad"],
+    ["PH02",24.9,-248.83,13,0.63,0.55,1.34,"broad"]
+  ]
+}

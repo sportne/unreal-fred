@@ -1,0 +1,124 @@
+{
+  "streets": {
+    "BS": [-353574,353386,353075,353048,-353093,-353474,-353489]
+  },
+  "faces": {
+    "BSN": [
+      [0,-1],
+      "Washington Ave"
+    ],
+    "BSV": [
+      [1,0],
+      "Washington Ave"
+    ],
+    "BSVB": [
+      [1,0],
+      "Washington Ave"
+    ],
+    "BST": [
+      [0,1],
+      "Pitt St"
+    ],
+    "BSU": [
+      [-1,0],
+      "Washington Ave"
+    ],
+    "BSUB": [
+      [-1,0],
+      "Washington Ave"
+    ]
+  },
+  "walks": {
+    "BSN": [
+      "slab",
+      {
+        "links": [-353574],
+        "offset": [3.3,5.32],
+        "trim": [0,0]
+      }
+    ],
+    "BSV": [
+      "slab",
+      {
+        "links": [353386],
+        "offset": [2.29,4.31],
+        "trim": [0,0]
+      }
+    ],
+    "BSVB": [
+      "slab",
+      {
+        "links": [353075],
+        "offset": [3.05,5.07],
+        "trim": [0,0]
+      }
+    ],
+    "BST": [
+      "slab",
+      {
+        "links": [353048],
+        "offset": [3.66,5.68],
+        "trim": [0,0]
+      }
+    ],
+    "BSU": [
+      "slab",
+      {
+        "links": [-353093,-353474],
+        "offset": [3.05,5.07],
+        "trim": [0,0]
+      }
+    ],
+    "BSUB": [
+      "slab",
+      {
+        "links": [-353489],
+        "offset": [2.29,4.31],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "BSN": {
+      "links": [-353574],
+      "offset": [3.82,5.05],
+      "trim": [9,9]
+    },
+    "BSV": {
+      "links": [353386],
+      "offset": [2.81,4.04],
+      "trim": [9,9]
+    },
+    "BSVB": {
+      "links": [353075],
+      "offset": [3.57,4.8],
+      "trim": [9,9]
+    },
+    "BST": {
+      "links": [353048],
+      "offset": [4.18,5.41],
+      "trim": [9,9]
+    },
+    "BSU": {
+      "links": [-353093,-353474],
+      "offset": [3.57,4.8],
+      "trim": [9,9]
+    },
+    "BSUB": {
+      "links": [-353489],
+      "offset": [2.81,4.04],
+      "trim": [9,9]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["BSUB_Walk3","lamp",-591.14,394.3]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 January and 26 March 2026. Private visual reference. Dimensions, ground finishes and fittings estimated.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 3.08
+  },
+  "yards": {}
+}

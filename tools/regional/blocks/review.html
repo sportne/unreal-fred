@@ -27,7 +27,7 @@ header { padding:16px 0; border-bottom:1px solid var(--ink) }
 .brand { gap:12px; font:24px var(--serif); letter-spacing:-.035em }
 .map { width:26px; height:30px; display:grid; grid-template-columns:1fr 1fr; gap:3px }
 .map i { background:var(--ink) }
-.map i:nth-child(3) { background:none; border:1px solid }
+.map i[data-area="MS"] { background:none; border:1px solid }
 .map i.active { background:var(--rust); border:none }
 header .caps { color:var(--muted); text-align:right }
 nav { padding:19px 0 15px }
@@ -63,6 +63,9 @@ button:hover { background:#72847422 }
 footer { display:grid; grid-template-columns:1fr 1fr; gap:4vw; border-top:1px solid var(--line);
   padding:16px 0; font-size:14px; color:var(--muted); text-wrap:pretty }
 footer strong { font-weight:600; color:var(--ink) }
+.reports { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; padding:0 0 16px; }
+.reports a { color:var(--ink); text-decoration-color:var(--rust); text-underline-offset:4px; }
+.reports:empty { display:none }
 body:has(dialog[open]) { overflow:hidden }
 dialog {
   --ink:#f9f7ef; --paper:#122821; --line:#537168; color:var(--ink); background:var(--paper);
@@ -124,7 +127,7 @@ dialog p { text-align:center; color:#cedbd3; font-size:13px; padding:8px }
     <span class="map" aria-hidden="true"><i data-area="A"></i><i data-area="B"></i><i data-area="MS"></i><i data-area="C"></i></span>
     Downtown Fredericksburg
   </div>
-  <div class="caps">R12C &nbsp; / &nbsp; Blocks01 · <span id="trial"></span></div>
+  <div class="caps"><span id="edition">R12C &nbsp; / &nbsp; Blocks01</span> · <span id="trial"></span></div>
 </header>
 <main>
   <nav aria-label="View selection">
@@ -151,11 +154,11 @@ dialog p { text-align:center; color:#cedbd3; font-size:13px; padding:8px }
   </nav>
   <div id="pictures">
     <button class="frame" id="before">
-      <span class="legend"><span><b class="caps">Before</b>R12C</span><svg viewBox="0 0 24 24"><use href="#expand"/></svg></span>
+      <span class="legend"><span><b class="caps">Before</b><span id="leftLabel">R12C</span></span><svg viewBox="0 0 24 24"><use href="#expand"/></svg></span>
       <img alt="">
     </button>
     <button class="frame" id="after">
-      <span class="legend"><span><b class="caps">After</b>Blocks01</span><svg viewBox="0 0 24 24"><use href="#expand"/></svg></span>
+      <span class="legend"><span><b class="caps">After</b><span id="rightLabel">Blocks01</span></span><svg viewBox="0 0 24 24"><use href="#expand"/></svg></span>
       <img alt="">
     </button>
   </div>
@@ -164,13 +167,14 @@ dialog p { text-align:center; color:#cedbd3; font-size:13px; padding:8px }
     <span class="hint">← → Change view &nbsp; · &nbsp; Click an image to enlarge</span>
   </div>
   <div class="route" aria-label="Jump to another part of the walk" role="navigation"></div>
+  <div class="reports"></div>
 </main>
 <footer>
-  <p><strong>Three blocks near Market Square.</strong> 57 address records span 22 footprint IDs.
-    The team revised <span id="exteriors"></span> building groups and kept one gallery and nine smaller structures.
+  <p><strong id="district">Three blocks near Market Square.</strong> <span id="summary">57 address records span 22 footprint IDs.</span>
+    The team revised <span id="exteriors"></span> building groups and kept <span id="remaining">one gallery and nine smaller structures</span>.
     The streets gained <span id="planting"></span> and <span id="fixtures"></span> fixtures.</p>
   <p><strong>Unreal preview.</strong> Each pair shares a camera. Clouds and shadows move during the tour.
-    City EagleView observations from March 17 and 26, 2026 informed the layout. Signs and merchandise are illustrative.
+    <span id="references">City EagleView observations from March 17 and 26, 2026 informed the layout.</span> Signs and merchandise are illustrative.
     The installed playtest and collision are unchanged.</p>
 </footer>
 <dialog aria-labelledby="detail">
@@ -205,8 +209,29 @@ $("#exteriors").textContent = data.exteriors;
 $("#planting").textContent = data.trees + " trees, " + data.plants + " low plants";
 $("#fixtures").textContent = data.fixtures;
 $("#pictures").style.setProperty("--ratio", w / h);
+for (const [selector, text] of Object.entries(data.labels || {})) {
+  document.getElementById(selector).textContent = text;
+}
+if (data.cells) {
+  if (data.columns) {
+    $(".map").style.gridTemplateColumns = "repeat(" + data.columns + ",1fr)";
+    $(".map").style.aspectRatio = data.columns / (data.cells.length / data.columns);
+    $(".map").style.width = "auto";
+  }
+  $(".map").replaceChildren(...data.cells.map(key => {
+    const el = document.createElement("i");
+    el.dataset.area = key;
+    return el;
+  }));
+}
+for (const [href,label] of data.reports || []) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = label;
+  $(".reports").append(link);
+}
 $(".bar").prepend($(".arrows").cloneNode(true));
-const stops = [
+const stops = data.stops || [
   ["RiverHigh","Overview"],["William","William shops"],["GardenHigh","Amelia garden"],
   ["Caroline","Caroline north"],["LotHigh","Sophia lot"],["Exchange","Caroline south"],
   ["Wharf","Garage row"],["MS01","Market Square"]];
@@ -246,7 +271,8 @@ function render() {
     link.setAttribute("aria-current", String(link.dataset.anchor === id));
   }
   for (const cell of all("[data-area]")) {
-    cell.classList.toggle("active", area === "all" ? cell.dataset.area !== "MS" : area === cell.dataset.area);
+    const active = data.highlights?.[area] || (area === "all" ? ["A","B","C"] : [area]);
+    cell.classList.toggle("active", active.includes(cell.dataset.area));
   }
   for (const count of all(".counter")) {
     count.textContent = String(index + 1).padStart(2,"0") + " / " + views.length;

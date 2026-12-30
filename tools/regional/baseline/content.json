@@ -1,15 +1,15 @@
 {
   "Content/": {
-    "files": 9657,
-    "sha256": "899ead670c4edcd232e35c1490a19759656cc7df08706704dc0ffd925e9ca5b4"
+    "files": 10561,
+    "sha256": "1ff3a10b591f3547f095214bae791cd6d6f6cd8bc275662b41125a2fa7a8738f"
   },
   "Content/MarketSquare/": {
     "files": 487,
     "sha256": "18fd55477a2b94f4d558aba7ed5b833bedee59e6db82b1c7aa091b96a6d93552"
   },
   "Content/__ExternalActors__/World/Regional/L_RegionalStream/": {
-    "files": 6449,
-    "sha256": "59e876f46ab6a5601ef82ab6012e23f07c6552a08b55a153f678f8799f014aa8"
+    "files": 6619,
+    "sha256": "4a445d99b65dc9ea21f61ccc655bed9b269069d70019846ba895b7056b1e0ca0"
   },
   "Content/R12/": {
     "files": 172,
@@ -18,5 +18,9 @@
   "Content/World/Regional/Downtown/": {
     "files": 111,
     "sha256": "98800b7c625551fd2964529ad88bdc11cccc556c0bb905aa6462748ac1392d0a"
+  },
+  "Content/World/Regional/CityBlocks/": {
+    "files": 734,
+    "sha256": "4a07e3584599d6b051d7235f39cd3305ca1a4c597e7572c284a390e0c9fac60d"
   }
 }

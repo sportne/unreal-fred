@@ -1,0 +1,71 @@
+{
+  "streets": {
+    "BC": [-353232,-353231,626036]
+  },
+  "faces": {
+    "BCK": [
+      [-0.8819722,-0.4713014],
+      "Kenmore Ave"
+    ],
+    "BCL": [
+      [0.0835791,-0.9965011],
+      "Lafayette Blvd"
+    ],
+    "BCT": [
+      [0.2991889,0.9541939],
+      "Lafayette To Kenmore Turn Ln"
+    ]
+  },
+  "walks": {
+    "BCK": [
+      "slab",
+      {
+        "links": [-353232],
+        "offset": [5.1,7.8],
+        "trim": [18.54,9]
+      }
+    ],
+    "BCL": [
+      "slab",
+      {
+        "links": [-353231],
+        "offset": [5.1,7.8],
+        "trim": [8,48.2]
+      }
+    ],
+    "BCT": [
+      "slab",
+      {
+        "links": [626036],
+        "offset": [3.3,6],
+        "trim": [48.71,19.86]
+      }
+    ]
+  },
+  "yards": {},
+  "clear": {
+    "BCK": {
+      "links": [-353232],
+      "offset": [6.11,7.34],
+      "trim": [21.54,12]
+    },
+    "BCL": {
+      "links": [-353231],
+      "offset": [6.11,7.34],
+      "trim": [11,51.2]
+    },
+    "BCT": {
+      "links": [626036],
+      "offset": [4.31,5.54],
+      "trim": [51.71,22.86]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 January and 17, 20 and 26 March 2026, private visual reference. Positions, fittings and finish limits estimated.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  }
+}

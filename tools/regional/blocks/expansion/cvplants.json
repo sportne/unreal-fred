@@ -1,0 +1,10 @@
+{
+  "groups": {"CVGreen":"Trees along Ford and bare access around the stack."},
+  "lawns": {"CVGreen":{"bank":true,"boxes":[[-93,826,-4,929]]}},
+  "trees": [["CVGreen01",-62.8,923.01,37,0.91,0.87,1.07,"street"],["CVGreen02",-44,920.2,104,0.82,0.79,0.97,"street"]],
+  "grounds": "terrain",
+  "source": "March 17 and 26, 2026",
+  "reserve": [2321787,2321788,2321789,2321795,2321797],
+  "published": [2321801],
+  "open_turf": "soft"
+}

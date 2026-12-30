@@ -2,11 +2,67 @@
 
 import sys
 import unittest
+from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automatic import survey as s
 from transfer import context
+
+
+class TileReadback(unittest.TestCase):
+    def test_grade_and_signed_readbacks_remain_required(self):
+        ground = s.np.zeros((1, 3, 3))
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "road.read"
+            raw = bytes(64)  # slot, triangle xyz and three uv pairs
+            path.write_bytes(raw)
+            mesh = {
+                "readback": {"path": path, "sha256": sha256(raw).hexdigest()},
+                "labels": ["Asphalt"],
+                "actor_origin_ue_cm": [0, 0, 0],
+            }
+            meshes = {"SM_WP_C319_road_block": mesh}
+            read = s._tile.__wrapped__  # Avoid cached surfaces masking failures.
+            with patch.object(s, "_indexes", return_value=({}, meshes)), patch.object(
+                s, "tile_data", return_value=ground
+            ) as grade:
+                self.assertEqual(set(read("C319")), {"ground", "Asphalt"})
+                with self.assertRaisesRegex(KeyError, "C320_terrain"):
+                    read("C320")
+                with self.assertRaisesRegex(KeyError, "C326_road"):
+                    read("C326")
+                path.write_bytes(raw + b"x")
+                with self.assertRaisesRegex(ValueError, "Changed input"):
+                    read("C319")
+                grade.side_effect = FileNotFoundError
+                with self.assertRaises(FileNotFoundError):
+                    read("C319")
+
+    @unittest.skipUnless(
+        (s.ROLLOUT / "R3/grade/index.json").exists()
+        and (s.ROLLOUT / "R2-test/mesh_map.json").exists(),
+        "Requires pinned regional readbacks",
+    )
+    def test_road_only_catalog_and_adjacent_urban_tile(self):
+        grade, meshes = s._indexes()
+        self.assertEqual(
+            s.R2_ROAD_ONLY,
+            {
+                rec["area"]
+                for key, rec in grade.items()
+                if not rec["far"] and key not in meshes
+                and f"SM_WP_{rec['area']}_road_block" in meshes
+            },
+        )
+        for tile in ("C319", "C308", "C326", "C320"):
+            with self.subTest(tile=tile):
+                layers = s._tile(tile)
+                self.assertGreater(len(layers["ground"][0]), 0)
+                self.assertGreater(len(layers["Asphalt"][0]), 0)
+                self.assertEqual("Curb" in layers, tile == "C320")
 
 
 class Geometry(unittest.TestCase):

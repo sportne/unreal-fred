@@ -1,0 +1,9 @@
+{
+  "groups": {"ENGreen":"Parking islands and lawn beyond the drop-off loop."},
+  "lawns": {"ENGreen":{"bank":true,"boxes":[[-338,1328,-215,1509]],"cuts":[[-268.57,1345.05,-265.83,1346.89],[-272.39,1344.16,-269.64,1346.03]]}},
+  "trees": [["ENGreen01",-256.24,1462.03,37,0.86,0.83,1.01,"street"],["ENGreen02",-250.63,1436.74,104,0.83,0.8,0.98,"street"],["ENGreen03",-245.19,1412.24,171,0.8,0.77,0.94,"street"],["ENGreen04",-240.51,1391.15,238,0.77,0.74,0.91,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2321935,2321939,2321942,2321952,2321954,2321964,2321967]
+}

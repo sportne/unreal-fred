@@ -1,0 +1,11 @@
+{
+  "groups": {"GYGreen":"White and pink flowering crowns within the planted parking returns."},
+  "lawns": {"GYGreen":{"bank":true,"boxes":[[-780,1736,-593,1884]],"drifts":[[-685,1828],[-666,1854]]}},
+  "trees": [["GYGreen01",-723.39,1760.95,37,1.07,1.03,1.26,"white"],["GYGreen02",-677.58,1781.73,104,1.07,1.03,1.26,"pink"],["GYGreen03",-746.05,1810.91,171,1.13,1.08,1.33,"white"],["GYGreen04",-700.25,1831.69,238,0.99,0.95,1.17,"pink"],["GYGreen05",-644.16,1793.27,305,0.91,0.87,1.07,"street"],["GYGreen06",-640.95,1855.89,12,1.04,1.0,1.23,"white"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320367,2320405,2320406,2320423],
+  "muted": true,
+  "turf_warp": 1
+}

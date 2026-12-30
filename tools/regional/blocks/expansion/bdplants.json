@@ -1,0 +1,8 @@
+{
+  "groups": {"BDGreen":"Little greenery between the shops and asphalt courts."},
+  "lawns": {"BDGreen":{"bank":true,"boxes":[[-372,-542,-342,-523],[-411,-652,-386,-647],[-322,-597,-308,-592]]}},
+  "trees": [],
+  "source": "January and March 2026",
+  "grounds": true,
+  "reserve": [2316599,2316602,2316631,2316633,2316648,2316657,2316668,2316690]
+}

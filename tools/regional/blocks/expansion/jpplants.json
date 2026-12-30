@@ -1,0 +1,11 @@
+{
+  "groups": {"JPGreen":"Short grass near the kiosk."},
+  "lawns": {"JPGreen":{"bank":true,"boxes":[[-442,1816,-276,1937]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320547],
+  "garden_depth": 10,
+  "wooded_verge": true
+}

@@ -1,0 +1,66 @@
+{
+  "streets": {
+    "JH": [
+      -353487,
+      {
+        "close_xy": [
+          [-78.71,497.3],
+          [-89,555.89],
+          [-135.06,580.93]
+        ]
+      }
+    ]
+  },
+  "faces": {
+    "JHS": [
+      [-1.0,-0.0],
+      "Sophia St"
+    ]
+  },
+  "walks": {
+    "JHS": [
+      "brick",
+      {
+        "links": [-353487],
+        "offset": [4.57,6.9],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "JHS": {
+      "links": [-353487],
+      "offset": [5.58,6.81],
+      "trim": [9,9]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["JHS_Walk1","lamp",104.44,570.61]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 17 and 26 March 2026. Private visual reference only. Paving limits, fixtures, drive widths and planting estimated.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  },
+  "yards": {
+    "JH_Paths": {
+      "finish": "slab",
+      "boxes": [
+        [105.92,523.8,108.52,525.5]
+      ],
+      "polygons": []
+    },
+    "JH_Drive": {
+      "finish": "formed",
+      "inset": 5.0,
+      "boxes": [
+        [102.8,497.1,128.17,500.4],
+        [121.31,496.76,128.17,506.5]
+      ],
+      "polygons": [],
+      "wells": []
+    }
+  }
+}

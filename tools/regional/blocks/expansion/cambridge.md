@@ -1,0 +1,9 @@
+# The outside of Shaw Court and West Cambridge
+
+The tan three-storey building at 104 West Cambridge (2322282) is a retained R3a model. The March views suggest a two-storey brick building in this part of the row. Confirm its position and roof before replacing that model. Broad paving at the Gordon corner follows the regional sidewalk and remains provisional.
+
+[Reference method](README.md). City obliques viewed December 29, 2026. Individual openings, grades, dimensions, materials, planting, secondary uses and hidden façades include estimates.
+
+- IO · January 20, 2026. The outside bend of Shaw Court has two and three storey townhouses in cool white, pale grey and tan. Shallow grey ridges break into short runs of paired gables. Some roofs have solar panels. Timber rear decks overlook short fenced back gardens. Broad grass and grey driveways give way to woods. A shed-sized footprint near 201 has uncertain use.
+- IP · March 17 and 21, 2026. The houses on the Gordon side of the highway have cream walls, dark sloping roofs, end chimneys and lower, sometimes flat additions. Look for a white-trimmed sunporch facing the lawn and a narrow paved walk down to the street. Small sheds and flowering trees occupy the gardens.
+- IQ and IR · December 21, 2025 and March 21, 2026. The narrow strip on the highway side of West Cambridge has a red brick two-storey gable with grey shingles and striped side parking. Toward the point there is a smaller tan-grey house with light trim and a silver hip, then a low light building with a red roof, small shed, billboard and asphalt apron. Across the road a large brick complex rises two to three storeys, with tall brick chimneys, a short dark canopy, pale brown pitched roof and black flat sections. Parking, exposed stairs and a hipped porch interrupt the tight street edge.

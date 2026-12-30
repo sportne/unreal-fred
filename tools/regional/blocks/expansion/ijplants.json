@@ -1,0 +1,11 @@
+{
+  "groups": {"IJGreen":"Small planting pockets beside Sophia, retaining the riverside trees."},
+  "lawns": {"IJGreen":{"bank":true,"boxes":[[97,-365,183,121]],"drifts":[[123,-63.6],[127,-29.6]],"cuts":[[130.07,105.36,131.02,108.34],[106.67,-225.26,107.81,-222.9],[106.67,-228.99,107.76,-226.64]]}},
+  "trees": [["IJGreen01",125.6,-181.6,37,0.86,0.83,1.01,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17, 2026",
+  "reserve": [2317269,2317277,2317279,2317282,2317340,2317346,2317356,2317361,2317398,2317401,2317443,2317446,2317453],
+  "garden_depth": 7,
+  "wooded_verge": true
+}

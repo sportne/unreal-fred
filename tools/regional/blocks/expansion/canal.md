@@ -1,0 +1,7 @@
+# The north side of Pitt
+
+Winter and spring 2026, Fredericksburg Parcel Viewer. Use house rhythms, roof material, driveways and changes between uses. Window counts, colors in shadow, lot lines and silhouettes behind trees remain approximate.
+
+- BU, March 26. Repeated brick ends on Prince Edward, side chimneys, pairs of little roof dormers and light porches. Deep fenced gardens with several large trees and small white flowers. White flat-roofed wing on Canal with a tall chimney and a large white hall running south under a shallow gray gable. Entire southeast quadrant is parking, including a row in the middle. Trees along garden edge.
+- BV, March 17. Charles has warm brick, pale hip roofs and compact gables with porches, then a long white house by the south corner. Small charcoal service building behind. White flat roof with maroon walls at Canal and Princess Anne and narrower dark houses alongside it. Gravel parking on Princess Anne, long lawn toward Pitt, a few pink flowering trees amid the deep yards.
+- BW, March 17. Three tall light houses with pale metal hips and red brick chimneys on Caroline near Canal, with a dark red roof next door. West side from north to south has a long tan roof, white hip, gray gable, navy house, salmon metal roof over cream, flat black roof at Pitt. Two narrow gray gable fronts along Pitt. White striped crossings, flowering trees and secluded gardens. Trees along Caroline and larger clusters inside the block.

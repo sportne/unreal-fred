@@ -1,0 +1,8 @@
+{
+  "groups": {"BIGreen":"Small islands and a shrub border beside the parking area. Pink at the walk."},
+  "lawns": {"BIGreen":{"bank":true,"boxes":[[-95,477,-2,579]],"hedges":[[-9.04,538.94,5,0.77,90],[-9.04,551.92,4,0.77,90]],"cuts":[[-90.85,563.99,-89.74,578.33]]}},
+  "trees": [["BIGreen01",-20,545,145,0.91,0.93,1.08,"street"],["BIGreen02",-20,565,75,0.92,0.87,1.04,"street"],["BIGreen03",-9.17,547.12,27,0.96,0.91,1.03,"pink"]],
+  "source": "March 17 and 26, 2026",
+  "grounds": "terrain",
+  "reserve": [2324467,2324473,2324477,2324480,2324481,2324482,2324484,2324486,2324488,2324491,2324492,2324497,2324500,2324505,2324535]
+}

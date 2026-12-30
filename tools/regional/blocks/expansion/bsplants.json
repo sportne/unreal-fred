@@ -1,0 +1,9 @@
+{
+  "groups": {"BSGreen":"Staggered mature deciduous trees near the sides of the green."},
+  "lawns": {"BSGreen":{"bank":true,"boxes":[[-591,391,-565,581]]}},
+  "trees": [["BSGreen01",-584.21,407.06,37,1.33,1.28,1.57,"broad"],["BSGreen02",-572.58,417.79,104,1.21,1.16,1.43,"broad"],["BSGreen03",-583.81,432.06,171,0.91,0.87,1.07,"street"],["BSGreen04",-573.45,443.48,238,1.21,1.16,1.43,"broad"],["BSGreen05",-584.02,455.95,305,1.4,1.34,1.65,"broad"],["BSGreen06",-573.74,477.36,12,0.91,0.87,1.07,"street"],["BSGreen07",-584.28,485.22,79,1.21,1.16,1.43,"broad"],["BSGreen08",-572.43,495.91,146,1.34,1.29,1.58,"broad"],["BSGreen09",-583.4,511.81,213,1.21,1.16,1.43,"broad"],["BSGreen10",-571.75,521.87,280,0.91,0.87,1.07,"street"],["BSGreen11",-583.44,536.33,347,1.29,1.24,1.52,"broad"],["BSGreen12",-572.81,551.41,54,1.21,1.16,1.43,"broad"],["BSGreen13",-584.14,566.18,121,1.21,1.16,1.43,"broad"]],
+  "grounds": "terrain",
+  "source": "January 20 and March 26, 2026",
+  "reserve": [],
+  "open_turf": true
+}

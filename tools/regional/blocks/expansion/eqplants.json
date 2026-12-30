@@ -1,0 +1,10 @@
+{
+  "groups": {"EQGreen":"Tree islands between the parking rows and blossom near the entrance."},
+  "lawns": {"EQGreen":{"bank":true,"boxes":[[-580,1441,-336,1570]]}},
+  "trees": [["EQGreen01",-485.89,1482.07,37,0.94,0.9,1.11,"pink"],["EQGreen02",-488.76,1494.75,104,1.06,1.02,1.25,"pink"],["EQGreen03",-493.34,1515,171,0.89,0.85,1.05,"pink"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [],
+  "retained_batches": [2320211]
+}

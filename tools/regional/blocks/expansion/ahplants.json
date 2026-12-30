@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "AHMemorial": "Close arc of dark foliage behind the memorial with conifers at the western tip."
+  },
+  "lawns": {
+    "AHMemorial": {"arcs":[[-484,-138,11.35,119,5.3,24,0.98,1.21]]}
+  },
+  "trees": [
+    ["AHMemorial01",-499.97,-151.42,46,1.61,1.49,1.63,"spruce"],
+    ["AHMemorial02",-496.39,-148.75,126,1.49,1.52,1.43,"cedar"],
+    ["AHMemorial03",-498.84,-144.94,38,1.66,1.59,1.74,"cedar"],
+    ["AHMemorial04",-499.39,-132.48,112,0.86,0.84,1.11,"pink"],
+    ["AHMemorial05",-475.52,-130.27,124,1.14,0.98,1.27,"broad"],
+    ["AHMemorial06",-458.34,-130.59,25,0.84,0.87,1.02,"white"]
+  ]
+}

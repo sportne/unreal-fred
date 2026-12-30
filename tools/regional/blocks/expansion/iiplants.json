@@ -1,0 +1,12 @@
+{
+  "groups": {"IIGreen":"Small grassy margins at the cottages, retaining the wooded bank and the asphalt at 503."},
+  "lawns": {"IIGreen":{"bank":true,"boxes":[[97,-616,191,-362]],"drifts":[[112,-457,90],[112,-498]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2317055,2317060,2317074,2317076,2317099,2317101,2317114,2317121,2317123,2317140,2317145,2317186,2317193,2317675,2317676,2317678,2317679],
+  "garden_depth": 7,
+  "wooded_verge": true,
+  "published": [2317680]
+}

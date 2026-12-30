@@ -1,0 +1,10 @@
+{
+  "groups": {"IDGreen":"Residual frontage turf between the paved approaches."},
+  "lawns": {"IDGreen":{"bank":true,"boxes":[[-420,-731,-199,-607]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17, 2026",
+  "reserve": [2316459,2316507,2316513,2316514,2316544,2316579,2316592,2316604,2316613,2316624,2316644,2316662,2316663],
+  "garden_depth": 12
+}

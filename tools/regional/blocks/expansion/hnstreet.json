@@ -1,0 +1,107 @@
+{
+  "streets": {
+    "HN": [-353365,353437,353087]
+  },
+  "faces": {
+    "HNH": [
+      [-0.654829,-0.7557771],
+      "Hanover St"
+    ],
+    "HNHI": [
+      [0.998045,0.0624998],
+      "High St"
+    ],
+    "HNW": [
+      [0.2196932,0.975569],
+      "William St"
+    ]
+  },
+  "walks": {
+    "HNH": [
+      "slab",
+      {
+        "links": [-353365],
+        "offset": [4.88,8.19],
+        "trim": [0,0]
+      }
+    ],
+    "HNHI": [
+      "slab",
+      {
+        "links": [353437],
+        "offset": [4.88,8.19],
+        "trim": [0,0]
+      }
+    ],
+    "HNW": [
+      "slab",
+      {
+        "links": [353087],
+        "offset": [5.49,8.8],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "HNH": {
+      "links": [-353365],
+      "offset": [5.89,7.12],
+      "trim": [30.25,9]
+    },
+    "HNHI": {
+      "links": [353437],
+      "offset": [5.89,7.12],
+      "trim": [9,9]
+    },
+    "HNW": {
+      "links": [353087],
+      "offset": [6.5,7.73],
+      "trim": [9,30.25]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["HNH_Walk2","lamp",-1892.73,-128.04]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 January 2026, private visual reference. Paving, fixtures, boundaries and striping inferred.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  },
+  "yards": {
+    "HN_Paths": {
+      "finish": "formed",
+      "boxes": [],
+      "polygons": [
+        [
+          [-1854.328,-128.632],
+          [-1852.685,-128.281],
+          [-1847.805,-151.108],
+          [-1849.448,-151.459]
+        ],
+        [
+          [-1860.318,-120.854],
+          [-1862.465,-109.15],
+          [-1860.872,-108.857],
+          [-1858.725,-120.562]
+        ]
+      ]
+    },
+    "HN_Court": {
+      "finish": "gravel",
+      "inset": 6.72,
+      "boxes": [
+        [-1867.18,-147.2,-1847.47,-133.94]
+      ],
+      "polygons": [
+        [
+          [-1846.533,-137.921],
+          [-1846.427,-142.199],
+          [-1859.747,-142.529],
+          [-1859.853,-138.251]
+        ]
+      ]
+    }
+  }
+}

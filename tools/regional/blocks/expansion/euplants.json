@@ -1,0 +1,11 @@
+{
+  "groups": {"EUGreen":"Small yards and narrow planted pockets at the workshops."},
+  "lawns": {"EUGreen":{"bank":true,"boxes":[[-374,1568,-266,1674]],"drifts":[[-329.6,1604.8]],"cuts":[[-316.73,1634.21,-289.9,1641.62],[-349.7,1592.51,-346.28,1604.36],[-351.97,1613.53,-349.57,1619.65]]}},
+  "trees": [["EUGreen01",-330.5,1589.4,37,0.91,0.87,1.07,"street"],["EUGreen02",-322.1,1631,104,1.19,1.14,1.4,"broad"],["EUGreen03",-351,1608.9,171,1.08,1.04,1.27,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320389,2321986,2321987,2321988,2321990,2321991,2321992,2321994,2321996,2321998,2322012],
+  "muted": true,
+  "turf_warp": 1
+}

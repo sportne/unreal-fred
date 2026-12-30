@@ -1,0 +1,9 @@
+{
+  "groups": {"GQGreen":"Residential pockets clear of adjoining loading and service yards."},
+  "lawns": {"GQGreen":{"bank":true,"boxes":[[-392,1649,-263,1760]],"drifts":[[-355,1723]]}},
+  "trees": [["GQGreen01",-354.5,1708.0,37,1.19,1.14,1.4,"broad"],["GQGreen02",-372.0,1704.0,104,0.91,0.87,1.07,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320410,2320411,2320413,2320420,2320421,2320425,2320429,2320438,2320443,2320461,2320474,2322040,2322046,2322049,2322054]
+}

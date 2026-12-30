@@ -243,13 +243,24 @@ def _indexes():
     )
 
 
+# The pinned R2 handoff catalog has only a road mesh for these areas.
+# Their complete terrain is in R3. C313, C314, C315 and C320 also need
+# the R2 terrain readback for the curb, gutter and site material slots.
+R2_ROAD_ONLY = frozenset(
+    "C307 C308 C309 C310 C316 C319 C321 C325 C326 C327".split()
+)
+
+
 @lru_cache(maxsize=6)
 def _tile(tile):
     """R3 regional terrain plus R2 curb, paving and road readbacks in ENZ."""
     _, meshes = _indexes()
     layers = {"ground": tile_data(tile)}
     for kind in ("terrain", "road"):
-        mesh = meshes[f"SM_WP_{tile}_{kind}_block"]
+        key = f"SM_WP_{tile}_{kind}_block"
+        if kind == "terrain" and tile in R2_ROAD_ONLY and key not in meshes:
+            continue
+        mesh = meshes[key]
         rec = mesh["readback"]
         data = np.frombuffer(
             _checked(rec["path"], rec["sha256"]),

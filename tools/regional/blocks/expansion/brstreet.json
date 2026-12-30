@@ -1,0 +1,101 @@
+{
+  "streets": {
+    "BR": [-353632,353136,353313,353574,-353135,-353061]
+  },
+  "faces": {
+    "BRS": [
+      [0,-1],
+      "Cornell St"
+    ],
+    "BRV": [
+      [1,0],
+      "Washington Ave"
+    ],
+    "BRN": [
+      [0,1],
+      "Washington Ave"
+    ],
+    "BRU": [
+      [-1,0],
+      "Washington Ave"
+    ]
+  },
+  "walks": {
+    "BRS": [
+      "slab",
+      {
+        "links": [-353632],
+        "offset": [4.57,6.59],
+        "trim": [0,0]
+      }
+    ],
+    "BRV": [
+      "slab",
+      {
+        "links": [353136,353313],
+        "offset": [2.29,4.31],
+        "trim": [0,0]
+      }
+    ],
+    "BRN": [
+      "slab",
+      {
+        "links": [353574],
+        "offset": [3.3,5.32],
+        "trim": [0,0]
+      }
+    ],
+    "BRU": [
+      "slab",
+      {
+        "links": [-353135,-353061],
+        "offset": [2.29,4.31],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "BRS": {
+      "links": [-353632],
+      "offset": [5.09,6.32],
+      "trim": [9,9]
+    },
+    "BRV": {
+      "links": [353136,353313],
+      "offset": [2.81,4.04],
+      "trim": [9,9]
+    },
+    "BRN": {
+      "links": [353574],
+      "offset": [3.82,5.05],
+      "trim": [9,9]
+    },
+    "BRU": {
+      "links": [-353135,-353061],
+      "offset": [2.81,4.04],
+      "trim": [9,9]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["BRV_Walk6","lamp",-566.01,385.57]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 January and 26 March 2026. Private visual reference. Dimensions, ground finishes and fittings estimated.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 3.08
+  },
+  "yards": {
+    "BR_Circle": {
+      "finish": "formed",
+      "boxes": [],
+      "rotary": [-578.76,368.07]
+    }
+  },
+  "monument": [
+    "statue",
+    -578.76,
+    368.07
+  ]
+}

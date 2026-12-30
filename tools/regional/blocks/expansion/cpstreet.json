@@ -1,0 +1,92 @@
+{
+  "streets": {
+    "CP": [-353049,-353048,353052,353494]
+  },
+  "faces": {
+    "CPW": [
+      [-0.9999994,-0.0011302],
+      "Washington Ave"
+    ],
+    "CPP": [
+      [0.0049471,-0.9999878],
+      "Pitt St"
+    ],
+    "CPWA": [
+      [0.9999355,0.0113619],
+      "Washington Ave"
+    ],
+    "CPM": [
+      [0.0005683,0.9999998],
+      "Mary Ball St"
+    ]
+  },
+  "walks": {
+    "CPW": [
+      "slab",
+      {
+        "links": [-353049],
+        "offset": [3.05,5.07],
+        "trim": [0,0]
+      }
+    ],
+    "CPP": [
+      "slab",
+      {
+        "links": [-353048],
+        "offset": [3.66,5.68],
+        "trim": [0,0]
+      }
+    ],
+    "CPWA": [
+      "slab",
+      {
+        "links": [353052],
+        "offset": [3.05,5.07],
+        "trim": [0,0]
+      }
+    ],
+    "CPM": [
+      "slab",
+      {
+        "links": [353494],
+        "offset": [4.57,6.59],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "CPW": {
+      "links": [-353049],
+      "offset": [3.57,4.8],
+      "trim": [9,9]
+    },
+    "CPP": {
+      "links": [-353048],
+      "offset": [4.18,5.41],
+      "trim": [9,9]
+    },
+    "CPWA": {
+      "links": [353052],
+      "offset": [3.57,4.8],
+      "trim": [9,9]
+    },
+    "CPM": {
+      "links": [353494],
+      "offset": [5.09,6.32],
+      "trim": [9,9]
+    }
+  },
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["CPW_Walk2","lamp",-591.12,657.06],
+    ["CPW_Walk5","lamp",-591.05,595.3],
+    ["CPWA_Walk3","lamp",-566.34,636.51]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 17 and 26 March 2026, private visual reference. Paving, fixtures and striping inferred. Original grades and elevated spans retained.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 3.08
+  },
+  "yards": {}
+}

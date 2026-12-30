@@ -11,7 +11,7 @@
 | C | Caroline and Sophia, George to William | 20 | 4 | 2 |
 | Total | 12 block faces | 57 | 22 | 12 |
 
-This group used earlier William Pilot work. Twelve groups changed geometry or materials. One gallery kept its shape and finish with new UVs. The [other nine](infill.md) keep their regional models. Two additional uncertain outlines over the Caroline walk remain unmodeled. Seven neighbors in the same render batches retain their original geometry and materials. The group contributes no new residential acceptances to the earlier 200-address count.
+This group used earlier William Pilot work. Twelve groups changed geometry or materials. One was the separately modeled canopy 2317384, leaving 11 buildings for the effort comparison. One gallery kept its shape and finish with new UVs. The [other nine](infill.md) keep their regional models. Two additional uncertain outlines over the Caroline walk remain unmodeled. Seven neighbors in the same render batches retain their original geometry and materials. The group contributes no new residential acceptances to the earlier 200-address count.
 
 ## What to look for
 

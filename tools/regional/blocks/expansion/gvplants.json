@@ -1,0 +1,11 @@
+{
+  "turf_warp": 1.56,
+  "turf_tint": [0.82,0.74,0.92],
+  "groups": {"GVGreen":"Low tree belt toward the bridge."},
+  "lawns": {"GVGreen":{"bank":true,"boxes":[[-253,1846,-127,1970]],"cuts":[[-159.55,1915.21,-156.72,1917.4]]}},
+  "trees": [["GVGreen01",-155.8,1937.2,37,0.91,0.87,1.07,"street"],["GVGreen02",-160.9,1931.6,104,0.82,0.79,0.97,"street"],["GVGreen03",-147.6,1920,171,0.91,0.87,1.07,"street"],["GVGreen04",-150,1928,238,0.87,0.84,1.03,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2322196,2322199]
+}

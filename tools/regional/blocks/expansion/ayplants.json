@@ -1,0 +1,8 @@
+{
+  "groups": {"AYGreen":"Open grass on the western point and around the paved loop."},
+  "lawns": {"AYGreen":{"bank":true,"boxes":[[-652,-328,-580,-247]],"drifts":[[-605.6,-252.25],[-632.2,-259.18]]}},
+  "trees": [["AYGreen01",-592.04,-308.36,63,1.12,1.06,1.27,"broad"],["AYGreen02",-645.45,-260.97,168,0.87,0.83,0.98,"street"]],
+  "source": "January 20, 2026",
+  "grounds": true,
+  "reserve": [2311866]
+}

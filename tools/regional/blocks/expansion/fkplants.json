@@ -1,0 +1,11 @@
+{
+  "turf_warp": 1.56,
+  "turf_tint": [0.82,0.74,0.92],
+  "groups": {"FKGreen":"Open grass and light planting along the trail."},
+  "lawns": {"FKGreen":{"bank":true,"boxes":[[-1234,-939,-1016,-798]],"drifts":[[-1128.2,-870.6],[-1079,-844.2]]}},
+  "trees": [["FKGreen01",-1084.1,-846.1,37,1.09,1.05,1.29,"street"],["FKGreen02",-1150.6,-827.9,104,1.19,1.14,1.4,"broad"],["FKGreen03",-1171.4,-870,171,0.91,0.87,1.07,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2309182]
+}

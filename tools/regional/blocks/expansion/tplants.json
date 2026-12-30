@@ -1,0 +1,27 @@
+{
+  "groups": {
+    "TGreen": "Brick cross paths through the front lawn and shaded strip beside the flat wing.",
+    "TBox": "Low clipped border and flowering sprays between the paths.",
+    "TIsland": "Small planted traffic island at the Lewis entrance.",
+    "TCourt": "Keep the mature tree in the Sophia courtyard.",
+    "TNorth": "Flowering trees with the retained shade along Caroline."
+  },
+  "lawns": {
+    "TGreen": {"boxes":[[9.21,253,25.1,290.79],[9.21,290.79,21.5,309.43],[9.21,309.43,14.93,320.3]],"drifts":[[10.62,254.64,90],[18.42,265.95],[21.43,288.17],[15.78,294.64],[18.34,307.77]],"cuts":[[12.55,271,18.61,275.41]]},
+    "TBox": {"boxes":[[12.55,271,18.61,275.41]],"drifts":[[14.43,273.37]],"hedges":[[13.22,271.66,4,0.55,0],[13.22,274.74,4,0.55,0]]},
+    "TIsland": {"boxes":[[69.26,253,74.14,258.8]],"drifts":[[70.57,254.27],[70.68,257.76]]},
+    "TCourt": {"boxes":[[84,334.08,87.36,337.17]]},
+    "TNorth": {"boxes":[[9.21,320.3,16.78,344.36],[16.78,320.86,49.95,324.58],[16.78,333.02,49.95,337.57],[31.72,324.58,49.95,333.02]],"drifts":[[10.17,321.56,90],[23.42,334.42],[46.12,336.17]]}
+  },
+  "trees": [
+    ["TGreen01",12.29,262.39,83,0.97,0.89,1.27,"street"],
+    ["TGreen02",12.07,282.68,106,0.94,0.89,1.27,"street"],
+    ["TGreen03",12.48,294.97,129,1.08,0.89,1.27,"broad"],
+    ["TGreen04",17.67,303.61,152,1.02,0.89,1.27,"broad"],
+    ["TGreen05",12.11,307.71,175,0.87,0.89,1.27,"street"],
+    ["TNorth01",13.06,339.28,102,0.87,0.91,1.02,"pink"],
+    ["TNorth02",23.52,322.7,44,0.76,0.63,0.98,"white"],
+    ["TIsland01",71.56,256.13,33,0.81,0.82,0.88,"street"]
+  ],
+  "islands": ["TIsland", "TCourt", "TBox"]
+}

@@ -1,0 +1,11 @@
+{
+  "groups": {"JOGreen":"Grass beside the service building."},
+  "lawns": {"JOGreen":{"bank":true,"boxes":[[-485,1748,-403,1818]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320470],
+  "garden_depth": 6,
+  "wooded_verge": true
+}

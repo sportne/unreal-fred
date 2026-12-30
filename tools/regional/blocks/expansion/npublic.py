@@ -1,0 +1,36 @@
+"""Block N street, lot and crossing group."""
+
+import json
+
+from . import public
+
+DATA = json.loads((public.HERE / "nstreet.json").read_bytes())
+GROUND = public.Ground(DATA["streets"])
+district, layers, footprints = GROUND.district, GROUND.layers, GROUND.footprints
+patch, surface = GROUND.patch, GROUND.surface
+GRID, sh, np, WALK = public.GRID, public.sh, public.np, public.WALK
+
+
+from .street import Streets
+from .yards import Yards
+
+
+def planting():
+    from . import nplants
+
+    return nplants.lawns()
+
+
+STREET = Streets(DATA, GROUND, planting)
+COURT = Yards(STREET)
+frame, walks, lawns = STREET.frame, STREET.walks, STREET.lawns
+yards, markings = COURT.yards, COURT.markings
+OUT = STREET.out
+
+
+def placements():
+    return STREET.placements() + COURT.placements()
+
+
+def geometry():
+    return STREET.geometry() | COURT.geometry()

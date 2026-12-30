@@ -1,0 +1,11 @@
+{
+  "groups": {"JRGreen":"Open grass at the pavilion."},
+  "lawns": {"JRGreen":{"bank":true,"boxes":[[-129,1793,48,1915]],"cuts":[[-15.49,1851.99,-13.85,1853.66]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2322208],
+  "garden_depth": 19,
+  "wooded_verge": true
+}

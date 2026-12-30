@@ -1,0 +1,11 @@
+{
+  "groups": {"JQGreen":"Park lawns at the two buildings."},
+  "lawns": {"JQGreen":{"bank":true,"boxes":[[-96,1546,87,1660]],"cuts":[[27.32,1591.57,27.89,1591.89],[24.01,1590.66,24.59,1591.03],[23.76,1604.59,24.32,1604.89],[20.45,1603.64,21.02,1603.98]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2322066,2322067,2322073,2322076],
+  "garden_depth": 18,
+  "wooded_verge": true
+}

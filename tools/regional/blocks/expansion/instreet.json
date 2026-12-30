@@ -1,0 +1,76 @@
+{
+  "streets": {
+    "IN": [
+      -353428,
+      -353490,
+      {
+        "close_xy": [
+          [-207.06,682.45],
+          [-308.58,836.29],
+          [-376.55,938.7],
+          [-427.98,893.98]
+        ]
+      }
+    ]
+  },
+  "faces": {
+    "INC": [
+      [-1.0,-0.0],
+      "Caroline St"
+    ]
+  },
+  "walks": {
+    "INC": [
+      "slab",
+      {
+        "links": [-353428,-353490],
+        "offset": [3.96,7.27],
+        "trim": [0,0]
+      }
+    ]
+  },
+  "clear": {
+    "INC": {
+      "links": [-353428,-353490],
+      "offset": [5.8,7.03],
+      "trim": [9,9]
+    }
+  },
+  "aprons": {},
+  "crossings": {
+    "INC_Cross": [
+      ["angled",2.0,718.37,9,-90.13]
+    ]
+  },
+  "fixtures": [
+    ["INC_Walk1","lamp",5.416,893.396]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 17 March 2026, private visual reference. Paving, fixtures, boundaries and striping inferred.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  },
+  "yards": {
+    "IN_Paths": {
+      "finish": "slab",
+      "boxes": [
+        [9.0,791.06,22.83,792.89],
+        [7.07,923.67,24.29,925.43],
+        [8.87,731.88,18.49,733.57],
+        [26.96,723.31,28.64,725.76],
+        [52.78,738.38,55.26,740.1],
+        [38.44,757.84,40.9,759.52]
+      ],
+      "polygons": []
+    },
+    "IN_Lanes": {
+      "finish": "gravel",
+      "inset": 6.72,
+      "boxes": [
+        [8,742.83,52,746.88],
+        [8,780.67,24,784.52],
+        [7,912.13,26,915.64]
+      ]
+    }
+  }
+}

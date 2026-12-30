@@ -1,0 +1,11 @@
+{
+  "turf_warp": 1.56,
+  "turf_tint": [0.82,0.74,0.92],
+  "groups": {"GUGreen":"Open highway verge and white blossoms in the court islands."},
+  "lawns": {"GUGreen":{"bank":true,"boxes":[[-420,1729,-247,1922]],"cuts":[[-315.93,1774.28,-296.5,1814.06]],"drifts":[[-310,1866],[-268,1894],[-340,1857]]}},
+  "trees": [["GUGreen01",-382.95,1798.87,37,1.06,1.02,1.25,"white"],["GUGreen02",-332.83,1821.5,104,1.13,1.08,1.33,"white"],["GUGreen03",-389.44,1813.22,171,1.09,1.05,1.29,"white"],["GUGreen04",-339.31,1835.86,238,1.01,0.97,1.19,"white"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320535,2320552,2320598]
+}

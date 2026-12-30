@@ -1,0 +1,11 @@
+{
+  "groups": {"HAGreen":"Open garden plots with a large white flowering crown toward the rear."},
+  "lawns": {"HAGreen":{"bank":true,"boxes":[[-482,1865,-286,2010]],"drifts":[[-363,1941],[-311,1942],[-448,1932]],"cuts":[[-375.39,1916.23,-374.68,1917.3]]}},
+  "trees": [["HAGreen01",-355.8,1979.6,37,1.32,1.27,1.56,"white"],["HAGreen02",-411,1944,104,0.91,0.87,1.07,"street"],["HAGreen03",-450,1950,171,1.19,1.14,1.4,"broad"],["HAGreen04",-369.7,1967.5,238,0.91,0.87,1.07,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320577,2320581,2320589,2320592,2320593,2320602,2320604,2320606,2320614,2320619,2320622,2320624,2320625,2322152,2322156],
+  "muted": true,
+  "turf_warp": 1
+}

@@ -1,0 +1,10 @@
+{
+  "groups": {"GGGreen":"Small ornamental trees in the curbed islands and at the edge of the commercial paving. Additional stalls and islands estimated outside the retained 1311 envelope."},
+  "lawns": {"GGGreen":{"bank":true,"boxes":[[-1758,697,-1598,803]],"drifts":[[-1612,716]]}},
+  "trees": [["GGGreen01",-1613.7,728.9,37,0.91,0.87,1.07,"street"],["GGGreen02",-1627,715.5,104,0.91,0.87,1.07,"street"],["GGGreen03",-1718.037,747.229,201,0.8,0.77,0.94,"street"],["GGGreen04",-1708.662,757.424,268,0.87,0.84,1.03,"street"],["GGGreen05",-1699.22,767.693,335,0.87,0.84,1.03,"white"],["GGGreen06",-1645.752,775.134,42,0.88,0.84,1.04,"street"],["GGGreen07",-1620.334,737.015,109,0.88,0.84,1.04,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2307473,2307475,2307476,2307478,2307481,2307486,2307491,2310487,2310491],
+  "preserve": [[[-1714.378,706.783],[-1733.481,711.975],[-1733.865,721.938],[-1674.533,751.486],[-1656.072,752.514],[-1648.783,736.242],[-1648.006,715.983],[-1649.368,712.921],[-1709.661,706.973],[-1714.378,706.783]]]
+}

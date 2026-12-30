@@ -1,0 +1,11 @@
+{
+  "groups": {"IPGreen":"Flowering trees along the short gardens facing Gordon and Carter."},
+  "lawns": {"IPGreen":{"bank":true,"boxes":[[123,2171,266,2292]],"drifts":[[233.4,2259.3],[205.3,2254.8,90],[195.8,2219.8]],"cuts":[[236.51,2275.8,237.94,2277.64],[199.53,2231.69,201.34,2233.16],[173.7,2197.99,175.56,2199.38]]}},
+  "trees": [["IPGreen01",211.5,2234.1,37,0.99,0.95,1.17,"pink"],["IPGreen02",160.5,2199.9,104,0.91,0.87,1.07,"white"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17 and 21, 2026",
+  "reserve": [2322277,2322286,2322303],
+  "garden_depth": 13,
+  "wooded_verge": false
+}

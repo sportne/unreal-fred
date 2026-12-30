@@ -16,7 +16,7 @@ To explore beyond the square, open **Content → World → Regional → L_Region
 
 ## World expansion
 
-The [city baseline](tools/regional/baseline/README.md) combines [R8i](tools/regional/rollout/R8i.md) terrain, roads, sidewalks, trees and buildings with [134 residential upgrades](tools/regional/buildings/production/Arc/README.md) and [three downtown blocks](tools/regional/blocks/README.md) in the main Unreal project. Both maps share one local playtest. Run `python -B tools/regional/playtest.py play --city` to start in the city. Omit `--city` to start in Market Square.
+The [city baseline](tools/regional/baseline/README.md) combines [R8i](tools/regional/rollout/R8i.md) terrain, roads, sidewalks, trees and buildings with [134 residential upgrades](tools/regional/buildings/production/Arc/README.md), [the first three downtown blocks](tools/regional/blocks/README.md), four more downtown blocks and [271 surrounding areas](tools/regional/blocks/expansion/README.md). Both maps share one local playtest. Run `python -B tools/regional/playtest.py play --city` to start in the city. Omit `--city` to start in Market Square.
 
 The [regional roadmap](REGIONAL_BACKLOG.md#production-and-city-systems) tracks residential production. The upgrades cover 133 of the first 200 addresses plus 324 Wolfe. The [recovery plan](tools/regional/buildings/production/Core/recovery.md) covers the 67 remaining addresses. The [Lee Avenue planting and lamp trial](tools/regional/streetscene/street.md) is a separate study.
 

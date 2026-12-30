@@ -1,0 +1,103 @@
+{
+  "streets": {
+    "AH": [-626144,626142,626141,-353660]
+  },
+  "faces": {
+    "AHW": [
+      [-1,0],
+      "Barton"
+    ],
+    "AHN": [
+      [0,1],
+      "George"
+    ],
+    "AHS": [
+      [0,-1],
+      "George"
+    ]
+  },
+  "walks": {
+    "AHN": [
+      "brick",
+      {
+        "island": [
+          [-505.1,-168],
+          [-491.02,-154.73],
+          [-487.25,-152.1],
+          [-482.81,-149.27],
+          [-478.29,-147.15],
+          [-420,-124.97],
+          [-505.01,-124.45]
+        ],
+        "width": 2.68
+      }
+    ]
+  },
+  "yards": {
+    "AH_Apron": {
+      "finish": "slab",
+      "boxes": [],
+      "apron": true
+    },
+    "AH_Axis": {
+      "finish": "brick",
+      "boxes": [],
+      "park": true
+    }
+  },
+  "clear": {},
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [
+    ["AHN_Walk1","lamp",-499.2,-125.32],
+    ["AHN_Walk2","lamp",-486.89,-125.37],
+    ["AHN_Walk3","lamp",-468.21,-125.32],
+    ["AHN_Walk4","lamp",-449.31,-125.74],
+    ["AHW_Walk1","lamp",-504.23,-141.8],
+    ["AHW_Walk2","lamp",-504.21,-156.61],
+    ["AHN_Seat1","bench",-493.1,-125.36],
+    ["AHN_Seat2","bench",-473.56,-125.53]
+  ],
+  "source": "Fredericksburg Parcel Viewer EagleView 20 January and 17, 20 and 26 March 2026, private visual reference. Positions, fittings and finish limits estimated.",
+  "apron_finish": "formed",
+  "lawn": [-506,-169,-411,-120],
+  "flag": [-465.5,-134],
+  "pavilion": {
+    "center": [-484,-138],
+    "radius": 10.77,
+    "arc": [114,246]
+  },
+  "park": {
+    "center": [-465.5,-134],
+    "radius": 2.92,
+    "diagonals": [
+      [
+        [-482.68,-138.05],
+        [-465.5,-134]
+      ],
+      [
+        [-465.5,-134],
+        [-455.05,-133.34]
+      ],
+      [
+        [-483.42,-137.48],
+        [-483.45,-126.62]
+      ],
+      [
+        [-483.42,-137.48],
+        [-483.43,-147.01]
+      ],
+      [
+        [-465.5,-134],
+        [-465.51,-126.31]
+      ],
+      [
+        [-465.5,-134],
+        [-465.52,-141.2]
+      ]
+    ],
+    "boxes": [
+      [-456.97,-134.88,-452.91,-131.74]
+    ]
+  }
+}

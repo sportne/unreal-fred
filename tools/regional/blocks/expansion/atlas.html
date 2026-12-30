@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fredericksburg · Block atlas</title>
+<style>
+:root{--ink:#123c33;--paper:#faf8f1;--rust:#9f4026;--line:#c5c9bd;font:16px/1.45 "Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1900px;padding:0 3.2vw 36px}
+header,nav,.pair,.strip,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:17px 0;border-bottom:1px solid var(--ink);font:1.4rem Georgia,serif}
+.kicker,figcaption{font:650 .74rem/1.5 "Segoe UI",sans-serif;letter-spacing:.11em;text-transform:uppercase}
+header .kicker{text-align:right;color:#536760}
+main{display:grid;grid-template-columns:minmax(230px,23%) minmax(0,1fr);gap:clamp(22px,3.5vw,60px);margin-top:26px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(26px,2.55vw,48px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:6px 0 16px}
+h2{font:normal 23px Georgia,serif;margin:10px 0}
+a{color:var(--ink);text-underline-offset:4px}
+button,select,input{font:inherit;border:1px solid #a5b2a6;border-radius:5px;color:inherit;background:transparent;cursor:pointer;padding:7px 10px;min-height:40px}
+input{cursor:text;min-width:0;flex:1}
+select{min-width:0;max-width:100%}
+button:hover,select:hover{background:#e4ece5}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e19949;outline-offset:2px}
+#area,figcaption span,.kicker strong{color:var(--rust)}
+nav,.strip{flex-wrap:wrap}
+nav select{flex:1}
+.row{gap:5px}
+#map{display:block;margin:12px auto 10px;max-height:44vh;width:100%;background:#f3f1e9;border:1px solid var(--line);border-radius:7px}
+#map a polygon{fill:#c8dcd2;stroke:#f3f1e9;stroke-width:4;stroke-linejoin:round}
+#map text{pointer-events:none;fill:#0c352f;font:bold 25px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:central}
+#map a.active polygon{fill:var(--rust)}
+#map a:hover polygon,#map a:focus polygon{fill:var(--ink)}
+#map a:hover text,#map a.active text,#map a:focus text{fill:white}
+#map a:focus{outline:none}
+aside p,footer{font-size:.87rem;color:#526960}
+#mt{min-width:0}
+#mt .row{margin-top:8px}
+#block{width:100%;margin:6px 0 4px}
+#camera{pointer-events:none}
+.pair{margin:22px 0 16px;align-items:flex-start;gap:12px}
+figure{width:50%;min-width:0}
+figcaption{margin-bottom:7px}
+img{display:block;width:100%;aspect-ratio:16/9;background:#d0d9d1;border-radius:5px}
+.strip{border-top:1px solid var(--line);margin-top:19px;padding:16px 0;gap:10px}
+.open{display:inline-block;background:var(--ink);color:var(--paper);border-radius:5px;text-decoration:none;font-weight:600;padding:10px 16px}
+#note{max-width:73ch;font-size:1.04rem}
+#inventory{margin-top:8px;font-size:.87rem;color:#526960;font-variant-numeric:tabular-nums}
+#tour:not([hidden]){display:flex;align-items:center;gap:10px;margin-top:15px;flex-wrap:wrap}
+#tour select{flex:1}
+@media(max-width:560px){#tour label{width:100%}}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;align-items:flex-start}
+footer p{max-width:63ch}
+#volumes{display:grid;gap:7px}
+@media(max-width:1100px){main{display:flex;flex-direction:column-reverse}aside{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:22px}#map{grid-row:1/4;grid-column:1}#mt{grid-column:2}footer{flex-wrap:wrap}}
+@media(max-width:680px){header{font-size:1.1rem}header .kicker{font-size:10px}.pair{display:grid}figure{width:100%}aside{display:block}nav select{flex:1 0 100%}.strip{flex-wrap:wrap}.row{gap:6px}}
+
+#map{height:clamp(228px,38vh,530px);max-height:none}
+.scope{display:flex;gap:4px;border-radius:6px;padding:4px;background:#eae9df;margin:5px 0 10px}
+.scope button{flex:1;font-size:.87rem;border:0;min-height:34px;padding:5px}
+.scope button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#map a{outline-offset:0}
+#map a:focus polygon{stroke:#dc8f41}
+#area{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#viewtitle{font-size:1.05rem;color:var(--ink);font-family:Georgia,serif;font-weight:normal;text-transform:none;letter-spacing:0}
+#volumes{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));flex:1}
+footer{display:grid;grid-template-columns:minmax(215px,1fr) 2fr;gap:3vw}
+#volumes a{display:block;padding:9px;border:1px solid var(--line);border-radius:5px;text-decoration:none}
+#volumes a:hover{background:#e4ece5}
+@media(max-width:1100px){footer{grid-template-columns:1fr}aside{grid-template-rows:auto auto 1fr;gap:4px 22px}aside p{align-self:start}}
+@media(max-width:680px){#map{height:330px}}
+</style>
+<header>Fredericksburg <span class="kicker" id="count"></span></header>
+<main>
+<aside>
+<div id="mt">
+<label class="kicker" for="find">Street or block code</label>
+<div class="row"><input type="search" id="find" placeholder="Caroline St or II" aria-controls="block" autocomplete="off"><button id="reset">Clear</button></div>
+<p id="matches" role="status"></p>
+<select id="block" aria-label="Jump to block"></select>
+</div>
+<svg id="map" role="group" aria-label="Blocks outlined by surrounding streets. Select a block to compare its views."></svg>
+<div class="scope" role="group" aria-label="Map scale"><button id="whole" aria-pressed="true">All blocks</button><button id="near" aria-pressed="false">Nearby</button></div>
+<p>William Street runs across the map. The dark square marks Market Square. Nearby shows the camera and its direction. Shift + ← or → changes blocks.</p>
+</aside>
+<section>
+<div class="kicker" id="area"><span id="which"></span><span id="viewtitle"></span></div><h1 id="name"></h1>
+<nav aria-label="Views">
+<select id="view" aria-label="View within this block"></select>
+<div class="row"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div>
+</nav>
+<div class="pair">
+<figure><figcaption>Consolidated city</figcaption><a id="left"><img id="before" alt=""></a></figure>
+<figure><figcaption><span>Block preview</span></figcaption><a id="right"><img id="after" alt=""></a></figure>
+</div>
+<p id="note"></p>
+<p id="inventory" hidden><span id="additions" role="status"></span> · <a href="street-additions.csv" download>All areas (CSV)</a></p>
+<div id="tour" hidden>
+<label for="stop" class="kicker">City highlights</label>
+<select id="stop"><option value="" disabled>Choose a stop</option></select>
+<button id="tourNext">Start tour →</button>
+</div>
+<div class="strip"><a class="open" id="pair">Open full comparison ↗</a>
+<div class="row"><button id="up">← Previous block</button><button id="down">Next block →</button></div></div>
+</section>
+</main>
+<footer><p>Matched camera positions in the Unreal city. These previews keep the installed playtest and collision unchanged. Openings, roofs, materials and planting include estimates from the city’s 2026 oblique views. Clouds and shadows can move between takes.</p><div id="volumes"></div></footer>
+<script>
+"use strict";
+const {routes,volumes}=/*DATA*/;
+const $=id=>document.getElementById(id);
+const SVG="http://www.w3.org/2000/svg";
+const make=(tag,data)=>{const el=document.createElementNS(SVG,tag);for(const [key,val] of Object.entries(data))el.setAttribute(key,val);return el};
+const count=routes.reduce((n,r)=>n+r.stops.length,0);
+$("count").textContent=routes.length+" blocks · "+count+" neighborhood views";
+const points=routes.flatMap(r=>r.xy).concat([[-50,55]]);
+const extent=i=>{const v=points.map(p=>p[i]);return [Math.min(...v)-18,Math.max(...v)+18]};
+const [west,east]=extent(0),[topY,bottom]=extent(1);
+$("map").setAttribute("viewBox",[west,topY,east-west,bottom-topY].join(" "));
+const marker=make("rect",{x:-65,y:38,width:30,height:30,fill:"#163e34"});
+const square=make("title",{});square.textContent="Market Square";marker.append(square);$("map").append(marker);
+for(const r of routes){
+  const a=make("a",{href:"#"+r.id,id:"map-"+r.id,"aria-label":"Block "+r.id+" · "+r.name});
+  const label=make("title",{});label.textContent=r.name;
+  const pts=r.xy.slice(0,-1);
+  let twice=0,xc=0,yc=0;
+  pts.forEach(([x,y],i)=>{const [u,v]=pts[(i+1)%pts.length],z=x*v-u*y;twice+=z;xc+=(x+u)*z;yc+=(y+v)*z});
+  const t=make("text",{x:xc/(3*twice),y:yc/(3*twice)});
+  t.textContent=r.id;
+  const s=Math.sqrt(Math.abs(twice)/2); t.style.fontSize=Math.max(12,Math.min(31,s*.34))+"px";
+  a.append(label,make("polygon",{points:r.xy.map(p=>p.join(",")).join(" ")}),t);
+  $("map").append(a);
+}
+const camera=make("g",{id:"camera",fill:"#ffbc55",stroke:"#123c33","stroke-width":1.6,"aria-hidden":"true"});
+camera.append(make("path",{d:"M5 -5 L17 0 L5 5 Z"}),make("circle",{r:4}));
+$("map").append(camera);
+for(const [ref,summary,total] of volumes){
+  const link=document.createElement("a");link.href="../"+ref+"/index.html";
+  link.textContent=ref.slice(-2)+"  ·  "+summary+" "+total+" pairs ↗";$("volumes").append(link)
+}
+let active=0,pos=0,nearby=false;
+const highlights=["HChurch","LWilliam","PShops","QAir","AACircle","ALGrid","FNWillis","FXChurch","GGRow","GSCrossing","HIStore","HJDepot","HSQuad","HSPortico","HSTrack","IOEast","JRPosts"];
+const tour=[];
+for(const key of highlights){
+  const route=routes.find(r=>r.stops.some(s=>s[0]===key));
+  if(!route)continue;
+  const title=route.stops.find(s=>s[0]===key)[1];
+  tour.push(route.id+"/"+key);
+  $("stop").add(new Option(tour.length+" · "+title,tour.at(-1)));
+}
+$("tour").hidden=!tour.length;
+$("stop").onchange=e=>location.hash=e.target.value;
+$("tourNext").onclick=()=>location.hash=tour[$("stop").selectedIndex%tour.length];
+const suffix={street:"st",road:"rd",avenue:"ave",drive:"dr",lane:"ln",circle:"cir",boulevard:"blvd",highway:"hwy",court:"ct",parkway:"pkwy"};
+const normalize=s=>s.toLowerCase().replace(/\./g,"").trim().split(/\s+/).map(w=>Object.hasOwn(suffix,w)?suffix[w]:w).join(" ");
+function filterBlocks(){
+  const q=normalize($("find").value),code=routes.find(r=>r.id===q.toUpperCase());
+  const hits=code?[code]:routes.filter(r=>[r.name,...r.streets].some(s=>normalize(s).includes(q)));
+  const menu=$("block");
+  menu.replaceChildren(...hits.map(r=>new Option(r.id+" · "+r.name,r.id)));
+  menu.disabled=!hits.length;
+  if(!hits.includes(routes[active])){
+    const pending=new Option(hits.length?"Choose a match":"No matches","");
+    pending.disabled=true;menu.prepend(pending);
+  }
+  menu.selectedIndex=Math.max(0,hits.indexOf(routes[active]));
+  $("matches").textContent=!q?"":!hits.length?"No matches. Clear to see all blocks.":
+    hits.length+" match"+(hits.length===1?"":"es")+" · Enter opens the first";
+  return hits[0];
+}
+function resetSearch(){$("find").value="";filterBlocks();$("find").focus()}
+$("find").oninput=filterBlocks;
+$("reset").onclick=resetSearch;
+$("find").onkeydown=e=>{
+  if(e.key==="Escape"){e.preventDefault();resetSearch()}
+  if(e.key==="Enter"&&!e.isComposing){const first=filterBlocks();if(first)set(routes.indexOf(first))}
+};
+function mapScale(local){
+  nearby=local;
+  const r=routes[active],[cx,cy,tx,ty]=r.stops[pos][3];
+  const bounds=[0,1].map(i=>{const v=[...r.xy,[cx,cy]].map(p=>p[i]);return [Math.min(...v),Math.max(...v)]});
+  const [x,y]=bounds.map(([a,b])=>(a+b)/2);
+  const half=Math.max(220,...bounds.map(([a,b])=>(b-a)/2+75));
+  const rect=nearby?[x-half,y-half,half*2,half*2]:[west,topY,east-west,bottom-topY];
+  $("map").setAttribute("viewBox",rect.join(" "));
+  camera.style.display=nearby?"":"none";
+  camera.setAttribute("transform",`translate(${cx} ${cy}) rotate(${Math.atan2(ty-cy,tx-cx)*180/Math.PI}) scale(${half/155})`);
+  $("whole").setAttribute("aria-pressed",String(!nearby));
+  $("near").setAttribute("aria-pressed",String(nearby));
+  for(const item of routes){
+    const link=$("map-"+item.id);
+    const visible=!nearby||item.xy.some(([u,v])=>Math.abs(u-x)<=half&&Math.abs(v-y)<=half);
+    link.setAttribute("tabindex",visible?"0":"-1");
+    link.classList.toggle("active",item===r);
+    if(item===r)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+  }
+}
+$("whole").onclick=()=>mapScale(false);$("near").onclick=()=>mapScale(true);
+function set(i,j=0){const r=routes[(i+routes.length)%routes.length];location.hash=r.id+"/"+r.stops[(j+r.stops.length)%r.stops.length][0]}
+function draw(){
+  const [code,shot]=location.hash.slice(1).split("/");
+  active=Math.max(0,routes.findIndex(r=>r.id===code));
+  const r=routes[active];pos=Math.max(0,r.stops.findIndex(s=>s[0]===shot));
+  const [id,title,caption]=r.stops[pos];
+  const step=tour.indexOf(r.id+"/"+id)+1;
+  $("stop").selectedIndex=step;
+  $("tourNext").textContent=!step?"Start tour →":step===tour.length?"Restart tour ↻":"Next stop →";
+  if(step===1&&tour.length===1&&document.activeElement===$("tourNext"))$("stop").focus();
+  $("tourNext").hidden=step===1&&tour.length===1;
+  $("viewtitle").textContent=title;
+  $("which").textContent="Block "+r.id+"   /   "+(active+1)+" of "+routes.length;
+  $("name").textContent=r.name;$("note").textContent=caption;
+  if(r.additions && $("inventory").dataset.area!==r.id){
+    const {trees,plants,lamps,furnishings}=r.additions;
+    $("inventory").dataset.area=r.id;
+    $("inventory").hidden=false;
+    $("additions").textContent=`Added across block ${r.id} · Street trees ${trees} · Low plants ${plants} · Lamps ${lamps} · Benches, bins and signs combined ${furnishings}`;
+  }
+  $("block").value=r.id;
+  if(!$("block").value){$("find").value="";filterBlocks()}
+  $("view").replaceChildren(...r.stops.map(([key,label],i)=>new Option((i+1)+"  ·  "+label,key)));
+  $("view").value=id;
+  const root="../"+r.ref+"/";
+  for(const [side,link] of [["before","left"],["after","right"]]){
+    $(side).src=root+side+"/"+id+".jpg";$(side).alt=title+" · "+side;
+    $(link).href=root+"index.html#"+id+"/"+side;
+  }
+  $("pair").href=root+"index.html#"+id+"/pair";
+  mapScale(nearby);
+  document.title=title+" · Fredericksburg";
+}
+$("block").onchange=e=>{if(e.target.value)set(routes.findIndex(r=>r.id===e.target.value))};
+$("view").onchange=e=>set(active,e.target.selectedIndex);
+$("prev").onclick=()=>set(active,pos-1);$("next").onclick=()=>set(active,pos+1);
+$("up").onclick=()=>set(active-1);$("down").onclick=()=>set(active+1);
+addEventListener("hashchange",draw);
+addEventListener("keydown",e=>{if(["INPUT","SELECT"].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();let d=e.key==="ArrowRight"?1:-1;
+    if(e.shiftKey)set(active+d);else set(active,pos+d)}});
+draw();
+</script>
+</html>

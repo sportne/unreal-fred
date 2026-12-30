@@ -1,0 +1,26 @@
+{
+  "streets": {
+    "JR": [
+      -353691,
+      {
+        "close_xy": [
+          [-771,1622.49],
+          [-797.83,1702.99],
+          [-864.02,1707.91]
+        ]
+      }
+    ]
+  },
+  "faces": {},
+  "walks": {},
+  "clear": {},
+  "aprons": {},
+  "crossings": {},
+  "fixtures": [],
+  "source": "Fredericksburg Parcel Viewer EagleView 26 March 2026. Private visual reference only. Paving limits, fixtures, drive widths and planting estimated.",
+  "apron_finish": "formed",
+  "lawn": {
+    "inset": 5.38
+  },
+  "yards": {}
+}

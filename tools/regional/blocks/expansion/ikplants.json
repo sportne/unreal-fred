@@ -1,0 +1,12 @@
+{
+  "groups": {"IKGreen":"Open rough grass north of the paved terrace."},
+  "lawns": {"IKGreen":{"bank":true,"boxes":[[97,118,174,248]],"drifts":[[116,185,90],[118,227]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 17, 2026",
+  "reserve": [2317474,2317484,2317496,2317525,2317528,2317530,2317531,2317536,2317537],
+  "garden_depth": 7,
+  "wooded_verge": true,
+  "commons": [[[123.0,164.0],[123.0,196.0],[104.0,196.0],[104.0,164.0],[123.0,164.0]]]
+}

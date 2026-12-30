@@ -1,0 +1,10 @@
+{
+  "groups": {"HXGreen":"Rear grass verge beyond the commercial apron with existing trees."},
+  "lawns": {"HXGreen":{"bank":true,"boxes":[[-352,1846,-151,2082]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2322201,2322225,2322227,2322229,2322246],
+  "preserve": [[[-229.01,1990.13],[-227.62,1988.22],[-227.66,1988.16],[-229.12,1987.12],[-230.54,1988.85],[-230.57,1988.98],[-230.5,1989.08],[-229.01,1990.13]]]
+}

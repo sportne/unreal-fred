@@ -1,0 +1,11 @@
+{
+  "groups": {"HEGreen":"A small row of conical evergreens along the office lawn."},
+  "lawns": {"HEGreen":{"bank":true,"boxes":[[-1166,1422,-1067,1532]],"drifts":[[-1139.2,1506.32]]}},
+  "trees": [["HEGreen01",-1144,1503,37,1.45,1.39,1.71,"cedar"],["HEGreen02",-1138.4,1495,104,1.42,1.36,1.68,"cedar"],["HEGreen03",-1133,1487.6,171,1.5,1.44,1.77,"cedar"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "March 26, 2026",
+  "reserve": [2320132],
+  "muted": true,
+  "turf_warp": 1
+}

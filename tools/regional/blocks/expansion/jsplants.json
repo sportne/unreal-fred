@@ -1,0 +1,11 @@
+{
+  "groups": {"JSGreen":"A lawn opening to the woods."},
+  "lawns": {"JSGreen":{"bank":true,"boxes":[[-24,2249,109,2314]],"drifts":[[3,2300.5,90]],"cuts":[[15.84,2296.91,16.69,2298.05],[14.68,2298.59,14.96,2298.94]]}},
+  "trees": [["JSGreen01",25.4,2291.8,37,0.91,0.87,1.07,"street"]],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "December 21, 2025",
+  "reserve": [2322280],
+  "garden_depth": 15,
+  "wooded_verge": true
+}

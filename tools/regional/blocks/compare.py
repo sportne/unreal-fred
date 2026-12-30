@@ -1,4 +1,4 @@
-"""Reassemble and photograph the complete group in the R12C standalone game.
+"""Reassemble and photograph a group in the standalone game.
 Use ordinary Python from the project root. No level save, cook or installation.
 """
 
@@ -23,6 +23,19 @@ ROOT = preview.ROLL / "Blocks01"
 GROUPS = ("buildings", "street", "plants", "yards")
 
 
+def signature():
+    if preview.PROJECT == preview.ROLL.parents[1] / "Fredericksburg.uproject":
+        sys.path.insert(0, str(HERE.parent))
+        from playtest import city_inputs
+
+        city = city_inputs(preview.PROJECT)
+        packaged = preview.read(preview.ROLL.parent / "LocalPlaytest/city.json")
+        if any(packaged[key] != value for key, value in city.items()):
+            raise RuntimeError("The current city differs from the local playtest")
+        return city["sources"]
+    return preview.stage(False)
+
+
 def write(path, obj):
     path.write_text(
         json.dumps(obj, allow_nan=False, separators=(",", ":")), encoding="utf8"
@@ -42,7 +55,7 @@ def inputs(target, groups, views):
     import numpy as np
 
     rows, bodies, hide, packages = {}, {}, [], {}
-    signature = preview.stage(False)
+    baseline = signature()
     with (target / "shapes.bin").open("xb") as stream:
         for label in groups:
             module = importlib.import_module(label)
@@ -93,7 +106,7 @@ def inputs(target, groups, views):
                     stream.write(buffer.tobytes())
     digest = hashlib.sha256((target / "shapes.bin").read_bytes()).hexdigest()
     data = {
-        "input_sha": signature,
+        "input_sha": baseline,
         "geometry_sha": digest,
         "hide": hide,
         "groups": groups,
@@ -115,14 +128,46 @@ def inputs(target, groups, views):
     return data
 
 
-def capture(target, side, data):
-    views = data["views"]
-    out = target / side
-    out.mkdir()
+def capture_command(out, views):
     command = preview.command(out, views)
     old = (preview.HERE / "preview_ue.py").as_posix()
     new = (HERE / "compare_ue.py").as_posix()
     command = [str(x).replace(old, new).replace("18:py ", "43:py ") for x in command]
+    if out.parent.parent != preview.ROLL / "Blocks04":
+        return command
+
+    # Stream the first block before compare_ue checks the original actors.
+    # Replay the first pose after setup with the usual settling time per shot.
+    delay = 65
+    for i, arg in enumerate(command):
+        if arg.startswith("-csvExecCmds="):
+            events = arg.removeprefix("-csvExecCmds=").split(",")
+            events.remove(f"43:py {new} setup")
+            start = events.index("33:Ghost") + 1
+            # Matched retakes can place a camera at a different point in the route.
+            # Hold both sequences in this review process, independent of view count.
+            warm = [
+                f"36:BugItGo {next(iter(views.values()))}",
+                f"100:py {new} setup",
+                "101:Fred.Dev noon",
+                "102:Fred.Dev clouds",
+            ]
+            shifted = []
+            for event in events[start:]:
+                frame, action = event.split(":", 1)
+                shifted.append(f"{int(frame) + delay}:{action}")
+            command[i] = "-csvExecCmds=" + ",".join(events[:start] + warm + shifted)
+        elif arg.startswith("-ExecCmds="):
+            prefix, frames = arg.rsplit("csvprofile FRAMES=", 1)
+            command[i] = prefix + "csvprofile FRAMES=" + str(int(frames) + delay)
+    return command
+
+
+def capture(target, side, data):
+    views = data["views"]
+    out = target / side
+    out.mkdir()
+    command = capture_command(out, views)
     print("Unreal", out, flush=True)
     subprocess.run(
         command,
@@ -137,9 +182,37 @@ def capture(target, side, data):
     eyes = preview.check_capture(
         out, len(data["placements"]) if side == "after" else 0, views
     )
-    if preview.stage(False) != data["input_sha"]:
+    if signature() != data["input_sha"]:
         raise RuntimeError("The base game changed between camera runs")
     return eyes
+
+
+def run_city(root, district, views, args):
+    """Render an in-memory district on the installed city, with a reusable stock pass."""
+    if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*", args.name):
+        raise ValueError(args.name)
+    preview.PROJECT = HERE.parents[2] / "Fredericksburg.uproject"
+    preview.CONTENT = preview.PROJECT.parent / "Content"
+    out = root / args.name
+    if out.resolve() != out:
+        raise ValueError(out)
+    out.mkdir(parents=True, exist_ok=False)
+    if args.side == ["before"] and not args.check:
+        # Never assemble the new geometry to measure the unmodified scene.
+        # Check that the original components exist on both sides of the pair.
+        data = inputs(out, [], views)
+        if hasattr(args, "hide"):
+            data["hide"] = args.hide
+        else:
+            data["hide"] = list(importlib.import_module(district + ".buildings").HIDE)
+        write(out / "inputs.json", data)
+    else:
+        data = inputs(out, [district + "." + group for group in args.groups], views)
+    if not args.check:
+        runs = [capture(out, side, data) for side in args.side]
+        if any(r != runs[0] for r in runs[1:]):
+            raise RuntimeError("View poses differ")
+        print(len(runs[0]), "verified views", flush=True)
 
 
 def main():

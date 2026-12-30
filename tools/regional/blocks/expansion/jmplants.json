@@ -1,0 +1,11 @@
+{
+  "groups": {"JMGreen":"Front and side gardens."},
+  "lawns": {"JMGreen":{"bank":true,"boxes":[[-2202,-74,-1993,451]]}},
+  "trees": [],
+  "grounds": "terrain",
+  "open_turf": "soft",
+  "source": "January 20, 2026",
+  "reserve": [2307056],
+  "garden_depth": 8,
+  "wooded_verge": true
+}

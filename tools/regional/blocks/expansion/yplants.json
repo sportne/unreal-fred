@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "YVerge": "Retain the sparse roadside shade along Prince Edward and Charlotte.",
+    "YIsland": "Small grass island off the Wolfe drive.",
+    "YRear": "Small gardens behind the Wolfe houses."
+  },
+  "lawns": {
+    "YVerge": {"boxes":[[-293,-411,-289,-375],[-286,-372,-270,-369.9],[-211,-371,-207,-369],[-178,-374.63,-173,-372],[-164,-376.71,-159,-373]],"drifts":[[-291.68,-404.51,90],[-291.68,-387.13,90],[-280.85,-370.81,0,0.8]]},
+    "YIsland": {"boxes":[[-143,-475.36,-135.4,-469.46]],"drifts":[[-141.93,-474.01],[-139.13,-470.43]]},
+    "YRear": {"boxes":[[-194.94,-451.66,-191.14,-440.61],[-202.19,-451.66,-194.94,-447.07],[-203.66,-441.62,-194.94,-438.46]]}
+  },
+  "trees": [
+    ["YIsland01",-139.3,-472.31,102,0.84,0.73,0.89,"street"]
+  ],
+  "islands": ["YVerge", "YIsland"]
+}
