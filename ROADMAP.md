@@ -8,13 +8,14 @@ The goal is a city residents recognize and enjoy exploring on foot. Aim for roug
 
 ## Next milestones
 
-Continue [R12–R14 building work](#building-production) in parallel where practical. Before adding the more expensive effects in R19–R22, repeat the [GTX comparison](tools/regional/r15/gtx/README.md) on the reviewed city. The last full run predates the new intersections.
+Continue [R12–R14 building work](#building-production) in parallel where practical. Establish the cost of the updated city at R18.5 before adding the more expensive effects in R19–R22.
 
 ### R17 · Landmarks
 
 - [ ] **Fredericksburg station.** The railway looks suspended when seen from the parking lot. Fit the underside, supports, parapets, platform and canopy ends around the existing depot. Continue the visible rails through the station block. Check the apparent gap in the right sidewalk when approaching the Caroline crossing from the south.
 - [ ] **Chatham Manor.** Compare the roof and chimney silhouette, the entrance from the drive and the way trees frame the house. Preserve the long views across the grounds.
 - [ ] **Civic buildings.** Check the roof lantern, towers, columns and corner entrances from the surrounding streets and skyline. Spend detail where it changes recognition.
+- [ ] Model deep reveals, projecting trim and exposed structural edges where they change the silhouette or cast a visible shadow. Try small bevels on sunlit edges that look too sharp from the sidewalk.
 
 Start with the [19-view assessment and station references](tools/regional/r17/README.md) and [station block notes](tools/regional/blocks/expansion/station.md). Compare matched approaches and the drop-off, walk under the deck and along both sides, and check steps, headroom and collision. Preserve the traffic lanes and existing bridge work. Check recognition without directions separately from the route test. Recheck the relevant Market Square views.
 
@@ -22,40 +23,71 @@ Start with the [19-view assessment and station references](tools/regional/r17/RE
 
 - [ ] Resolve the stepped shoreline and creased island first. Check City Dock, launches, the [24 uncertain far-bank samples](tools/regional/r16/river.md#shoreline-evidence) and the canal edges. Keep depths labeled as estimates. Compare the [existing water and shore](tools/regional/r16/river.md) from the bank, bridges and above before adding shader cost.
 - [ ] Continue ballast and track beyond the station. Check the ground 95 m north and 69 m south of the [Blue and Gray repair](tools/regional/r16/bridges/README.md), plus the bridge and embankment joins. Keep the lower rail bed at road crossings and check clearance beneath the decks.
+- [ ] Once the banks fit, try flow-aligned ripples, depth tint and reflections separately. Limit foam to turbulent spots around rocks. Check moving views for shimmer and abrupt edges. Keep the canal calmer than the river.
 
 Move on when the river, canal and track meet the terrain convincingly at the reviewed approaches and the [existing travel limits](tools/phase4c/PIPELINE.md#world-boundaries) still work, including access to both islands. Players can currently walk underwater. Swimming and boating are later possibilities.
 
+### R18.5 · Matched performance baseline
+
+- [ ] Repeat the [GTX comparison](tools/regional/r15/gtx/README.md) on the reviewed city. The last full run predates the new intersections. Run the GTX 1650 SUPER and an RTX 4090 reference system on the same packaged build with identical [GTX settings](tools/regional/r15/profile.md), DX11, 80% input and 1080p TSR output. Test native input separately. Compare whole systems, since CPU differences can affect the results. Use the owner's daily driver only on explicit request for this test.
+- [ ] Repeat the uncapped core and separate outward tours with matched cameras, time, weather and warm-up. Include MS01–MS06, Skyline, Lafayette and Glide. Check real-time walks, flights and cold starts separately. Record build, CPU, GPU, drivers and settings. Report average FPS, p95 and p99 frame times, frames over 16.67 ms, CPU and GPU times, VRAM and streaming stalls by route.
+- [ ] Outside timed runs, capture matched reference views in clear daylight, low sun, overcast conditions and at night. Add wet variants in R20.
+- [ ] On the 4090 alone, measure the switch to DX12/SM6 with extra effects off. Establish a 1440p control, then isolate Lumen lighting, reflections, Virtual Shadow Maps and hardware ray tracing against compatible controls. Aim for 60 FPS at 1440p before trying optional 4K. Record any required cook changes. Keep these experiments separate from the GTX profile.
+
+Use these **provisional GTX core averages in FPS** to plan for activity. Revise the estimates after R18.5 and each integrated pass. Judge the 60 FPS goal separately on each normal walking route with activity present.
+
+| R17 | R18 | R19 | R20 | R21 | R22 | R23 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 78–80 | 76–80 | 74–78 | 70–74 | 68–72 | 60–65 | 65–70+ |
+
 ### R19 · Materials and surface detail
 
-- [ ] Use the [material inventory](tools/regional/r16/surface.md#next-surfaces) to try painted stucco, siding and porch finishes on a few contrasting blocks. Vary roughness, wear and relief at believable scales. Extend the useful shared treatments to similar surfaces.
+- [ ] **R19A · Standards.** Use the [material inventory](tools/regional/r16/surface.md#next-surfaces) to set shared texture scales, base colors, roughness ranges and normal strength on a few contrasting blocks.
+- [ ] **R19B · Architecture.** Compare brick bonds, painted stucco, siding and porch finishes against street references. Extend successful treatments to similar buildings.
+- [ ] **R19C · Paving.** Match asphalt grain, concrete joints, brick courses and curb transitions to the width and use of each street.
+- [ ] **R19D · Wear.** Generate surface maps offline with procedural stains along runoff paths and at ground contact. Reserve decals for local patches, cracks and scuffs.
+- [ ] **R19E · Glass.** Balance reflections with recessed blinds, displays or simple room shapes that suggest depth from oblique views.
+- [ ] **R19F · Edges.** Compare selective bevels and subtle cavity shading on trim, steps and masonry. Check for dark outlines in shade.
 
 Compare close and distant views in sun, low light and overcast conditions. Look for readable material differences, seams and conspicuous repetition. Compare the GTX cost before wider application.
 
 ### R20 · Lighting and weather
 
-- [ ] Build on the [sky and lamp controls](tools/regional/r16/light.md#sky-and-street-lighting). Check the dark landing at the William stairs and the transition to dimmer blocks against fixture references. Add falling rain, wet surfaces and transitions into and out of wet weather.
+- [ ] **R20A · Ambient light.** Use the [sky and lamp controls](tools/regional/r16/light.md#sky-and-street-lighting) to test an ambient cubemap as a low-cost approximation of bounced light in alleys and under porches.
+- [ ] **R20B · Exposure and grading.** Use manual exposure as a control. Check façade colors and adaptation on walks from shade into sun.
+- [ ] **R20C · Shadows.** Test ambient occlusion and contact shadows at steps and foundations and watch for moving shadow boundaries in long views.
+- [ ] **R20D · Atmosphere.** Tune haze and cloud shadows at river crossings and on the skyline. Trial volumetric haze separately.
+- [ ] **R20E · Night lighting.** Check the dark landing at the William stairs and the transition to dimmer blocks against fixture references.
+- [ ] **R20F · Rain.** Test falling rain, gradual wetting and drying, puddles and shelter under canopies.
+- [ ] **R20G · 4090 trials.** Revisit promising R18.5 options at dusk and in rain. Consider an optional preset only if the gains hold in motion at 1440p and 60 FPS.
 
 Check a complete day and weather cycle, including sheltered surfaces, glass, lamp pools and street readability at night. Compare the same dry and wet routes on the GTX.
 
 ### R21 · Vegetation and wildlife
 
-- [ ] Improve thin canopy, distant crown brightness, low planting variety, rocks and bank vegetation. Use the [placement research](tools/phase4roads/natural-features.md) and [block observations](tools/regional/blocks/expansion/README.md#furniture-and-foliage) to distinguish individual features from broader stands.
-- [ ] Try wildlife in a representative river view. Check movement, visibility at distance and return after streaming.
+- [ ] **R21A · Planting.** Use the [placement research](tools/phase4roads/natural-features.md) and [block observations](tools/regional/blocks/expansion/README.md#furniture-and-foliage) to distinguish individual features from broader stands. Fill thin canopy and vary low planting, rocks and bank vegetation.
+- [ ] **R21B · Shared wind.** Drive rain, banners, trees, shrubs and grasses with the same weather and gust direction. Vary sway by height and stiffness.
+- [ ] **R21C · Distance.** Fade vertex animation with distance. Check crown motion through detail changes and measure shadow cost.
+- [ ] **R21D · Transmission.** Test light through leaves against backlit references and correct distant crown brightness.
+- [ ] **R21E · Particles.** Try sparse drifting leaves or insects near the camera. Check density, wind response and cost against bright sky.
+- [ ] **R21F · Wildlife.** Try wildlife in a representative river view. Check movement, visibility at distance and return after streaming.
 
 Compare a neighborhood, woodland edge and riverbank at walking height and from above. Keep walks and entrances clear. Measure the wildlife scene on its own before combining it with street activity.
 
 ### R22 · Pedestrians and traffic
 
 - [ ] Start with one busy street. Introduce pedestrians and moving vehicles, including cars, vans and trucks. Use the [road directions and crossings](tools/regional/r16/traffic/network.md) and [existing signal phases](tools/regional/r16/traffic/signals.md) as inputs. Check turn paths, stopping, clearances and pedestrian conflicts before extending coverage.
+- [ ] Vary character silhouettes and walking pace. Check foot placement, waiting and crossing animations alongside wheel rotation, steering and brake lights. Check headlamp reflections on wet streets. Simplify distant animation gradually.
 
 Watch complete signal cycles from the sidewalk and follow traffic through a streamed boundary. Check for blocked paths and vehicles or people disappearing during normal travel. Measure the busy street alone and with wildlife and upgraded surfaces.
 
 ### R23 · Integrated performance and polish
 
-- [ ] Compare the complete city with the [GTX baseline](tools/regional/r15/gtx/README.md). Revisit Lafayette, Glide, the skyline and cold starts. Compare near and middle-distance shadow costs on matched flights. Check [streaming pauses](practices/transfer.md#streaming-and-frame-timing) at normal speeds and after instant travel. Test loading the destination before switching views.
+- [ ] Tune scalability for shadows, foliage, reflections and crowd density on each tested profile. Watch for TSR ghosting, flicker and abrupt detail changes around wires, leaves, glass and moving people. Recheck with the walking camera during turns and on stairs.
+- [ ] Compare the complete city with the R18.5 baseline using the [same routes](tools/regional/r15/gtx/README.md). Revisit Lafayette, Glide, the skyline and cold starts. Compare near and middle-distance shadow costs on matched flights. Check [streaming pauses](practices/transfer.md#streaming-and-frame-timing) at normal speeds and after instant travel. Test loading the destination before switching views.
 - [ ] Review matched walks and flights in daylight, darkness and weather. Include MS01–MS06, both alleys, landmarks, the district transitions and perimeter. Verify the game loads from a clean Git LFS checkout. Resolve source permissions and credits before distribution.
 
-Aim for **60 FPS with activity present** on the GTX 1650 SUPER using the GTX profile at 80% input and 1080p TSR output. Measure native input separately on the same build. Report slow frames and visible tradeoffs alongside averages. Review the integrated city for recognition, artistic quality and technical correctness with the owner. Market Square remains the startup map unless the owner chooses otherwise.
+Aim for **60 FPS with activity present** on the GTX 1650 SUPER using the GTX profile at 80% input and 1080p TSR output. Measure native input separately on the same build. Report each walk's average FPS, p95 and p99 frame times, frames over 16.67 ms and visible tradeoffs. Review the integrated city for recognition, artistic quality and technical correctness with the owner. Market Square remains the startup map unless the owner chooses otherwise.
 
 ## Building production
 
