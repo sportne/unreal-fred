@@ -22,6 +22,10 @@ The pin marks ground level and can project below a roof edge. Confirm the same l
 
 **A second outline appears to block a door.** A footprint records plan extent. At the [possible Amelia carport](../tools/regional/buildings/r11/README.md#height-check), a 2.2 m cutoff missed the low roof entirely. A lower cutoff also admits fences, cars and planting. Check supports and clearance separately before inferring access.
 
+## Assign a sign to the right approach
+
+Read the face in a rotated view, then find the same pole in a north-up view using fixed landmarks. Trace the curb back along the approaching road. Record the direction the driver comes from, the capture date and where the north arrow points. At [Bridgewater and Charles](../tools/regional/r16/traffic/pictometry.md#scope-and-checks) the rotated views initially put both signs on the wrong street. A bare post or a shadow alone leaves the sign uncertain. At a divided crossing like Cornell and Washington, distinguish the two median corners from the outer approach before counting signs.
+
 ## Check a displaced roof ridge
 
 Compare centered and offset ridges on the assembled roof. Two stock shed pieces can reproduce unequal slopes. In the [R11 trial](../tools/regional/buildings/r11/README.md#automatic-fit-trial), the offset reduced median height error at 207 Amelia from 0.62 to 0.26 m. At 2317507 it increased the error from 1.19 to 1.41 m. Check the upper surface over the same returns, then inspect the junction from both directions. Count a porch roof when comparing visible height. Exclude it when checking whether the enclosed rooms have a roof.

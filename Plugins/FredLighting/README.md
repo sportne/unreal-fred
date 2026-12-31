@@ -1,6 +1,8 @@
 # Street lighting
 
-Enable `FredLighting` explicitly in the project and build the Win64 Editor and Game targets. It runs during play in `L_MarketSquare_Main` and `L_RegionalStream`. Commandlets and editor viewports are excluded. There are no additional assets, map edits or dependencies on the developer menu.
+Enable `FredLighting` explicitly in the project and build the Win64 Editor and Game targets. It runs during play in `L_MarketSquare_Main` and `L_RegionalStream`. Commandlets and editor viewports are excluded. The module works independently of the developer menu.
+
+## Street lamps and haze
 
 The [sky sequences](../../tools/unreal/import_sky.py) drive both effects. Up to eight unshadowed point lights follow the nearest existing fixtures to the first player's camera. The lights fade from 35 to 65 m. A lit fixture gets 2 m of priority, and a slot fades out before moving. Positions are cached once per visible level at night and discarded on unload or at sunrise. The fixtures must stay fixed while loaded. Unshadowed light can spill through thin walls.
 
@@ -15,6 +17,12 @@ Use [F10 or Fred.Dev](../FredDevMenu/README.md) and run `Fred.Lighting.Status` f
 | `Fred.Lighting.Pools` | 1 | Set to 0 to fade out the local lights and stop fixture scans. |
 | `Fred.Lighting.Gain` | 1 | Scale pool intensity from 0 to 3. |
 | `Fred.Lighting.Haze` | 1 | Scale fog density from 0 to 3. Zero disables haze. |
+
+## Traffic signals
+
+[FredTraffic](Source/FredLighting/Private/FredTraffic.cpp) drives vehicle lights, pedestrian displays and the countdown while playing either map. The [controller table](Source/FredLighting/Private/FredTraffic.inl) assigns junctions to a 64-second clock with local offsets. Signals pick up the current phase when a street streams back in. The timing is illustrative and runs independently of the sky.
+
+Use `Fred.Traffic.Status` in the game console to inspect loaded signals. Hold the clock with `Fred.Traffic.Time 16` and resume it with `Fred.Traffic.Time -1`. The editor viewport shows the authored static displays. Keep the [display meshes and material](../../tools/regional/r16/traffic/signals.md) in the cook under `/Game/World/Regional/Traffic/Displays`. The module loads them by path.
 
 ## Distant woodland in the city
 

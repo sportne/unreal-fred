@@ -1,5 +1,7 @@
 # R16 regional road paint
 
+This page covers the first 239 links. [Junctions and crossings](traffic/README.md) adds transverse bars, ladders, two Maury divider runs and the Adams and Stafford treatment in a separate streamed layer. Keep the [direction corrections](traffic/network.md#reading-the-network) when placing controls.
+
 Run from the repository root with Python, NumPy and Shapely 2.1 or later. The scripts use the local R9 packages when present.
 
 ```powershell
@@ -53,6 +55,8 @@ The Washington Avenue curve on 783032 now distributes a 7.37° corner over incre
 239 links include 64 divided links and 25 with elevated faces. Planned runs total 28.469 km after junction setbacks, before removing interior gaps and clipping to individual faces. Three deliberate breaks on Caroline and Washington remove 337 m, leaving about 28.132 km of marked road. Count paired stripes and dashes once per road segment. The 38 added links contribute about 3.634 km of yellow pairs after the internal gaps. The [Cambridge bridge repair](bridge.md) adds a 27.36 m link between the existing yellow pair and the new median nose plus three white dashes. The 97,028 triangles cover 2,104 m² in white and 3,960 m² in yellow.
 
 The checker reloads both colors, verifies one signed road face beneath all three corners, stress-tests float32 winding with two 250 m grids and measures envelope clearance from downtown markings (5.12 m or more). The 155 projected overlaps have at least 6.03 m vertical clearance. The [packer](pack.py) rechecks every triangle at the actual 300 m tile pivots. Across the two uninterrupted record joins on Chatham Bridge and US 1, white gaps measure 9.03–9.07 m. Solid ends meet within 0.6 mm.
+
+The [later correction at Race Street](traffic/network.md#amaret-and-rocky-lane) joins the US 1 markings across a former junction. It adds 76 faces to the original 983 on `SM_Finish_X95Y95_0b1d4f631ef5`. The original 97,028 faces still define the earlier paint checks. Preserve this addition when rebuilding that tile.
 
 An additional readback covered 255 street and block surface meshes, including the old paint and subsequent resurfacing. The initial passes intersected existing crosswalks on 17 links. Projecting crossing bars onto the uncut line supplied offsets for 37 links, including a mid-block break on Fall Hill. The revised paint clears the existing bars. The local additions preserve the prior 201 link records and triangle arrays as an identical prefix. Their 11,026 triangles also clear the campus and Lee finishes. All 97,028 triangle centers sit 6 mm above the highest nearby street surface. The two-lane exception on Emancipation and Cambridge checks the lateral positions of the dashed separator and edge lines against the travel direction. The exact paint in merge areas remains an estimate.
 

@@ -1,15 +1,15 @@
 {
   "Content/": {
-    "files": 10788,
-    "sha256": "950c9c2ac5884cdc7e1378e19ee7fcb3b5f46f68be50a843fb465eb519082cf6"
+    "files": 11066,
+    "sha256": "7398ff6d4db6915cf522446160a2590f41ebe1427fd87fb1121f75b06bf3028a"
   },
   "Content/MarketSquare/": {
     "files": 487,
     "sha256": "afe5809bddb173a09ef27674c98c2b8edfa3a4db7859aa020ed82ef124357223"
   },
   "Content/__ExternalActors__/World/Regional/L_RegionalStream/": {
-    "files": 6703,
-    "sha256": "ada0acec7f38375453c597bb3bb84dfb55f3cfdb646f002d96bca4e3f2f10cc0"
+    "files": 6769,
+    "sha256": "296ddb98bb86ebb7450e03a09e6c03d6bdfdad7e49232a943b8fdcd1be6753b5"
   },
   "Content/R12/": {
     "files": 172,
@@ -21,10 +21,14 @@
   },
   "Content/World/Regional/CityBlocks/": {
     "files": 734,
-    "sha256": "b181764244b17eb2df55eef6c1a046bf1562a2568474df49d96867a96b26e606"
+    "sha256": "9fc27a78b1c18fcf999c61ce51bbb2bb15aec130e3f44ebc47617f18e518c03c"
   },
   "Content/World/Regional/StreetFinish/": {
     "files": 126,
-    "sha256": "2781c4b4f4bb60d09bf4cdb082090f9ac0a6aac7ea3762e63563e6112d5c1ec1"
+    "sha256": "332540fd9f5da36a27859eef3a7d786affca644a59cec1c618f931b974247b92"
+  },
+  "Content/World/Regional/Traffic/": {
+    "files": 212,
+    "sha256": "1bfbc57507b0b5b461cf44e3b83d7f6e4e9f94433444385619d0c07e7d387083"
   }
 }

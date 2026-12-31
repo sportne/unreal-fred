@@ -71,6 +71,36 @@ class CityPackage(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     package.finishes(rows)
 
+    def test_traffic_is_separate_and_spatial(self):
+        name = "Traffic_X96Y101"
+        self.assertTrue(package.added_cell(name))
+        self.assertTrue(package.traffic_cell(name))
+        self.assertFalse(package.street_cell(name) or package.finish_cell(name))
+        for key in ("Traffic", "Traffic_X96Y101_copy", "Light_Traffic_X96Y101", "Traffic_XY101"):
+            self.assertFalse(package.traffic_cell(key))
+        rows = {"Traffic1": (name, "/Game/Actor", ("cell", "key"))}
+        with TemporaryDirectory() as temp, patch.object(package.stage, "REPO", Path(temp)), \
+                patch.object(package, "TRAFFIC_PARTITION", package.stage.digest(rows)):
+            folder = Path(temp) / "Content" / package.TRAFFIC
+            (folder / "Displays").mkdir(parents=True)
+            for panel in ("M_Faces", "T_R16_Signs"):
+                (folder / (panel + ".uasset")).touch()
+            with self.assertRaises(AssertionError):
+                package.traffic_packages(rows)
+            for mesh in ("M_Signal", "SM_SignalLens", "SM_SignalBar", "SM_SignalHand", "SM_SignalWalk"):
+                (folder / "Displays" / (mesh + ".uasset")).touch()
+            with self.assertRaises(AssertionError):
+                package.traffic_packages(rows)
+            (folder / "SM_PedestrianPost4m.uasset").touch()
+            assets = package.traffic_packages(rows)
+            self.assertIn("/Game/World/Regional/Traffic/SM_PedestrianPost4m.uasset", assets)
+            self.assertIn("/Game/World/Regional/Traffic/Displays/SM_SignalLens.uasset", assets)
+            self.assertIn("/Game/Streetscape/SM_Fred_WalkBracket.uasset", assets)
+            fixed = {"Traffic1": (name, "/Game/Actor", None)}
+            with patch.object(package, "TRAFFIC_PARTITION", package.stage.digest(fixed)), \
+                    self.assertRaises(AssertionError):
+                package.traffic_packages(fixed)
+
     def test_street_finish_labels_and_packages(self):
         self.assertTrue(package.finish_cell("StreetFinish_X99Y104"))
         for label in ("CityBlocks_X99Y104", "StreetFinish", "StreetFinish_X99Y104_Original"):

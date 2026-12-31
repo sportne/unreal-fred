@@ -14,6 +14,7 @@
 #include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "UObject/StrongObjectPtr.h"
 #include "FredWoodland.h"
+#include "FredTraffic.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogFredLighting, Log, All);
 
@@ -363,6 +364,7 @@ class FFredLightingModule final : public IModuleInterface
     virtual void StartupModule() override
     {
         FredWoodland::Startup();
+        FredTraffic::Startup();
         FWorldDelegates::OnWorldInitializedActors.AddRaw(this, &FFredLightingModule::Begin);
         FWorldDelegates::OnWorldPostActorTick.AddRaw(this, &FFredLightingModule::Update);
         FWorldDelegates::LevelAddedToWorld.AddRaw(this, &FFredLightingModule::Added);
@@ -376,6 +378,7 @@ class FFredLightingModule final : public IModuleInterface
     virtual void ShutdownModule() override
     {
         FredWoodland::Shutdown();
+        FredTraffic::Shutdown();
         IConsoleManager::Get().UnregisterConsoleObject(Status);
         FWorldDelegates::OnWorldInitializedActors.RemoveAll(this);
         FWorldDelegates::OnWorldPostActorTick.RemoveAll(this);
@@ -391,17 +394,26 @@ class FFredLightingModule final : public IModuleInterface
         UWorld* World = Params.World;
         if (!World->IsGameWorld() || World->GetNetMode() == NM_DedicatedServer) { return; }
         const FString Map = UWorld::RemovePIEPrefix(World->GetMapName());
-        if (Map == TEXT("L_MarketSquare_Main") || Map == TEXT("L_RegionalStream")) { Worlds.FindOrAdd(World); }
+        if (Map == TEXT("L_MarketSquare_Main") || Map == TEXT("L_RegionalStream"))
+        {
+            Worlds.FindOrAdd(World);
+            FredTraffic::Begin(World);
+        }
     }
 
     void Update(UWorld* World, ELevelTick, float DeltaSeconds)
     {
-        if (auto* State = Worlds.Find(World)) { State->Update(World, DeltaSeconds); }
+        if (auto* State = Worlds.Find(World))
+        {
+            State->Update(World, DeltaSeconds);
+            FredTraffic::Update(World);
+        }
     }
 
     void Added(ULevel* Level, UWorld* World)
     {
         auto* State = Worlds.Find(World);
+        if (State && Level) { FredTraffic::Added(World, Level); }
         if (State && State->bWatching && Level)
         {
             State->Cells.FindOrAdd(Level);
@@ -412,6 +424,7 @@ class FFredLightingModule final : public IModuleInterface
     void Removed(ULevel* Level, UWorld* World)
     {
         auto* State = Worlds.Find(World);
+        if (State) { FredTraffic::Removed(World, Level); }
         if (State && State->bWatching)
         {
             if (Level) { State->Cells.Remove(Level); }
@@ -430,6 +443,7 @@ class FFredLightingModule final : public IModuleInterface
     {
         if (auto* State = Worlds.Find(World))
         {
+            FredTraffic::Cleanup(World);
             State->Detach();
             Worlds.Remove(World);
         }

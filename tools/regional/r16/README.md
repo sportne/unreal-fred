@@ -6,10 +6,11 @@ Open [the saved city](../baseline/README.md) to play. The smaller Market Square 
 
 | Area | What to edit | What remains approximate |
 |---|---|---|
-| [Market Square](square.md) | One Crown inventory on the existing junction per map, with new hanging art on the six standards. | The hardware and artwork reflect different dates. The signals stay static. |
+| [Market Square](square.md) | One Crown inventory on the existing junction per map, with new hanging art on the six standards. | The hardware and artwork reflect different dates. Original signals now cycle during play. |
+| [Junctions and signs](traffic/README.md) | The regional layer adds street names, signals, stop and yield signs, crossing warnings, paint and lowered curbs. Both maps run [timed indications](traffic/signals.md). | Aerial markings guide coverage. Control choices, hardware, exact positions and timings include estimates. |
 | [River crossings](bridges/README.md) | Open rails and paths, structural spans, rail viaduct and repaired access at the deck joins. | Pier spacing, rail profiles, lamp positions and walkway widths are approximate. |
 | [Tree and lantern detail](prop_lod.md) | The two stock trees and curb lantern keep their original close geometry and add two distance levels. | Transitions depend on the lens and instance scale. |
-| [Road markings](roads.md) | Lane count, direction, widths and exceptions feed the white and yellow strips. [Bridge and highway surfacing](deck.md) matches the asphalt between road generations. | Local streets may be unmarked. The Adams–Stafford crossing, tapered island, turn pockets and ambiguous merges need separate layouts. |
+| [Road markings](roads.md) | Lane count, direction, widths and exceptions feed the white and yellow strips. [Bridge and highway surfacing](deck.md) matches the asphalt between road generations. | Local streets may be unmarked. [Adams and Stafford](traffic/network.md) now has the skewed crossing and tapered island. Some turn pockets and merges still need separate layouts. |
 | [US 1 at Cambridge Street](bridge.md) | Separate the bridge rails from the through lanes and bring the painted divider up to the median. | The taper and dash spacing are estimates. The far end still limits play. |
 | [Hanover Street](hanover.md) | The south walk uphill from Sunken follows the first fitted curb. The bank below it exposes the original ground. | The endpoint is estimated beneath trees. |
 | [UMW](campus.md) | The connected Campus Walk, plaza links, approaches and narrower branch walks follow the existing grade. | The northern route reaches the closed bridge tower. Some local slopes remain steep, especially near the Link. |
@@ -22,6 +23,8 @@ Open [the saved city](../baseline/README.md) to play. The smaller Market Square 
 Each guide lists its sources, reuse terms and estimates. Public maps and oblique photos were consulted as references. No aerial or street photos are shipped.
 
 ## What the game checks covered
+
+The [junction pass](traffic/README.md#packaged-results) in `3237428bf7a0787f` checked the signal clock on both maps, including all 27 city controllers and the return to ten streamed groups. In play, compare the opposite approaches at William and Princess Anne. Use the [landing list](traffic/landings.json) for the remaining curb and grade concerns.
 
 The [crossing revision](bridges/README.md) in `38a1a3851fe77d73` passed eleven open routes and eleven intended stops at 4.5 m/s. The same open routes passed the slower checks before the final visual edits. Inspect the arch profiles from the water, rail joins at walking height and both approaches to the inland underpass.
 

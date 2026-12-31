@@ -13,7 +13,10 @@ placements, Old Town Hall, 922 Caroline and the block exteriors retain their
 own actors. The regional copy reuses the existing persistent external actor.
 In that copy, paint renders to 550 m, trees and tall posts to 400 m, and
 smaller items to 200 m. Attachments follow their support. Main uses the
-original unlimited draw distances. The signals remain static.
+original unlimited draw distances. In play, the [signal controller](traffic/signals.md)
+animates the existing vehicle heads, pedestrian faces and countdown. The
+regional map alone also has [supplementary signals, signs and paint](traffic/square_traffic.md)
+on the four corners. This pass leaves the original square assets intact.
 
 The 220 placements include 25 trees and their wells, seven curb lanterns,
 five wastebaskets, five interpretation stands and 15 paint meshes. The rest

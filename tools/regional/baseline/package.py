@@ -22,6 +22,9 @@ EXPANSION = "World/Regional/CityBlocks"
 # Checked against the 170 saved street actor labels and external packages.
 STREET_PARTITION = "db95a18236dd72a4d61fd9662ca33f82e146f9215b54f53df077db012e2bc40e"
 FINISH = "World/Regional/StreetFinish"
+TRAFFIC = "World/Regional/Traffic"
+# 66 external actors checked against their installed labels and 23 shared streaming cells.
+TRAFFIC_PARTITION = "bf121bc50966c92fa4042d443a1fc0c5e9bbb48fa5baa89c2fff19e4c9a5a9f4"
 # Matched all 84 R16 labels and external packages to their streamed cells.
 FINISH_PARTITION = "c1fdf6dee6d380f80c0612fef380f6773a9aa8bb724d06eb38cb2bf5ad88f396"
 R16 = Path(__file__).resolve().parents[1] / "r16"
@@ -39,8 +42,12 @@ def finish_cell(label):
     return re.fullmatch(r"StreetFinish_X\d{2,3}Y\d{2,3}", label) is not None
 
 
+def traffic_cell(label):
+    return re.fullmatch(r"Traffic_X\d{2,3}Y\d{2,3}", label) is not None
+
+
 def added_cell(label):
-    return street_cell(label) or finish_cell(label)
+    return street_cell(label) or finish_cell(label) or traffic_cell(label)
 
 
 def latest(project):
@@ -213,6 +220,24 @@ def finishes(actors):
     return (assets - retired) | bridges | TREE_LODS
 
 
+def traffic_packages(actors):
+    """Check authored junction cells and the native controller's soft references."""
+    rows = {k: v for k, v in actors.items() if traffic_cell(v[0])}
+    content = stage.REPO / "Content"
+    assets = {"/Game/" + p.relative_to(content).as_posix()
+              for p in (content / TRAFFIC).rglob("*.uasset")}
+    assert rows and assets and stage.digest(rows) == TRAFFIC_PARTITION, (
+        "Junction cell assignments changed", len(rows), stage.digest(rows))
+    assert all(cell for _, _, cell in rows.values())
+    # Editor-only strings in C++ cannot by themselves put an asset in the cook.
+    displays = {"M_Signal", "SM_SignalLens", "SM_SignalWalk", "SM_SignalHand", "SM_SignalBar"}
+    assert {f"/Game/{TRAFFIC}/Displays/{name}.uasset" for name in displays} <= assets
+    assert {f"/Game/{TRAFFIC}/{name}.uasset" for name in ("M_Faces", "T_R16_Signs", "SM_PedestrianPost4m")} <= assets
+    hardware = ("WalkBracket", "WalkBracketMast", "WalkHead", "PedestrianPost",
+                "SignalHead", "SignalArm", "SignalMast")
+    return assets | {f"/Game/Streetscape/SM_Fred_{m}.uasset" for m in hardware}
+
+
 def main():
     with playtest.exclusive():
         package = playtest.fingerprint()
@@ -227,7 +252,7 @@ def main():
         assert len(streets) == (170 if expanded else 0)
         if expanded:
             assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
-        extra = finishes(actors)
+        extra = finishes(actors) | traffic_packages(actors)
         count = check_files(listing(), keys, expanded, extra)
         spatial = sum(bool(cell) for _, _, cell in actors.values())
         print(json.dumps(dict(package=package, log=log.name, maps=2, cells=len(keys),
