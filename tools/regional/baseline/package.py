@@ -210,6 +210,17 @@ def bridge_packages(actors):
     return required, retired
 
 
+def station_packages(actors):
+    """The existing C315 solid actor also carries a hidden station component."""
+    row = json.loads((R16.parent / "r17/collision_release.json").read_bytes())
+    label = "SM_WP_C315_bridge_structure_block"
+    assert row["label"] == label and (label, row["actor"], None) in actors.values()
+    assert row["component_tag"] == "R17StationCollision" and row["triangles"] > 0
+    assert re.fullmatch("[0-9a-f]{64}", row["shape"])
+    assert row["mesh"] == BRIDGE_ROOT + "SM_StationCollision_" + row["shape"][:12]
+    return {row[k] + ".uasset" for k in ("original", "mesh")}
+
+
 def finishes(actors):
     rows = {k: v for k, v in actors.items() if finish_cell(v[0])}
     assets = {"/Game/" + p.relative_to(stage.REPO / "Content").as_posix()
@@ -252,7 +263,7 @@ def main():
         assert len(streets) == (170 if expanded else 0)
         if expanded:
             assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
-        extra = finishes(actors) | traffic_packages(actors)
+        extra = finishes(actors) | traffic_packages(actors) | station_packages(actors)
         count = check_files(listing(), keys, expanded, extra)
         spatial = sum(bool(cell) for _, _, cell in actors.values())
         print(json.dumps(dict(package=package, log=log.name, maps=2, cells=len(keys),

@@ -1,0 +1,20 @@
+{
+  "mesh": "/Game/World/Regional/Bridges/SM_StationCollision_7bb9fcba9358",
+  "mesh_sha": "05cbf4897c41d0dd07637d13c89537d3749deed3b29e2e34599a050f138a084a",
+  "shape": "7bb9fcba93585d35db626bf6934b82edfcfb63cbc81233c142e8731b963268d5",
+  "render": "f6196b8b9a28ea721d4b02b7ee5bc5a3cbf29b608311d87df7afc8a1f2477b9d",
+  "triangles": 3904,
+  "input_sha": "a46d92f6f5ae3237f7184532395610d38be184b92361df49b3e08adbb6d6b0ab",
+  "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/7/62/I1NZ9HFUKE8UQMN7TLO80I",
+  "actor_sha": "69d48a5a15738308a44ab800cc11d1149962b84e5690d206ef578f7b09015248",
+  "before_sha": "688c80443a9dcd4183eafe7d162f933748fbee838e1cff3d34dd6abc3efc8d87",
+  "origin": [
+    100000.0,
+    100000.0,
+    -1000.0
+  ],
+  "original": "/Game/World/C3/C315/Meshes/SM_WP_C315_bridge_structure_block_4f1417615d630ede",
+  "original_sha": "9974679409d0a4d9f4f6795441f9bea957db58c8988be6ca94e01c9c312b0349",
+  "label": "SM_WP_C315_bridge_structure_block",
+  "component_tag": "R17StationCollision"
+}

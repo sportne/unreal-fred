@@ -1,13 +1,16 @@
 """Build regional bridge finishes from the C1-C3 publishes and R16 repair."""
 from profiles import ROOT, OUT, PIVOT, cambridge
 from alignment import extract
-from shape import FORM, MATERIALS, MIX, STOCK
+from shape import FORM, MATERIALS, MIX, STOCK, Mesh
 from highway import highway, original_piers, abutment
 from balustrades import chatham, us1
 from viaduct import viaduct
 from access import fills
 import json
+import sys
 import numpy as np
+sys.path.insert(0, str(ROOT / "tools/regional/r17"))
+import station
 
 
 def generate():
@@ -33,6 +36,14 @@ def generate():
     meshes["C315"].faces["deck"].extend(fills()["C315"])
     d=decks["falmouth"]
     d.run(meshes["C320"]).bar("Joint",-330.985,-330.854,-7.99,7.99,-.048,.015)
+    collision = Mesh("C315")
+    detail = station.build(meshes["C315"], collision)
+    sources["C315"]["retained"] = len(meshes["C315"].kept)
+    solids = np.concatenate(list(collision.faces.values()))
+    folder = ROOT / "Saved/R17"
+    folder.mkdir(exist_ok=True)
+    (folder / "collision.json").write_text(json.dumps(solids.tolist(), allow_nan=False), encoding="utf8")
+    print("Station", detail, len(solids), "collision triangles")
     rows={tile:m.pack() for tile,m in meshes.items()}
     stock={k:cambridge.digest(cambridge.file(k)) for k in STOCK.values()}
     mix={MATERIALS[k]:args for k,args in MIX.items()}

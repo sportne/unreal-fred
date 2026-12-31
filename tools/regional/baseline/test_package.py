@@ -10,6 +10,14 @@ from tools.regional.baseline import package
 
 
 class CityPackage(unittest.TestCase):
+    def test_station_collision_stays_on_fixed_bridge(self):
+        row = json.loads((package.R16.parent / "r17/collision_release.json").read_bytes())
+        actor = row["label"], row["actor"], None
+        self.assertEqual(package.station_packages({"station": actor}),
+                         {row["mesh"] + ".uasset", row["original"] + ".uasset"})
+        with self.assertRaises(AssertionError):
+            package.station_packages({"station": (*actor[:2], "streamed")})
+
     def test_active_bridges_and_tree_lods(self):
         # Use the real three Cambridge predecessor paths and actor identities.
         with TemporaryDirectory() as temp, patch.object(package.stage, "REPO", Path(temp)):

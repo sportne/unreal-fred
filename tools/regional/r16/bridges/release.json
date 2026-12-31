@@ -38,7 +38,7 @@
         ],
         "triangles": 5072,
         "shape": "6657000665a2d3af376cf24be29c2710c90ef091888eda0b7a060a85af1c2d72",
-        "retained": 2840
+        "retained": 2392
       },
       "C321": {
         "label": "SM_WP_C321_bridge_structure_pass",
@@ -181,39 +181,51 @@
         "slots": [
           [
             "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
-            7930
+            12750
+          ],
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_SiteSlab",
+            456
+          ],
+          [
+            "/Game/Streetscape/M_Fred_LanternOpal",
+            72
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Aged",
-            1514
+            1910
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Ballast",
-            312
+            768
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Buff",
-            3480
+            6580
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Girder",
-            8208
+            10224
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Iron",
-            1852
+            2980
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Joint",
-            4008
+            4432
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Pearl",
+            956
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Silver",
-            1632
+            2544
           ],
           [
             "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
-            2548
+            5364
           ],
           [
             "/Game/World/Regional/StreetFinish/M_R16_Deck",
@@ -221,11 +233,11 @@
           ],
           [
             "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30",
-            2840
+            2392
           ]
         ],
-        "triangles": 34332,
-        "sha": "f183b67d49a173dd54fd7c0029c63b12f5c93df380ea66d6e08e5cabfaf824c0"
+        "triangles": 51436,
+        "sha": "7d268fb67ecc913015c3a0f8c4444c4424d54d94d0e5643f6f0d088fc889b0d3"
       },
       "C321": {
         "slots": [
@@ -487,10 +499,10 @@
       "before_sha": "15caa105f7b9dc7d24396b6a2cd9e87d5c9099ea3f70dcc086a08d37678f5946",
       "original": "/Game/World/C3/C315/Meshes/SM_WP_C315_bridge_structure_pass_896a125c1b43f8ad",
       "original_sha": "2120233421dc34eb68d83b8b7080159d34deea6b897121caad661ac7c5b55296",
-      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C315_2afc736733d0",
-      "mesh_sha": "0f03f5a8d3d4d41f16c639999690a4e8ce29f73de6baa0ef23b7cc15e8a0bef2",
-      "render": "3ca4cbfb1905fd4465e6418484ab3638f8f57b8263f483c4951f8a80e74000aa",
-      "actor_sha": "0ed05c094e388bfd6db703bce730995a254e2a6f00271df7f05b2590e3f18c04"
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C315_abac2d6e8d4c",
+      "mesh_sha": "952e938b5e8a9b3dba9df08b03d4e408746de14c7da0f371bf492e1cc0958a2e",
+      "render": "2a085d684066442bf2abea561dd72525dbccc0cb1e65f57735c62d86b19f3bbb",
+      "actor_sha": "1854cbf999a683071244b682b3e52f912260490d8f050120725e781bd8431828"
     },
     "C321": {
       "identity": {

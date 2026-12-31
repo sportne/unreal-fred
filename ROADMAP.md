@@ -1,6 +1,6 @@
 # Fredericksburg roadmap
 
-**Next up is R17, starting at Fredericksburg station.** The city is playable. The [R16 build reviewed on 31 December 2026](tools/regional/baseline/README.md#reviewed-package) includes street controls and the Amaret, Race and Rocky Lane corrections. The shortlist is ready. The station has reference research, and Chatham Manor and the civic buildings have initial views.
+**R17 is underway at Fredericksburg station.** The [first structural pass](tools/regional/r17/README.md#station-structure) builds on the [reviewed R16 city](tools/regional/baseline/README.md#reviewed-package). Chatham Manor and the civic buildings have initial views.
 
 The goal is a city residents recognize and enjoy exploring on foot. Aim for roughly 80% fidelity in the 6.31 km² playable area and first 200 m of scenery. Judge that by the view from the street, including distinctive buildings, street proportions, materials, planting and activity. Beyond that band, prioritize the skyline and views into the distance.
 
@@ -12,7 +12,8 @@ Continue [R12–R14 building work](#building-production) in parallel where pract
 
 ### R17 · Landmarks
 
-- [ ] **Fredericksburg station.** The railway looks suspended when seen from the parking lot. Fit the underside, supports, parapets, platform and canopy ends around the existing depot. Continue the visible rails through the station block. Check the apparent gap in the right sidewalk when approaching the Caroline crossing from the south.
+- [x] **Fredericksburg station structure.** Added the underside, piers, platform arches, open parapets, braced canopy posts and paired tracks through the station block.
+- [ ] **Station approaches.** Resolve the grass bank interrupting the right sidewalk on the south approach to Caroline. Fit the parking stairs and check elevator connections, platform access and door thresholds. Recheck the approaches and test recognition separately.
 - [ ] **Chatham Manor.** Compare the roof and chimney silhouette, the entrance from the drive and the way trees frame the house. Preserve the long views across the grounds.
 - [ ] **Civic buildings.** Check the roof lantern, towers, columns and corner entrances from the surrounding streets and skyline. Spend detail where it changes recognition.
 - [ ] Model deep reveals, projecting trim and exposed structural edges where they change the silhouette or cast a visible shadow. Try small bevels on sunlit edges that look too sharp from the sidewalk.

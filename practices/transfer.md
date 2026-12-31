@@ -56,6 +56,10 @@ In [the three downtown blocks](../tools/regional/baseline/ue_downtown.py), a ren
 
 ### Collision and movement
 
+**An open passage can still have blocked corners.** For L-shaped piers, probe the inside recess as well as the center and edges of each opening. The [campanile test](../tools/regional/r17/campanile/check.py) checks the recess diagonally, then checks for a solid hit farther out. A single box around each pier passed the center test but filled the recess. Solid rectangular piers need no recess test. Check headroom separately.
+
+**Sky shows through a continuous deck from below.** Check both directions along the underside. Where two open-ended spans change depth, join the exposed edge rings and face the return toward the shallower span. Check the sides too if the width changes. The [station platform](../tools/regional/r17/station.py) needed four returns. The equal-depth [viaduct joins](../tools/regional/r16/bridges/viaduct.py) already meet and would produce degenerate faces. A walking test can miss this gap because the deck collision is separate.
+
 **A cold commandlet misses collisions or reports oversized bounds.** Run identical traces on the source and the copy. In the regional trial both missed thousands of hits until the test read the mesh triangles and probed each hidden barrier before scoring. At Germania the actor bounds temporarily extended to the world origin. Read the triangle count of every component mesh before checking the exact bounds. Compare rays in both directions and check short joins with a player-sized capsule. Test the active cells separately in a running game as the camera moves out and back.
 
 **A door test missed lost window trim.** At Germania, approach tests passed while 154 sideways sweeps lost contact with projecting casings. Sweep parallel to the wall at several offsets and heights and probe obliquely across the jambs. For static closed boxes with the same collision response, remove only faces strictly enclosed by another solid. Preserve exposed relief. Even enclosed faces can matter for rays starting inside, multi-hit queries and parts that move independently.

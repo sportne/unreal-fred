@@ -4,6 +4,10 @@ import json
 from profiles import OUT, SCALE, PIVOT, np
 from shape import STOCK, MATERIALS
 from alignment import extract
+import sys
+from profiles import ROOT
+sys.path.insert(0, str(ROOT / "tools/regional/r17"))
+import station
 
 
 def check_pack(plan,meshes):
@@ -35,7 +39,7 @@ def check_pack(plan,meshes):
             new.append(local)
         assert start==len(data)
     tri=np.concatenate(new)
-    assert len(tri)<135_000
+    assert len(tri)<155_000  # R16 spans plus the station
     # Old reverse faces are deliberate. No two new faces can occupy the
     # same corners, regardless of orientation, material or original actor.
     quant=np.rint(tri*10_000).astype("<i4")
@@ -148,6 +152,8 @@ def check_walks(plan,decks):
 if __name__=="__main__":
     plan=json.loads((OUT/"inputs.json").read_bytes())
     meshes,sources,decks=extract()
+    station.station_edges(meshes["C315"])
+    sources["C315"]["retained"]=len(meshes["C315"].kept)
     assert sources==plan["sources"]
     tri=check_pack(plan,meshes)
     check_profiles(decks)
