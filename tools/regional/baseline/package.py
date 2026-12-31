@@ -152,6 +152,23 @@ def expansion_packages():
     old = installed_meshes()
     assert len(shells) == 16 and shells <= old
     assert sum(Path(path).name.startswith("SM_") for path in assets) == 705
+    # The campus tile retains all its neighbours but drops the old tower shell.
+    tile = "SM_Regional02_0116"
+    visible = tile + "_Building00_844c402b812b"
+    assets.remove(f"/Game/World/Regional/CityBlocks/{visible}.uasset")
+    assets.update(f"/Game/World/Regional/Campanile/{name}.uasset" for name in (
+        f"SM_{visible}_Retained", f"SM_{tile}_Retained",
+        "SM_CentennialCampanile", "SM_CentennialCampanile_Collision",
+        "SM_CentennialCourt", "SM_CentennialCourt_Collision"))
+    # Keep the surrounding station tile and replace only the two shaft shells.
+    elevator_root = "/Game/World/Regional/Elevators/"
+    for name in ("SM_Near_0197_df3d858f45b2ca74_Building00_44a0c05b0d43",
+                 "SM_Near_0197_df3d858f45b2ca74_Building01_f9118b896755",
+                 "SM_Z_Solid_Near_0197_df3d858f45b2ca74_cd7c8770c4db"):
+        assets.remove(f"/Game/{EXPANSION}/{name}.uasset")
+        assets.add(elevator_root + name + "_Retained.uasset")
+    assets.update(elevator_root + name + ".uasset" for name in (
+        "SM_StationElevators", "SM_StationElevators_Collision"))
     assets.update("/Game/Streetscape/SM_Fred_" + name + ".uasset"
                   for name in ("Hydrant", "RoadwayArm", "RoadwayPost"))
     assets.add("/Game/MarketSquare/StreetLife/SM_MSI_RibbonBench.uasset")

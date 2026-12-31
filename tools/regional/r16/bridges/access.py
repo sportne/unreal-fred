@@ -14,6 +14,11 @@ import bridge_plan as p
 
 OUT = p.ROOT / "Saved/R16/Bridges/Access"
 BASE = p.PINS["C399"]
+ROAD_SHAPE = "ad862e28012d1b94b56babd8411f91ffdf22e3bb297ef2b297db6316e8ca2415"
+LANDING_SHAPE = "d6965f99390b14b652d61590634bfea8663a95418b1654e67bc5b4a90d9443cf"
+# Two opposing end panels on each platform at the NARN record join.
+STATION_CAPS = {8358: "NTAD_NARN:392021", 8360: "NTAD_NARN:392021",
+                8496: "NTAD_NARN:392097", 8498: "NTAD_NARN:392097"}
 # Original C399 zero-based face starts. Each panel is two triangles.
 CAPS = (5238, 5240, 7710, 7712, 5308, 5554, 5368, 5434)
 # Each end connects to the start of the next longitudinal panel.
@@ -44,6 +49,17 @@ def probes():
     for name,x,y,z in (("South",809.99,-1557.17,15.19), ("North",806.804,-1545.24,14.65),
                        ("West",-1035.627,1745.352,15.878)):
         yield dict(id="Floor"+name, start=(x,y,z+.2), end=(x,y,z-.2), hit=True)
+    # Span four metres of each platform walk across s=-276.623, then
+    # check the outside guard stays solid on both sides of the join.
+    def point(s, offset):
+        length = math.hypot(1,.4901)
+        return (491.85+(s-.4901*offset)/length,
+                -480.55+(.4901*s+offset)/length, 17.365)
+    for name, y, edge in (("North",5.12,7.5), ("South",-5.36,-7.5)):
+        a,b = -278.623,-274.623
+        yield dict(id="Along"+name, start=point(a,y), end=point(b,y), hit=False)
+        for label,s in (("West",a),("East",b)):
+            yield dict(id="PlatformGuard"+name+label, start=point(s,y), end=point(s,edge), hit=True)
 
 
 def fills():
@@ -71,6 +87,29 @@ def fills():
 
 def metres(v):
     return (v[0]/100, -v[1]/100, v[2]/100)
+
+
+def open_station_landings(rows):
+    """Shorten only the four C399 guard panels that cross the two R17 landings."""
+    assert p.stamp(rows) == ROAD_SHAPE
+    def chainage(v):
+        x,y,_ = metres(v)
+        return (x-491.85 + .4901*(y+480.55))/math.hypot(1,.4901)
+    for j, station, cut_first in ((5036,-306.8,False), (5038,-304.6,True),
+                                  (5254,-235.3,False), (5258,-238.8,True)):
+        a,b,c = rows[j]
+        aa,cc,d = rows[j+1]
+        assert (a,c)==(aa,cc) and a[:2]==d[:2] and b[:2]==c[:2]
+        t = (station-chainage(a))/(chainage(b)-chainage(a))
+        assert 0<t<1
+        def at(u,v):
+            return p.cm(x+t*(y-x) for x,y in zip(metres(u), metres(v)))
+        low,high = at(a,b),at(d,c)
+        if cut_first:
+            a,d = low,high
+        else:
+            b,c = low,high
+        rows[j:j+2] = [(a,b,c),(a,c,d)]
 
 
 def build():
@@ -116,6 +155,19 @@ def build():
     kept.extend(tuple(map(p.cm,t)) for tris in fills().values() for t in tris)
     assert Counter(old)-Counter(kept) == Counter(found[i+d] for i in CAPS for d in (0,1))
     assert len(kept) == 8536 and sum((Counter(kept)-Counter(old)).values()) == 22
+    open_station_landings(kept)
+    assert p.stamp(kept) == LANDING_SHAPE
+    # Match by original corners and winding. Consecutive published faces
+    # include an unrelated viaduct guard between the two eastern panels.
+    assert STATION_CAPS.keys() <= panels
+    assert {o["face_start"]:o["deck"] for o in mesh["objects"]
+            if o["face_start"] in STATION_CAPS} == STATION_CAPS
+    caps = {p.key(mesh["vertices"][k] for k in mesh["faces"][j])
+            for i in STATION_CAPS for j in (i,i+1)}
+    keys = [p.key(map(metres,t)) for t in kept]
+    assert Counter(key for key in keys if key in caps) == Counter(caps)
+    kept = [t for t,key in zip(kept,keys) if key not in caps]
+    assert len(caps) == 8 and len(kept) == 8528
     return old, kept, joins
 
 

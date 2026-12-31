@@ -13,13 +13,14 @@ import unreal as u
 
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from access import BASE, HERE, OUT, build, p, probes, record
+from access import BASE, HERE, OUT, ROAD_SHAPE, LANDING_SHAPE, build, p, probes, record
 import bridge_run as bridge
 
 RELEASE = HERE/"access.json"
 RECEIPT = OUT/"install.json"
 TILE = "C399"
-SHAPE = "ad862e28012d1b94b56babd8411f91ffdf22e3bb297ef2b297db6316e8ca2415"
+SHAPE = "257e035aeea40fa0de5f5370f0de6692cf652399663f8353907f2e472ec19d70"
+PREVIOUS = {ROAD_SHAPE, LANDING_SHAPE}
 
 
 @contextmanager
@@ -30,7 +31,7 @@ def successor(r):
     try:
         bridge.TAG = "R16_BridgeAccess"
         p.PINS[TILE] = dict(BASE,derived=r["mesh"],target_shape=SHAPE)
-        p.COUNTS[TILE] = (counts[0],counts[1]+16,counts[2]+22)
+        p.COUNTS[TILE] = (counts[0],counts[1]+24,counts[2]+22)
         yield
     finally:
         p.PINS[TILE], p.COUNTS[TILE], bridge.TAG = BASE, counts, tag
@@ -58,7 +59,7 @@ def write(path,data):
         f.write("\n")
 
 
-def install(r,rows,original,actor):
+def install(r,rows,original,actor,previous,before):
     assert not u.EditorLoadingAndSavingUtils.get_dirty_content_packages()
     path = p.file(r["actor"])
     mesh = p.file(r["mesh"])
@@ -69,7 +70,7 @@ def install(r,rows,original,actor):
     if not backup.exists():
         with backup.open("xb") as f:
             f.write(path.read_bytes())
-    assert p.check_package(backup)==p.check_package(path)==r["before_sha"]
+    assert p.check_package(backup)==p.check_package(path)==before
     with successor(r):
         new = bridge.create(TILE,original,bridge.construct(rows))
         bridge.validate(TILE,new,original)
@@ -77,14 +78,14 @@ def install(r,rows,original,actor):
     r["mesh_sha"] = p.check_package(mesh)
     write(OUT/"mesh.json",r)
     component = actor.static_mesh_component
-    assert component.static_mesh==original and actor.get_package().get_name()==r["actor"]
+    assert component.static_mesh==previous and actor.get_package().get_name()==r["actor"]
     actor.modify()
     component.modify()
     assert component.set_static_mesh(new) and component.static_mesh==new
-    assert p.check_package(path)==r["before_sha"]
+    assert p.check_package(path)==before
     assert u.EditorLoadingAndSavingUtils.save_packages([actor.get_package()],False)
     r["actor_sha"] = p.check_package(path)
-    assert r["actor_sha"]!=r["before_sha"]
+    assert r["actor_sha"]!=before
     write(RECEIPT,dict(pid=os.getpid(),actors={TILE:r}))
 
 
@@ -96,23 +97,31 @@ def main():
     assert "-run=pythonscript" in flags and "-allowcommandletrendering" in flags and "-nullrhi" not in flags
     assert Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve()==p.ROOT
     p.check_layout()
+    prior = None
     if apply:
-        assert not RELEASE.exists() and not RECEIPT.exists() and not (OUT/"access.json").exists()
+        assert not RECEIPT.exists() and not (OUT/"access.json").exists()
+        if RELEASE.exists():
+            prior = json.loads(RELEASE.read_bytes())["actors"][TILE]
+            assert prior["target_shape"] in PREVIOUS and prior["actor"] == BASE["actor"]
+            assert p.check_package(p.file(prior["mesh"])) == prior["mesh_sha"]
         _,rows,_ = build()
         r = record(rows)
     else:
-        receipt = json.loads((RELEASE if RELEASE.exists() else RECEIPT).read_bytes())
+        receipt = json.loads(RELEASE.read_bytes()) if RELEASE.exists() else None
+        if receipt is None or receipt["actors"][TILE]["target_shape"] in PREVIOUS:
+            receipt = json.loads(RECEIPT.read_bytes())
         assert receipt.get("pid")!=os.getpid()
         r = receipt["actors"][TILE]
-    assert r["target_shape"]==SHAPE and r["triangles"]==8536
+    assert r["target_shape"]==SHAPE and r["triangles"]==8528
     assert r["mesh"]=="/Game/World/Regional/Bridges/SM_R16_Access_C399_"+SHAPE[:12]
     assert r["actor"]==BASE["actor"] and r["before_sha"]==BASE["installed"]["actor_sha"]
     assert r["original"]==BASE["derived"] and r["original_sha"]==BASE["installed"]["mesh_sha"]
     assert p.check_package(p.file(r["original"]))==r["original_sha"]
-    assert p.check_package(p.file(r["actor"]))==r["before_sha" if apply else "actor_sha"]
+    before = prior["actor_sha"] if prior else r["before_sha"]
+    assert p.check_package(p.file(r["actor"]))==(before if apply else r["actor_sha"])
     original = u.load_asset(r["original"])
     bridge.check(original,TILE,True)
-    meshes = {TILE:original}
+    meshes = {TILE:u.load_asset(prior["mesh"]) if prior else original}
     if not apply:
         assert p.check_package(p.file(r["mesh"]))==r["mesh_sha"]
         meshes[TILE] = u.load_asset(r["mesh"])
@@ -125,10 +134,10 @@ def main():
     actors,identity,_ = bridge.actors(meshes,True)
     assert identity == {k:v["installed"]["identity"] for k,v in p.PINS.items()}
     if apply:
-        install(r,rows,original,actors[TILE])
+        install(r,rows,original,actors[TILE],meshes[TILE],before)
     else:
         trace(actors[TILE])
-        if not RELEASE.exists():
+        if RECEIPT.exists():
             write(OUT/"access.json",dict(actors={TILE:r}))
     u.log("Bridge access "+mode+" passed "+json.dumps(r,sort_keys=True))
 

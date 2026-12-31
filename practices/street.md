@@ -67,6 +67,8 @@ Measure the slope across the walk as well as along it. On [Hanover Street](../to
 
 Join the connected deck surfaces at the same elevation before placing rails. At [Cambridge Street](../tools/regional/r16/bridge.md), closing the three road records separately left walls across the lanes. Keep the short outside returns where the width changes. Test straight walks in each lane and collisions toward the median and sides. A narrow opening can still let one diagonal walk pass. Use the first loss of forward speed to locate a stop. A capsule can slide along a sloping barrier after contact.
 
+Walk the length of a platform as well as testing its entrances. At [Fredericksburg station](../tools/regional/r17/README.md#station-structure), the stairs and landings passed while two pairs of hidden end panels blocked both platforms halfway along. Where the deck continues at the same grade, match each panel to the source record, triangle corners and winding. Require one match per triangle. A range deletion here would also remove a guard 193 m away. Keep guards at actual drops and probe both sides of the join after the repair.
+
 At a grade separation, check each layer against the surface immediately below it. At [Blue and Gray](../tools/regional/r16/bridges/README.md), rail collision was correct but a coarse terrain patch rose 8.8 m through the track. Test the overlapping triangle interiors and look along the lower route. We could repair one patch because the changed normals were interior. A change near the border needs adjacent height samples.
 
 Check stripe support separately. A steep triangle at that join carried the player but failed the paint slope filter. Combining surfaces by plan alone can hide a real gap over a lower road.

@@ -29,11 +29,21 @@ def main():
     visible = raw[:, :, :3]/SCALE + PIVOT["C315"]
     local = RR.local(solids.reshape(-1, 3)).reshape(-1, 3, 3)
     assert local[:, :, 0].min() > -335 and local[:, :, 0].max() < -213
-    assert abs(local[:, :, 1]).max() < 7.1
+    # Only the stair and two landings extend beyond the parapets.
+    s, y = local[:, :, 0], local[:, :, 1]
+    south = (s >= -248.31) & (s <= -235.29) & (y >= -9.62) & (y < 0)
+    north = (s >= -306.81) & (s <= -304.59) & (y <= 9.63) & (y > 0)
+    assert ((abs(y) < 7.1) | south | north).all()
     data = json.loads((GEO / "c3/geo/final/tiles/T_C315.json").read_bytes())
     mesh, = [m for m in data["meshes"] if m["kind"] == "road"]
     road = np.array(mesh["vertices"])[mesh["faces"]]
-    for name, (a, b, _) in json.loads((HERE / "walks.json").read_bytes()).items():
+    # Only crossings must be clear of the whole station footprint. Elevator
+    # approaches end inside that footprint. Check them with elevators_check
+    # and run the complete set (including the campus) with the game character.
+    walks = json.loads((HERE / "walks.json").read_bytes())
+    for name in ("AnneWest", "AnneEast", "CarolineWest", "CarolineEast",
+                 "CarolineFromSouth", "CarolineFromNorth", "SouthLane", "NorthLane"):
+        a, b, _ = walks[name]
         lane = name.endswith("Lane")
         # Plan-view exclusion at pedestrian height, including all pier feet.
         path = sh.buffer(sh.LineString([a, b]), 1.6 if lane else .45)

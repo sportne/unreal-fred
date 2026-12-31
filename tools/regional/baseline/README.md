@@ -33,6 +33,7 @@ The [GTX settings](../r15/profile.md) use TSR to reconstruct 1080p from 1536 × 
 | [R15 buildings](../r15/README.md) | Two distance levels on 197 of 198 building parts | The importer generates these for new visual parts only. Check the camera at street level and where it crosses the distance threshold. |
 | [R16 streets and lighting](../r16/README.md) | Square furniture, road markings, campus paths, Lee gardens, surface finishes and light | Keep new ground geometry under `Content/World/Regional/StreetFinish`. The [native module](../../../Plugins/FredLighting/README.md) reuses the existing lighting fixtures. |
 | [R16 traffic](../r16/traffic/README.md) | Street controls, paint and curb transitions in the regional city, plus timed signals on both maps | Read back the installed geometry before editing. [Sign mounts](../r16/traffic/signs.md#shared-posts) and the [Amaret, Race and Rocky Lane connections](../r16/traffic/network.md#amaret-and-rocky-lane) supersede the first survey. |
+| [R17 landmarks](../r17/README.md) | Station approaches, platform and elevators, UMW Centennial Campanile and its court | Keep the original donor meshes in CityBlocks and Source. The level uses trimmed copies on existing actors. Rebuild the [court](../r17/campanile/README.md#edit-and-install) against the installed terrain. |
 
 The three blocks cover 57 addresses on 22 footprints. Twelve exterior groups changed and one gallery received a UV correction. Seven additional neighbors share the affected actors. The address count here is separate from the residential tally. The [Lee proposal](../streetscene/street.md) was reconciled against the four existing lamps and the wider paving in the installed block.
 
@@ -40,10 +41,11 @@ The downtown actors stay loaded as in the earlier city. Component draw distances
 
 ## Reviewed package
 
-The 31 December 2026 Windows game `9477d6266f2c12c0` includes the [last US 1 paint adjustment](../r16/traffic/README.md#packaged-results). It has 5,659 spatial and 1,108 persistent actors across 4,645 generated cells. The cook checks 1,243 required meshes. These counts describe this build only.
+The 31 December 2026 Windows game `ebde4149d6a20a4d` includes the [station and UMW tower](../r17/README.md) and retains the [last US 1 paint adjustment](../r16/traffic/README.md#packaged-results) from `9477d6266f2c12c0`. The cook verified 1,252 required meshes across two maps. The regional map still has 5,659 spatial and 1,108 persistent actors across 4,645 generated cells.
 
 - **Streets.** The 84 StreetFinish actors use the existing grid. Of 126 StreetFinish assets, 123 are active. The [bridge revision](../r16/bridges/README.md) superseded three [Cambridge Street meshes](../r16/bridge.md) and kept them as inputs. The original C3 packages remain intact.
 - **Traffic.** The 66 traffic actors stream in 23 cells. The 212 assets include five regional copies of shared terrain and the signal displays. Seventy curb meshes changed only in the region. The 487 protected Market Square assets retained their hashes across the traffic pass. Animated indications run on both maps. The new paint and furniture at four hand-fitted junctions appear in the regional city.
+- **Landmarks.** The station, lifts, tower and court use the existing streamed actors. [Landmark routes](../r17/walks.json) cover both platforms, the crossing, stair, entrances and garden paths. The 487 Market Square assets match the pre-landmark inventory.
 - **Review.** Use the [R16 routes](../r16/README.md#what-the-game-checks-covered) for access and lighting. The [GTX comparisons](../r15/gtx/README.md) and [renderer tests](../r15/profile.md) describe earlier builds. Keep the build, route, input resolution and presentation settings together when comparing results.
 
 ## Check this integration

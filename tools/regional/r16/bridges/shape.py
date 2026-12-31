@@ -28,6 +28,7 @@ MIX = {
     "Girder": (.093, .138, .144, .65, .18),
     "Iron": (.047, .051, .050, .59, .32),
     "Silver": (.32, .333, .327, .45, .52),
+    "PlatformEdge": (.86, .48, .041, .78, 0),
 }
 MATERIALS = dict(STOCK, **{k: DEST + "/MI_Bridge_" + k for k in MIX})
 

@@ -70,8 +70,10 @@ def main():
         assert hits(new,q) == (q["expect"]=="hit"), q
     for q in probes():
         assert hits(new,q) == q["hit"], q
-        if q["id"] in OPEN or q["id"].startswith("Floor"):
+        if q["id"] in OPEN or q["id"].startswith(("Floor","Along")):
             assert hits(old,q) != q["hit"], q
+        if q["id"].startswith("PlatformGuard"):
+            assert hits(old,q), q
     rows = np.array(new)/[100,-100,100]
     walls,tops = rows[:-10],rows[-10:]
     n = np.cross(tops[:,1]-tops[:,0],tops[:,2]-tops[:,0])

@@ -6,6 +6,8 @@ These changes are in **L_RegionalStream**. They use the existing bridge actors a
 
 The [R17 station pass](../../r17/README.md#station-structure) now shares the C315 visual asset. Use the station commandlet for a full rebuild or verification so it also checks the hidden pier collision. The original river spans, Cambridge and Blue and Gray repairs retain their own source checks.
 
+The R16 counts below describe the original crossing work. With R17, the six visible bridge meshes contain 154,948 triangles in total. The hidden C399 barrier mesh has 8,528 triangles. Four panels end at the station landings and four redundant panels across the platforms have been removed. The [access checks](access_check.py) include both platform routes and guard contacts on either side of the rail record join.
+
 | Crossing | Features | Interpretation |
 |---|---|---|
 | Chatham | Open rails, promenade, overlook, lamp standards, edge beams, bearings and pier detail | [VDOT](https://www.vdot.virginia.gov/projects/fredericksburg-district/route-3-business-chatham-bridge-bridge-superstructure-replacement/) and [the project engineers](https://amtengineering.com/chatham-bridge-named-sashto-region-winner-for-2022-americas-transportation-awards-competition/) show a ten-foot shared path, separation and overlook. The model fits a roughly 2.36 m strip, flaring to 2.78 m inside the existing collision boundary. The separator is a low curb. Lamp positions are estimates and the lamps have no new light sources. |

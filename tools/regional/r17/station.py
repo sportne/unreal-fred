@@ -1,8 +1,9 @@
 """R17 station only. Dimensions inferred from the references in README.md.
-All longitudinal distances use R16 RR. Keep the published rail surface,
-canopies, tower masses and ground unchanged.
+All longitudinal distances use R16 RR. Retain the published rail surface.
+The canopy skin, elevator shells and Caroline sidewalk have separate recipes.
 """
 import numpy as np
+import station_fittings
 from alignment import RR
 from profiles import panels
 from shape import Deck, Run, intervals, rectangle
@@ -88,7 +89,7 @@ def parapet(mesh, collision, d, side):
         ("Pearl", -.235, .49 if side > 0 else .235, -.29, .055),
     ):
         run.sweep(mat, stations, rectangle(l, r, bottom, top))
-    gaps = [(-239.25,-234.08)] if side < 0 else [(-308.35,-298.8)]
+    gaps = [(-238.8,-235.3)] if side < 0 else [(-306.8,-304.6)]
     for a,b in ((stations[0], gaps[0][0]), (gaps[0][1], stations[-1])):
         path = d.stations(a,b,side)
         run.sweep("formed", path, rectangle(y-.135,y+.135,.04,.294))
@@ -100,9 +101,12 @@ def parapet(mesh, collision, d, side):
 
 
 def canopy(mesh, collision, d):
-    # Skin the twelve original square posts, retaining both roof outlines.
+    # Keep the twelve original posts. Pick up the first and last roof ribs
+    # on each side, clear of the landings and on the same line as the posts.
+    ends = (-312.62, -237.62)
+    stations = [ends[0], *np.arange(-303.62,-240.,12.), ends[1]]
     for y, roof in ((-4.49,20.64),(6.4,20.15)):
-        for s in np.arange(-303.62,-240.,12.):
+        for s in stations:
             foot = d.z(s)
             for target in (mesh, collision):
                 run = Run(target,RR)
@@ -110,6 +114,9 @@ def canopy(mesh, collision, d):
                 run.bar("Iron",s-.16,s+.16,y-.16,y+.16,foot-.04,foot+.3)
             run = Run(mesh,RR)
             run.bar("Girder",s-1.41,s+1.41,y-.092,y+.092,roof-.145,roof+.025)
+            if y > 0 and s in ends:
+                # Match the crossarms under the extended north eave.
+                run.bar("Girder",s-.082,s+.082,3.53,6.42,roof-.229,roof-.124)
             for sign in (-1,1):
                 t = np.linspace(.04,1.53,10)
                 ss = s+sign*(.034+1.21*(1-np.cos(t)))
@@ -119,6 +126,29 @@ def canopy(mesh, collision, d):
                     rings.append([RR.pos(x-sign*r*np.cos(u),y+w,z+r*np.sin(u))
                                   for w,r in rectangle(-.065,.065,-.053,.053)])
                 mesh.tube("Girder",rings[::sign],False)
+    return 2*len(stations)
+
+
+def ballast(run, path):
+    # A single bed from slab to slab. Roll both shoulders down to a shallow
+    # trough between tracks, staying above the preserved rail deck throughout.
+    # Small irregular facets break up the aggregate finish at grazing angles.
+    rng = np.random.default_rng(315)
+    offsets = np.array([0, .54, 1.12, 1.63, 2.49, 3.34, 3.93])
+    heights = np.array([.027, .048, .078, .069, .059, .071, .051])
+    y = np.r_[-offsets[:0:-1], offsets]
+    z = np.r_[heights[:0:-1], heights]
+
+    def profile(s):
+        if s == path[0] or s == path[-1]:
+            return [(w, -.015) for w in y[::-1]]
+        dy = rng.uniform(-.14, .14, len(y))
+        dy[[0,-1]] = 0
+        dz = rng.uniform(-.017, .017, len(y))
+        return list(zip(y+dy, z+dz))[::-1]
+
+    stations = intervals(path[0]+.12, path[-1]-.12, 1.13)
+    run.sweep("Ballast", [path[0], *stations, path[-1]], profile, False, range(len(y)-1))
 
 
 def platform(mesh, collision, d):
@@ -159,19 +189,23 @@ def build(mesh, collision):
     crossing(mesh, collision, d)
     arcade(mesh, collision, d, (-315,-308,-301,-294))
     arcade(mesh, collision, d, (-252,-246,-240,-234))
-    canopy(mesh, collision, d)
+    posts = canopy(mesh, collision, d)
+    station_fittings.roof(mesh)
+    station_fittings.access(mesh, collision)
     run = d.run(mesh)
     path = sorted(set(np.concatenate([v[0] for v in d.data.values()]).round(2)))
     path = [s for i,s in enumerate(path) if not i or s-path[i-1]>.05]
+    ballast(run, path)
     for side in (-1,1):
         parapet(mesh,collision,d,side)
         c = side*2.48
-        run.sweep("Ballast",path,rectangle(c-1.41,c+1.41,-.07,.064))
+        # Keep the two long sleeper faces visible. Only the bottom is buried.
+        tie = rectangle(c-1.24,c+1.24,.014,.129)
         for s in np.arange(d.a+.31,d.b-.2,.686):
-            run.bar("Waterline",s-.107,s+.107,c-1.24,c+1.24,.049,.129,False)
+            run.sweep("Iron",(s-.107,s+.107),tie,True,(1,2,3))
         for y in (c-.754,c+.754):
             run.sweep("Iron",path,rectangle(y-.049,y+.049,.12,.25))
             run.sweep("Silver",path,rectangle(y-.038,y+.038,.246,.301))
         run.sweep("slab",path,rectangle(*sorted((side*3.91,side*6.32)),-.04,.074))
-        run.sweep("Buff",path,rectangle(*sorted((side*4.,side*4.29)),.07,.083))
-    return dict(removed=removed, piers=9, platform_piers=8, canopy_posts=12, arch_bays=12)
+        station_fittings.warning_course(run,path,side)
+    return dict(removed=removed, piers=9, platform_piers=8, canopy_posts=posts, arch_bays=12)

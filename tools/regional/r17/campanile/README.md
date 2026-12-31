@@ -1,8 +1,22 @@
 # UMW Centennial Campanile
 
-The [editable Blender study](../../../../Art/World/R17/Campanile.blend) is separate from the installed city. Its 16 visible objects contain 21,868 triangles. The hidden Collision collection has 252 triangles. Open it in Blender 5.2 and press F12 to see the freestanding model. Preserve the Blender edits, including the procedural brick finish. The generator below exports the initial geometry to a separate directory.
+The [editable Blender study](../../../../Art/World/R17/Campanile.blend) is the source for the installed tower in `L_RegionalStream`. Its 16 visible objects contain 21,868 triangles. The hidden Collision collection has 252 triangles. Open it in Blender 5.2 and press F12 to see the freestanding model. Preserve the Blender edits, including the procedural brick finish. The generator below exports the initial geometry to a separate directory.
 
-The study used the two photographs below for visual comparison on 31 December 2026. The revised model has layered brick arch returns, wider bell openings and a ribbed octagonal dome. The main brick courses use estimated spacing. The trim is plain. Verify the site, grade, paths and existing campus assets before installation. The trial has no Unreal actor or in-game collision test.
+The study used the two photographs below for visual comparison on 31 December 2026. The revised model has layered brick arch returns, wider bell openings and a ribbed octagonal dome. The main brick courses use estimated spacing. The trim is plain. The installation replaces the campus placeholder in both the visible and collision meshes of tile 0116. The two original assets remain as inputs. The estimated centre is 1,201.10 m west and 340.20 m south of the origin, with a base at 45.20 m NAVD88 and Unreal yaw −29°. The 2022 LiDAR peak near 72.26 m supports the overall height.
+
+## Court and approaches
+
+The [court](court.py) carries brick through all four arch openings. Narrow stone edging stops where the apron meets the campus walks. The path splits around a shallow circular basin southwest of the tower. Two timber benches face the basin. On the other side of the tower, clipped hedges curve around the corners and leave the path open. The court adds 9,017 visible triangles and 315 collision triangles. The water surface is still. The court follows the installed footpaths and does not reconstruct Double Drive.
+
+The [2014 ground view](https://thenandnow.umwhistory.org/all/bell-tower/) and [YouVisit aerial](https://s3-external-1.amazonaws.com/youvisit-img/Assets/img/locations/83082/1280_profile.jpg?v=1781038199) guided the garden treatment. The aerial date is unknown. [VBMP imagery](https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VBMP_Imagery/MostRecentImagery_WGS/MapServer) and the [2025 tile index](https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VBMP_Imagery/MostRecentImagery_WGS_Tile_Index/MapServer/4) for DO_N16_7779_43 and DO_N16_7779_40 guided the layout. Exact flight dates are unknown. All were checked on 31 December 2026 for visual reference only. The 2.23 m basin diameter, 6.47 m offset, hedge opening, seating and stone border are estimates.
+
+## Edit and install
+
+1. Export the saved scene with [export_tower.py](export_tower.py) in Blender 5.2. The [original study generator](campanile.py) below is separate from the edited scene.
+2. Use [ue_tower.py](ue_tower.py) in a rendering PythonScript commandlet with `FRED_TOWER=probe` to sample the visible and collision surfaces. Run [court.py](court.py) with desktop Python, NumPy and Shapely 2.1 or newer. It checks the brick and collision against the ground and each junction with the path.
+3. Use `FRED_TOWER=apply` then `FRED_TOWER=verify` in separate Unreal processes. The same actor carries the retained neighborhood meshes, tower, court and their collision. The installed tower uses shared Unreal finishes including porcelain for the light dials. The [regional walk checks](../README.md#edit-and-verify) include both arch axes and routes around the basin.
+
+### Original study
 
 ```powershell
 python -B tools/regional/r17/campanile/campanile.py
@@ -40,7 +54,7 @@ Only the height is sourced directly. The rest are scaled by eye from the photogr
 - Dentils, baluster profiles, the IIII numeral, the 10:10 hands and all colors are estimates.
 - One bell is modeled because one is visible. The total count is unknown. A dark rectangular fitting inside the upper brick arch is unidentified and omitted.
 - Dome seams are modeled only at the eight corners. Trim projections and the 0.30 m brick return are estimates.
-- The fountain, garden and gates are omitted. Exact position and orientation are unconfirmed.
+- The freestanding Blender scene omits landscaping. The courtyard is a separate Unreal asset. Individual garden gates are omitted.
 
 ## Collision
 
