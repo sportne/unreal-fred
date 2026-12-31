@@ -4,7 +4,7 @@
 
 Use [handoff.py](handoff.py) to fit, stage and preflight one reviewed assignment in background Blender. Keep manifests and source evidence in Saved. Run from the repository root.
 
-Create `manifest.json` first from the fields below. On the original workstation, `Saved/phase4b/efficiency/batch02/Batch02H.json` is a completed example. Use a fresh label and verify the input paths and hashes for each new assignment. The capture example later in this guide points to the completed run. Substitute your own run label and camera group.
+Create `manifest.json` first from the fields below. Use a fresh label and verify the input paths and hashes for each assignment. The examples use the former Batch02H label and camera group. Substitute your own.
 
 ```powershell
 $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
@@ -44,20 +44,19 @@ Each group writes under `captures/<name>` beside the receipt. The capture checks
 
 ## Run the fitter directly
 
-Run [fit.py](fit.py) from the repository root with the private 16 December 2026 evidence files. Use one new alphanumeric label per run. The labels below repeat the finalReplay and finalWilliam transfers on clean copies. All lasting output goes to Saved/phase4b/efficiency/auto/<label>. Only the normal C1 exporter uses a temporary directory under its own Saved sandbox. No editor, network, model calls, reseeding, stage installation or publication.
+Run [fit.py](fit.py) from the repository root on a copy. Supply the independently reviewed SHA-256 of the original scene and description. Use `--baseline artist` for the frozen artist baseline or omit it for installed WilliamPilot. Use a new alphanumeric label. Output goes to `Saved/phase4b/efficiency/auto/<label>`. The C1 exporter uses its own temporary folder. No editor or installation is required.
 
 ```powershell
 $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 $batch = @('-b','--factory-startup','--disable-autoexec','-t','4','--python-exit-code','1','-P','tools/phase4b/street/fit.py','--')
-& $blender @batch Saved/phase4b/efficiency/auto/replay.json ReplayCheck01 --baseline artist --expect cb1c782ff07f29ef392ce78d91e81fa0dfcd08b4d6f913a10fb9d0ba8243a650 --assignment 958D214E4E9261C769BA3775403C3FFA8CC07177BB466F97AE96AD7B8276DF97
-& $blender @batch Saved/phase4b/efficiency/evidence/fronts.json WilliamCheck01 --expect 32139659641D25E8BD0C9650FB7B2F569BD8912FBD471EBA3A10CD72D6F3E236 --assignment 7B7DF7D36970E8F26053015E13D2926501210B50543982082ED65CD58DD29BF0
+& $blender @batch Saved/phase4b/efficiency/evidence/fronts.json WilliamCheck01 --expect REVIEWED_SCENE_SHA256 --assignment REVIEWED_DESCRIPTION_SHA256
 ```
 
 Append `--reuse` with the same label for a read-only cache check against scene, registries, assignment, reviewed seven-layer grade, scripts, Blender version and output files. A changed file needs review and a fresh label. Pin the reviewed input hashes independently. Never update a hash solely to proceed. Preserve hand changes on separate copies. The batch admits only assigned single-user seed bodies with the original building slot. Check that the input scene contains no manual shape edits on these targets before authorizing it, particularly a canopy footprint whose prism will be replaced.
 
 ## Description
 
-A JSON object contains a `buildings` list. Every item identifies one existing placement with `id`, such as `VGIN:2317299/C0002`. Supply a `hold` reason for unresolved placements. Keep evidence links, dates and estimates with the batch. See [geographic terms](../../../data/README.md). Replay uses estimates from the Charles and Northwest handoffs. William uses the private evidence register in Saved. No source pictures enter Blender.
+A JSON object contains a `buildings` list. Every item identifies one existing placement with `id`, such as `VGIN:2317299/C0002`. Supply a `hold` reason for unresolved placements. Keep evidence links, dates and estimates with the batch. See [geographic terms](../../../data/README.md). The original Charles and Northwest replay and William fits relied on private 16 December 2026 evidence in Saved. No source pictures enter Blender.
 
 - Each `walls` entry has `front`, `finish` and `openings`. William, Charles, Anne, George and Corner denote fixed **outward** axes +v, +u, −u, −v and normalize(v−u). For two parallel setbacks, specify `at` as [u,v] on the intended run. The cutter resolves current faces and rejects ambiguous or nonrectangular runs.
 - Each opening has `kind`, `x` and `width`. Use an x fraction from viewer left or a list for a repeated row. All sizes are metres. The defaults table supplies estimated sill above local grade, height, recess and paint. Override with `sill`, `height`, `depth`, `paint` and `trim` or absolute NAVD 88 `z` and `top`. Door sills use sampled centre grade plus 33 mm. Use `align_high_jamb: true` to place a sill 25 mm above the highest of the three door samples. Check whether the low end needs a supported landing or step. Negative band depth projects and optional `drop` lowers the outer edge.
@@ -73,13 +72,8 @@ This is a fitter for a reviewed description. It does not identify façades or in
 
 ## Optional detail pass
 
-After running the two frozen checks above, run the independent revision with the same PowerShell variables.
-
-```powershell
-& $blender @batch Saved/phase4b/efficiency/auto/revised.json DetailCheck01 --expect 32139659641D25E8BD0C9650FB7B2F569BD8912FBD471EBA3A10CD72D6F3E236 --assignment D631E15907E65D7D16A4792B73AF8A238ECCE543BBCFC263DE869DA774D9824E
-```
+Use a revised description and a fresh run label for these options.
 
 - Set `"grid":[4,2,"Iron"]` on a shop, sash, dormer or dark entry to divide its recessed back into four columns and two rows. Flat coplanar patches replace the old back surface. Estimated 40 mm bars remain between panes. Building-level `shop_frame` controls the rim on display and dark entry faces.
 - Set `"dress":{"shutter":"Pine","width":0.36,"sill":"White","cap":"White"}` on an ordinary window row with absolute z and top. Omit any unsupported parts. Shutters are flat color panels. Sills and caps project 75 mm. The ordinary fit and spacing checks apply.
 - The trial revision leaves shutter slats, lettering and the small transom at the 415 entrance deferred. The 2014 sale image shows only the left edge of 415. Repeating green shutters across that front is an estimate. Pane counts, trim profiles and current colors are uncertain. See the private notes and credits alongside the evidence.
-- All these fields are optional. A code change invalidates the old cache. Rebuild with a new label and the original reviewed hashes to verify the same transfer digests. Do not overwrite frozen scenes, descriptions or comparison renders.

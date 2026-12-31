@@ -1,6 +1,8 @@
-# Preview roads across the region
+# Regional road generation
 
-Start with the current C1, C2 and C3 Blender publications and the pinned inputs described in the [street catalog](catalog.md). Work on an isolated copy of `L_RegionalStream`. The published road triangles supply the pavement edges and elevations. VGIN Q3 2026 centerlines (CC0) supply identity, direction and classification. The ground incorporates 2022 USGS 3DEP data (public domain). Sidewalks, drops and finishes are design estimates.
+[Roads 06](#connect-existing-walks-and-add-divided-streets) supplied the regional pavement integrated at R2. For the coverage and access exceptions see [regional coverage](../regional/rollout/README.md#regional-coverage). Check [later street work](../regional/r16/README.md) before applying any revision. These commands reproduce the offline input stages. They do not update the [current city](../regional/baseline/README.md).
+
+Start with the matching C1, C2 and C3 Blender publications and the pinned inputs described in the [street catalog](catalog.md). Work on an isolated copy of `L_RegionalStream`. The published road triangles supply the pavement edges and elevations. VGIN Q3 2026 centerlines (CC0) supply identity, direction and classification. The ground incorporates 2022 USGS 3DEP data (public domain). Sidewalks, drops and finishes are design estimates.
 
 ## Start with three adjoining blocks
 
@@ -32,7 +34,7 @@ Report the length of playable centerline with both sides, one side or asphalt al
 
 Compare gaps on the same edges in both runs. The candidate length already excludes edges too close to buildings and can change between versions. Track losses as well as additions. A shorter gap can still interrupt a walking route.
 
-Record the final geometry hash and the eligible edges with the gap inventory. Recompute counts after the last paving change. An intermediate Roads 06 log reported 375 short gaps, while the installed layout had 366. This count covers only breaks between two paved ends. Check streets without paving separately.
+Record the final geometry hash and the eligible edges with the gap inventory. Recompute counts after the last paving change. The Roads 06 count covers only breaks between two paved ends. Check streets without paving separately.
 
 Check blocked paths on added pavement even when the baseline hits the same obstacles. On Day Street (736947), an existing building cut across the new sidewalk. All 30 lateral probes hit it. Sweep across the usable width, identify the actor and inspect the approach in the level. Separate perimeter barriers from building conflicts and flag blocked stretches before counting them as walkable.
 
@@ -55,7 +57,7 @@ Run `python -B tools/phase4roads/sidewalk_evidence.py --verify` during an author
 
 Count supported sides, eligible sides and built lengths separately. A divided avenue can have strong sidewalk evidence on its outer verges while its median still requires separate handling. A building conflict can prevent placement even on a supported street. Check the two sides independently against the exported curb edges, then inspect the changed corners and crossing approaches in Unreal.
 
-For an incremental comparison in the same Unreal build, reuse a verified mesh readback only if both the installed package and packed transfer match their archived hashes, including the material slots. Roads 05 reused 32 packages and read back the changed C314 terrain again. Always reload actors and repeat world collision probes. A moved actor or a collision override can change a route even with identical mesh data.
+For an incremental comparison in the same Unreal build, reuse a verified mesh readback only if both the installed package and packed transfer match their archived hashes, including the material slots. Always reload actors and repeat world collision probes. A moved actor or a collision override can change a route even with identical mesh data.
 
 ## Connect existing walks and add divided streets
 

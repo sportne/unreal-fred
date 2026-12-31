@@ -15,7 +15,7 @@
 - [Buildings](buildings.md) · Worked from the editable William Pilot geometry. Preserved individual roof breaks, shop bays, the paired dormers and the existing church silhouette. Fitted windows, frontages, 42 recessed displays, shutters, trim, materials and illustrative trade signs. Six smaller buildings retain their earlier models.
 - [Street and yards](public.md) · 17 sidewalk sections, 48 fixtures, 12 crossing approaches, three driveway aprons and two parking surfaces. The George service lane meets the existing sidewalk. A short vertical edge closes a visible gap without moving the original terrain.
 - [Planting](plants.md) · 32 additional trees, including six flowering crowns, beside 120 shrubs and other low plants. Two earlier trees remain in the model. Flower colors, season, species and precise positions are estimates.
-- [GTX results](gtx/README.md) · The unchanged package includes the previous three blocks and 134 homes. Four walking routes averaged 66.62 fps at native 1080p TSR. The Caroline terrace averaged 58.84 fps and the central 15 m/s flight 51.94 fps. The cost of this proposed extension remains unknown.
+- [GTX results](gtx/README.md) · The unchanged package includes the previous three blocks and 134 homes. Four walking routes averaged 66.62 fps at native 1080p TSR. The Caroline terrace averaged 58.84 fps and the central 15 m/s flight 51.94 fps. The [later comparison](../expansion/gtx/README.md) measured these blocks together with the expansion.
 
 The [city Parcel Viewer](https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.302208&x=-77.4590378) provided EagleView reference views dated 17 and 26 March 2026. The team used oblique views and the vertical view for visual guidance only. The project stores original geometry and estimated placements. No viewer images or extracted textures enter the assets. See [source dates and terms](../../../../data/README.md) and the individual work notes for the geographic inputs.
 
@@ -23,17 +23,13 @@ The [city Parcel Viewer](https://maps.fredericksburgva.gov/ParcelViewer/pictomet
 
 The [transfer](pair.py) used the same checkout and source fingerprint as the benchmark. It hides only the render component of each affected batch for the duration of a standalone game. Twenty-nine other owners keep their original geometry, materials and UVs. A thirtieth shares a base with the previously installed Baptist church, whose trim stays active. The packed meshes contain 256,058 triangles, including preserved owners and shared templates. This count cannot estimate runtime draw cost.
 
-The gallery pairs 29 district views, two neighboring checks and MS01–06. Each pair uses the same player camera readback, 78° field of view and 1280 × 720 image size. The first blind art review preferred the new side in all 29 district views and tied all eight controls. It flagged blocked sightlines, stretched materials, pale roofs, plain rear elevations and ground joins. The second pass shifted seven street trees, added divisions to eight lancets, adjusted roof and wall treatments, added rear coping and repaired the George and Hanover junctions. The garden planting stayed in place.
+Review of 29 district views and eight controls found a gap at the service lane and issues with roof and wall finishes. The revised lane and garden closed the opening. Recheck uneven paving, the fine seam at Hanover, the church forecourt, the rear walls and the foreground pole. The reviewed planting stayed in place. Compare from the same camera positions and inspect access in the [installed level](../../baseline/README.md#block-integration-checks).
 
-A fresh Claude Opus 5.6 high-effort session reviewed the corrected route. It also preferred the preview in 29 views and tied all eight controls. Each review saw shuffled, unlabeled pairs and written observations from the obliques. Differences in finish were apparent. The votes measure visual preference. They cannot establish accuracy against photos.
-
-The corrected lane and garden no longer show the ground opening. Uneven paving there and a fine asphalt seam at Hanover remain visible. The broad church forecourt, rear walls, gravel repetition and foreground pole on Hanover would benefit from further work. All 37 final camera readbacks matched. Five building tests, street and planting clearances and the independent packed triangle audit passed. The independent performance check reproduced all 39 runs from the recorded samples.
-
-The shared Codex weekly meter went from 3% to 6% used during this pass. Through 01:32 UTC on 29 December, the coordinator and five workers recorded 1,116,735 uncached input tokens and 162,953 output tokens. The two Opus reviews used 80,293 new input tokens and 7,755 output tokens. These totals exclude cache reads. The work included the city benchmark, two rounds of review and integration, so the cost per address would be misleading.
-
-The local image gallery is temporary. If adopted, bake only the revised geometry and new placements, preserve existing owners and the original Market Square packages, and verify the installed level for walking access, collision, streaming and incremental frame cost.
+The [downtown effort comparison](../README.md#effort-across-downtown) separates the building count from the benchmark work.
 
 ## Local checks
+
+The original visual comparison used the city before D and E were integrated. For changes to the saved city, check the existing owners before using these historical inputs.
 
 Use desktop Python from the project root, with the project's existing C1 and C2 sources, regional inventory, grade data and verified city playtest. Use a fresh run name in place of `example`.
 

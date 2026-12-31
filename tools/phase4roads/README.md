@@ -1,8 +1,15 @@
-# Generate a street trial
+# Street, ground and planting tools
 
-This pilot extends the [regional greybox](../phase4c/PIPELINE.md) using the [Market Square](../phase3m/README.md) material library. It fits new sections into a **copy** of the installed ground. Keep the adopted block, bridge decks and original terrain assets intact.
+For current **L_RegionalStream** work, start with the [city baseline](../regional/baseline/README.md). The [regional foundation](../../ROADMAP.md#regional-foundation) incorporated Roads 06, continuous ground finishes and instanced trees. The [R16 updates](../regional/r16/README.md) changed streets, crossings, ground, water and planting. The tools here describe the underlying methods and their limits.
 
-For an automatic pass over adjoining blocks or the whole world, use the [regional preview](regional.md). The individual trials below handle specific entrances and artistic corrections.
+| Task | Guide |
+| --- | --- |
+| Review the original alignments, widths and treated links | [Catalog](catalog.md) and [regional road generation](regional.md) |
+| Check a specific sidewalk, threshold or street edit | [Local trials](#choose-what-changes) and [Blender handoff](blender.md) |
+| Estimate turf, lots, medians and access under tree cover | [Ground finishes and exclusions](ground-cover.md) |
+| Fit trunks, crowns, low growth and river features | [Trees and banks](natural-features.md) |
+
+The local trials below used [regional greybox](../phase4c/PIPELINE.md) ground and the [Market Square](../phase3m/README.md) material library. Fit new sections into a **copy** of the ground. Preserve the adopted block, bridge decks and original terrain assets.
 
 ## Choose what changes
 

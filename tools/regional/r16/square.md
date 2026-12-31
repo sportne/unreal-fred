@@ -1,6 +1,6 @@
 # Market Square street details
 
-Both game maps use the reviewed [MarketStreets Crown revision](../../phase4a/README.md#4a5-crown-correction).
+Both game maps use the reviewed [MarketStreets Crown revision](../../phase4a/README.md#crown-correction).
 Its [220 placements](../../phase4a/character.json) include the earlier junctions,
 utilities and furniture. Apply the [seven corrected transforms](../../phase4a/crown.py)
 once. Stacking the older layouts would duplicate posts, hardware and paint.

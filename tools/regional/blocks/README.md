@@ -1,4 +1,13 @@
-# Three blocks around Market Square
+# Downtown blocks around Market Square
+
+| Blocks | Where to find the source notes |
+| --- | --- |
+| A–C | [Around Caroline and Sophia](#what-to-look-for) |
+| D–E | [George to Hanover](hanover/README.md) |
+| F–G | [Charles to Princess Anne](charles/README.md) |
+| H–JS | [The 271 surrounding areas](expansion/README.md#find-a-block) |
+
+## First three blocks
 
 **Visual trial · 28 December 2026.** The trial compared [R12C Arc](../buildings/production/Arc/README.md) with the same 134 upgrades plus three surrounding blocks. The original Market Square occupies the fourth block. The [city baseline](../baseline/README.md) now includes the three blocks with saved actors and collision. This page describes the original visual study.
 
@@ -23,31 +32,23 @@ The source notes above cover the project’s existing material library, [geograp
 
 ## Review and limits
 
-An independent Astra 6.3 reviewer preferred the first combined trial on nine of nine shuffled pairs. The review identified pavement seams, missing stripes and garage connections. A closer view and a clearance check resolved the apparent tree in the gate. Revisions also varied nine crowns, joined the fire escape to the roof and corrected material breaks. A second reviewer checked the geometry, retained neighbors, sources and comparisons. Neither review establishes recognition by residents.
+At the Amelia gate, check from the walk before moving a tree that appears to block the approach from above. Check the garage aprons, striping at distance, fire escape and narrow seam at Amelia. MS01 and MS06 look into the changed blocks. MS02–MS05 showed the original square. The first preview changed only visuals. See the [installed collision and walking checks](../baseline/README.md#block-integration-checks).
 
-The final comparison uses 34 local views and six Market Square checks at 1280 × 720 with a 78° field of view. The street views are matched by camera readback and simulation frame. The dynamic sky changes along the route. This is an in-memory Unreal preview. Existing collision remains under the visual changes. The new props, driveway bevels and fire escape have no new collision. Some service walls and roofs remain plain. Verify grade, collision, streaming and frame cost on an installation candidate before extending these choices.
+## Effort across downtown
 
-The reviewer confirmed the revised gate sightline, garage approaches, road finishes and lot markings. At walking height, the painted stripes still break up at a distance. A fine surface seam remains at Amelia. MS01 and MS06 look into the changed blocks. MS02–MS05 show the retained square.
+The December 28–29, 2026 previews used established shells. Compare similar scopes before projecting the effort for another neighborhood. A canopy at A–C and a separate porch at D–E explain why building counts differ from exterior totals.
 
-## Usage
-
-From 21:29:58 to 22:14:49 UTC on 28 December, the rounded shared weekly Codex meter went from 46% to 50% used. The meter resets at 00:02 UTC on 4 January. Parallel workers account for 2.41 hours including coordination over about 45 minutes elapsed. Costs include research, trials, setup, corrections, tests and review through cleanup. The final write-up is outside this reading.
-
-| Codex work | Uncached input | Output | Combined |
+| Blocks | Buildings compared for effort | Uncached building-worker tokens per building | Approximate weekly points for the whole pass |
 | --- | ---: | ---: | ---: |
-| Buildings and secondary footprints | 360,374 | 53,899 | 414,273 |
-| Streets and yards | 399,711 | 64,417 | 464,128 |
-| Planting | 214,761 | 36,768 | 251,529 |
-| Independent reviews | 68,661 | 3,606 | 72,267 |
-| Comparison page | 49,343 | 12,772 | 62,115 |
-| Coordination, imagery, integration and cleanup | 392,595 | 48,562 | 441,157 |
-| Total | 1,485,445 | 220,024 | 1,705,469 |
+| A–C | 11 | 37,661 | 4 |
+| D–E | 12 | 18,081 | 3, including a GTX benchmark |
+| F–G | 16 | 10,774 | 2 |
 
-The sessions also reported 121,547,250 cached input tokens. The combined column excludes cache reads. The shared meter can include unrelated use. Four points over three blocks is a pilot observation with existing shells, and the cost for a new block or a permanent installation remains unknown. Separately, the Claude Opus alias selected 5.5 and stopped before inspecting images (18,532 reported tokens). Astra 6.3 performed both independent reviews.
+The points include streets, planting, coordination and review. They come from a rounded shared meter and exclude later integration. The [accounting guide](../../../practices/budget.md) distinguishes a preview from an installed result.
 
 ## Replay with local inputs
 
-Rebuild the [Arc selection](../buildings/production/Arc/README.md#continue-the-neighborhood) from the four saved recipes if needed. With that transfer, use the [staging steps](../buildings/production/Ring/README.md#continue-the-neighborhood) through `probe` only. Leave the installed playtest in place. The scripts use the local William Pilot publication, the regional R2, R3a, R4a, R8i, R9 and Phase 4A inputs and the original Market Square sources.
+The original preview requires the earlier city and local authoring files. Use a fresh shell so the profile stays separate from other staging work. Rebuild the [Arc selection](../buildings/production/Arc/README.md#continue-the-neighborhood) from the four saved recipes if needed. With that transfer, use the [staging steps](../buildings/production/Ring/README.md#continue-the-neighborhood) through `probe` only. Leave the installed playtest in place. The scripts use the local William Pilot publication, the regional R2, R3a, R4a, R8i, R9 and Phase 4A inputs and the original Market Square sources.
 
 ```powershell
 $env:FRED_NEIGHBORHOOD = 'R12C'

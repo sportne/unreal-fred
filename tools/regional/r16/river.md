@@ -19,6 +19,14 @@ python -B tools/regional/r16/river_test.py
 
 Use [river_run.py](river_run.py) in two fresh UE PythonScript commandlets with rendering enabled. Set FRED_R16_RIVER_MODE to apply then verify. The installer checks original package digests, creates M_R16_River, T_R16_Shore and T_R16_Ripples under /Game/World/Regional/StreetFinish, extends /Game/RegionalGround/M_GroundPage and saves the twelve external actor packages with the regional river override. Verification checks material wiring, texture settings, package hashes, solar collection, component bindings, actor origins, GUIDs and streaming assignments. It compares the entire report to the apply pass. No generated file in Saved is needed by the game.
 
+## Shoreline evidence
+
+The original [Phase 4C boundary test](../../phase4c/boundary.py) sampled the far bank every 25 m. In `geo_b4`, 24 of 223 samples need a closer look. Twelve edges were over 2 m above the estimated water level, two were less than 15 cm above that level even 8 m inland, and ten differed from the mapped NHD shoreline by over 10 m. These are signs of uncertainty. They do not establish where the true shoreline lies.
+
+With the [local geographic inputs](../../phase4c/PIPELINE.md#inputs-sources-and-recovery), look for `far_shore_uncertain` in `Saved/phase4c/builds/geo_b4/boundary/boundary_report.json` and the corresponding geometry in `boundary_local.geojson` or `boundary_wgs84.geojson`. The [shore check](../../phase4c/geo_b2.py) joins adjacent flags for comparison with USDA NAIP imagery. Its image count can differ from the sample count. It needs network access for uncached imagery.
+
+Use these areas to check both banks, the stepped shoreline, the crease on the island, City Dock and boat launches. Preserve the [playable river and natural island access](../../phase4c/PIPELINE.md#world-boundaries), including the original wading detour 8 m south of a steep climb. Riverbed depths are estimates.
+
 ## Review
 
 The R15 noon cloudy baseline used RiverBend, RiverSky and RiverBridge for distant water, Waterside for the woodland edge, and Skyline, Lafayette and IPorch for ground and foliage context. At FOV 78 the following additional BugItGo poses sample the published downtown bank and both channels. They are proposed ghost camera positions.

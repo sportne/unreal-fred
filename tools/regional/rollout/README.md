@@ -1,6 +1,21 @@
 # Regional integration sources
 
-The scripts here built and checked the isolated [R1–R6 rollout](../../../REGIONAL_BACKLOG.md). The release used UE 5.9 on Windows, Blender 5.2.1 and Python 3.12.10. To edit the actual buildings and tree meshes, use the [building](../buildings/) and [tree](../trees/) exporters. Use the [city baseline](../baseline/README.md) for current work and [R8i](R10.md) for the earlier performance measurements. Use [one local staging location](../../../practices/transfer.md#local-playtests) for routine tests.
+The scripts here built and checked the isolated [regional foundation](../../../ROADMAP.md#regional-foundation). The release used UE 5.9 on Windows, Blender 5.2.1 and Python 3.12.10. To edit the actual buildings and tree meshes, use the [building](../buildings/) and [tree](../trees/) exporters. Use the [city baseline](../baseline/README.md) for current work and [R8i](R8i.md) for the earlier performance measurements. Use [one local staging location](../../../practices/transfer.md#local-playtests) for routine tests.
+
+## Regional coverage
+
+The retired R6 package (`R6-5ea4b57b89739529`) and [R8i](R8i.md) covered 36 districts across 115.5 km² including scenery. These counts predate the [city expansion](../baseline/README.md). Use the local `Saved/regional-rollout/R6/` files `delivery.json`, `coverage/summary.json` and `coverage/edge.json` to trace the accepted inputs. The pre-rollout restore point is Git `3266d1d` with LFS.
+
+| Layer | Coverage and limits |
+|---|---|
+| [Roads 06](../../phase4roads/regional.md) | 264.70 km of road alignments and 99.29 km of sidewalk edges. Reserve the 662 breaks in `R2-test/gaps.json`, including 366 up to 10 m. Watch the Willis pinch, Day obstruction and perimeter contacts. Most outer local roads and 1.269 km of highway approaches outside play are missing. Four links had midpoints outside their tiles, mainly I-95 in C300 and C306. Check whole lines at the boundary. |
+| [Buildings](../../../Art/World/R3a/README.md) | 23,140 active records include 22,766 procedural, 265 kit, 12 custom shells and 97 retained or authored. The 240 new sites cover only 11 of 27 populated districts. Of these, 233 have estimated flat roofs. Use `R3a/inventory/handoff.json` for the revised inventory and mask, retaining the R3 originals. |
+| [Ground](../../phase4roads/ground-cover.md) | 111,515,341 terrain samples have finishes, 21,292,145 inferred. The possible Bunker Hill path and paving at Charles and Chatham remain uncertain. For planting use `R4a/ground/handoff.json` and `surface.py`. Restrictions include 371,136 extra hard or bare cells. |
+| [Canopy](../../phase4roads/natural-features.md) | R5a removed the remaining 20,213 placeholder crowns. Of 337,813 trees, 15,651 are in play, 11,089 in the next 200 m and 311,073 farther out. Of the last group, 249,315 lack local height samples. C305 had no eligible sites. Planting is sparse at the river. |
+
+See `R5a/trees/handoff.json` and `projection.json` for the fitted crowns. Estimated overlap with 2021 mapped canopy rose from 31.9% to 40.2% regionally but fell from 36.2% to 33.7% in play. The estimate includes R5 placeholders, excludes protected trees and ignores transparency. Height error against 13,116 common input peaks fell from 4.03 to 2.15 m. Individual placements remain estimates.
+
+R5a matched 1,024 routes and 15,533 surface probes with 535 existing contacts. R6 verified 1,711 references, 2,203 actor descriptors, MS01–MS06 and 30 packaged collision probes. Continuous walking needs separate testing.
 
 ## Check a checkout
 

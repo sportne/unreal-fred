@@ -34,16 +34,16 @@ python -B tools/phase4handoff/division_check.py Example1
 
 Review `Saved/phase4c/c1/revision/blender/checks/Example1/`. The `backup` folder preserves prior source files, `ready` holds the staged scene, `publish` its transfer, and `edit_publish` the disposable single-child test. Check the decisions, report, footprint checks and Unreal preview. Only after approval, use `divisions.py -- install Example1 --approved-sha HASH` with the checked.json SHA-256. Installation verifies the original and reviewed file hashes, updates the scene and division roster, publishes and records installed.json. Preserve the backup and receipt together.
 
-# C0 editable sample
+## Historical C0 transfer
 
-This Blender 5.2 engineering trial reads the frozen `iso_a` build. Its outputs live under `Saved/phase4c/c0/v2`. They are private review data. See [geography dates and terms](../phase4c/PIPELINE.md) and the [architecture library guide](../../Art/Library/README.md). The sample includes provisional heights and Overture / OpenStreetMap height references with unresolved ODbL reuse. Do not publish the sample. It gives no geographic approval to the proposed roof or test windows.
+C0 tested stable identities, shared windows and selective exports in Blender 5.2. The original trial requires the frozen `iso_a` data. The William Street scene above works without it. Treat `Saved/phase4c/c0/v2` as private. [Overture and OpenStreetMap height rights](../phase4c/PIPELINE.md) remain unresolved, and the test roofs and openings were illustrative. See the [architecture library guide](../../Art/Library/README.md) for current reuse.
 
-## Inspect and edit
+### Inspect and edit
 
-Open `edit/T_-04_+00.blend` in the sample folder and find `VGIN:2310788` in the Outliner. The collection keeps its source label, while the deliberately renamed root retains its `project_id`. Select the Body mesh to edit the mass in Edit Mode. Select the empty root to move the whole assembly. `C0_W1` is now a local variant. `C0_W2` on `VGIN:2310846` in `edit/T_-03_+00.blend` still links its geometry to the private `edit/Library/Architecture.blend`. Both retain the five linked finishes. Frame a selection with Numpad Period. Site groups contain separate ground, water, roads, canopy, bridge and bed objects where present.
+In `edit/T_-04_+00.blend`, find `VGIN:2310788` by `project_id`. The root was renamed. Move the root to move the assembly, or edit Body to change the mass. Compare its local window `C0_W1` with `C0_W2` on `VGIN:2310846` in `edit/T_-03_+00.blend`. The latter links to `edit/Library/Architecture.blend`. Both use five linked finishes.
 
-* Only edit the authored copy. Keep `seed/` as the original record. Empty source ranges have a separate unresolved collection and no mesh. Their XY positions are tile-center placeholders. These hidden markers stay unresolved for this trial.
-* Keep root IDs and child `placement_id` values through renames and moves. V2 freezes root and child membership, parent IDs and source metadata. It refuses duplicate, dropped, detached and newly added items. Additions or retirements require a separate reviewed migration outside this fixture. The registry is exclusive per tile within a trial, so renaming an edited file does not permit reseeding. A different run is a separate disposable sandbox.
+* Edit only the authored copy. Keep `seed/` intact. Unresolved markers have no mesh and use placeholder tile centers.
+* Preserve root and child IDs, `placement_id`, parent relationships and source metadata. The V2 registry rejects changed membership, duplicates and reseeding an edited tile, even after renaming. Test migrations in a separate run.
 * Use a unit scale and Z rotations. Apply modifiers, tilt, scale and shape keys before export. Local bodies use flat Principled values and the reserved material prefix `M_C0_`. Linked finishes use the sandbox library. Driven shader inputs are rejected except the two known Stone and Brick0 procedural bump connections, which are explicitly omitted. The window test recognizes the `window` property on placements. Copied windows require single-user mesh data with a unique `SM_C0_` name and linked materials.
 * Save and close the assembly before comparison. Run from the repository root, choosing a fresh comparison name.
 
@@ -54,7 +54,7 @@ $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 
 This reads the three edited assemblies and writes `compare/Edit01.json` once. It never regenerates geometry. A new label plus `--regroup` demonstrates a different static building partition. The comparison export is independent of Unreal import. A fresh export from the saved V2 assemblies should match `export/finish.json`. The schema remains `c0-v1`. Do not mix V1 and V2 stage data.
 
-## Reproduce the controlled trial
+### Reproduce the controlled trial
 
 On a fresh workspace with the pinned `iso_a` and protected assets present, run the commands below. For an additional trial alongside an existing sample, append `-- --run Example2` to the first command. It writes only to a fresh `runs/Example2/` below the sample. The audit, guard and render commands always inspect the default V2 trial. Guard tests create their own directory once.
 
@@ -65,9 +65,9 @@ python tools/phase4handoff/audit.py
 & $blender -b --factory-startup -t 4 --python-exit-code 1 -P tools/phase4handoff/views.py
 ```
 
-The trial seeds each file once and exercises a specific pair of walls on copies. The hard-coded opening dimensions, source vertex indices and roof delta belong to the fixture only. `assembly.py` is the reusable seed and extraction code. The scripted test edits save and reopen real Blender data. New source comparisons must stay separate from the artist's file.
+Reuse `assembly.py` for seeding and extraction. The hard-coded openings, vertex indices and roof change belong to this trial. Run comparisons on copies so they cannot overwrite artist edits.
 
-## Read a transfer
+### Read a transfer
 
 `export/seed.json` contains the unedited faces regrouped by policy. `base` adds the two openings and linked placements. `base_repeat`, `roof`, `shared`, `variant`, `shared2`, `finish` and `regroup` are independent snapshots. `blender.json` records timing, dependency changes and hashes. `audit.json` and `seed_crosswalk.json` cover the original face ranges. `guards/tests.json` covers duplicate rejection and movement.
 
@@ -77,8 +77,7 @@ The trial seeds each file once and exercises a specific pair of walls on copies.
 * Static mesh `objects` carry source and output triangle offsets and counts. Child ranges in `parts` index that same batch. Closed windows block in this fixture. The sill and head span the recess and the wall supplies only side jambs. The two window placements use instance IDs and parent building IDs. Empty records stay in `missing` and produce no actors. Scenery buildings do not block. Other site policies follow their frozen records.
 * This proof writes whole comparison files and records the changed IDs and batches. It does not implement a citywide dependency database, asset deletion, streaming or protected-package publication.
 
-
-## Corrected US 1 and William Street trial
+### Corrected US 1 and William Street trial
 
 The crossing uses the verified `geo_b4` stamp and a new `crossing_b4` folder. Omit `--b4` for the original `geo_b3` sandbox, which uses `crossing`. Existing trials refuse reseeding. Use the same Blender executable as above, desktop Python and the cached Phase 4C dependencies.
 
@@ -90,4 +89,4 @@ python -B tools/phase4handoff/crossing.py audit --b4
 
 `Saved/phase4c/c0/crossing_b4/plan.json` records the owner selection and hashes. Selection uses complete source objects whose bounds intersect the approach area in local meters, X −2260 to −1950 and Y −1020 to −765. The script searches every road owner, includes nearby global barriers and preserves both upper decks' pier IDs. Full owning geometry can extend outside the sampled approaches. A barrier scene stores invisible collision separately. It has world origin as its batch pivot. No architecture assets are used.
 
-`reconciliation.json` compares all three earlier V2 source tiles with their corrected equivalents. `audit.json` and `probes.json` verify the separate crossing transfer. The lower and two upper profiles use XY from the cached source lines at 2 m spacing and heights from exported Blender triangles. Deck separation measures between surface sheets. The visual beam clearance check intersects the lower edge of each fascia with every lower road triangle it crosses and measures vertical clearance at both ends of each interval. Estimated support offsets measure the footprint's horizontal distance to the actual lower ribbon. These are model checks, unsuitable for vehicle routing or survey use.
+`reconciliation.json` compares all three earlier V2 source tiles with their corrected equivalents. `audit.json` and `probes.json` verify the separate crossing transfer. The lower and two upper profiles use XY from the cached source lines at 2 m spacing and heights from exported Blender triangles. Deck separation measures between surface sheets. The visual beam clearance check intersects the lower edge of each fascia with every lower road triangle it crosses and measures vertical clearance at both ends of each interval. Estimated support offsets measure the footprint's horizontal distance to the actual lower ribbon. Check collision from both sides of barrier sheets and beneath decks. These model checks are unsuitable for routing or survey use.

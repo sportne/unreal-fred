@@ -25,6 +25,10 @@ Eight hidden panels originally crossed open lanes at US 1 and Route 3 joins. The
 
 The **rail underpass** exposed an 8.8 m high projection of the coarse ground through the railway. Twenty-one samples had to move down. Only the noncolliding backdrop `R8gDistant_C314_150_150` changed. The [intersection check](clearance_test.py) measures the clipped triangles of both rail tiles and the 10 m grid. It found at least 12 cm clearance across the repair. Four in-engine rail probes, the border normals and the saved mesh were checked separately. Two more overlaps are outside this crossing. About 95 m north, a separate backdrop sampled the bank instead of the track and protrudes 4.38 m at local (−150, −1450) m. A smaller overlap starts 69 m south of the repair.
 
+## Earlier crossing estimates
+
+The original [geographic fit](../../../phase4c/PIPELINE.md#world-boundaries) left two visual checks open. At the US 1 overpass look up from William for gaps under the ends of the fascia. Preserve William’s grade below. This is a different crossing from the Falmouth bridge landing at Cambridge Street. At Chatham, compare the pier spacing from the river with close references. The [pier detail](highway.py) wraps existing collision piers and does not establish their real positions. Recheck the installed geometry before treating either observation as a current defect.
+
 ## Verification and later edits
 
 With UE 5.9 closed, run one PythonScript commandlet at a time with `-unattended -AllowCommandletRendering -RenderOffscreen -d3d11`. The conventional invocation is in the [lighting guide](../light.md#install-or-verify). The installed checks use project assets and source records after the local generation folders expire.

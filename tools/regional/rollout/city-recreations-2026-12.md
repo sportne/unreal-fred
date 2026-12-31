@@ -1,4 +1,4 @@
-# What the recent city demos mean for Fredericksburg
+# City reconstruction research · December 2026
 
 Research window · 27 November–27 December 2026. Dates below identify reports, project entries or releases. Project sizes, costs and timings come from the cited authors. We reviewed their methods and published results. We did not reproduce the demos or benchmark them on our GTX.
 
@@ -48,10 +48,12 @@ The researchers made two versions of each of 50 varied buildings, one detailed a
 
 The merged library saw use on 49 of 50 unseen buildings. In a separate district comparison, the model judge preferred the version with imagery and other reference material for resemblance 88% of the time over maps alone. Keep a quick visual check where evidence exists. Save deeper research for representative examples, exceptions and landmarks. [Tables 3–5](https://arxiv.org/html/2612.07444v1#S4.SS2)
 
-Our [first automatic fit](../buildings/r11/README.md#automatic-fit-trial) at 1100 Caroline missed the side of the porch. A [revised rule](../buildings/r11/README.md#shared-edges-lower-wings-and-corner-porches) recovered the wraparound shape. That house helped us design the rule. We still need examples from other addresses to see how well it transfers.
+Our [first automatic fit](../buildings/r11/README.md#automatic-fit-trial) at 1100 Caroline missed the side of the porch. A [revised rule](../buildings/r11/README.md#shared-edges-lower-wings-and-corner-porches) recovered the wraparound shape. That house helped us design the rule. The [subsequent trials](../buildings/manhattan/README.md) cover other houses, porch types and storefronts.
 
 For shops, compare the [general recessed entrance](../../phase3l/kit.py#L369) with [Jewel Box](../../phase3l/william.py#L376). Its display cases turn twice at right angles. If that arrangement recurs, let the shared design vary the case widths, depth, turns and door offset. Keep the push bar on the door leaf and the jewelry displays specific to this shop.
 
-**Suggested decision test.** Start with one recurring porch or shop design. Compare the current generator with the improved one on an unfamiliar block using the same evidence, cameras and light. Include a continuous walk, side views and the weakest result. Check street recognition, visible mistakes, manual minutes and uncached tokens. Count the initial design effort separately so we can tell how many uses would repay it.
+## How this informed the toolkit
 
-This is a research recommendation. No external assets, code or imagery were imported and no production decision changed.
+For a recurring porch or shop design, compare the existing generator and the revision on an unfamiliar block under matched light and cameras. Include a continuous walk, side views and the weakest example. Check street recognition, visible mistakes, manual minutes and uncached tokens. Account for the initial design effort separately from reuse.
+
+The [building toolkit](../buildings/README.md) links the later local studies and active production methods. The examples in this research contributed ideas only. No external assets, code or imagery were imported.

@@ -1,4 +1,6 @@
-# Proposed low planting on Lee Avenue
+# Lee Avenue planting study
+
+See the [installed layout](../r16/lee.md#evidence-and-fit) for final positions and counts.
 
 The [R16 trial](street.md) retains the R12C houses and sidewalk. The [planting recipe](understory.py) tests how short hedges, flowering shrubs and tufts of grass change the view at walking height. All six new beds, the plants in them and the tufts around two existing trial trees are **design proposals**. The [tree evidence](foliage.md) does not establish these species, dimensions or positions.
 

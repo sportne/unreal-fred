@@ -6,7 +6,7 @@ Resume with [Arc](../Arc/README.md#continue-the-neighborhood). Count each addres
 
 Following independent review, the team selected **40 new replacements and five recoveries**. By original selection, that gives 60 of 100 Core, 33 of 50 Ring and 40 of 50 Arc, plus 324 Wolfe. The 134 selected meshes include all 89 earlier houses byte for byte. An independent clean export reproduced the entries, meshes, paths and residual plans. See [Arc](../Arc/README.md) for in-game verification.
 
-**67 addresses retain earlier models** (40 Core, 17 Ring, 10 Arc). Seven have already had a fit retry, including 703 Amelia and 1099 Winchester from [Ring](#ring--first-results). The other 60 await their first.
+**67 addresses retain earlier models** (40 Core, 17 Ring, 10 Arc). Seven have already had a fit retry, including 703 Amelia and 1099 Winchester from [Ring](#earlier-retries-and-diagnostic-details). The other 60 await their first.
 
 ### Ten fit retries
 
@@ -45,30 +45,9 @@ Of the original 53 Core exceptions, 11 were retried in Ring and seven in Arc. **
 | R13 · fit connected terraces and garage fronts | 610 George, 512 and 516 Sophia | 506, 508 and 1408 Sophia, 718 William |
 | R17 · consider individual models | 701 and 1206 Prince Edward, 536 George | 105 Lafayette |
 
-## Ring · first results
+## Earlier retries and diagnostic details
 
-The [first R12C pass](../Ring/README.md) recovered nine of the 41 Core addresses that missed street review. At that point, 32 of those 41 and all 12 withdrawn after review still used earlier models. The [Ring changes](../Ring/retries.json) brought Core to 56 replacements.
-
-- Recovered 1005, 1009 and 1013 Winchester, 510 and 512 Lewis, 211 Fauquier, 510 and 512 Amelia and 616 Prince Edward.
-- Two more cleared the earlier wall conflict. At 703 Amelia, check which part of the low wing is open porch. At 1099 Winchester, resolve the sidewalk gap before fitting the path.
-- Ring left 42 Core addresses awaiting a first retry and added 18 new exceptions. Of those 18, 13 stayed with the house tools, four went to R13 and one to R17.
-
-## Original allocation of the 53
-
-| First follow-up | Original 41 | Later 12 | What to do |
-| --- | ---: | ---: | --- |
-| R12C | 37 | 10 | Retry shared fixes as the neighborhood work continues. Check two uncertain uses before choosing the right generator. |
-| R13 | 1 | 2 | Fit 610 George and the connected terraces at 512 and 516 Sophia. |
-| R17 | 3 | 0 | Consider individual models at 701 and 1206 Prince Edward and 536 George. |
-
-These are first attempts at recovery. R15 accounts for any open cases, including buildings waiting for R17.
-
-## When to retry
-
-- [x] **R12C, first neighborhood.** Rechecked the Winchester outline and both Lewis porch returns alongside 50 new addresses. Retried six more cases with shared walls or path issues.
-- [ ] **R12C, following batches.** Try the other shared fixes below, starting with site geometry and access. Revisit row entrances by connected frontage. Resolve the two uncertain uses before sending them to a generator.
-- [ ] **R13.** Try the attached and nonresidential cases with the appropriate building families. Route any newly identified shops or mixed uses here.
-- [ ] **R15.** Account for each remaining address before regional promotion. Record what is still represented by the earlier model, why, and any unresolved access issue. Carry individually recognizable exceptions into R17.
+The [Ring decisions](../Ring/retries.json) recovered nine Core addresses. At 703 Amelia check which part of the low wing is open porch. At 1099 Winchester resolve the sidewalk gap before fitting a path. The table below describes the original 53 Core exceptions, including cases since resolved. Use the address lists above for current status.
 
 | Original retry group | Original sites | What to check |
 | --- | ---: | --- |

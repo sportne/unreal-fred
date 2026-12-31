@@ -1,6 +1,6 @@
 # Supervised neighborhood drafts
 
-Run desktop Python from the project root with the [local regional inputs](../../rollout/R10.md) and numeric dependencies used for [Lafayette](../rehearsal/README.md). Use one writer per output folder.
+Run desktop Python from the project root with the [local regional inputs](../../rollout/R8i.md) and numeric dependencies used for [Lafayette](../combinations/README.md#running-the-trial-again). Use one writer per output folder.
 
 For **R12C**, start with the [Arc instructions](Arc/README.md#continue-the-neighborhood). With the working inventory in place, set `$env:FRED_NEIGHBORHOOD = 'R12C'` and run `python -B tools/regional/buildings/production/run.py Core Ring Wolfe Arc`. Keep [recovery decisions](Core/recovery.md) with the original IDs and include the [required switches](#keep-withhold-or-restore) for changed sites.
 

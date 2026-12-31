@@ -1,21 +1,18 @@
-# R15 · Building cost in the expanded city
+# R15 · Building detail by distance
 
-For the GTX 1650 SUPER start with the [launch settings and measured tradeoffs](profile.md). The [city rendering research](city-performance.md) covers lessons from other Unreal games and alternatives for future work.
+The [expanded city](../baseline/README.md) uses **D3** on 197 of 198 visible mesh parts in 98 building groups. Both native and [GTX play](profile.md) keep the street model up close and use two levels of detail (LODs) farther away. The 604-triangle part stays unchanged. Props, terrain, vegetation and collision have separate rules.
 
-Use the [GTX measurements](gtx/README.md) for frame times and the [city guide](../baseline/README.md) for the current game. A short screen includes 3,328 core frames and nine separate outward views in both directions. The complete core covers 14,116 frames. Compare like routes and frame counts.
+| Level | Target fraction of source | Triangles across the city | Material sections |
+|---|---:|---:|---:|
+| Street | 100% | 16,299,871 | 4,539 |
+| Middle | 36% | 5,868,319 | 4,061 |
+| Far | 14% | 2,282,454 | 3,867 |
 
-## What changed in each test
-
-The original 98 expanded building groups contain 198 visible mesh parts with 16,299,871 triangles and 4,539 material sections. The street props, terrain, vegetation and collision are separate. A single 604-triangle building part stays at full detail in every distance test.
-
-- **A** adds a native 30% level to 197 parts. The distant set totals 4,890,358 triangles including the small exemption. The full set is unchanged up close. A blind review of ten pairs found nine ties and a slight preference for the original in one aerial. The thin white sashes on distant riverside buildings lost contrast.
-- **B** starts again from the original meshes. It combines 571 repeated sections, leaving 3,968 across the city. The 521,933 triangles that move between parts keep their common actor, positions, normal samples, UVs and material. The [planner](sections.py) limits cumulative bounds growth to 10% of footprint area and 5 m on any edge. A wider part can stay visible longer, so fewer sections alone cannot establish a speedup.
-- **C** uses the same installed package as A and changes only the second shadow cascade's distance factor. The nearby cascade is unchanged. An independent review tied seven pairs including the garden, Caroline terrace and Market Square. Still frames cannot establish stability in motion.
-- **D** tests a 36% middle level and 14% far level. Both use the full source independently. Reloading all 198 parts found 5,868,319 triangles across 4,061 sections at the middle level and 2,282,454 across 3,867 sections at the far level. The [screen thresholds](lod.py) use the bounding sphere of each whole mesh part. The reference calculation assumes a 90° horizontal projection at 16:9, with 55 and 230 m beyond the sphere, compared with 90 m for A. The actual switch depends on the camera projection. A player near the end of a long block can be much closer to a wall than to the center of its mesh. Check the ordinary player camera as well as the 78° benchmark.
+Both reductions use the original model independently. The [screen thresholds](lod.py) use whole-part bounds. Check the closest point on the building as well as the distance to the center of its group. See the [GTX measurements](gtx/README.md) for performance and the [rendering research](city-performance.md) for related work.
 
 ## Keeping window trim visible
 
-The first D setting lost white sash bars as the stock camera turned near Lewis and Prince Edward. The wider player view and the bounds of the reduced mesh both matter. D2 measured the outermost bounds across all levels and kept the first change at least 30 m beyond those bounds at the wider field of view. That fixed both street views, but a flight toward the row still showed all the white sashes changing together about 38 m from the closest house.
+The first D setting targeted changes 55 and 230 m outside the sphere at 90° horizontal in 16:9. It lost white sash bars as the stock camera turned near Lewis and Prince Edward. The wider player view and the bounds of the reduced mesh both matter. D2 measured the outermost bounds across all levels and kept the first change at least 30 m beyond those bounds at the wider field of view. That fixed both street views, but a flight toward the row still showed all the white sashes changing together about 38 m from the closest house.
 
 D3 moves that first change to at least 75 m beyond the combined bounds and reserves at least another 20 m for the middle level. The first visible change in the same approach now occurs around 89 m. A different lens or a different house will have a different transition distance. The near model, actor, shared materials, collision and two reduced triangle counts stay the same. When evaluating a change, turn close to a broad street wall and also cross the actual transition in flight. A selection of stationary frames can miss both problems.
 
@@ -26,6 +23,10 @@ A blind check tied the first 13 matched views. One crop favored D3 over D near L
 The [city mesh writer](../baseline/ue_blocks.py) calls `add_city_levels` for new visible CityBlocks parts named `*_BuildingNN` only. A building with fewer than 1,280 triangles keeps its original model. Unchanged packages, custom assets, solids, StreetFinish cells and greenery are untouched. Edited source geometry still creates its own content-addressed asset. Never use these experiment commands to recreate the initial project just to edit one building.
 
 The fresh importer records the source bounds before saving. The next rendered sample checks the new levels and verifies surviving material slots separately at each distance. In UE 5.9 a mesh can go from nine sections to seven without changing materials. Checking for equal section counts would reject valid reductions. A scratch import covered 604, 1,938 and 3,981 triangles. The same check passed on all 198 installed parts with their original bounds.
+
+## Experimental controls
+
+A single 30% level at 90 m (A) reduced distant geometry to 4,890,358 triangles but weakened sash contrast. The same model with only the second cascade factor doubled (C) showed no clear overall gain. The independent [section planner](sections.py) (B) combined 571 repeated material sections on the full models, allowing up to 10% footprint growth and 5 m per edge. Broader bounds can keep more geometry visible. The [matched comparison](gtx/README.md#which-changes-mattered) favored the two D3 levels.
 
 ## Checks
 

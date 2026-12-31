@@ -14,6 +14,6 @@ Edit [MarkingBike.blend](../../Art/Library/Streetscape/MarkingBike.blend) in Ble
 
 ## Evidence and limits
 
-The September 2025 city corridor study and VGIN segment 353506 support shared-lane markings and traffic toward Caroline. See the [street study](../../Saved/phase3m/evidence/evidence.md) and [source terms](../../data/README.md). The two positions in the block-side lane are estimates. The 218 William packet of 11 May 2026 includes an aerial map dated 23 April. Its scale bar and plaza ladder locate the west symbol. The 922 Caroline packet of 12 January 2026 shows both markings. A map label partially covers the east symbol. Exposure dates are unknown.
+The [September 2025 city corridor study](https://www.fredericksburgva.gov/AgendaCenter/ViewFile/Item/22236?fileID=21674) and [VGIN segment 353506](../../data/README.md) support shared-lane markings and traffic toward Caroline. The two positions in the block-side lane are estimates. The 218 William packet of 11 May 2026 includes an aerial map dated 23 April. Its scale bar and plaza ladder locate the west symbol. The 922 Caroline packet of 12 January 2026 shows both markings. A map label partially covers the east symbol. Exposure dates are unknown.
 
 These images are private visual references only, with redistribution rights unverified. The bicycle and paired chevrons are original geometry. The paint uses the project's existing 3M2 stripe material. The original wheel proportions, fading and precise stationing remain unverified.

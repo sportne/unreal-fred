@@ -1,4 +1,6 @@
-# Lee Avenue planting trial
+# Lee Avenue tree evidence
+
+These are the original trial positions. The [installed verge](../r16/lee.md#evidence-and-fit) moves the 715 stem clear of the driveway.
 
 [Two trees](foliage.json) test the view from the sidewalk in the R12C regional scene. Keep the proposed wells with them. Leave 711 open and omit the smaller curbside tree at 715 where the model has no planting strip. Neither proposed stem is a surveyed location.
 

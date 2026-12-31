@@ -16,11 +16,11 @@ Use a fresh run name for every trial. Under Saved/phase4b/procedural/<run>, plan
 
 By default, only simple, nearly rectangular footprints with adequate roof samples and entrance clearance can pass. The planner reads cached geometry and registered provenance. It cannot detect manual edits outside those records, including changes in unpublished Blender scenes. Check the owning scene before reusing any result. Preview only, with no publishing step.
 
-For an opt-in regional preview, use a fresh run name in both commands.
+For a regional preview use a fresh name in both commands. Preserve the historical `regional02` export used by the [Sophia transfer](../streaming/source/README.md#update-the-sophia-correction).
 
 ~~~powershell
-python tools/phase4b/procedural/plan.py --regional --fallback --run regional02
-blender -b --factory-startup --python-exit-code 1 -P tools/phase4b/procedural/blend.py -- Saved/phase4b/procedural/regional02/plan.json --chunk-size 250
+python tools/phase4b/procedural/plan.py --regional --fallback --run regionTrial
+blender -b --factory-startup --python-exit-code 1 -P tools/phase4b/procedural/blend.py -- Saved/phase4b/procedural/regionTrial/plan.json --chunk-size 250
 ~~~
 
 The optional `--fallback` flag keeps successful survey fits as `full`. For eligible two-level raw VGIN shells, including provisional estimates, `simplified` keeps the existing flat cap and seed height and estimates a clear entrance. Distant scenery, courtyards, complex outlines and failed entrance checks receive `minimum` material treatment on original triangles. Fallback roofs use membrane. The plan records the reason for each tier. Protected, authored, divided, duplicate and unsupported bodies stay excluded. Seed heights and suggested entrances can be wrong at local grade.

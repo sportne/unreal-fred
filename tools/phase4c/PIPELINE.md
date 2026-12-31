@@ -2,7 +2,41 @@
 
 Builds the whole-world greybox offline from pinned public sources. Nothing here writes Unreal assets. Run every command from the repository root with desktop Python.
 
-These commands reproduce the geographic inputs to the planned [Blender handoff](../../PHASE_4C.md). After a scene is seeded, edit its Blender source. Rebuild comparisons into a separate folder and preserve the edited scene.
+The pipeline supplied the geographic seed for the [Blender handoff](../phase4handoff/c3.md). For an edit to the [installed city](../regional/baseline/README.md#what-lives-in-the-level), work from the owning Blender scene or building description. Run a new geographic comparison in a separate folder. Preserve authored geometry, stable IDs, Market Square and the existing street ends.
+
+## World boundaries
+
+The 6.31 km² playable area extends to US 1, Route 3 and the far bank of the Rappahannock. The wider 115.5 km² inventory includes scenery. The first 200 m outside play gets more attention than the distant skyline. For project status see the [roadmap](../../ROADMAP.md).
+
+- Keep the full reach and both islands in bounds. The player can wade or walk underwater. Bed depth is estimated. Correct shoreline and terrain as needed. Preserve natural access to the islands without adding crossings or barriers.
+- Stop at the far abutments of road bridges. Keep the rail bridge closed to pedestrians. Land beyond the far bank is scenery.
+- US 1 crosses above William. At the US 1 and Route 3 interchange, follow both main roads about 75 m beyond the crossing, stop at the entrances to departing ramps and continue the roads visually. Check the forks, including 353678, across the full carriageway. The original audit covered 36 exit groups and eight additional IDs. Retest after collision or streaming changes.
+- Fit new terrain and buildings to the protected block and its street continuations. The measured cuts on Hanover and William reflect slopes in the elevation data. Check steep joins on foot before smoothing them.
+
+### Rail and station
+
+Keep the full elevated platform canopy 2316729 and the deck-supported 145 m² of 2316747 over Caroline. These outlines and supports are estimates. The [station survey](../regional/r17/README.md#where-the-models-meet) locates the rail pieces, source batches and R16 fascia. Keep the lower road and the platform at their own elevations. The Eagle Landing footbridge is a separate elevated structure over US 1.
+
+## Earlier maps and editable sources
+
+Open these maps in Unreal under **Content → World** to inspect the original geometry. The [active regional city](../regional/baseline/README.md) also contains later replacements. Editing an earlier map alone does not publish a city update.
+
+| Level | Coverage and source |
+| --- | --- |
+| `WilliamPilot/L_WilliamPilot` (C1) | A 500 m square centered on William and Caroline. Follow William toward the river or inspect the roof divisions of `VGIN:2317350`. [Scene](../../Art/World/WilliamPilot/WilliamPilot.blend) · [Edit and export](../phase4handoff/README.md) · [Reimport](../phase4handoff/ue_pilot.md) |
+| `C2/L_Downtown` | A 1 km square. Follow William east across Chatham Bridge to the far abutment. The [ring](../../Art/World/WilliamRing/WilliamRing.blend) surrounds C1. [Export the ring](../phase4handoff/c2.md) |
+| `C3/L_Fredericksburg` | The full coarse world. Follow William west to US 1. The 36 regional scenes and one global scene join Downtown. [Find the owner](../phase4handoff/c3.md) · [Unreal update and recovery](../phase4handoff/ue_c3.md) |
+| `MarketStreets/Context/L_MarketContext` | The [Market Square context study](../phase4b/README.md) with nearby façades and street assets. |
+
+Seed each area once. Keep whole buildings and canopy patches with a single owner across boundaries. Export changed groups with their portable registries. For a merged row, use the [division screen](DIVISIONS.md) before seeding or [edit the shared edges](../phase4handoff/README.md#reviewed-divisions-in-an-existing-scene) on an existing scene. A roof step alone cannot establish a property boundary.
+
+### Building references
+
+The original [photo inventory](../phase4refs/inventory.py) grouped source outlines, attached parts and multiple candidate shops. Reconcile B1 source records with the B2 handoff and subsequent divisions by ID before matching photographs. The B2 pass mapped 25,675 original records to 23,162 shapes and 2,513 small exclusions. Keep the exclusions as possible photo targets. The earlier 19,012 targets counted groups, so their total differs from the number of shapes.
+
+In the original playable greybox 946 heights used fallbacks and 485 had mixed LiDAR readings. These counts describe the early geography, before authored replacements. Use the `heights` diagnostic below, the current owner and a dated street or oblique view to identify remaining visible outliers. Check for buried foundations as well as hovering additions.
+
+Where permitted, aim for one clear street view per building. Verify orientation and identity. Treat oblique views and concealed entrances separately. The [reference guide](../../practices/references.md) covers disagreements and uncertainty. Keep private images, metadata and license sidecars local. The [report tool](../phase4refs/report.py) separates verified matches, candidates and gaps under `Saved/phase4c/references/`. Its temporary viewer lives in `docs/phase4c/references/`. Use [the offline check](../phase4refs/check.py) to audit local records.
 
 ## Environment
 
@@ -33,7 +67,7 @@ python tools/phase4c/pipeline.py gitplan --out NAME       # source checks agains
 
 The `world` target runs `boundary → scenery, coordinates, protect → coverage → greybox → alignment`. The `docs` target runs `provenance`, `preview`, `viewer` and `overview`. `all` adds `test`. The `test` stage writes `tests/report.json` and `check` writes `tests/report_quick.json` in the build root. Either stage exits unsuccessfully on a failed assertion. World timings are in each stage stamp.
 
-Isolated builds record hashes of any existing coordination edits to AGENTS.md, BLOCK_WORKFLOW.md and README.md, the untracked checklist and untracked B1 Python files when the build is created. `gitplan --out NAME` and the regression verify these against the original state. New text tools in phase4c and phase4handoff are allowed subject to the size and credential checks. Use a fresh build for a later workspace revision. Plain `gitplan` still flags tracked edits. The 748 protected hashes are checked separately against the accepted inventory.
+The original `gitplan --out NAME` regression freezes the coordination files it knew about when the build started. Its allowance for an untracked Phase 4C checklist predates the [single roadmap](../../ROADMAP.md). The repository now has a different set of tracked files. Expect this historical check to report changed and new docs on an edited checkout. It does not determine what belongs in a current commit. The 748 original protected hashes are checked separately.
 
 `test_partial.py --world NAME` works on a disposable copy under the build's `tests/partial_*` folder. Its real replacement exercise also regenerates the VA 3 and Dixon crossing with one owner omitted, checks neighboring supports, tree and barrier bytes and restores the original tile. Global barriers and backdrop remain full-build outputs. The full regression independently compares the four origin tiles and regenerated globals, with two fresh generations for each of the untouched and replacement cases.
 
@@ -72,7 +106,7 @@ To overlap the four repeat builds with a long world build, after the upstream st
 
 - **Bootstrap cycle.** The EPT sample regions were cut with an earlier boundary, and `boundary.py` measures bridge decks from those samples. The pipeline therefore treats `ept_samples` as pinned inputs instead of rebuilding them. Re-sampling changes the regions and requires a new lock and a full comparison.
 - **Missing inputs.** Rerun the recovery command with network access. Then run `verify`. If an input differs from the lock, review it with `compare` before running `lock --write`.
-- **City GIS.** City of Fredericksburg GIS layers are not used.
+- **City GIS.** The initial offline build used no city GIS layers. Later road work used the permitted [sidewalk presence check](../phase4roads/regional.md#check-which-side-has-a-sidewalk). City geometry remains outside the build.
 
 ## Scripts
 
@@ -114,14 +148,14 @@ The handoff report maps old and new building ID records and replays the C0 road 
 
 The pilot source and registries are limited to `Art/World/WilliamPilot/WilliamPilot.blend`, `source.json`, `registry/C1.json`, `registry/placements.json` and the optional `tools/phase4handoff/ue_pilot_registry.json`. Allow Unreal map and asset packages under `Content/World/WilliamPilot` and its Meshes, Materials and Sky folders. Route Blender and Unreal packages through LFS. New isolated builds fingerprint pre-existing untracked pilot files. Historical workspace guards still report later additions and checklist edits.
 
-One-off exploration scripts and the superseded `run_build.py` and `run_post.py` runners live in ignored `Saved/phase4c/scratch/`. Each starts with a `sys.path` shim.
+Earlier scratch runners were local experiments. The supported commands above use the tracked pipeline.
 
 ## Git and LFS
 
 | Where | What |
 | --- | --- |
-| Git (text) | Pipeline, handoff and reference scripts, runbooks, requirements, input lock, checklist and portable source and identity records |
+| Git (text) | Pipeline, handoff and reference scripts, runbooks, requirements, input lock, roadmap and portable source and identity records |
 | Git LFS | William pilot scene and Unreal packages. Retain authored Blender scenes and their linked libraries (`*.blend`) and production Unreal packages (`*.uasset`, `*.umap`, `*.ubulk`). Keep experiments local. |
 | Local only (ignored) | `Saved/` (raw retrievals, caches, EPT samples, builds, greybox tiles of about 75 MB, scratch, tests and supervision) and `docs/` (review pages, renders, comparisons) |
 
-Rebuild generated tiles from pinned inputs rather than committing them. Keep raw retrievals local: the lock and recovery commands reproduce them, and the Overture rows have ODbL terms. Run `pipeline.py gitplan` before any commit. It reports untracked files outside this plan, binary or large commit candidates, credential or e-mail patterns, paths that should be ignored but aren't, and tracked changes.
+Regenerate comparison tiles from pinned inputs when available. Keep raw retrievals local and review ODbL terms on the Overture rows. The historical `pipeline.py gitplan` check compares an isolated geographic workspace with the original file list. It can flag unrelated later work, including documentation changes. For current packaged assets use the [integrated inventory check](../regional/baseline/README.md#check-this-integration).

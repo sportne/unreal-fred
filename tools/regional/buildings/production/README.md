@@ -1,38 +1,20 @@
 # R12 · Neighborhood production
 
-28 December 2026 · [Roadmap](../../../../REGIONAL_BACKLOG.md) · [Selection and sources](inventory.md) · [Drafts and corrections](pipeline.md) · [Developer controls](../../../../Plugins/FredDevMenu/README.md)
+28 December 2026 · [Roadmap](../../../../ROADMAP.md#building-production) · [Selection and sources](inventory.md) · [Drafts and corrections](pipeline.md) · [Developer controls](../../../../Plugins/FredDevMenu/README.md)
 
-The [combined city](../../baseline/README.md) includes all 134 houses through [R12C](Arc/README.md) and three downtown blocks. Launch the shared playtest with `python -B tools/regional/playtest.py play --city` and use **F10** for travel, flight and lighting controls. Plain `play` opens Market Square.
+The [combined city](../../baseline/README.md) includes 134 residential upgrades. Launch the shared playtest with `python -B tools/regional/playtest.py play --city`. Press **F10** for travel, flight and lighting controls. Plain `play` opens Market Square.
 
-## R12A · Workflow trial
-
-The earlier playtest used Sunken Road, Franklin Street and Shaw Court to test changes to a shared mesh. The menu keeps those destinations. The experimental R12A houses are absent from R12B.
-
-The R12A trial and developer menu together used 1,327,108 noncached Codex tokens. The shared weekly reading moved from 23% to 26% used. The Opus 5.6 review used another 56,782 noncached tokens. This includes building the tools and menu, so dividing it by 15 would overstate routine house production costs.
-
-## What the trial covers
+1. Start with the [current Arc export](Arc/README.md#continue-the-neighborhood). Keep Core, Ring, Wolfe and Arc active. The [Core](Core/README.md) and [Ring](Ring/README.md) pages describe earlier selections.
+2. Use [the inventory](inventory.md) to exclude previous addresses and owners. The [recovery queue](Core/recovery.md) lists 67 earlier models. Retry them under the original IDs.
+3. Follow the [production pipeline](pipeline.md) for evidence, drafts, corrections and staging. The commands below reproduce the smaller workflow trial.
 
 The [inventory](inventory_summary.json) reconciles 8,145 primary records with the existing near meshes. Of 2,349 possible ordinary homes, 2,244 are individually selectable. One nearest-first selection yields 1,972 playable and 243 outer-band addresses after excluding conflicts. These are planning estimates. Use and family boundaries still need checking. Do not count parts, accessory structures or multiple IDs at one address as additional homes.
 
-We selected eight unfamiliar sites on each of three streets. These deliberately exercise two adjacent batches in the same shared mesh and one in a different mesh. The generator used footprints, elevations and estimates from the [existing sources](inventory.md). **No new imagery was read.** There is no claim of photographic likeness or production acceptance.
+## R12A · Workflow trial
 
-| Street | Drafts | Earlier model kept |
-| --- | ---: | --- |
-| Sunken Road | 5 | 1407 route through trunk, 1411 obscured front, 1417 path grade |
-| Franklin Street | 4 | 1422 and 1426 routes cross neighboring buildings, 1600 and 1605 path grade |
-| Shaw Court | 6 | 705 complex shape, 707 would encroach on neighbor |
+R12A tested shared meshes without fresh imagery. Sunken Road, Franklin Street and Shaw Court remain menu destinations. The [trial decisions](trial.json) record the changes. Three approaches failed, and at 1411 Sunken a 14.3 m linked strip hid the entire house. Restoring that family touched one shared mesh and preserved the other 15 drafts. These experimental houses were outside R12B.
 
-19 of 24 drafts initially reached Unreal. Three access failures were withdrawn. The independent visual review found one more failure at 1411 Sunken. A linked, 14.3 m tall strip screened the entire proposed house. Keeping that part while replacing only the rear would misrepresent the building. We restored the earlier family and now withhold this case automatically. The [trial decisions](trial.json) record all four reversals. The final 15 drafts total 29,080 triangles.
-
-The Opus 5.6 reviewer preferred 12 of the 16 initial comparisons, rated three similar and could not see the house behind the strip. This is a street-view preference on estimated models. Before accepting any address check the flat projection on 1421 Sunken, uncertain floor count on 1428 Franklin and whether the Shaw fronts form a row. Repeated vents, gables and stark paths remain visible.
-
-## Integration checks
-
-The first Sunken batch installed seven drafts. Adding Franklin and Shaw retained the earlier meshes. Restoring the obscured house changed one shared near mesh and left the other actor untouched. All 15 surviving compiled house meshes were reused byte for byte. These 44 material sections are attached to existing actors. A clean commandlet reload checked the transfer, 207 retained roofs, 2,647 tree trunks and 15 exterior entrances. Eight entrances meet sidewalks and seven open to yards.
-
-The early regional generator placed the occupied floor at the lowest ground sampled under the whole building. The newer [grade fit](../automatic/survey.py) uses 45 frontage samples and extends the foundation separately. The old door bottoms at 1405, 1409 and 1415 Sunken were 1.12, 1.12 and 1.25 m below the terrain. Across the 15 drafts the bottoms of 15 doors and 145 ground-floor windows cleared the modeled terrain in a separate width and depth check. This measures clearance before adding landings. It says nothing about the likeness of the buildings or the condition of the remaining region.
-
-The Windows Development playtest kept all 5,339 spatial actors in the same cells as R8i. The packaged character completed all 15 entrance routes plus seven street extensions in both directions at 1.5 and 4.5 m/s, 44 round trips in total. The six Market Square controls averaged less than 0.01 channel difference out of 255 per view. No GTX benchmark or citywide replacements were part of this trial.
+The old doors at 1405, 1409 and 1415 Sunken sat more than 1 m below grade. The [grade fit](../automatic/survey.py) samples the frontage at 45 points and extends foundations separately. All 15 doors and 145 ground-floor windows in the trial cleared terrain. Check the projection at 1421 Sunken, uncertain floor count at 1428 Franklin and possible row at Shaw before reusing any fit.
 
 ## Recheck locally
 

@@ -2,20 +2,20 @@
 
 Aim for recognition at walking speed. The strongest cues around Market Square were the street slope, gaps between buildings, rooflines, storefront depth and rhythm of openings. Spend the first pass on those relationships.
 
-Use the [task index](practices/README.md) to find a relevant check. For the existing Market Square surroundings, follow the [Context workflow](tools/phase4b/README.md) for editing, staging and installation.
+Find the installed owner in the [city baseline](tools/regional/baseline/README.md#what-lives-in-the-level) and use the [practical guides](practices/README.md) for the relevant checks. The [Context workflow](tools/phase4b/README.md) covers the earlier Market Square surroundings.
 
 ## Building maturity
 
-These four stages track each building independently of project phases such as 4C. Use the [streamed regional level](tools/phase4b/streaming/README.md) to review stage 2 exteriors and individual stage 3 corrections in context. A procedural finish alone says nothing about the observed appearance of a building.
+These four stages track each building independently of project phases such as 4C. Use the [streamed regional level](tools/regional/baseline/README.md) to review stage 2 exteriors and individual stage 3 corrections in context. A procedural finish alone says nothing about the observed appearance of a building.
 
 1. **Editable mass.** Seed the footprint once with a LiDAR height estimate and a stable building ID.
-2. **Procedural exterior.** Use the [offline preview generator](tools/phase4b/procedural/README.md) for simple buildings. [Weight styles and finishes](practices/houses.md) by local frequency and neighboring buildings. Save each choice. Infer roof form and pitch, match roofing to pitch and texture the walls. [Check street access and adjoining walls](practices/footprints.md) before cutting simple recessed doors and windows. Add chimneys or rooftop equipment only where evidence supports them.
+2. **Procedural exterior.** Use an [existing assembly](tools/regional/buildings/README.md) for ordinary buildings. The [original procedural generator](tools/phase4b/procedural/README.md) explains the underlying estimates. [Weight styles and finishes](practices/houses.md) by local frequency and neighboring buildings. Save each choice. Infer roof form and pitch, match roofing to pitch and texture the walls. [Check street access and adjoining walls](practices/footprints.md) before cutting simple recessed doors and windows. Add chimneys or rooftop equipment only where evidence supports them.
 3. **Image corrections.** Use [one Luna Low pass per building](practices/references.md#stage-3-image-trial) to compare the draft with permitted oblique views. Verify identity and roof profile before changing even a color. Preview supported changes, [recheck the entrance](practices/entrances.md) and flag conflicts for review. Preserve manual edits and reliable measurements.
 4. **Detailed exterior.** Refine distinctive features in Blender, including decorative work and reusable library parts. Assemble in Unreal and review from the sidewalk.
 
-Record each property's source, date, permitted use and confidence against the stable ID. Keep changes editable. Apply accepted revisions only to affected parts in the owning scene. Never reseed a block to advance one building.
+Record each property's source, date, permitted use and confidence against the stable ID. Keep changes editable. Apply accepted revisions to affected parts in the owning scene or editable description. Never reseed a block to advance one building.
 
-For a streamed building, identify the near mesh and distant proxy by stable ID. Verify the other members of the batch are unchanged. Review both distances and the handoff between them. Keep the fully loaded comparison intact. Use a [packaged crossing test](practices/transfer.md#check-a-streamed-copy) before changing streaming settings in response to editor pauses.
+For a streamed building, identify the near mesh and distant proxy by stable ID. Verify the other members of the batch are unchanged. Review both distances and the handoff between them. Use a matched view of the previous version for comparison. Use a [packaged crossing test](practices/transfer.md#check-a-streamed-copy) before changing streaming settings in response to editor pauses.
 
 Aim for roughly 80% fidelity in each recreation. Judge it qualitatively by how recognizable and attractive the views are at walking speed. Eventually detail most buildings in the playable area and within 200 m beyond it. Distant buildings can remain procedural.
 
@@ -23,18 +23,20 @@ Aim for roughly 80% fidelity in each recreation. Judge it qualitatively by how r
 
 Check the footprint, neighboring structures and an independent view before assuming a building is a house. Mark uncertain uses as provisional. At 1707 Princess Anne a rectangular footprint and gable suggested a cottage, but the city views showed a brick structure beside a large stack.
 
-**Adopted after the Germania–Progress and Germania–Elm blocks, 19 December 2026.** Start new residential exteriors with the [shared panel kit](tools/phase4b/residential/README.md) (D). Fit the walls, roof and openings to the individual house in Blender. Reuse parts in Unreal and vary the finish by wall. A different paint scheme or a different wall length can use the same mesh.
+**Regional batches.** For ordinary homes use the [supervised production pipeline](tools/regional/buildings/production/pipeline.md). Start from the saved site description, Light assembly and [Lafayette combinations](tools/regional/buildings/combinations/README.md). Change the description and recompile only affected geometry. For a block with a custom recipe, edit its [plan and attachments](tools/regional/blocks/expansion/exteriors.md) instead. Preserve authored buildings and previous exceptions.
+
+**Individually authored buildings.** The [Germania](Art/World/GermaniaPilot/README.md) and [Elm](Art/World/ElmPilot/README.md) blocks use the [shared panel kit](tools/phase4b/residential/README.md) (D). Fit the walls, roof and openings to the individual house in Blender. Reuse parts in Unreal and vary the finish by wall. A different paint scheme or wall length can use the same mesh.
 
 Use a **custom Blender shell with shared inserts** (B) when the kit would distort a characteristic footprint, roof junction, porch or façade. Check the street view and an oblique view before choosing. An extra wing alone is insufficient reason to switch. Preserve the actual outline and entrance side when neighboring houses look alike.
 
-The assembly choice is independent of maturity. A convincing kit assembly can still be a stage 2 estimate. Check [image evidence](practices/references.md) for stage 3. Use the separate review level to check new work before regional integration. Leave existing authored buildings and streamed batches in place until their replacements pass the checks below.
+The assembly choice is independent of maturity. A convincing kit assembly can still be a stage 2 estimate. Check [image evidence](practices/references.md) for stage 3. Compare the proposed change in context before integration. Leave existing authored buildings and streamed batches in place until their replacements pass the checks below.
 
 ### Residential block process
 
 1. **Map the whole block first.** Identify every source ID, including small attached parts, existing replacements and open sites. Assign each to an owner. Record the evidence and uncertainty for changes to that inventory. Compare dated views, ground levels and roof returns. Missing older returns on new construction leave the height uncertain.
 2. **Test one representative house.** Check the plan, floor setbacks, ridge direction, entrances, party walls and grade before repeating a base. The [Elm example](Art/World/ElmPilot/README.md) shares a plan across 16 houses with seven frontage designs. Use a separate shell if the fit fails. Check both ends of an attached row and sightlines between rows.
-3. **Save each exterior once.** Assign one writer per Blender scene. Give each copy its own building and placement IDs, pivot and orientation. Keep shared parts reusable and fit openings, decks, thresholds, paint and roof variants per site. Save the evidence and variant in the block index or linked recipe. Edit that house in Blender thereafter. Rebuild only affected outputs.
-4. **Stage against the installed world.** In a copy, preserve other occupants of each streaming batch, including earlier blocks. Replace the relevant geometry at both distances. Instance matching visible parts. Group static solids in a hidden collision mesh per owning actor and assembly, loaded with the visuals. Keep interactive parts and parts requiring distinct hit or surface information separate. Rebuild collision for solid shape or placement changes. Paint alone leaves collision intact.
+3. **Edit the owning source.** For production batches preserve the complete set of active groups and their IDs. For a Blender assembly assign one writer per scene. Give each copy its own building and placement IDs, pivot and orientation. Keep shared parts reusable and fit openings, decks, thresholds, paint and roof variants per site. Save the evidence and variant in the block index or linked recipe. Keep manual Blender edits in that scene. Rebuild only affected outputs.
+4. **Stage against the installed world.** Preserve other occupants of each streaming batch, including earlier blocks. Replace the relevant geometry at both distances. Instance matching visible parts. Group static solids in a hidden collision mesh per owning actor and assembly, loaded with the visuals. Keep interactive parts and parts requiring distinct hit or surface information separate. Rebuild collision for solid shape or placement changes. Paint alone leaves collision intact.
 5. **Review and install together.** Compare matched street, side, rear and distant views. Check [approaches and sideways contact](practices/transfer.md), both sides of cell boundaries and departure and return. Have an independent reviewer check technical correctness, fidelity and artistic quality. Resolve findings with the author. Promote the approved sources, materials, actors, collision and distant proxies together. Reopen the installed level, repeat the checks including MS01–MS06, and confirm protected assets are unchanged. Keep review evidence local.
 
 Record [effort per accepted building](practices/budget.md), distinct parts and reused placements separately. Repetition on a townhouse row can make an entire block cheaper per house. Measure mixed streets separately before projecting a regional cost.
@@ -47,7 +49,7 @@ Record [effort per accepted building](practices/budget.md), distinct parts and r
 
 ## Author a Phase 4C block in Blender
 
-The [offline pipeline](tools/phase4c/PIPELINE.md) produces rough geometry. A [small Blender and Unreal trial](tools/phase4handoff/README.md) verified the editing workflow. See [Phase 4C](PHASE_4C.md) for the remaining production work.
+The [offline pipeline](tools/phase4c/PIPELINE.md) produces rough geography for the [Blender handoff](tools/phase4handoff/README.md). Use this process when creating an editable block. For an already installed site, follow the [owner's export method](tools/regional/baseline/README.md#what-lives-in-the-level).
 
 Use the initial greybox to establish geography, rough building volumes and clear routes. Treat canopy patches as an estimate of cover. Check ordinary roads against the terrain and separate decks where crossings require it. Save individual tree locations, sidewalk finishes and architectural detail for the block pass.
 
@@ -68,11 +70,11 @@ Keep the source footprint ID as the parent. Give supported divisions stable loca
 
 ## Publish to Unreal
 
-For a new streamed replacement, identify every affected batch in the [streaming guide](tools/phase4b/streaming/README.md#elm). Register the approved geometry and group checks in [`CUSTOM`](tools/phase4b/streaming/regional.py) and make sure [stock generation](tools/phase4b/streaming/build.py) cannot overwrite it. Rehearse recovery in a copy. The starter house exporter only writes a transfer file.
+Start from the [integrated model](tools/regional/baseline/README.md#how-the-block-previews-fit-together) and confirm the full set of owners before replacing a mesh. Use the [neighborhood exporter](tools/regional/buildings/production/pipeline.md) for the residential batches. For the earlier [Elm-style streamed replacements](tools/phase4b/streaming/README.md#elm), register the reviewed geometry and group checks in [`CUSTOM`](tools/phase4b/streaming/regional.py) so that [stock generation](tools/phase4b/streaming/build.py) cannot overwrite them. Check recovery before publishing. The starter house exporter alone only writes a transfer file.
 
 Batch compatible static sections within an assembly at export, keeping the Blender objects editable. Split by collision policy even where materials match. Test thin surfaces from both sides, especially barrier collision and visible deck undersides. Instance repeated meshes with matching materials and collision. Keep interactive parts such as swinging doors separate with their own pivots and IDs.
 
-Track dependencies from each ID to its meshes, materials and output batches. A moved window changes its placement or containing batch. A shared mesh edit updates the mesh and any batches that embed it. Rebuild only affected outputs in the separate world. Stop on conflicting manual edits. Repeat the import and verify that unchanged packages, hand-authored actors and Market Square Main stay intact.
+Track dependencies from each ID to its meshes, materials and output batches. A moved window changes its placement or containing batch. A shared mesh edit updates the mesh and any batches that embed it. Rebuild only affected outputs. Stop on conflicting manual edits. Repeat the import and verify that unchanged packages, hand-authored actors and Market Square Main stay intact.
 
 ## Integrate and review
 
@@ -101,3 +103,10 @@ python tools/phase3l/build.py --only Caroline_03
 ```
 
 The last two commands write separate JSON transfers and statistics under `Saved/phase3m1/detail/`. They leave the full block transfer and Unreal maps alone. Run `python tools/phase3l/build.py` without flags when the assemblies are ready to combine. Use the [street recipe](tools/phase3m/README.md) for the perimeter.
+
+### Market Square rebuild order
+
+- For a full recreation, generate the site with `python tools/phase3f/square.py` and `python tools/phase3k/block.py` before the [building](tools/phase3l/build.py) and [site detail](tools/phase3l/site_detail.py) transfers. They write local files under `Saved/`. The [Caroline Street pilot](Art/Phase3B/README.md) documents the earlier individual façade.
+- The street importer uses the 3M1 template and builds the 3M4 level. Shared street meshes affect Main. Other 3M4 actor changes require explicit integration.
+- After a street import, stop Play, save your work and run [import_main.py](tools/unreal/import_main.py) via **Execute Python Script**. On an existing Main it can migrate and save ground collision, then checks the shared meshes and sky sequences.
+- When creating Main from 3M4, the importer binds new day and weather sequences to that level’s lights. If rebuilding sky assets from scratch, first run `python tools/phase3n/clouds.py` with NumPy and Pillow.

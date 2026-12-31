@@ -8,7 +8,7 @@ For the [first neighborhood](Core/README.md) set `$env:FRED_NEIGHBORHOOD = 'R12B
 
 ## R12A engineering sample
 
-Run [inventory.py](inventory.py) from the project root with desktop Python 3.12 and the existing [M9](../rehearsal/README.md) and [R11](../r11/README.md) local sources. These commands reproduce three small engineering samples without consulting imagery or fitting a model. Sunken and Franklin exercise different families in the same regional mesh. Shaw samples the outer ring.
+Run [inventory.py](inventory.py) from the project root with desktop Python 3.12 and the existing [M9](../combinations/README.md#running-the-trial-again) and [R11](../r11/README.md) local sources. These commands reproduce three small engineering samples without consulting imagery or fitting a model. Sunken and Franklin exercise different families in the same regional mesh. Shaw samples the outer ring.
 
 ```powershell
 $i = "tools/regional/buildings/production/inventory.py"

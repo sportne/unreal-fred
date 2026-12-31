@@ -1,54 +1,75 @@
-# Shared façades on unseen buildings · 27 December 2026
+# Shared façades and roof forms
 
-**Offline pilot.** The shared designs improved the look of eight fronts. The evidence for closer resemblance was weaker. Keep the recipes available for further trials. The level, existing assets and adoption decisions are unchanged.
+Three offline Blender studies based on the [Manhattan method](../../rollout/city-recreations-2026-12.md#what-to-borrow-from-manhattan) from 27 December 2026 used the R9 kit. Treat the twelve test sites as development examples. The initial [selection](sample.py) took six eligible residential and six commercial leads from the R11 inventory. Six earlier candidates failed terrain, roof, access or overlap checks, and 407 William also appeared in a Phase 4B study.
 
 ## What transferred
-
-We adapted the [Manhattan study](../../rollout/city-recreations-2026-12.md#what-to-borrow-from-manhattan) to the existing R9 kit. Two agents compared detailed work with inexpensive versions, wrote adjustable assemblies, and replayed them on the examples. This is one round of explicitly written rules. No model training, new stock meshes or external art was involved.
 
 - [House examples](house_examples.py) include the hand fits at 207 Amelia and 1100 Caroline, plus the directed studies at 1106 and 704 Princess Anne and 1702 Charles. [houses.py](houses.py) groups windows, sizes shutters, chooses hood and porch spans and adjusts posts, piers, eaves and gable trim.
 - [Shop examples](shop_examples.py) use our 3L Jewel Box, Raven Hi Fi, William Street deli, Oldies But Goodies and Court of Shoppes. Their inexpensive counterparts use level walls matched by width. [shops.py](shops.py) cuts a wall for display bays, cases, transoms, fascia and an entrance. Returns can be square, stepped, angled, nearly flush or arranged around a central display. One doorway is functional in the design. Lettering and merchandise stayed specific to the originals.
 
-[Selection](sample.py) started from 2,648 priority IDs. It excluded known previous trial IDs, parent and address overlap, catalogued imagery links and protected buildings. We set the order for 30 residential and 30 commercial candidates in advance. Commercial leads included offices and corridor proxies. The first six eligible in each group spanned four tiles, with estimated widths of 6–34 m. This tests ordinary fronts with usable addresses and street approaches. It cannot predict citywide coverage.
+Refresh texture scale on every resized wall strip and reveal. At Court of Shoppes a strip inherited the original wall mapping. Keep intentionally fitted sign panels separate.
 
-The first 18 leads included six that R11 could not fit. Three lacked usable terrain samples, one had weak roof support, one lacked a clear graded entrance and one overlapped a neighbor. We replaced them in order before the comparison. Both arms had the same access to neighboring terrain tiles in [sites.py](sites.py). No ineligible site was promoted.
+[pilot.py](pilot.py) used hand-coded cues from 32 city views. Both reviewers favored the shared designs on eight fronts and each preferred four for resemblance to the notes. The four changed shops all used a 1.16 m angled recess. At 301 Lafayette an awning conflicted with display openings. Evidence at 2105 Princess Anne did not justify a shopfront. Both versions missed the dormers at 1718 College and the upper floor at [400 Princess Anne](https://www.fredericksburgva.gov/DocumentCenter/View/25922/08222023?bidId=#page=106).
 
-A Luna Low observer identified the 12 from map pins, recorded 32 distinct city obliques and left unseen features uncertain. Seven fronts were partly obscured. The lead translated those notes into a few categorical cues before the test. [pilot.py](pilot.py) froze the evidence, sample, common R11 drafts, code and kit. Both arms share the outline, storeys, roof, existing approach and observations. R11 had its display, broad porch and canopy rules. For small covers with no measured span, the pilot estimates dimensions from the door and wall, using the existing porch machinery where suitable. This compares automatic defaults. An artist could supply those dimensions to R11.
+## Design range
 
-## Results on the 12 unseen sites
+Pilot 2 varied [storeys](../manhattan2/storeys.py), [roof profiles](../manhattan2/roof_forms.py) and [shop entrances](../manhattan2/storefronts.py). See the [floor](../manhattan2/floor_examples.json) and [roof](../manhattan2/roof_examples.json) examples. All [14 shop designs](../manhattan2/storefront_examples.json) fit a 12 m wall with flush, square, splayed, stepped or island entries. Paired displays still share one checked approach. The long wall at 422 William lacks documented side entrances.
 
-Two independent reviewers judged appearance first, then resemblance to the same written observations, using separately shuffled A/B pairs. The reference check cannot establish an exact photographic match.
+[House studies](../manhattan2/house_study.py) use a common 9 × 12 m plot, flat ground and synthetic roof samples. A separate width test put the door in each of three bays on 6.5, 8 and 11.5 m fronts. All 45 drafts could be assembled. Of those, 33 kept every requested feature.
 
-| Review | Shared preferred for appearance | Shared preferred for resemblance | R11 preferred on either question |
-| --- | ---: | ---: | ---: |
-| Claude Opus 5.6 High, front | 8 | 4 | 0 |
-| Astra Low, front and oblique | 8 | 4 | 0 |
+| House source | 6.5 m | 8 m | 11.5 m | Limiting detail |
+| --- | ---: | ---: | ---: | --- |
+| Foursquare | 0/3 | 3/3 | 3/3 | Porch, shutters and dormer |
+| Front gable | 0/3 | 0/3 | 3/3 | Attic pair, then porch |
+| Side gable bungalow | 3/3 | 3/3 | 3/3 | None in this test |
+| Brick bungalow | 0/3 | 3/3 | 3/3 | Grouped dormer |
+| Cape Cod Revival | 3/3 | 3/3 | 3/3 | None in this test |
 
-Every remaining vote was a tie. Both chose the same eight for appearance and agreed on resemblance gains at 521 Willis, 1718 College and 407 William. Only the front reviewer favored the resemblance at 400 Princess Anne, only the two-view reviewer at 710 Littlepage.
+## Narrow houses
 
-- Six houses changed. A short porch at 521 Willis and the hood at 1718 College helped. A hood at 517 Willis is plausible but unconfirmed. Two small trim changes made little visible difference.
-- Four shops changed. **All four used the same angled entrance** with a 1.16 m setback. The other layouts worked on studied examples. None was independently demonstrated on these unseen sites. The shared design at 407 William makes the business easier to spot, but leaves a shadowed doorway and uncertain tenant width.
-- Two sites kept R11 and counted as ties. At 301 Lafayette an awning conflicted with display openings. At 2105 Princess Anne the evidence did not justify a shopfront.
-- The inherited box still limits recognition. Both versions miss the dormers and steep gables at 1718 College and the second floor of [400 Princess Anne](https://www.fredericksburgva.gov/DocumentCenter/View/25922/08222023?bidId=#page=106). Prioritize well-supported storeys, main roof shape and entrance type before adding further trim.
+Pilot 3 used [14 local examples](../manhattan3/local_examples.json), including seven fronts under 7 m. Both reviewers preferred all six directly comparable fits. The houses helped shape the rules. All 45 width and door combinations above retained their features, but a 5.2 m hip still failed dormer clearance. Keep the aligned bays at 315 Princess Anne, the hip porch at 2101 Fall Hill and the earlier shed canopy at 1718 College. At 521 Willis the smaller hip partly obscures the door from an angle.
 
-| Group | R11 triangles | Shared triangles | R11 part placements | Shared part placements |
-| --- | ---: | ---: | ---: | ---: |
-| Six houses | 15,876 | 16,584 | 513 | 534 |
-| Six commercial leads | 19,542 | 20,784 | 482 | 733 |
-| Total | 35,418 | 37,368 (+5.5%) | 995 | 1,267 (+27.3%) |
+[The generator](../manhattan3/pilot3.py) uses [opening rules](../manhattan3/narrow_examples.json) and [porch forms](../manhattan3/porch_shapes.json). It lays out openings per floor, fits the roof, checks supports and applies small details. On a confirmed porch it may borrow a compatible roof, support style, rail or bracket from a similar local example. It never borrows a door position. Ambiguous entrances stay put. Site conflicts keep the previous draft.
 
-The shops account for 251 of the 272 additional placements. Unreal can group repeated parts, so placement counts alone cannot predict draw calls or frame rate.
-
-The paired run repeated identically apart from elapsed time. All 25 development tests and 187 R11 tests passed. [Blender renders](render.py) used matched cameras, shared surfaces and light. Additional eye-height pairs included existing regional neighbors on Willis and William. A five-second pass at 521 Willis showed the post crossing the center of the door for about half a second from the side and clearing on approach. Blank neighboring masses and omitted vegetation limit that check. No Unreal installation, collision or frame rate measurement was part of the test.
-
-## Time and tokens
-
-The two rule writers used about 346,000 fresh input plus output tokens combined. This excludes the original artwork. Aerial observation used 207,123 more for the twelve sites, about 17,260 each. Direct application to the prepared drafts took 0.85 s total with no model calls, excluding research, translation, base fitting, rendering and review. The pilot did not time a manual alternative. The cost per finished building and break-even point remain unknown.
-
-At the final gallery check (16:56 UTC), Codex session counters for the lead and seven workers recorded 1,100,418 fresh input and 181,345 output tokens, including the work above. They separately reported 85,037,524 cached input tokens across repeated calls. The rounded weekly meter went from 12% to 14% used. Claude review added 24,847 input, cache-write and output tokens plus 29,641 cache reads. These are session measurements, including setup, design and review. They should not be multiplied by the number of buildings in the city.
+Two documented doors moved on the source houses. At 513 Caroline the projected approach reached the R2 brick sidewalk on the adjoining tile. At 1513 Prince Edward it reached asphalt with an 8 cm step and a steep shoulder. [The terrain screen](../manhattan3/apron.py) measured a 23% maximum grade on the sampled approach. Check it in context before installing anything. The observed gambrel at 1513 and hip at 1615 Charles remain unresolved. Repeated doors, flat siding and blank side walls still limit variety.
 
 ## Local verification
 
+**Pilot 1**
+
 From the repository root with the R11 caches, grade reads, stock exports and current pilot inputs available, run `python -B -m unittest discover -s tools/regional/buildings/manhattan` and `python -B tools/regional/buildings/manhattan/pilot.py test`. The second command checks the original lock and compares the replay to the first result. Run Blender in background as in [render.py](render.py). For a new study use a new selection and fresh observations before freezing it. The current study's local evidence, scene drafts and gallery are temporary.
 
+**Pilot 2**
+
+Run from the project root with the local R9, R11 and Pilot 1 screening data available. Review drafts and renders under `Saved/regional-rollout/Manhattan2` and the local gallery under `docs/regional-rollout/Manhattan2` are temporary.
+
+```powershell
+$p = "tools/regional/buildings/manhattan2"
+python -B "$p/compare.py" pin
+python -B "$p/compare.py" run
+python -B "$p/compare.py" verify
+python -B "$p/range_study.py" displays sources sampler
+python -B "$p/house_study.py" --widths
+python -B -m unittest discover -s "$p"
+```
+
+[views.py](../manhattan2/views.py) renders the same camera and light for each comparison. Run it from an empty background Blender session. The shop study uses the shared wall to determine framing even with projecting awnings.
+
+**Pilot 3** uses the R2 surface readbacks, R3 grades, R9 kit, R11 fits and earlier pilot data.
+
+```powershell
+$p = 'tools/regional/buildings/manhattan3'
+python -B -m unittest discover -s $p
+python -B "$p/replay.py" verify
+python -B "$p/study.py"
+```
+
+For a fresh run with those inputs, use `pin`, `prepare` and `run` in that order before `verify`. [render3.py](../manhattan3/render3.py) draws matched Blender views, for example `blender --background --factory-startup --python "$p/render3.py" -- extra front angle entry roof`. This comparison needs no additional Unreal project.
+
+## Sources
+
 **Provenance.** VGIN Q4 2026 footprints and Q3 road centerlines (CC0), public-domain USGS 3DEP Northern Virginia survey 2 (27 December 2022), US NAD address hints (30 September 2026) and local screening hints from Overture Places (18 November 2026 release). City obliques from February 2025 and January–March 2026 were viewed privately on 27 December 2026. No viewer imagery or business listings entered the build. Earlier 3L models use the project's [source notes](../../../../data/README.md).
+
+The five illustrative housing forms draw on the city’s [Historic District Survey](https://www.fredericksburgva.gov/DocumentCenter/View/1282/Historic-District-Survey?bidId=), figures 154, 155, 160, 161 and 163 on printed pages 125–130. Historic appearance is a design cue. No outside images or textures are distributed with the study.
+
+[Local example records](../manhattan3/local_examples.json) document individual dates, uncertainty and reuse. Retain descriptions and original geometry only.

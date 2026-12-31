@@ -14,21 +14,13 @@ The [exterior study](buildings.md) uses the William Pilot meshes. It keeps the c
 
 ## Review
 
-The first capture led to a continuous walkway in front of four Charles court doors, eight dormers facing the court, better crossing landings and revised cameras. The independent technical reviewer checked all 41 camera pairs, 56 entrance panels, the pitched glazing and the adjoining buildings. Opus 5.6 at high effort preferred the preview on all 32 district views, the shared bank crossing and the skyline from MS04. Seven neighboring or Market Square views tied. The reviewer saw shuffled pairs and written reference notes.
+The installed design keeps a continuous walkway at the four Charles court doors and turns eight dormers toward the court. The hip roof at 300 William uses sage panels and zinc seams. The shrub stems reached the turf even when they appeared to float. A low mulch bed helped ground them in street views.
 
-The review caught a stone finish assigned to the hip roof of 300 William and a shrub group that looked suspended in the air. The team gave the roof sage panels and zinc seams. The shrub stems reached the turf, but a low mulch bed makes their grounding easier to see. A second blind comparison of nine views against the first preview favored the corrections in seven and tied two. The bed grounds the shrubs from across the street. The green matches the written observations better, although it is bright in aerial views. Sunlight catches the seams above the Market Square steps. Check for shimmer in motion before installation.
-
-A fine line remains at the edge of the William asphalt. The return closes the gap. George’s light roofs, opaque shop panels on Charles and plain rear walls are visible limitations. Walking collision, streaming and incremental frame cost remain open for integration.
-
-## Cost
-
-On 29 December 2026 from 01:40 to 02:17 UTC the shared Codex weekly reading went from 6% to 8% used. This gives roughly 0.125 weekly points per previewed building including street, planting, coordination, corrections and review. The residential target is 0.10 per completed building. The meter rounds to whole points, may include other activity and excludes later installation.
-
-Across the three downtown studies, uncached input plus output for the building workers fell from 37,661 per building (11 buildings) to 18,081 (12) to 10,774 (16). The latest building worker used 172,380 tokens. All Codex work used 798,610 uncached input and 119,231 output. Separately, the Opus reviews used 60,907 new input and 6,844 output. The earlier Hanover interval also contained a GTX benchmark. The separate [accounting notes](../../../../practices/budget.md) explain the counts.
+Check reflections on the seams from the Market Square steps and the fine line at the William asphalt edge. The green roof can look bright from above. The pale roofs on George, opaque shop panels on Charles and plain rear walls remain estimates. See [integrated walking checks](../../baseline/README.md#block-integration-checks) and [effort across downtown](../README.md#effort-across-downtown).
 
 ## Local checks
 
-Run from the project root with the local C1 publication, grade data, regional inventory and verified city playtest. Use a fresh run name and an empty gallery destination.
+The original trial ran from the project root with the local C1 publication, grade data, regional inventory and the verified pre-expansion city playtest. Use a fresh run name and an empty gallery destination.
 
 ```powershell
 python -B tools/regional/blocks/charles/building_check.py

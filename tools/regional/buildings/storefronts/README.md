@@ -1,22 +1,8 @@
 # Two recessed storefronts
 
-**Milestones 1 and 2 · 27 December 2026.** Both [development sites](../catalog/README.md) use one generator. A change to a shop description reaches the floor outlines, wall openings, entrance checks and both versions of the model. The site records and architectural choices still required interpretation. This Blender study left the working Unreal region and Market Square unchanged.
+27 December 2026 · [Development catalog](../catalog/README.md) · [Ten-site transfer](../transfer/README.md)
 
-## Results
-
-| Triangles, including repeated parts | R11 | Light | Detailed | Light reduction vs Detailed |
-| --- | ---: | ---: | ---: | ---: |
-| 1216 Caroline | 1,998 | 2,789 | 5,141 | 46% |
-| 415 William | 3,006 | 3,495 | 10,751 | 67% |
-| Both | 5,004 | 6,284 | 15,892 | 60% |
-
-R11 uses the earlier reference-assisted placements. The new versions also benefit from better evidence. Compare **Light against Detailed** to isolate the effect of ornament. Cameras, lighting, grade and surrounding masses match across all three versions. Each has a front view, two sidewalk approaches, a close entrance view and a roof view. Light places 344 parts across the pair and Detailed places 481. We have no Unreal timing or collision result from this study.
-
-An independent Astra reviewer ranked shuffled images before seeing the references, then checked resemblance. Detailed won both sites, followed by Light, then R11. The pair of blue doors, continuous transom and shuttered windows at Caroline and the four-bay upper rows and distinct entrances at William carried most of the improvement. Louver shadows and paneled bases helped up close. The new versions nearly tied for resemblance at William. After review we softened the display reflections and lightened the William shop door. The reviewer confirmed the door read better and kept both rankings. Glass still looks uniform, Caroline's brick and shutters look light, and the rear walls are plain.
-
-**Recommendation.** Test Light on unfamiliar shops first. Use Detailed where the sidewalk brings the viewer close enough to see the trim. These two sites helped develop the controls, so the comparison cannot establish how well they transfer.
-
-**Development effort.** Over about 38 minutes the coordinator and five Astra agents recorded 1.08 million new input tokens and 168,000 output tokens, excluding 84.51 million cached inputs. The rounded weekly meter went from 24% to 26% used. About 930,000 uncached tokens went into the first 21 minutes, including initial review. A further 318,000 covered revisions, verification, documentation and the gallery. Those tasks overlapped. Preparing a new record still takes judgment, but rebuilding the four new models from the two prepared records took a median 43 ms in 20 local trials, excluding renders.
+**Start with Light for street views.** In the two Blender examples the reviewer preferred Detailed for its louvers and panel bases up close. Light reused the layout with 60% fewer triangles. The examples informed the controls. These checks leave Unreal collision and timing open.
 
 ## What carries over
 
@@ -28,7 +14,7 @@ An independent Astra reviewer ranked shuffled images before seeing the reference
 
 **415 William.** The [17 March 2026 oblique](../vision/aerial_sources.json) shows the left door and upper rows. A tree hides part of the shop. Use [DHR figure 69 and the 2024 listing](../r11/frontage_sources.md) as supporting evidence. The second entrance, its 1.42 m recess, colors and precise rear roof breaks are interpretations. The two approaches have different steps. The historic canopy was omitted. All imagery was for reference only. No source images became materials or project assets.
 
-**Site checks.** The ground outlines retain over 99.9% intersection over union with the VGIN 2026 Q4 plans (CC0). All three approaches reach the original sidewalk mesh. Compared against the same 27 December 2022 USGS 3DEP returns used for fitting (flight 2, public domain), median absolute roof height differences fell from 0.20 to 0.05 m at Caroline and 2.92 to 0.12 m at William. More than 12 m behind the front, William improved from 4.41 to 0.25 m, but the 90th percentile still reached 3.09 m. Caroline's rear 90th percentile rose slightly from 2.43 to 2.47 m across 34 returns. Treat the rear shapes as approximate.
+The three paths reached the original sidewalk mesh. Ground outlines overlapped the VGIN 2026 Q4 plans (CC0) by over 99.9% intersection over union. Rear shapes remain approximate even after fitting to USGS 3DEP flight 2 returns (27 December 2022, public domain).
 
 ## Run locally
 

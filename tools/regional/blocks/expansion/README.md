@@ -2,7 +2,7 @@
 
 **R13 and R16 · December 28–29, 2026.** The [installed city](../../baseline/README.md#how-the-block-previews-fit-together) now includes these 271 areas with their final furniture and foliage. The studies below describe the earlier previews, when each group of blocks replaced selected actors in memory. The individually accepted residential count is unchanged.
 
-The temporary atlas showed the group being tested and any explicitly included neighbors. The opposite side of a street could show the earlier city. The combined level renders both sides from the saved assets. Market Square views are controls.
+For the three blocks at the square and the four adjoining ones, see [Caroline and Sophia](../README.md), [Hanover](../hanover/README.md) and [Charles](../charles/README.md). The [baseline](../../baseline/README.md) combines both sides of the streets. The earlier atlas showed one group at a time and could leave the opposite side unchanged.
 
 The atlas can show additions per area and link to the current street inventory. Supply `--inventory docs/regional-rollout/Blocks/street-additions.csv` when publishing with the optional CSV. Count unique placements once, even if two cameras or two runs show them. A flowering crown belongs to its tree. A low plant may be a hedge section or grass clump. The count excludes retained trees and fixtures. A zero beside a wooded site can mean its existing canopy was adequate.
 
@@ -75,10 +75,10 @@ The observations come from winter and spring 2026 obliques in the [Fredericksbur
 ## How the comparison works
 
 - Follow [the exterior notes](exteriors.md) for facade, roof and opening checks. A block uses its own signed street links. Keep assets already owned by an accepted batch and avoid counting a shed, wing or extra address as another house.
-- Street and planting passes share walk, path, drive and entrance masks. Always inspect parking, door approaches, corners and roof joins together from the sidewalk. Check the full group again where one original batch or street spans several blocks.
+- [Street surfaces](streets.md) and planting share walk, path, drive and entrance masks. Always inspect parking, door approaches, corners and roof joins together from the sidewalk. Check the full group again where one original batch or street spans several blocks.
 - The art reviewer sees mixed left and right positions and a written brief. Preference measures improvement over the other view. It cannot establish the accuracy of individual details. Surface flags, skewed roofs, garden shapes, foundation gaps and balcony access need a second look in context.
 
-From the project root, use a new temporary run name. For example, use the following to compare the Washington group with the same cameras.
+The original preview workflow required the earlier city and its local source transfers. With those inputs, use a new temporary run name from the project root. The Washington group used the following commands.
 
     python -B tools/regional/blocks/expansion/pair.py wash --blocks AH,AI,AJ,AK,AL
     python -B tools/regional/blocks/expansion/gallery.py AH,AI,AJ,AK,AL:wash:wash --edition 90
@@ -105,7 +105,7 @@ Open lawns, sports fields, memorials, working yards and woods can already have t
 
 At Marye Street the taller timber poles competed with the small porch fronts, so we kept the original lanterns on both sides. Two lamps on Amelia close gaps of 36 m and 42 m. Moving the visitor center seat and bin onto grass leaves the full widths of the two walks open, 3.73 m at the seat and 2.82 m at the bin. On GZ and HB we kept the original grass texture after the art review favored it in all four views. On JA, older ground data marks some current lawn as paving. Only the two patches with grass across their full extent use the regional material.
 
-**Integration check.** In the [packaged game](../../baseline/README.md#expanded-city--29-december-2026) the character crossed the visitor parking aisle and the apartment lot at IGBend. Both approaches at 2316723 reached the closed façade. The short porch approach at CQPorch still crosses lawn and the bank at BMBridge is still steep. Watch paving seams at the station and along George Street. The earlier furniture survey estimated clearances from object sizes. The sampled walks do not cover every approach or a moving bicycle.
+**Integration check.** In the [packaged game](../../baseline/README.md#block-integration-checks) the character crossed the visitor parking aisle and the apartment lot at IGBend. Both approaches at 2316723 reached the closed façade. The short porch approach at CQPorch still crosses lawn and the bank at BMBridge is still steep. Watch paving seams at the station and along George Street. The earlier furniture survey estimated clearances from object sizes. The sampled walks do not cover every approach or a moving bicycle.
 
 Run the same cameras twice to isolate the street changes. The first command shows the block preview. The second adds the [fixtures](furnish.json), [planting](enrich.json), [lawn finishes](lawn_edge.py) and [park furniture and pool enclosure](amenities.py). Add `--check` to prepare a scene without launching the game.
 

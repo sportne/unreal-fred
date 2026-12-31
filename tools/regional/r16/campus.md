@@ -17,3 +17,7 @@ The 68 alignments and the Ball Circle adjustment add 14,757 m² of horizontal co
 An eighth probe passes the eastern tree well on Ball Circle. A tapered 6 m extension widens the narrow side from 0.90 to 1.44 m, adding 1.62 m² of brick. This is an estimated connection. It starts flush with the older brick and rises by 8 mm across the extension. Both surfaces follow the same UV origin. The path leaves the tree and its well intact.
 
 About 204 m² of the new surface has a gradient over 35%. The steepest brick face is at the Link approach (54%) and the steepest slab is by the US 1 tower (46%). These are local steepest directions, including crossfall. The walk follows the existing grades without grading banks or adding steps. No accessible route is implied.
+
+## Alvey Drive
+
+The earlier [C3 correction](../../phase4handoff/ue_c3_install.py) raised the underside of `C320` canopy `canopy:-78:22` without moving its top. Modeled minimum clearance went from 0.21 m to 2.96 m. For vehicle work, check the saved underside and collision against the vehicle envelope on the actual road profile. The earlier walking tests do not establish vehicle clearance.

@@ -6,15 +6,9 @@ Run `python -B tools/regional/playtest.py play --city --gtx` from the project ro
 
 The GTX launch sets `fred.Woodland 1` after the renderer settings. Beyond 1 km, groups of larger crowns replace individual trees in dense woods. The overlap at the transition is about 31 m. From above, the trees can appear to grow as you climb and patches of ground can become visible. Use native city play for the original canopy. Ground rendering stays unchanged.
 
-In the [GTX comparison](gtx/HORIZON.md), grouping saved 0.88 ms per frame on two moving views. Lafayette rose from 66.96 to 71.15 FPS and Glide from 66.52 to 70.65 FPS, about 6% on each. The [packaged city check](gtx/HORIZON.md#packaged-city-check) measured 66.99 → 70.91 FPS (+5.84%) across those two flights, with longer 99th-percentile frames on both. The one-time setup took 447–451 ms outside scoring.
+The [packaged check](../horizon/README.md#packaged-city-check) measured 66.99 → 70.91 FPS across Lafayette and Glide. Both 99th percentiles got slower. Setup added 447–451 ms outside scoring.
 
 In a Development game, run `Fred.Woodland.Status` after startup and look for `enabled=1 ok=1` in the log. The full and paced GTX launcher benchmarks check this during warm-up. The standalone canopy and horizon experiments still start with the original trees so each experiment can control its own comparison.
-
-## Earlier full-city result before woodland grouping
-
-**80.62 FPS** on game `38a1a3851fe77d73`. The first full test with this profile was 80.03 FPS. The earlier city at native input was 53.10 FPS. The final run averaged 12.40 ms per frame, leaving 4.26 ms on average before the 60 FPS budget. Reserve varies by route. The four walks averaged 87.17 FPS and Market Square 95.47, but the skyline averaged 68.36 and Lafayette 65.71. The test predates moving crowds, vehicles and wildlife.
-
-The 39 core launches included 14,116 frames. Of these, 1,983 missed 70 FPS and 670 missed 60 FPS. The 95th percentile took 16.48 ms and the 99th took 21.00 ms. Seven long waits in the accelerated flight account for 2.36 seconds, with a worst frame of 510 ms. The [full results](gtx/RENDERER.md) include those waits. Use the separate paced run below to gauge actual travel.
 
 ## What the option changes
 
@@ -35,10 +29,27 @@ For each winning candidate, test nearby settings against the same control. Retur
 | 80% input, flicker analysis off, both effects | 81.32 | 16.31 | 11.46 | 3.35 |
 | 80% input, older-frame recovery also off | 83.40 | 15.82 | 11.10 | 3.13 |
 
-This 48.7% improvement isolates the launcher on one game. The [full suite](gtx/RENDERER.md#final-city-across-the-full-day) compares the actual city updates together. The [renderer tests](gtx/RENDERER.md) include alternatives and the command lines. Walks, the six square views and the moving flight are subsets of the daytime core. Nine outward viewpoints are measured separately. Compute FPS as total scored frames divided by elapsed seconds, retaining slow frames.
+This 48.7% improvement isolates the settings on one bridge build. The short test weights MS01–MS06, Skyline, RiverBend and Lafayette heavily. At 80% input disabling flicker analysis saved about 1 ms of TSR time. The smaller gain from disabling resurrection was close to control variation. Check the actual shader path. UE 5.9 forces resurrection with flicker detection, and both features on the 16-bit path. These tests used D3D11 SM5 with 32-bit arithmetic.
+
+The [full city suite](gtx/README.md) averaged **80.62 FPS** before grouped woodland on build `38a1a3851fe77d73`. Of 14,116 core frames, 1,983 missed 70 FPS and 670 missed 60 FPS. Skyline, Glide and Lafayette each averaged less than 70. Seven accelerated-flight stalls consumed 2.36 seconds with a worst frame of 510 ms. The later woodland check covered only two flights.
 
 ## What a player might see
 
 A blind review of twelve 60 Hz crop pairs found eight ties and four slight preferences for native edges or lettering. Another test captured 64 consecutive frames of the William Street turn and 32 over Lafayette per profile, keeping the launcher’s normal motion blur. Independent review of nine three-frame comparisons, including the strongest temporal differences, found seven ties. Native gave one sign cleaner lettering and preserved shallow stone relief and thin parking lines better. Both profiles blur detail during a rapid turn. A separate comparison of twelve final stills, including MS01–06, tied at side-by-side size. Recheck fine detail in motion when changing the sky, adding moving actors or changing post-processing.
 
-The [90 m/s comparison](gtx/RENDERER.md#fast-at-real-time-speed) separates streaming from rendering. The benchmark advances 3 m per frame uncapped, over 210 m/s on the wall clock in the winning profile. Scored world loads can stall for several tenths of a second. Two 30 Hz paced laps traversed the same path at 90 m/s without an on-route synchronous flush. The initial teleport still took about 1.28 s. A paced run tests streaming at that speed and cannot establish a 60 or 70 FPS result. Recheck traversal at the intended vehicle speed as more content is added.
+## Fast at real-time speed
+
+On the bridge revision the uncapped benchmark advanced 3 m per frame, over 210 m/s on the wall clock. Four synchronous World Partition flushes cost 1.212 s on the first scored lap. They remain in the timings. Removing fixed-step simulation and setting `t.MaxFPS 30` allowed two laps at 90 m/s without on-route Critical events. The initial jump still took 1.28 s. This capped camera check cannot establish uncapped FPS or interactive travel performance. Repeat at intended vehicle speeds after content changes.
+
+## Repeat the launcher comparison
+
+Use the [GTX host and local cook procedure](gtx/README.md#repeat). Start with an empty dedicated host directory or supply the verified previous label with `--replace`. Use fresh labels. The [runner](gtx/rhi.py) applies the short test changes during warm-up. Today's full and paced runs use the launcher's actual startup settings, including woodland, and verify them again during warm-up. The historical runs above predate grouping.
+
+~~~powershell
+$run = 'tools/regional/r15/gtx/rhi.py'
+python -B $run bridgeb dx11 --host $gtx --profiles epic scaled75 noflicker80 minimal80 --effects control both both both
+python -B $run real dx11 --host $gtx --replace bridgeb --reuse --paced --profiles minimal80 --effects both
+python -B $run gtx dx11 --host $gtx --replace real --reuse --full --launcher --profiles minimal80 --effects both
+~~~
+
+Omit `--host`, `--replace` and `--reuse` to rescore local captures. For native and night runs use the [city benchmark](gtx/README.md#repeat).

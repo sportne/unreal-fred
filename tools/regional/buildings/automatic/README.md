@@ -1,43 +1,23 @@
-# Milestone 8 · Residential descriptions from one oblique view
+# Residential descriptions from one oblique view
 
-28 December 2026 UTC · [Roadmap](../../../../REGIONAL_BACKLOG.md) · [Runtime choice](../runtime/README.md)
+28 December 2026 · [Runtime choice](../runtime/README.md) · [Lafayette rehearsal](../combinations/README.md)
 
-**Use the revised Light generator in a frozen block rehearsal.** Of 20 sites, 15 passed both visual assessments. Sixteen would meet the 80% goal. One row stayed on hold. The reference rarely showed the actual entrance. No house entered Unreal, and no existing Blender master, Market Square asset or R8i file changed.
+**Seven of 20 passed the first blind assessment.** Two rounds of shared corrections raised agreement across art and photo checks to 15 of 20. This retest used the same houses, the same readings and additional interpretation. It cannot predict acceptance on another street. No Unreal builds changed.
 
-## What changed
+## How it works
 
 The survey selects the street from the address and road alignment, keeps a link to each original wall, finds stretches clear of neighboring footprints and samples ground and roof heights. It uses the measured sidewalk when available. A missing walk produces a yard approach. The Light generator fits the main roof and wings, plans the door and stair first, then fits openings into the available wall. Paint, trim and hidden openings have stable procedural defaults. The description records observations, assumptions and rejected choices separately.
 
-The [catalog](../catalog/README.md) and [transfer cases](../transfer/README.md) supplied development examples. Surveying all 58 produced 45 usable contexts, covering 25 of 26 houses, 10 of 22 larger buildings and all ten transfer cases. Seven lacked a regional plan, four lacked an identifiable near mesh and two had unresolved street geometry. These counts measure available site data. They do not predict automatic acceptance. Paired entries worked on 703 Prince Edward and 319 Wolfe. Hip ends, roof returns and porch limits were checked with development and synthetic cases.
+The [catalog](../catalog/README.md) and [transfer cases](../transfer/README.md) supplied 58 development examples. Of these, 45 had usable site data. Seven lacked regional plans, four lacked identifiable near meshes and two had unresolved street geometry.
 
 [Twenty new sites](sample.json) were locked before viewing the models. Of 1,794 screened candidates, 1,187 met the single-address, house-scale and other selection rules. We took five per combination of size and outline complexity across 17 streets. The lock excludes earlier studies. This is a balanced sample of eligible proxies. It underrepresents shared addresses and large or difficult buildings.
 
-| Stage | Result |
-|---|---|
-| Prior regional model | Indexed geometry including separately owned front pieces, with the trial's terrain and camera. Neighboring context is simplified. |
-| No image cues | 19 drafts. Three passed the initial blind assessment and three passed the separate photo check. |
-| First guided pass | 19 drafts. Seven passes, ten requests for review and two unknowns in the blind art assessment. The held site remains in the denominator. |
-| First correction | Nine changed. Added dormers, attic pairs, restrained ridge adjustment, steps on the observed side and a recessed porch beside a projecting wing or garage. |
-| Second correction | Ten changed, six overlapping the first nine. Added stacks, front peaks, a picture opening, an upper bay, door paint and upper or paired window controls. |
-| Final result | 13 changed, six unchanged drafts and one hold. 15 passes, one review and three unknowns in the blind assessment. The aerial reader passed 17, failed one and could not judge one. |
+One pinned view per address supplied [written observations](observations.json). [Approach and roof cues](additional.json) and [opening and roof details](motifs.json) encode later interpretations of those same readings. The original observer also checked likeness. Only three of 19 fitted entrances were visible. Sixteen were inferred. All 16 readable floor counts on fitted sites agreed with the inputs.
 
-One observer supplied [written observations](observations.json) from pinned views. The coordinator targeted and oriented the images in the city viewer. The observer had the acquisition notes. A lower-cost browser worker could not access the views. The [approach and roof cues](additional.json) and [opening and roof details](motifs.json) encode additional features from those same readings after seeing the results. These two correction rounds used shared rules. The **seven** first-pass approvals are the prospective result. The final scores measure a retest on known houses.
+## Sites to recheck
 
-## What passed and what remains uncertain
-
-Opus 5.6 high ranked shuffled street images before reading written notes. The final round added a matching oblique angle. The original aerial observer separately compared shuffled fronts with the photographs. That second comparison tests direct likeness and shares its observer with the inputs. It is not a second independent source of observations.
-
-- The final art ranking favored the new model over the regional model in all 19 comparisons. At 705 Lee the change was only visible behind a separate front piece. Count **18 of 20** as clear street improvements. In the 13 changed cases, the corrections won all 13 likeness comparisons against the first pass. On appearance alone they won nine, tied one and lost three. The earlier versions had calmer shutters at 611 Spottswood and plainer but more natural rooflines at 1200 Colony and 109 Caroline.
 - Both assessments passed 1014 Stafford, 514 Sophia, 1229 and 1233 Seacobeck, 505 Weedon, 1107 and 2006 Charles, 1200 Colony, 611 Spottswood, 913 Brompton, 1806 College, 1309 Rowe, 2009 Elmhurst, 109 Caroline and 1319 Hanover. Check the shared canopy and terrace at Sophia, driveway beyond the garage apron at Elmhurst, and repetition of porch posts and trim across a block. At 1233 Seacobeck the dormers look high from below but their tops sit 14 cm below the ridge.
 - **Review** 912 Hanover for its sloping front edge and long upper window band. The aerial reader accepted the broader shape. **Unknown** at 902 Sunken, 705 Lee and 1212 Powhatan because of cover or occlusion. The aerial reader accepted Sunken on the visible ridge and brick end, rejected the roof at Lee and could not judge Powhatan. **Hold** 257 Willis. The named street faces through the next unit. Check the shared walk and row together. Do not force a door into a common wall.
-- Of 17 observable counts of full stories, 15 agreed without imagery and all 17 agreed after applying observations. This includes the proposed height for the held unit. Of the 19 fitted sites, 16 had readable counts and all 16 agreed. The input and comparison use the same evidence. Three visible entrance positions agreed with the fitted drafts. Sixteen were inferred, including locations suggested by steps. That leaves the 90% entrance target unproven. The packaged access test covered Wolfe only.
-
-## Effort and cost
-
-- One observation per address, no second photograph hunt. From 04:30:20 to 04:41:20 UTC, targeting and reading cost approximately 53,120 Astra tokens excluding cache reads, including incidental coordination and the 2,350-token reader response. That is 2,656 per attempt before corrections and review. The failed browser-worker attempt cost another 27,746 and is included in the total below. The independent reviews took 53 and 50 seconds. The direct photo comparison took about 68 seconds. These tasks overlapped other work.
-- First survey 6.93 s, guided description generation 0.70 s, complete first run with control and comparison 8.86 s. Eighteen drafts used the first attempted entrance. Lee tried three. A direct replay with the expanded fields took 6.29 s for the survey and 1.20 s to describe all 20 sites, including one hold. This excludes research, Blender renders and reviews. Every revised description reproduced its saved geometry. The 19 drafts totaled 254,357 bytes of editable JSON.
-- The same 19 scenes had 8,667 triangles in the regional subjects, 30,138 without imagery, 32,238 on the first guided pass and 34,888 in the revised Light models. These subject totals include retained front pieces. Only the [Wolfe runtime experiment](../runtime/README.md) has a packaged GTX measurement. A full block needs its own run.
-- Through 05:13 UTC, six Astra workers and coordination used 1,577,656 tokens excluding cache hits, including 219,917 output tokens, plus 108,630,808 cached input tokens. That is 78,883 per attempt or 105,177 per agreed pass including development. The rounded weekly meter went from 10% to 15% used. Opus consumed 64,252 tokens excluding cache reads and 76,947 cached tokens. The rounded weekly change is too coarse to infer the marginal cost of an address. The next rehearsal should count the actual team effort with rules fixed, including holds.
 
 ## Repeat the study
 

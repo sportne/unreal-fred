@@ -1,18 +1,16 @@
 # Regional Source
 
-The unpartitioned template is `/Game/World/Regional/Source/RegionalSource`. The [streamed level](../README.md) shares its full-detail meshes. The [batch index](batches.json) maps 23,162 unique IDs to 323 procedural and 14 retained meshes in transfer order. Digests identify the input binaries. Preserve this order and the material slots. The 14 retained batches keep authored Context and World materials.
+The unpartitioned template is `/Game/World/Regional/Source/RegionalSource`. The [streamed level](../README.md) still references source assets. Later [city updates](../../../regional/baseline/README.md) changed the installed batches. Treat the commands here as historical maintenance in an isolated copy with the matching [local inputs](../README.md#local-maintenance-inputs). The [batch index](batches.json) maps 23,162 unique IDs to 323 procedural and 14 retained meshes in transfer order. Digests identify the input binaries. Preserve this order and the material slots. The 14 retained batches keep authored Context and World materials.
 
 ## Work with the checked-in assets
 
-After `git lfs pull`, open **Content → World → Regional → L_RegionalStream** for ordinary play and Unreal level editing. The checkout includes the [three Regional trees](../README.md#edit-in-unreal), the unpartitioned template and its own sky sequences. The streamed level references full-detail assets under `Source/Meshes`, `Source/Materials` and `Source/Textures`. Keep those assets in place even when working exclusively in the streamed level.
-
-The [Sophia Blender scene](../../../../Art/World/Regional/SophiaNorth.blend) and [original texture maps](../../../../Art/World/Regional/Textures) are included. You can open and edit the scene directly in Blender 5.2. Exporting the edited building into the existing shared batch also needs the frozen local inputs below.
+Keep `Source/Meshes`, `Source/Materials`, `Source/Textures`, the template and its sky sequences with the [Regional assets](../README.md#edit-in-unreal). Open the [Sophia Blender scene](../../../../Art/World/Regional/SophiaNorth.blend) with its [original textures](../../../../Art/World/Regional/Textures) in Blender 5.2.
 
 ## Verify the source packages
 
-This optional command checks the included template without requiring the historical review maps or exports. On a fresh checkout, the command uses the batch index to create `Saved/stream03/source/adopted.json` and writes `verified.json` in the same folder. Preserve both with the matching local revision before updates. Keep unrelated receipts and recovery backups separate.
+Follow the [environment setup](../README.md#local-maintenance-inputs). Verification of the original template needs the batch index and checked-in packages. It creates `Saved/stream03/source/adopted.json` and `verified.json`. Preserve both before updating.
 
-Use Python 3.12 and Unreal Engine 5.9 on Windows. Set UE_ROOT if the engine is outside its standard Epic Games installation. Close the editor, keep assertions enabled and run from the project root. The offline verification checks 695 actors, both autoplay sequences and all six bindings. It checks all batch pivots, mesh references, material slots, triangle counts, visibility and complex two-sided collision settings. It also checks hard and soft references in all 365 Source packages and confirms the required hard material and texture links. The separate streamed-level checks cover traversal, indirect dependencies and rendered appearance.
+The offline verification checks 695 actors, both autoplay sequences and all six bindings. It checks all batch pivots, mesh references, material slots, triangle counts, visibility and complex two-sided collision settings. It also checks hard and soft references in all 365 Source packages and confirms the required hard material and texture links. The separate streamed-level checks cover traversal, indirect dependencies and rendered appearance.
 
 ~~~powershell
 python tools/phase4b/streaming/source/run.py verify
@@ -20,7 +18,7 @@ python tools/phase4b/streaming/source/run.py verify
 
 ## Update the Sophia correction
 
-The current exporter supports only `VGIN:2317466` in `SM_Regional02_0201`. First verify the source packages and confirm that the [local maintenance inputs](../README.md#local-maintenance-inputs) are available for the streamed update. Back up the three Regional directories, receipts and batch index together. Follow the [Sophia decision record](../../../../Art/World/Regional/decision.json). The [exporter](../../procedural/sophia.py) reads the edited Art scene, the frozen `regional02/preview/part-0007.blend` and `ue02/export` under `Saved/phase4b/procedural`. It reconstructs 23 neighbors from the frozen original. Stop and reconcile edits if any neighbor changed. Export into a fresh folder and retain the matching prior transfer.
+The Sophia exporter supports only `VGIN:2317466` in `SM_Regional02_0201`. First verify the source packages and confirm that the [local maintenance inputs](../README.md#local-maintenance-inputs) are available for the streamed update. Back up all five [original package trees](../README.md#edit-in-unreal), receipts and batch index together. Preserve the ID set, pivot, material slots, bounds and wall and roof envelope. Set `finish` and `roof_finish` by ID. Follow the [Sophia decision record](../../../../Art/World/Regional/decision.json). The [exporter](../../procedural/sophia.py) reads the edited Art scene, the frozen `regional02/preview/part-0007.blend` and `ue02/export` under `Saved/phase4b/procedural`. It reconstructs 23 neighbors from the frozen original. Stop and reconcile edits if any neighbor changed. Export into a fresh folder and retain the matching prior transfer.
 
 ~~~powershell
 blender -b --factory-startup --python-exit-code 1 -P tools/phase4b/procedural/sophia.py -- export revision01

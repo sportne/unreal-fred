@@ -1,5 +1,7 @@
 # Market Square context
 
+This workflow edits the **L_MarketContext** study and its WilliamPilot source. For the active **L_RegionalStream** map, use the [city baseline](../regional/baseline/README.md) and [building workflow](../../BLOCK_WORKFLOW.md). The city incorporates earlier Context work. A Context installation does not update the city. Check the [C1 export restrictions](../../practices/transfer.md#before-extending-to-c2-or-c3) before reusing an edited scene in a wider greybox.
+
 Edit the surrounding greyboxes in [WilliamPilot.blend](../../Art/World/WilliamPilot/WilliamPilot.blend). Keep the finished block, streets and original Unreal maps fixed. Follow the [block workflow](../../BLOCK_WORKFLOW.md) and [shared roof instructions](../phase4handoff/README.md#reviewed-divisions-in-an-existing-scene). Never run a seed over the artist scene.
 
 For a row of existing seed buildings, [screen the street first](../../practices/street.md). The [checked batch preview](street/README.md#build-a-checked-preview) accepts a reviewed fit description or a pinned manual scene and captures disposable Unreal comparisons. Installation remains a separate decision.
@@ -91,30 +93,19 @@ print(plan.source, plan.changed)
 
 Compare the hash and complete list of parents against the review. The list includes every parent different from the installed C1 greybox, including earlier accepted 4B edits. Keep all existing placement IDs. The importer handles both ordinary and provisional C1 building batches with flat finishes. New placements require a separate migration. Each selected actor retains the source VGIN ID as a tag. Provisional actors also carry the Provisional tag. The registry records the original batch, labels and any interpretation tags.
 
-Capture the base once, then use a fresh preview label for each stage. These calls can be run individually. The base records 54 street, corner, skyline and MS views, 28 details, 40 approaches, 32 landmarks, 32 extensions, 40 district views, 26 southern approaches and 9 views on Sophia and Charles. During iteration, select only the relevant sets. Each capture uses an unsaved template copy. The preview imports temporary assets and discards that copy.
+Use a fresh label for each preview. Record the baseline once, then run only the relevant groups during iteration. Capture from unsaved template copies. The preview discards the copy after rendering.
 
 ```python
-await ue['views']['capture']('before')
-await ue['views']['capture']('before', detail=True)
-await ue['views']['capture']('before', detail='approaches')
-await ue['views']['capture']('before', detail='landmarks')
-await ue['views']['capture']('before', detail='extensions')
-await ue['views']['capture']('before', detail='district')
-await ue['views']['capture']('before', detail='south')
-await ue['views']['capture']('before', detail='edges')
-await ue['preview'](path,'Preview01')
-await ue['preview'](path,'Preview01', detail=True)
-await ue['preview'](path,'Preview01', detail='approaches')
-await ue['preview'](path,'Preview01', detail='landmarks')
-await ue['preview'](path,'Preview01', detail='extensions')
-await ue['preview'](path,'Preview01', detail='district')
-await ue['preview'](path,'Preview01', detail='south')
-await ue['preview'](path,'Preview01', detail='edges')
+groups = (False, True, 'approaches', 'landmarks', 'extensions', 'district', 'south', 'edges')
+for group in groups:
+    await ue['views']['capture']('before', detail=group)
+for group in groups:
+    await ue['preview'](path, 'Preview01', detail=group)
 ```
 
-Under `Saved/phase4b/ue`, pair `before` with `Preview01`, `detailBase` with `Preview01Detail`, `approachBase` with `Preview01Approaches`, `landmarkBase` with `Preview01Landmarks`, `extensionBase` with `Preview01Extensions`, `districtBase` with `Preview01District`, `southBase` with `Preview01South` and `edgeBase` with `Preview01Edges`. Each folder has a level report. Keep the eight camera files with the comparisons. Check both alleys, oblique jambs, thresholds, adjoining roofs and the stairs. For street grade use the [fixed surface reader](../phase4c/c2_routes.py) together with C1 terrain and roads. The original 2B `SM_RoadExtension` supplies the street continuations beyond the junctions. Sample both sides of triangle boundaries to distinguish an exact-edge miss from a gap.
+Under `Saved/phase4b/ue`, pair `before` with `Preview01`. For details and named groups, pair `detailBase` with `Preview01Detail`, `approachBase` with `Preview01Approaches` and so on. See [ue_views.py](ue_views.py) for each folder name. Add `'extra'` to the groups for 823 Caroline, the Amelia steps, Sophia rear gallery and the Lodge. Keep the matching camera files and level reports during review.
 
-For supplemental checks at 823 Caroline, the Amelia steps, the rear gallery on Sophia and the Lodge, use `detail='extra'` in the same calls. These seven views use `extra_cameras.json` with `extraBase`, `Preview01Extra` and `afterExtra` outside the 261 gallery pairs.
+Check both alleys, oblique jambs, thresholds, adjoining roofs and stairs. For grade combine the [fixed surface reader](../phase4c/c2_routes.py) with C1 terrain and roads. The original 2B `SM_RoadExtension` supplies the street continuations beyond the junctions. Sample both sides of triangle boundaries to distinguish an exact-edge miss from a gap.
 
 ## Install the reviewed transfer
 
@@ -126,14 +117,8 @@ approved_ids = ['REPLACE_WITH_ALL_REVIEWED_PARENT_IDS']
 result = ue['install'](path, approved_sha, approved_ids)
 assert ue['L'].load_level(ue['SOURCE'])
 assert ue['install'](path, approved_sha, approved_ids)['repeat']
-await ue['views']['capture']('after')
-await ue['views']['capture']('after', detail=True)
-await ue['views']['capture']('after', detail='approaches')
-await ue['views']['capture']('after', detail='landmarks')
-await ue['views']['capture']('after', detail='extensions')
-await ue['views']['capture']('after', detail='district')
-await ue['views']['capture']('after', detail='south')
-await ue['views']['capture']('after', detail='edges')
+for group in groups:
+    await ue['views']['capture']('after', detail=group)
 ```
 
 Only the Context copy switches each affected building actor to its own remaining geometry. All selected parents are removed from their original batches before any replacement is added. Each selected parent gets one mesh and actor, preserving the shared roof shell within that parent. `ue_registry.json` tracks editable LOD 0 face ranges by placement, package hashes and sky bindings. Keep it with the saved Context folder. The installer checks positions, triangle slots, complex double-sided collision, retained actors and local day and weather bindings. Compare the saved views and walk the approaches after reloading. The repeated install checks package stability. Content-addressed assets from earlier installs may remain for recovery. Investigate dependencies before any later cleanup.

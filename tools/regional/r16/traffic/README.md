@@ -65,41 +65,13 @@ The [traffic check](connections.py) covers the [five junctions on three correcte
 
 ## Packaged results
 
-### Sign mounts and road connections · 31 December 2026
+The [two-map audit](../../baseline/README.md#check-this-integration) passed on Windows build `9477d6266f2c12c0` on 31 December 2026. Its last change closed the US 1 paint gap on one visual mesh. Unreal verified 983 retained faces and 76 additions. All 487 Market Square assets and the six MS01–MS06 images matched. The player walked the 89.8 m Caroline–Sophia route both ways through each opening beside the rail.
 
-The current Windows build `9477d6266f2c12c0` adds the [US 1 paint](network.md#amaret-and-rocky-lane) flagged during review. That last adjustment changed a single mesh with collision disabled. Unreal verified all 983 original faces and 76 additions. Across the entire correction, 67 of 11,066 packages changed. All 487 Market Square assets and 6,769 external actors matched the starting versions. The [two-map package audit](../../baseline/README.md) passed.
-
-On the final build the player walked the entire 89.8 m from Caroline to Sophia and back through each opening beside the rail. The six MS01–MS06 captures matched the previous build byte for byte. Independent review confirmed the paint joins and post brackets in the close views. A faint crease remains in the Race lawn. White dash spacing tightens slightly at the infill. The US 1 sidewalk ends at the grass in the model. The plan shows no paved link there. These checks cover the walking model and signs. They do not test moving vehicles.
-
-The [sign review](signs.md#shared-posts) and [three road links](network.md#amaret-and-rocky-lane) were checked in Windows build `76bee2ca0c909ae0`. Compared with `f7b507836e9b18f7`, 60 sign meshes, two post collision meshes and four regional surfaces changed. Unreal reloaded 250,254 faces on those four surfaces and matched the source and render geometry.
-
-- We compared 49 matched views and checked 16 close views. The lower names on Wolfe, Parcell and Pitt are readable above the STOP signs. Looking up from directly under two crossing names can still hide part of the upper name. The street-name pair on its own post showed no visible change.
-- The independent review found old curb returns across the Race walk and a grass seam where a side path met Rocky Lane. The revised views resolved both. The player completed 14 local round trips. Separate contact tests stopped at both walls and both sides of the rail.
-- Both signal clocks passed. The startup test sampled three controllers 28 times in total. The city test sampled all 27 over 54 observations, including ten that unloaded and returned. All 42 round trips in groups 0, 3 and 18 passed.
-
-### STOP corrections · 31 December 2026
-
-Windows build `f7b507836e9b18f7` passed the [two-map package audit](../../baseline/README.md). We changed 12 visible sign meshes and 12 matching collision meshes. All 66 traffic actors kept their identities. All 11,042 other content files matched build `3237428bf7a0787f`, including the 487 Market Square assets.
-
-- **Signs.** We compared 76 identical camera positions across the two builds. These covered all 64 incoming approaches at the changed nodes and 12 additional Washington Avenue approaches. A screen check at projected sign positions found all 37 expected STOP faces before and 31 after. Reviewers checked the extra red areas visually. None were STOP signs. This verifies the placement in the game. The [site readings](pictometry.md) give the evidence for the changes.
-- **Street views.** The pedestrian warnings face Germania and the STOP signs face Charles. All 651 name blades remain. Sixteen pairs changed supports, including three now on shorter posts of their own. On Wolfe approaching Jackson from the southwest the STOP is on the left. No right-side position beside the workshop cleared the building setback. The sign was readable looking straight ahead. The six MS01–MS06 views showed no missing content.
-- **Signals and walking.** Both clock tests passed, with three controllers in 28 samples on the startup map and 27 in 54 on the city map. Ten streamed groups unloaded and returned. The player completed all 42 round trips in groups 0, 3 and 18. This includes all four crossings at Charles and Germania and both long median walks at Fall Hill.
-
-The independent art review could read all six street-name pairs up close at Wolfe, Parcell, Cornell, both Pitt posts and Mary Ball. On Wolfe, Parcell and the exterior Pitt post, the octagon can hide the lower edge of the name from an angle. In this build the STOP top overlapped the height of the first blade by 1.1 cm on 238 posts. The [shared mount revision](signs.md#shared-posts) addresses that overlap. At Mary Ball a small patch of grass also interrupts the far curb in both versions.
-
-### Previous intersection build
-
-Windows build `3237428bf7a0787f` passed the [two-map package audit](../../baseline/README.md). Unreal rechecked 2,898,341 faces on 75 street and terrain meshes after the corrections. The stored content hashes for all 487 Market Square assets stayed unchanged.
-
-| Check | Result |
+| Change | What to recheck |
 | --- | --- |
-| Market Square | Three controllers in 28 time samples, including walk, clearance, amber and all-red. |
-| Regional city | All 27 controllers in 54 samples. Ten streamed groups left the active set and returned with matching counts. |
-| US 1 at Fall Hill | Both directions on the north and south crossings, five times each. The white figure, flashing hand, blank half of the flash, steady hand and amber interval matched the controller. |
-| Player routes | 294 crossing routes passed in both directions, including the two moved lamps. Two additional walks passed through the former Charles Street mast location. The player also crossed both US 1 routes at Fall Hill from sidewalk to sidewalk and back, 22.18 m and 21.90 m each way. |
+| [Shared mounts](signs.md#shared-posts) and [Amaret, Race and Rocky Lane](network.md#amaret-and-rocky-lane) | In `76bee2ca0c909ae0`, 14 local round trips and contact at both walls and both sides of the rail passed. Wolfe, Parcell and Pitt names cleared their STOPs. Looking directly up can still hide part of an upper name. A faint lawn crease remains at Race. The US 1 sidewalk ends at grass, consistent with the plan. |
+| [STOP assignments](pictometry.md) | In `f7b507836e9b18f7`, the 76 matched approach views went from 37 expected STOP faces to 31. Check that warnings face Germania and STOPs face Charles. The Wolfe approach to Jackson from the southwest uses a left-side STOP because the workshop blocks the right. At Mary Ball, grass interrupts the far curb. |
+| Controllers | In both revisions before the paint adjustment, three startup controllers and all 27 city controllers passed, including ten unloaded and reloaded groups. Walking groups 0, 3 and 18 passed all 42 round trips. At US 1 and Fall Hill check the walk figure, flashing hand, blank phase, steady hand and amber interval on both median routes. |
+| Crossings | The first integrated game `3237428bf7a0787f` passed all 294 routes in both directions, plus both approaches through the removed Charles mast and the two full-width Fall Hill routes. At Frederick and Charles and Hanover and Princess Anne, continue three input frames beyond the nominal probe to verify the far landing. US 1 median turf still looks soft at the edge. |
 
-Two walks warranted another look. The player drifted 33 cm on Frederick at Charles and stopped just short of the far probe on Hanover at Princess Anne. Holding movement for three more input frames each way took the player 50 cm and 20 cm beyond those landings respectively. Both returned with collision active and a walkable floor at all three sample points.
-
-A blind visual review of 36 comparisons preferred the first corrected build in 34 and tied two Market Square views. It caught the misplaced stop on Prince Edward and the unfinished median crossings on US 1. The second review preferred the revised layout in all 13 views of those sites. At the stop line, the view into the joining street is clear from the modeled driver position. The US 1 median finish still reads flat and its grass looks soft beside the sidewalks.
-
-The survey includes 290 crossing legs at 115 junction nodes. The four other routes cover the Washington trail, Fall Hill and two crossings on Dunmore. After paving both median tips at US 1, 86 crossings still have at least one landing concern. They are spread across 60 nodes. The 51 raised ends are at 38 of those nodes. Use the [landing list](landings.json) for future grade work, even where the walker gets through.
+The original routes include 290 crossing legs at 115 junction nodes plus the Washington trail, Fall Hill and two crossings on Dunmore. A successful crossing can still have a step. The [landing inventory](landings.json) lists 86 crossings with concerns at 60 nodes, including 51 raised ends at 38 nodes. These tests used the walking player. Vehicle clearance remains untested.

@@ -24,23 +24,15 @@ Each guide lists its sources, reuse terms and estimates. Public maps and oblique
 
 ## What the game checks covered
 
-The [junction pass](traffic/README.md#packaged-results) in `3237428bf7a0787f` checked the signal clock on both maps, including all 27 city controllers and the return to ten streamed groups. In play, compare the opposite approaches at William and Princess Anne. Use the [landing list](traffic/landings.json) for the remaining curb and grade concerns.
+Use these locations when changing the corresponding assets. The [packaged city](../baseline/README.md#reviewed-package) includes later work than the first street tests.
 
-The [crossing revision](bridges/README.md) in `38a1a3851fe77d73` passed eleven open routes and eleven intended stops at 4.5 m/s. The same open routes passed the slower checks before the final visual edits. Inspect the arch profiles from the water, rail joins at walking height and both approaches to the inland underpass.
-
-The R16.1 Windows game (`9e296f1e73698bc6`) and the R16.4 bridge revision (`7f9ef02e695e97a5`) passed the same 30 movement checks with the real player capsule. Eleven routes covered downtown, Lee and campus, including the alley turn, square steps and a slope. All eleven also passed at 4.5 m/s. Eight shorter campus walks included the narrow side of the Ball Circle tree well. Four Lee Avenue approaches and seven earlier block checks covered doors, clear passages and expected stops at posts. R16.4 also passed 17 bridge checks, including the four lane tests repeated at running speed and five stops. The William arrival cleared the nearby signal by only about 8 mm. These are selected paths with separate starts. They do not establish access everywhere.
-
-R16.6 repeated the 11 downtown, Lee and campus walks and checked travel on both maps. The final street revision R16.7 (`035f481074ccce2b`) checked 89 packaged views including all six Market Square cameras by day and night. In the 71 views outside the intended changes, the largest mean channel difference was 0.20 on a 0–255 scale. The sky, haze and lamp settings agreed at every matched stop. Three new player walks covered 55 m at the revised Hanover curb and bank.
-
-On both maps the [lighting and travel run](travel.py) checked the sky presets, departure and return, and passage through the four alley lights. The night foot of the William stairs remains darker than the plaza. The [timing report](../r15/gtx/README.md) separates the day circuit and the shorter lamp comparison.
-
-Independent review used the same cameras and randomly swapped sides. Of 50 pairs the reviewer preferred the first R16 in 48, tied one plaza view and favored the earlier alley asphalt in one. The added content often made the later view obvious. After refining the asphalt, light, passage, stripes and Ball Circle, 13 of 16 pairs favored the revision. All three exceptions showed the same lane shift at Sunken. A fresh check of the aerial resolved the shift into two sides of an island and a separate turn arrow. The next review preferred that correction in all three views. It also spotted the unmarked opposite carriageway at Hanson and Cambridge. Both directions now carry lane dividers. That comparison also exposed a pair of transverse walls on the existing [Cambridge Street bridge](bridge.md). After the repair the player crossed the join in all four lanes and stopped at all five intended barriers.
-
-A separate review preferred the local road paint in all 11 comparisons and the [218 William](passage.md) repairs in seven of ten, with three ties. It flagged an abrupt end at College and William, an angular bend on Washington and a steep bank paved as a sidewalk on Hanover. These observations prompted a check against the aerial imagery, the road alignment and the terrain.
-
-In the follow-up, the reviewer preferred all 11 views of the revised College stop and Washington bend. Four of seven Hanover views favored the exposed bank. The paved version read better from high above and in two views of the uphill endpoint. The revised sidewalk has an angular end beside the lamp. The far bank at College and William has a separate steep sidewalk in both versions.
-
-Fifteen blind comparisons and three full-size crops found no material difference from the lighter shared trees and curb lanterns. Six motion checks covered both changes of detail on William, Princess Anne and Caroline. This is a sample at the stock field of view. Check a wider lens separately.
+| Area | Useful checks and known limits |
+| --- | --- |
+| [Junctions and signals](traffic/README.md#packaged-results) | Compare both axes at William and Princess Anne. Check the countdown, the return of streamed controllers, both ends of Rocky Lane and the sign mounts. The William arrival cleared its nearest mast by only about 8 mm. |
+| [Bridges](bridges/README.md) | The revised crossings passed eleven routes and eleven expected stops at 4.5 m/s. Inspect the arch profiles from the water, rail joins and both faces of the inland underpass. Test all four lanes at Cambridge. |
+| Streets and campus | Walk the square steps, alley turn, Lee approaches, Ball Circle and steeper campus links. Look at the lane split at Sunken, both sides of US 1 at Hanson and Cambridge, the Hanover lamp and the bank at College and William. Earlier reviews caught a missing carriageway and a bank painted as pavement. |
+| [Light and travel](travel.py) | On both maps, compare sky presets and walk through the four alley lights, then leave and return. Check the darker foot of the William stairs. Compare MS01–MS06 by day and night with matching exposures. The [GTX results](../r15/gtx/README.md) distinguish the daytime circuit from shorter lighting checks. |
+| Shared detail | Move through both tree and lantern distance transitions on William, Princess Anne and Caroline. Review found no material difference in the sampled stock-lens views. Wider lenses need a separate check. |
 
 ## Rechecking a saved build
 

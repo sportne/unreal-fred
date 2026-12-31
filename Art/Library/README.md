@@ -4,7 +4,7 @@
 
 The library holds eight reusable architectural objects and 27 material assets. Geometry is in meters, Z is up and the finished face points toward local −Y. Object positions in the library do not affect placements in the building.
 
-For a future block of similar houses, see the [proposed residential reuse trial](../../practices/houses.md).
+For a block of similar houses, see [how to choose an assembly](../../BLOCK_WORKFLOW.md#choose-the-residential-assembly) and [how to adapt the parts](../../practices/houses.md).
 
 ## Reuse in Blender 5.2
 

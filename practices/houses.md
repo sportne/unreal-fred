@@ -1,5 +1,9 @@
 # Choose reusable residential parts
 
+For the [installed assemblies](../BLOCK_WORKFLOW.md#choose-the-residential-assembly), identify the source first. Use the following examples to investigate [missing geometry](#missing-geometry), [porches and roofs](#porches-and-roofs), [materials](#materials-and-reuse) and the [earlier Context workflow](#reuse-in-the-context-map).
+
+## Missing geometry
+
 **A low addition leaves the upper wall blank.** Check exposure at each floor. At 1204 Washington a one-story strip hid the entire wall in plan. The [upper-window rule](../tools/regional/buildings/production/upper_windows.py) carries the lower bays up to four recessed sashes in the main wall, with heads aligned to the surviving window. The positions are estimates. Only ignore the attached strip where its flat roof clears the trim. A parapet, another building or too little exposed wall can still block the openings.
 
 **A door or windows disappear into a slope.** Separate the foundation bottom from the occupied floor. At 1405 Sunken, using the lowest ground under the building buried the door by 1.12 m and a window by 22 cm. The original elevation data already showed the slope. [Set the floor from frontage samples](../tools/regional/buildings/automatic/survey.py) and extend the foundation below the low side. Check the bottom of each opening against the actual modeled surface across its width and reveal. A walkable entrance does not guarantee that side and rear sills clear a rising lot.
@@ -14,6 +18,8 @@
 
 **A plausible home disappeared from the queue.** Check the address family, owner and original use flags independently. Eight of 19 usable Lafayette houses carried a workshop flag. Include such sites in [screening](../tools/regional/buildings/production/inventory.md) and verify their use before adoption. A single street address cannot identify a building on its own. Two owners share 1314 Depot Lane. Search across the selection boundary before resolving an ambiguous address by ID.
 
+## Porches and roofs
+
 **The fitter invents a porch or flattens a roof edge.** A steep gable can give the same high middle and low outer bands as a house with a low extension. Check for a local height break before separating them. The [M8 test](../tools/regional/buildings/automatic/test_generator.py) keeps a continuous pitched roof intact and the 317 Wolfe replay keeps its real change in height.
 
 **A front peak looks pasted on.** Seat it over the shared span of the lower wing and main roof, then check that its back disappears into the pitch across the full width. Check from the street too. The [two test peaks](../tools/regional/buildings/automatic/test_accents.py) met the roof, yet the reviewer found both faces too flat. At 611 Spottswood an existing gable ruled out another centered peak.
@@ -24,13 +30,13 @@
 
 **A porch shelters only the windows.** Fit the landing to the door first. Shift a nearby partial porch just enough to cover the landing. Keep a genuinely separate stoop when the porch is distant. Recheck every doorway after the last shift on a multi-entry front. The [vision trial](../tools/regional/buildings/vision/render_test.py) checks the near and distant cases. The oblique view still matters when a post hides the approach.
 
-**A known house is missing from the queue.** Check the preliminary model label and size filter against the [building references](../tools/regional/buildings/catalog/README.md#where-the-current-tools-stop). The bungalow at 1307 Prince Edward and the parking garage at 600 Sophia both carried the workshop label. The small-building filter also skipped 511 Caroline, where the street photo shows the house number, a door and a separate gate. A matching address and a view of the frontage help distinguish a house from an outbuilding.
+**A known house is missing from the queue.** Check the preliminary model label and size filter against the [building references](../tools/regional/buildings/catalog/README.md#where-the-baseline-tools-stop). The bungalow at 1307 Prince Edward and the parking garage at 600 Sophia both carried the workshop label. The small-building filter also skipped 511 Caroline, where the street photo shows the house number, a door and a separate gate. A matching address and a view of the frontage help distinguish a house from an outbuilding.
 
-**A narrow house loses its character.** Count ground and upper bays separately. At 513 Amelia one upper sash sits above two lower sashes sharing shutters. Check oblique views before accepting the post spacing. A post can clear a door yet obscure it from the sidewalk, as at 521 Willis. Fit the back corners of a dormer against the hip as well as the face. The compact dormer worked at 6.5 m but failed at 5.2 m in [Pilot 3](../tools/regional/buildings/manhattan3/README.md).
+**A narrow house loses its character.** Count ground and upper bays separately. At 513 Amelia one upper sash sits above two lower sashes sharing shutters. Check oblique views before accepting the post spacing. A post can clear a door yet obscure it from the sidewalk, as at 521 Willis. Fit the back corners of a dormer against the hip as well as the face. The compact dormer worked at 6.5 m but failed at 5.2 m in [Pilot 3](../tools/regional/buildings/manhattan/README.md#narrow-houses).
 
 **A strip of dormer wall appears on a distant roof slope.** Check the full intersection of the side wall with each slope. At [400 Hanover](../tools/regional/buildings/residential/test_roofs.py), a narrow dormer disappeared into a hip and emerged again across the next fold. Limiting its length by the gable width cleared the strip. Check the roof view before applying that limit to a broad pediment or a ridge that deliberately crosses the main roof.
 
-**Choose a source that fits the width.** In the [building forms pilot](../tools/regional/buildings/manhattan2/README.md#design-range), the attic pair worked on an 11.5 m gable but no longer fit at 8 m. A single-storey bungalow with a wide dormer still worked at 6.5 m. Test narrow, typical and broad fronts with offset and central entrances before relying on one example throughout a neighborhood.
+**Choose a source that fits the width.** In the [building forms pilot](../tools/regional/buildings/manhattan/README.md#design-range), the attic pair worked on an 11.5 m gable but no longer fit at 8 m. A single-storey bungalow with a wide dormer still worked at 6.5 m. Test narrow, typical and broad fronts with offset and central entrances before relying on one example throughout a neighborhood.
 
 **A roof looks perched on a flat slab.** Check whether a short flat strip is a remnant of fitting the ridge to the scan. The mixed-roof trial extends the pitch to the wall where the unsupported strip is both under 1.45 m and under 12% of the span. Stop the cornice at the gable. At 422 William that removed a 1.24 m lip and kept the long rear range. Preserve observed setbacks and real flat wings, such as the 2.68 m side wing at 2105 Princess Anne.
 
@@ -42,6 +48,8 @@ Follow the [residential assembly decision](../BLOCK_WORKFLOW.md#choose-the-resid
 
 **A chimney floats above a rotated wing.** The residential kit rotates the roof frame for `gable_y`. Place a stack in that frame, then check its actual base against the slope at the center, corners and edge midpoints. This caught a displaced chimney at [307 Germania](../Art/World/GermaniaPilot/README.md). For an exterior stack, check ground support and flashing where it meets the wall or eave instead.
 
+## Materials and reuse
+
 **Provisional finishes.** Draw from weighted options once and save the choice by building ID. Keep the seed for replay. When changing tiled wall materials, multiply the vertical UV coordinate by the old repeat height divided by the new one. Check course spacing against a known wall height. Preserve the separate UV layout of the door and window atlas.
 
 **Neighborhood variation.** Determine compatible roof finishes from the current roof slopes. Recheck them after changing the mesh, even if the ID stays the same. Flag untested slopes. Use known neighboring styles where available and label any estimates from footprint size or shape. Freeze that evidence before drawing so processing order cannot change the street. Compare the odds with and without neighbors using the same random draw. A shift in odds may leave the selected style unchanged.
@@ -52,9 +60,11 @@ Follow the [residential assembly decision](../BLOCK_WORKFLOW.md#choose-the-resid
 
 **An assembly appears to use far less GPU memory.** Check the driver budget alongside usage. On the GTX block test, both counters intermittently returned zero for the complete models and empty map. Exclude paired dropouts only from those memory averages, report missing counts and keep all frame timings. If gaps coincide with memory pressure or cover an entire run, repeat the measurement before ranking methods.
 
-**Proposed Blender trial for 4B.** [Context](../tools/phase4b/ue_context.py) publishes one mesh per changed parent with face materials. Shared house instances and per-instance paint would require a new importer workflow. The [C3 publisher](../tools/phase4handoff/c3_publish.py) requires one material per batch.
+## Reuse in the Context map
+
+This procedure applies to the older 4B map. [Context](../tools/phase4b/ue_context.py) publishes one mesh per changed parent with face materials. Shared house instances and per-instance paint would require a new importer workflow. The [C3 publisher](../tools/phase4handoff/c3_publish.py) requires one material per batch.
 
 1. Check rigid plan fit, compare both orientations against independent roof-height samples and measure neighbor contacts before and after. In C320, a half-turn still gave 99% plan overlap on one pair. Another fit opened a gap at a provisional neighbor. Confirm roof, bays, porch, entrance side and grade from dated views. If unresolved, reuse the wall method and preserve the target corners. Avoid non-uniform scaling.
 2. In a [working copy](../tools/phase4b/README.md#start-an-edit), copy suitable geometry into each existing single-user body in Edit Mode. Fit foundations and openings independently. Preserve names, IDs, parents, properties, transforms and registry. [4B staging](../tools/phase4b/art_stage.py) accepts mesh edits including per-face material assignments. Leave accepted houses intact.
-3. Record variant and paint scheme by placement ID in the local review. Assign flat `M_WP_` materials to separate body, trim and shutter faces on each mesh. Give new colors distinct names. Mark estimates. Change one house’s assignments, then reopen, export and preview in Unreal. Compare signatures and views against the first trial. Only its parent should change.
+3. Record variant and paint scheme by placement ID in the local review. Assign flat `M_WP_` materials to separate body, trim and shutter faces on each mesh. Give new colors distinct names. Mark estimates. Change one house’s assignments, then reopen, export and preview in Unreal. Compare signatures and views with the previous export. Only the changed parent should differ.
 4. Compare the same houses authored individually at equal detail. Measure [weekly points and worker hours](budget.md) per accepted house including setup, fitting, fixes and review. Check repetition and unaided recognition from matched walking views before giving directions. Expand only if reuse saves time, preserves recognition and passes the same technical checks.

@@ -22,33 +22,19 @@ The last two columns cover installed houses only. Across the first 150 new addre
 
 The 50 new addresses came from 16 streets in the playable area, selected before the imagery review. Both the unguided and guided runs exported 36 houses. Four addresses entered and four left. Comparing the 32 kept proposals with their first estimates, 21 porch treatments, seven roof choices and three floor counts changed. Thirty-one of the 32 had explicit floor counts. The count at 612 Lewis is estimated. Only five had a specific visible doorway position. The fallback placed an entrance in the others. The reference at 524 Charlotte shows the door farther left, and the steps at 1106 Douglas belong on the right.
 
-Three independent GPT-6.3 Astra reviewers saw randomized R12B and draft street views with written aerial observations. They preferred all 47 drafts yet flagged 11. Five drafts were withdrawn. **604 Lewis, 505 Wolfe and 703 Amelia** need a better fit between porch and wall. **506 and 508 Sophia** need a shared canopy and recessed rooftop terrace with the rest of that row. A fresh reviewer judged the seven revisions against R12B in new random order. All seven revisions won their comparisons. The open porch at 605 Kenmore and the three dormers across 505 and 507 Caroline raised those three houses to close matches. Two preferred revisions still carry significant flags. At **611 Kenmore**, a two-storey house with a usable entrance replaces a buried door but omits the garage and overlapping gables. At **601 Fauquier**, the corner porch needs diagonal steps and a second roof peak. Both remain partial fits.
+Of the 47 drafts compared, reviewers preferred all 47 visually but flagged 11. Five were withdrawn. Connect the shared canopy and terrace across 506 and 508 Sophia. Check the porch and wall at 604 Lewis, 505 Wolfe and 703 Amelia. Two partial improvements still have significant gaps. At 611 Kenmore the garage and crossing gables are missing. At 601 Fauquier the porch needs diagonal steps and a second peak.
 
-**Continue under supervision.** We kept 64% of the next 50 addresses, compared with 47% of the first 100. The unresolved count went from 53 to 62 as 18 new cases entered and nine old ones cleared. The 18 include 13 residential fits for R12C, four mixed or shared fronts for R13 and one distinctive building for R17. The proportion of kept new houses judged close fell from 28/47 to 16/32. The mix of streets changed and these samples do not establish a trend. Reuse the successful courtyard and porch fits when the evidence supports them. Review whole attached rows together before replacing individual units. Use the images to assess the whole street. The ratings estimate likeness to the notes. They cannot establish recognition by residents or verify hidden elevations.
+All 89 doors and 874 ground-floor windows cleared modeled grade. The package passed 194 exterior round trips including road approaches and two 8 cm offsets at 605 Kenmore. Winchester starts were inside the court. Market Square comparison poses matched. This was a local check of openings and access.
 
-## In-game checks
-
-The [grade check](../clearance.py) found no buried opening among 89 doors and 874 ground-floor windows. The lowest door cleared terrain by 6.2 cm and the lowest window by 24 cm. A fresh load verified 1,602 tree trunks and 1,869 neighboring roofs. The installed houses use 212,007 triangles across 12 affected regional meshes. All 5,339 spatial actors stayed in their original cells.
-
-The packaged character passed all 194 exterior round trips. At each of 1.5 and 4.5 m/s, 80 started on sidewalks and nine in yards or courts. Six additional approaches began at the road. Two more at 605 Kenmore, offset 8 cm to each side, crossed a 4.1 cm curb bevel. The three Winchester approaches start inside the courtyard. Walks end at the closed door. The six Market Square comparisons used identical poses. The largest mean absolute RGB difference per view was 0.0262 out of 255. No GTX performance claim or change to the startup map is part of this batch.
-
-Five test suites passed 186 checks. Eleven checks for other profiles or optional earlier exports were skipped. The clean export check below covers the installed geometry.
-
-## Sources and cost
+## Sources
 
 [Fredericksburg Parcel Viewer · 510 Lewis](https://maps.fredericksburgva.gov/ParcelViewer/pictometry/picto.aspx?y=38.30393751&x=-77.46487537) provided oblique EagleView references. The [50 notes](readings.json) record dates, viewing direction, confidence and estimated features. Forty-six views date from January through March 2026. Four Caroline views date from 26 February 2025. Identity confidence was high at 44 pins, medium at five and low at one. The low reading did not supply geometry. Only written observations enter the project. Viewer photographs, tiles and derivative textures are excluded.
-
-Four workers surveyed the 50 pins in 11 minutes of elapsed time. This used 276,185 noncached Codex tokens (13% of the total). Coordination accounted for 41%. Consolidate reporting and reuse existing fits before reducing the imagery pass.
-
-Through 19:10 UTC on 28 December 2026, research, shared fixes, review, discarded work, testing and coordination used **2,094,858 Codex tokens excluding cache reads**, about 49,878 per addition over 90 minutes. R12B averaged 35,329. The rounded weekly meter moved from 34% to 40% used across the account. That is about 0.14 percentage points per addition, above the 0.10 goal. R12B measured 0.17 points. Background activity and shared development work limit the comparison.
-
-Two Opus attempts used another 137,946 noncached tokens. The generic alias selected 5.5 (90,392). We discarded its scores. The explicit 5.6 review reached the five-hour limit (47,554). A fresh GPT-6.3 Astra reviewer covered those addresses. Only Astra scores enter the ledger.
 
 ## Continue the neighborhood
 
 Continue with [Arc](../Arc/README.md#continue-the-neighborhood). Its review selected 1405 Prince Edward, bringing Ring to 33 of 50. See the [recovery queue](../Core/recovery.md) for the remaining 17. The instructions below reproduce the **89-house Ring baseline**. Cooking this version replaces the current playtest.
 
-Use the [existing regional sources](../../../rollout/R10.md), [project requirements](../README.md#recheck-locally) and desktop Python from the repository root. The [locked list](batch.json) extends Core with 50 more addresses. The [new decisions](decisions.json) keep the earlier models at 18 of those 50 addresses. The [retry file](retries.json) contains the eleven Core decisions, four revised readings and the separate Wolfe study. Keep Core's historical results unchanged.
+Use the [existing regional sources](../../../rollout/R8i.md), [project requirements](../README.md#recheck-locally) and desktop Python from the repository root. The [locked list](batch.json) extends Core with 50 more addresses. The [new decisions](decisions.json) keep the earlier models at 18 of those 50 addresses. The [retry file](retries.json) contains the eleven Core decisions, four revised readings and the separate Wolfe study. Keep Core's historical results unchanged.
 
 For a **fresh** selection, set the profile in PowerShell and apply these small text overlays once. If the working selection exists, continue with the [incremental procedure](../pipeline.md#keep-withhold-or-restore).
 
