@@ -91,7 +91,9 @@ def launch(mode, first=None, last=None):
     command = [
         ENGINE / "Binaries/Win64/UnrealEditor-Cmd.exe", PROJECT,
         "-run=PythonScript", "-script=" + str(HERE / "ue_blocks.py"),
-        "-nullRHI", "-corelimit=8", "-NoTraceServer", "-UDPMESSAGING_TRANSPORT_ENABLE=false",
+        # Screen sizes for fresh building LODs need the rendered bounds.
+        *(["-AllowCommandletRendering", "-RenderOffscreen", "-d3d11"] if batched else ["-nullRHI"]),
+        "-corelimit=8", "-NoTraceServer", "-UDPMESSAGING_TRANSPORT_ENABLE=false",
         "-ModelContextProtocolPort=8887", "-NoAnalytics", "-NoLiveCoding",
         "-ini:Engine:[/Script/Engine.RendererSettings]:r.GenerateMeshDistanceFields=False",
         "-NoAssetRegistryCache", "-unattended", "-nop4", "-NoSound", "-NoSplash", "-nosaveconfig",

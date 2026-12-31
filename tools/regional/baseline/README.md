@@ -12,7 +12,13 @@ python -B tools/regional/playtest.py cook --city
 python -B tools/regional/playtest.py play --city
 ```
 
-Plain `play` starts Market Square. The city launch uses R8i’s 1080p DX11, 100% TSR, two shadow cascades and 1024 shadow resolution. Both maps use the same Windows Development build under `Saved/LocalPlaytest`. The cook checks the previous game before reusing its directory. See [playtest care](../../../practices/transfer.md#local-playtests).
+Plain `play` starts Market Square. The city uses DX11 at 1920 × 1080 with 100% TSR input and two 1024 shadow cascades. For the **GTX 1650 SUPER** use the following launcher option with the same game.
+
+```powershell
+python -B tools/regional/playtest.py play --city --gtx
+```
+
+The [GTX settings](../r15/profile.md) use TSR to reconstruct 1080p from 1536 × 864 and group woodland beyond 1 km. Remove `--gtx` to return to native input and the original canopy. Both maps and profiles share `Saved/LocalPlaytest`. The cook checks the previous game before reusing its directory. See [playtest care](../../../practices/transfer.md#local-playtests).
 
 ## What lives in the level
 
@@ -22,10 +28,20 @@ Plain `play` starts Market Square. The city launch uses R8i’s 1080p DX11, 100%
 | [R12C Arc](../buildings/production/Arc/README.md) | 134 homes on 17 existing streamed actors | Keep the stable building IDs, individual house descriptions and the untouched portions of each shared mesh together. The [67 open addresses](../buildings/production/Core/recovery.md) retain their earlier exteriors. |
 | [Three downtown blocks](../blocks/README.md) | Both sides of Caroline north of William and the river side opposite the square | Edit the block descriptions and sources. The three existing downtown actors keep their identities. Their exterior meshes, street furniture and planting use dedicated assets under `Content/World/Regional/Downtown`. |
 | [Block expansion](../blocks/expansion/README.md) | Four more downtown blocks and 271 surrounding areas with their street furniture and planting | Edit the district recipes. The combined geometry under `Content/World/Regional/CityBlocks` uses 98 existing building actors and 170 new spatial actors for street work. |
+| [Horizon trees](../trees/distant.py) | A six-triangle distant level for four intermediate tree shapes | Keep the card atlas, existing near levels and instance transforms. Run `python -B tools/regional/trees/distant.py adopted` after an update. |
+| [River crossings](../r16/bridges/README.md) | Chatham, Falmouth, rail viaduct and Blue and Gray Parkway | Keep the visible structures and player collision separate. Walk from the road onto each deck and back. |
+| [R15 buildings](../r15/README.md) | Two distance levels on 197 of 198 building parts | The importer generates these for new visual parts only. Check the camera at street level and where it crosses the distance threshold. |
+| [R16 streets and lighting](../r16/README.md) | Square furniture, road markings, campus paths, Lee gardens, surface finishes and light | Keep new ground geometry under `Content/World/Regional/StreetFinish`. The [native module](../../../Plugins/FredLighting/README.md) reuses the existing lighting fixtures. |
 
-The three blocks cover 57 addresses on 22 footprints. Twelve exterior groups changed and one gallery received a UV correction. Seven additional neighbors share the affected actors. The address count here is separate from the residential tally. The [Lee Avenue lamps and planting](../streetscene/street.md) remain a separate study.
+The three blocks cover 57 addresses on 22 footprints. Twelve exterior groups changed and one gallery received a UV correction. Seven additional neighbors share the affected actors. The address count here is separate from the residential tally. The [Lee proposal](../streetscene/street.md) was reconciled against the four existing lamps and the wider paving in the installed block.
 
 The downtown actors stay loaded as in the earlier city. Component draw distances limit visible detail. Hidden geometry supplies collision for building shells, solid fixtures, tree trunks and the Amelia fence. Streets and sidewalks retain the regional walking surface. Five driveway aprons add sloped contact surfaces at the curb. Fine trim, striping and low plants are visual. The shop entrances are closed exteriors.
+
+## Street and building update · 30 December 2026
+
+The building distance models leave all close geometry, the 98 building actors and collision intact. The 84 StreetFinish actors share the existing stream grid. Adding local centerlines created four new actors without changing the cell assignment of any of the previous 6,697. The bridge build (`38a1a3851fe77d73`) and the [woodland update](../r15/gtx/HORIZON.md#packaged-city-check) (`b0def536cbc03cbc`) each have 5,593 spatial actors and 1,108 persistent actors across 4,645 generated cells. The package check covers 1,044 required meshes, the rail underpass terrain and the materials. Of 126 StreetFinish assets, 123 still appear on the active list. The [bridge revision](../r16/bridges/README.md) supersedes the three original [Cambridge Street](../r16/bridge.md) meshes and preserves them as inputs. The original C3 packages are unchanged. All 6,447 original actor assignments, 170 CityBlocks assignments and four grid settings still match. The street fixtures in both maps ride on the existing junction actor.
+
+The [native comparison](../r15/gtx/README.md) measures the earlier city revisions. The [GTX experiments](../r15/gtx/RENDERER.md) cover the latest city and the lower input resolution. Use the [R16 review routes](../r16/README.md) for paint, access and lighting. The William Street arrival is close to the signal mast. The player capsule is clear by roughly 8 mm in the landing test. Keep an eye on it if moving the mast or changing the player.
 
 ## Check this integration
 
@@ -42,6 +58,8 @@ The [Hanover](../blocks/hanover/README.md) and [Charles](../blocks/charles/READM
 [Source collection](blocks_source.py) rebuilds D–G from their recipes and checks the 56 outward comparison groups against the reviewed geometry and placements. It combines the cuts on each original mesh once and carries over neighbors outside the cuts. The two views of HV use a common site plan. [Packing](blocks_pack.py) places street work by physical location in 250 m squares so that Chatham and Carter can stream independently. Repeated objects share meshes. The 8,001 exterior entries include wings, porches and other attachments. They do not measure unique addresses or change the count of individually accepted homes.
 
 [Collision](blocks_collision.py) preserves the earlier solid shells for ordinary buildings. It removes 454 retired outlines and uses the revised geometry at 40 open structures and passages. Simple barriers cover trunks, furniture and posts. Low plants and paint are decorative. A new porch or entrance can still differ from the old walking boundary. The [packaged walks](blocks_walk.py) sample open routes and obstructions, including the length of the JQ shelter.
+
+Two original CityBlocks surfaces on [Hanover Street](../r16/hanover.md) carry an additional `R16_Hanover` tag. Use `hanover_run.py` in verify mode to check them. The historic block importer rejects those adjusted meshes because their original triangle counts describe a longer sidewalk.
 
 The [installer](blocks_build.py) transfers from the **previous** city once. Opening, playing and cooking the saved level do not need the intermediate files. With the editor closed the transfer order was `probe`, `blocks_source.py`, `blocks_pack.py`, `blocks_collision.py`, `blocks_pack.py --collision`, then `assets`, `install`, `verify`, `sample` and `audit` in the installer. [Unreal](ue_blocks.py) reopens the saved level and checks the actor assignments together. Reading source geometry in batches limits peak memory. Run [package.py](package.py) after cooking to check the maps, streamed cells and required assets.
 

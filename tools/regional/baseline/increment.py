@@ -141,8 +141,9 @@ def final(mode):
     files = {"Content/" + k: v for k, v in stage.inventory(region.ROOT / "Content", True).items()}
     receipt = {}
     prefixes = ["Content/", "Content/MarketSquare/", ACTORS, *PREFIX.values()]
-    if (region.ROOT / "Content/World/Regional/CityBlocks").is_dir():
-        prefixes.append("Content/World/Regional/CityBlocks/")
+    for folder in ("CityBlocks", "StreetFinish"):
+        if (region.ROOT / "Content/World/Regional" / folder).is_dir():
+            prefixes.append("Content/World/Regional/" + folder + "/")
     for prefix in prefixes:
         group = {k: v for k, v in files.items() if k.startswith(prefix)}
         if not group:

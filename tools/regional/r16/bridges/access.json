@@ -1,0 +1,15 @@
+{
+  "actors": {
+    "C399": {
+      "original": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C399_fbf0eab6e446",
+      "original_sha": "756413083224181f6ec196ca5ac8ea5eb0907192c36deefbbe38fc009786cbd3",
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/1/Q8/GC0B5MVFO3VY8Z6GLHW5TN",
+      "before_sha": "04d2306728d2ea8d3a51a46837cbd21acc335189e466faf654e7ed9063944244",
+      "mesh": "/Game/World/Regional/Bridges/SM_R16_Access_C399_ad862e28012d",
+      "target_shape": "ad862e28012d1b94b56babd8411f91ffdf22e3bb297ef2b297db6316e8ca2415",
+      "triangles": 8536,
+      "mesh_sha": "728033077fd2a46f0f5d9fb9fa90e95a784fbfa1df791796729f207a2c256f6b",
+      "actor_sha": "3ab8ade5c05d14b2b9999cf48ee1b631363935cbda44769602f630bce7c63c3f"
+    }
+  }
+}

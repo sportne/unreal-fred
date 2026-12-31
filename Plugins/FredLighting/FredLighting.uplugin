@@ -1,0 +1,19 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0",
+    "FriendlyName": "Fredericksburg Street Lighting",
+    "Description": "Local pools of light at existing lamps and distant haze driven by the Market Square sky.",
+    "Category": "Rendering",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Modules": [
+        {
+            "Name": "FredLighting",
+            "Type": "RuntimeNoCommandlet",
+            "LoadingPhase": "Default",
+            "PlatformAllowList": ["Win64"],
+            "TargetAllowList": ["Editor", "Game"]
+        }
+    ]
+}

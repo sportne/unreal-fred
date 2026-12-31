@@ -17,3 +17,25 @@ Check a reused camera route against the street map before describing it. The [hi
 For views through railings, sample sightlines from eye height to several points across the space. At the [Hanover courts](../tools/regional/blocks/expansion/campus.md) a solid fence blocked all 120 samples. Open rails blocked eight. That isolates the fence. Check the complete view too, including the net, trees and grade.
 
 For procedural alternatives, judge the street view before reading measurements. A plausible draft can still lose to the existing building. In [R11](../tools/regional/rollout/R11.md#walking-height-review), Kenmore lost its upper windows despite a close roof fit. The Charles entrance improved even though the roof still differed from the scan by 1.59 m. Use measurements to diagnose the issue a player sees. A picture alone cannot establish collision or access.
+
+## Match the checks to the edit
+
+For an isolated visual repair, compare the affected view and a second angle in the integrated level. Check contact locally when the player can reach the change. Save full route repeats for a consolidated build or changes to the systems those routes exercise.
+
+The [218 William sill](../tools/regional/r15/gtx/README.md) changed 12 triangles. A full rerun measured a median difference of 0.073 FPS against normal variation of about 1 FPS. By contrast, a distance switch on a shared street tree can affect many views at once. Check shared assets, shaders, lighting and streaming on representative routes before expanding them. Repeat the relevant movement tests when collision, loading or access changes.
+
+## When faster rendering causes a streaming pause
+
+Measure distance against elapsed time. With an uncapped camera advancing 3 m per frame, [the GTX trial](../tools/regional/r15/profile.md) actually covered 210 m/s. Keep those pauses in the throughput result. Repeat the same path paced at the intended 90 m/s to check streaming and record the initial teleport separately. A capped run cannot measure uncapped FPS.
+
+## Check a foliage speedup
+
+For [the GTX distance trials](../tools/regional/r15/gtx/DISTANCE.md), hiding distant trees made the depth pass substantially faster even though the triangle counter barely moved. UE 5.9 on D3D11 records draw calls on the indirect path without adding their GPU-selected instance triangles to `RHI/PrimitivesDrawn`. The counter includes direct indexed draws. Check the depth and base passes, total GPU time and a moving view with the original trees alongside it. A visible change in a still cannot show a delayed reappearance on a turn.
+
+**A cheaper GPU pass can move work elsewhere.** Check the active pass settings and draw counters alongside the timings. In the [GTX canopy comparison](../tools/regional/r15/gtx/CANOPY.md), a camera-facing tree reduced the depth prepass from 2.35 to 1.81 ms. With `r.VelocityOutputPass=0`, its depth moved into the motion-vector pass, which took 0.68 ms. Compare their sum and then total GPU time. If both passes run concurrently or velocity writes happen elsewhere, adding their durations can mislead. A missing timing only counted as zero here because all 220 frames also recorded zero velocity draws.
+
+**Check the projected horizon before estimating LOD distances.** In the [canopy trial](../tools/regional/trees/experiment/README.md), Unreal preserved vertical framing. The stock camera used the `FOV 78` command at its 4:3 reference aspect and produced a horizontal field of 94.39 degrees at 16:9. A literal 78-degree horizontal estimate put the Lafayette horizon more than 80 rows too high on the 864-line input grid. Match a known silhouette in a rendered frame. Constrained cameras and other aspect settings can behave differently.
+
+## Windows disappear in a whole block
+
+Compare the **default player camera** with the benchmark lens and move through a switch in both directions. At [Lewis Street](../tools/regional/r15/README.md), a 78° capture kept the white sashes while the same pose at the default field of view lost every sash. Unreal evaluates the projected size of the entire mesh. A camera can stand near the last house in a group and still be far from its center. Base a close-view margin on the rendered group bounds and the actual projection. Check the result in the game. A wider lens or a different LOD scale can shorten the margin. Distance-based streaming follows a separate rule.

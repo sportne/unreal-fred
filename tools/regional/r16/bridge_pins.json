@@ -1,0 +1,485 @@
+{
+  "C320": {
+    "label": "SM_WP_C320_bridge_structure_pass",
+    "mesh": "/Game/World/C3/C320/Meshes/SM_WP_C320_bridge_structure_pass_3a681d767debda89",
+    "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/D/JV/B7GDIM32V26I7WF9B5I6O4",
+    "before": "096ea9a0ecf0e4a7bf10da2e455bada68a741294a8f693fc53028384cd912b30",
+    "actor_hash": "acaa03e55501084518c96291e5c0eb3f9fe138c6c30f7cf31c8c0fd8e5cb11a7",
+    "source": "9fb1fff081cd2f1cc82de92aca0ee8f0d4e1f2cddc1ec1851f273d07146412af",
+    "publish": "7baaf95144be91882c11eaa6f165e5a373ea3a3e38dba01b26df46611ffe421e",
+    "settings": {
+      "build": {
+        "generate_lightmap_u_vs": false,
+        "recompute_normals": false,
+        "recompute_tangents": true,
+        "remove_degenerates": true,
+        "use_full_precision_u_vs": false
+      },
+      "collision_lod": 0,
+      "convex": 0,
+      "double": false,
+      "material": "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30.MI_WP_bridge_structure_5476bf9cc469da30",
+      "section": true,
+      "simple": 0,
+      "tags": {
+        "WP_Fingerprint": "3a681d767debda894d6778c4674e30f8f3a948771618477957fe1948f4a6cd4d"
+      },
+      "trace": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+    },
+    "source_shape": "70808ea20b31c7bc7aaf3f17cbf96eafe9cb639e9f4681ce80dccd146ca7fd61",
+    "target_shape": "15abf0cd68a434a5d242d9c77ecbff0be4a7723ed4aa232f63b5cc968c15fd4e",
+    "origin": [
+      -100000.0,
+      -100000.0,
+      -1000.0
+    ],
+    "derived": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C320_15abf0cd68a4",
+    "installed": {
+      "identity": {
+        "guid": "E471AD3644FF92873D1476BF1D7FEBA1",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C320",
+          "SM_WP_C320_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "mesh_sha": "235c6d0b9ba436c0affe6990dd403a220d405c9beed806a322ec4fd2e8e6a751",
+      "actor_sha": "9a9534feb723870fb8de9b709cab5e90f3b8a4f0950c96832de63a8e3a7b2cb6"
+    }
+  },
+  "C326": {
+    "label": "SM_WP_C326_bridge_structure_pass",
+    "mesh": "/Game/World/C3/C326/Meshes/SM_WP_C326_bridge_structure_pass_bdd677a20338570a",
+    "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/8/8X/TNKFK9BRB62WJ5Y0AZA25G",
+    "before": "7590d22cb3be42852696ca33fb1b73c46ad8432f60c47aa67295c6795a3ecbb5",
+    "actor_hash": "f610ea1974b8dd92c66120b015012d33f665adad7cdc2ac196cdf84f4df13e1f",
+    "source": "6b39ea0afcc5922e7725483c0b4f3cf7bc91f517918cdb5ad2855a4f0371d75b",
+    "publish": "cadf6fbf246f60dd8cfaffa260481abcf8a0b2cfd8be38b06364689f2af45602",
+    "settings": {
+      "build": {
+        "generate_lightmap_u_vs": false,
+        "recompute_normals": false,
+        "recompute_tangents": true,
+        "remove_degenerates": true,
+        "use_full_precision_u_vs": false
+      },
+      "collision_lod": 0,
+      "convex": 0,
+      "double": false,
+      "material": "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30.MI_WP_bridge_structure_5476bf9cc469da30",
+      "section": true,
+      "simple": 0,
+      "tags": {
+        "WP_Fingerprint": "bdd677a20338570ae16c7b17b4a44fb5bf2bc67189342a4cb88e212ce3d72ca0"
+      },
+      "trace": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+    },
+    "source_shape": "119c6210ccb798366f06520f996357a80d9a005bb017366912afbd3b4e94a750",
+    "target_shape": "017611ff14adb8b0e2b1470bf450494e45ede54b2ecef695614968556673c33c",
+    "origin": [
+      -100000.0,
+      -300000.0,
+      -1000.0
+    ],
+    "derived": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C326_017611ff14ad",
+    "installed": {
+      "identity": {
+        "guid": "643F5CD24BD68AFA9B8A0A8626C575C0",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C326",
+          "SM_WP_C326_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "mesh_sha": "72153963b41a14fd1322b7f8533d0ee7f578cb418ac284ebd1fde502d1f15e6d",
+      "actor_sha": "a8e99e3e83a16114c54fac54c68c6c4f86b727e15bf2e4ce1d34a6204579ed3d"
+    }
+  },
+  "C399": {
+    "label": "SM_WP_C399_barrier_block_hidden",
+    "mesh": "/Game/World/C3/C399/Meshes/SM_WP_C399_barrier_block_hidden_bd1a58202fe69396",
+    "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/1/Q8/GC0B5MVFO3VY8Z6GLHW5TN",
+    "before": "fdeea3bb64a0e1575e3ae093fc7712fa6f5089c6b75ee3ceb5adfd76feb4d606",
+    "actor_hash": "c17a70777388c2a8cd819f26ac48de5ea42707236cd37a306fbf899dee34ecc3",
+    "source": "11148c7b0c5f33a288405399ad2f36f68e6094d828749dac35d3e91466a96849",
+    "publish": "6aa49a62fc633637d85feaf67c791bbde89d83fef5f7db1b788a1bbb55b8f512",
+    "settings": {
+      "build": {
+        "generate_lightmap_u_vs": false,
+        "recompute_normals": false,
+        "recompute_tangents": true,
+        "remove_degenerates": true,
+        "use_full_precision_u_vs": false
+      },
+      "collision_lod": 0,
+      "convex": 0,
+      "double": true,
+      "material": "/Game/World/WilliamPilot/Materials/MI_WP_barrier_215404bd4b748038.MI_WP_barrier_215404bd4b748038",
+      "section": true,
+      "simple": 0,
+      "tags": {
+        "WP_Fingerprint": "bd1a58202fe693961869aff97cc0fa576113115db6a5d01afeb3927ceff01890"
+      },
+      "trace": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+    },
+    "source_shape": "a1e09b16054d0fabb5f67826cac2535d685df38b483b0e0b43399e612f092cf4",
+    "target_shape": "fbf0eab6e446e9e6c4a5005e1f6b0b2df3b2dfb8ed3d8111502389848ce6fc33",
+    "origin": [
+      0.0,
+      0.0,
+      -1000.0
+    ],
+    "derived": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C399_fbf0eab6e446",
+    "probes": [
+      {
+        "id": "SB_16.4",
+        "start": [
+          -872.827056845,
+          2058.483170864,
+          16.4
+        ],
+        "end": [
+          -888.403166765,
+          2028.2609142640001,
+          16.4
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "SB_16.9",
+        "start": [
+          -872.827056845,
+          2058.483170864,
+          16.9
+        ],
+        "end": [
+          -888.403166765,
+          2028.2609142640001,
+          16.9
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "NB_16.4",
+        "start": [
+          -879.46982327,
+          2023.6567994200002,
+          16.4
+        ],
+        "end": [
+          -863.89371335,
+          2053.87905602,
+          16.4
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "NB_16.9",
+        "start": [
+          -879.46982327,
+          2023.6567994200002,
+          16.9
+        ],
+        "end": [
+          -863.89371335,
+          2053.87905602,
+          16.9
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "insideSB_16.4",
+        "start": [
+          -870.2492761350001,
+          2057.154620312,
+          16.4
+        ],
+        "end": [
+          -885.825386055,
+          2026.932363712,
+          16.4
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "insideSB_16.9",
+        "start": [
+          -870.2492761350001,
+          2057.154620312,
+          16.9
+        ],
+        "end": [
+          -885.825386055,
+          2026.932363712,
+          16.9
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "insideNB_16.4",
+        "start": [
+          -882.7587159,
+          2025.3518466760002,
+          16.4
+        ],
+        "end": [
+          -867.1826059800001,
+          2055.574103276,
+          16.4
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "insideNB_16.9",
+        "start": [
+          -882.7587159,
+          2025.3518466760002,
+          16.9
+        ],
+        "end": [
+          -867.1826059800001,
+          2055.574103276,
+          16.9
+        ],
+        "expect": "clear"
+      },
+      {
+        "id": "seamSB_16.4",
+        "start": [
+          -885.73307125,
+          2038.1347731560002,
+          16.4
+        ],
+        "end": [
+          -884.35870861,
+          2040.801442856,
+          16.4
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "seamSB_16.9",
+        "start": [
+          -885.73307125,
+          2038.1347731560002,
+          16.9
+        ],
+        "end": [
+          -884.35870861,
+          2040.801442856,
+          16.9
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "seamNB_16.4",
+        "start": [
+          -872.977501185,
+          2031.560738528,
+          16.4
+        ],
+        "end": [
+          -871.603138545,
+          2034.227408228,
+          16.4
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "seamNB_16.9",
+        "start": [
+          -872.977501185,
+          2031.560738528,
+          16.9
+        ],
+        "end": [
+          -871.603138545,
+          2034.227408228,
+          16.9
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "railSB_16.4",
+        "start": [
+          -881.95870588,
+          2039.56451648,
+          16.4
+        ],
+        "end": [
+          -884.847598055,
+          2041.0534093400001,
+          16.4
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "railSB_16.9",
+        "start": [
+          -881.95870588,
+          2039.56451648,
+          16.9
+        ],
+        "end": [
+          -884.847598055,
+          2041.0534093400001,
+          16.9
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "railNB_16.4",
+        "start": [
+          -874.8475866800001,
+          2035.89954944,
+          16.4
+        ],
+        "end": [
+          -871.1142491,
+          2033.9754417440001,
+          16.4
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "railNB_16.9",
+        "start": [
+          -874.8475866800001,
+          2035.89954944,
+          16.9
+        ],
+        "end": [
+          -871.1142491,
+          2033.9754417440001,
+          16.9
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "nose_16.4",
+        "start": [
+          -871.3411106414001,
+          2050.96734359168,
+          16.4
+        ],
+        "end": [
+          -870.4248688814,
+          2052.74512339168,
+          16.4
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "nose_16.9",
+        "start": [
+          -871.3411106414001,
+          2050.96734359168,
+          16.9
+        ],
+        "end": [
+          -870.4248688814,
+          2052.74512339168,
+          16.9
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "exit_16.4",
+        "start": [
+          -850.10905916,
+          2083.89960404,
+          16.4
+        ],
+        "end": [
+          -846.902213,
+          2090.12183334,
+          16.4
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "exit_16.9",
+        "start": [
+          -850.10905916,
+          2083.89960404,
+          16.9
+        ],
+        "end": [
+          -846.902213,
+          2090.12183334,
+          16.9
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "FarOuter",
+        "start": [
+          -846.98426858,
+          2083.4141313,
+          16.45
+        ],
+        "end": [
+          -842.80648605,
+          2081.2609631640003,
+          16.45
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "FarDividerNB",
+        "start": [
+          -849.65093828,
+          2084.78849394,
+          16.45
+        ],
+        "end": [
+          -852.85094192,
+          2086.437729108,
+          16.45
+        ],
+        "expect": "hit"
+      },
+      {
+        "id": "FarDividerSB",
+        "start": [
+          -855.87316758,
+          2087.9953401000002,
+          16.45
+        ],
+        "end": [
+          -852.85094192,
+          2086.437729108,
+          16.45
+        ],
+        "expect": "hit"
+      }
+    ],
+    "installed": {
+      "identity": {
+        "guid": "666876774F3E5BF9317BB0B1E9C0136E",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C399",
+          "SM_WP_C399_barrier_block_hidden"
+        ],
+        "shadow": false,
+        "overrides": []
+      },
+      "mesh_sha": "756413083224181f6ec196ca5ac8ea5eb0907192c36deefbbe38fc009786cbd3",
+      "actor_sha": "04d2306728d2ea8d3a51a46837cbd21acc335189e466faf654e7ed9063944244"
+    }
+  }
+}

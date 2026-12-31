@@ -40,6 +40,57 @@ class CityPlaytest(unittest.TestCase):
         self.assertIn("-UDPMESSAGING_TRANSPORT_ENABLE=false", city)
         self.assertIn("r.AntiAliasingMethod 4", city[-1])
         self.assertIn("r.Shadow.MaxCSMResolution 1024", city[-1])
+        self.assertNotIn("Woodland", city[-1])
+
+    def test_gtx_keeps_native_output_and_logs_settings(self):
+        native = playtest.launch_args(city=True)
+        args = playtest.launch_args(city=True, gtx=True)
+        self.assertEqual(args[:-1], native[:-1])
+        for flag in ("-d3d11", "-ResX=1920", "-ResY=1080", "-ForceRes", "-NoVSync"):
+            self.assertIn(flag, args)
+        commands = args[-1].removeprefix("-ExecCmds=").split(",")
+        settings = [c for c in commands if " " in c]
+        self.assertEqual(commands[:len(settings)], settings)
+        expected = dict(c.split(" ", 1) for c in playtest.CITY_COMMANDS)
+        self.assertEqual(expected["r.ScreenPercentage"], "100")
+        self.assertEqual(expected["r.TSR.History.ScreenPercentage"], "100")
+        self.assertEqual(expected["r.AntiAliasingMethod"], "4")
+        expected.update({
+            "r.ScreenPercentage": "80",
+            "r.TSR.History.UpdateQuality": "3",
+            "r.TSR.ShadingRejection.Flickering": "0",
+            "r.TSR.RejectionAntiAliasingQuality": "2",
+            "r.TSR.ReprojectionField": "1",
+            "r.TSR.Resurrection": "0",
+            "r.Shadow.CSMShadowDepthReuse.Interval": "2",
+            "r.Shadow.CSMShadowDepthReuse": "1",
+            "r.AmbientOcclusion.Method": "1",
+            "r.GTAO.Downsample": "1",
+            "fred.Woodland": "1",
+        })
+        self.assertEqual(settings, [f"{key} {value}" for key, value in expected.items()])
+        inherited = [
+            "r.TSR.History.R11G11B10",
+            "r.Shadow.CSMShadowDepthReuse.SeparateDynamic", "r.Shadow.CSMCaching",
+            "r.GTAO.TemporalFilter", "r.GTAO.SpatialFilter", "r.AmbientOcclusion.Compute",
+            "wp.Runtime.MaxLoadingStreamingCells",
+        ]
+        self.assertCountEqual(commands[len(settings):], [*expected, *inherited])
+        self.assertEqual(playtest.gtx_commands(), [c for c in commands if not c.startswith("fred.Woodland")])
+        self.assertEqual(playtest.launch_args(city=True), native)
+
+    def test_gtx_only_for_city_play(self):
+        with patch.object(playtest, "play") as play:
+            playtest.main(["play", "--city", "--gtx"])
+            play.assert_called_once_with(city=True, gtx=True)
+        for args in (["plan", "--city"], ["cook", "--city"], ["play"]):
+            with self.subTest(args=args), patch("sys.stderr"), patch.object(playtest, args[0]) as action:
+                with self.assertRaises(SystemExit) as caught:
+                    playtest.main([*args, "--gtx"])
+                self.assertEqual(caught.exception.code, 2)
+                action.assert_not_called()
+        with self.assertRaises(ValueError):
+            playtest.launch_args(gtx=True)
 
     def test_provenance_includes_native_plugin_and_project(self):
         with TemporaryDirectory() as tmp, patch.object(playtest.stage, "LOCAL_PLAYTEST", Path(tmp).resolve()):
@@ -54,6 +105,9 @@ class CityPlaytest(unittest.TestCase):
                 code.touch()
             report = dict(playtest.city_inputs(project), package="known")
             (root / "city.json").write_text(json.dumps(report))
+            launcher = project.parent / "tools/regional/playtest.py"
+            launcher.parent.mkdir(parents=True)
+            launcher.write_text("# launch-only change")
             playtest.verify_city(project, "known")
             with self.assertRaises(RuntimeError):
                 playtest.verify_city(project, "other")

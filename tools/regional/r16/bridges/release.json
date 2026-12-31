@@ -1,0 +1,577 @@
+{
+  "inputs": {
+    "sources": {
+      "C1": {
+        "label": "SM_WP_C1_bridge_structure_pass",
+        "original": "/Game/World/WilliamPilot/Meshes/SM_WP_C1_bridge_structure_pass_9c6225fe67270965",
+        "original_sha": "1f046d852d786be86a8447322c5e979cd251ab34edf847f5e7ab17b31ebead68",
+        "origin": [
+          0,
+          0,
+          -1000
+        ],
+        "triangles": 528,
+        "shape": "574499ff958a140d7b7fd0c4beed6753f366122874ec303f5d77fc315e642856",
+        "retained": 0
+      },
+      "C2": {
+        "label": "SM_WP_C2_bridge_structure_pass",
+        "original": "/Game/World/C2/Meshes/SM_WP_C2_bridge_structure_pass_a2255207b9b74847",
+        "original_sha": "681bb3212c5a92f2cd3ec856161b50c805905130ef369d1327ccab556161b215",
+        "origin": [
+          0,
+          0,
+          -1000
+        ],
+        "triangles": 800,
+        "shape": "f0a05491cdccebaa8c25f48e087eca0b0c0d2d62ad41a8ebfff5480484eba4d0",
+        "retained": 0
+      },
+      "C315": {
+        "label": "SM_WP_C315_bridge_structure_pass",
+        "original": "/Game/World/C3/C315/Meshes/SM_WP_C315_bridge_structure_pass_896a125c1b43f8ad",
+        "original_sha": "2120233421dc34eb68d83b8b7080159d34deea6b897121caad661ac7c5b55296",
+        "origin": [
+          100000,
+          100000,
+          -1000
+        ],
+        "triangles": 5072,
+        "shape": "6657000665a2d3af376cf24be29c2710c90ef091888eda0b7a060a85af1c2d72",
+        "retained": 2840
+      },
+      "C321": {
+        "label": "SM_WP_C321_bridge_structure_pass",
+        "original": "/Game/World/C3/C321/Meshes/SM_WP_C321_bridge_structure_pass_631ec3a29456e724",
+        "original_sha": "f57061a4092d8a35e3efd3535af9762b99a86b7c8975374c13e8f05bdbd6c59c",
+        "origin": [
+          100000,
+          -100000,
+          -1000
+        ],
+        "triangles": 872,
+        "shape": "2a712d392a29ed84e1f4196288c396b977a18424c990d354806ad217fa16a4e8",
+        "retained": 424
+      },
+      "C320": {
+        "label": "SM_WP_C320_bridge_structure_pass",
+        "original": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C320_15abf0cd68a4",
+        "original_sha": "235c6d0b9ba436c0affe6990dd403a220d405c9beed806a322ec4fd2e8e6a751",
+        "origin": [
+          -100000,
+          -100000,
+          -1000
+        ],
+        "triangles": 1568,
+        "shape": "15abf0cd68a434a5d242d9c77ecbff0be4a7723ed4aa232f63b5cc968c15fd4e",
+        "retained": 296
+      },
+      "C326": {
+        "label": "SM_WP_C326_bridge_structure_pass",
+        "original": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C326_017611ff14ad",
+        "original_sha": "72153963b41a14fd1322b7f8533d0ee7f578cb418ac284ebd1fde502d1f15e6d",
+        "origin": [
+          -100000,
+          -300000,
+          -1000
+        ],
+        "triangles": 360,
+        "shape": "017611ff14adb8b0e2b1470bf450494e45ede54b2ecef695614968556673c33c",
+        "retained": 16
+      }
+    },
+    "meshes": {
+      "C1": {
+        "slots": [
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
+            1126
+          ],
+          [
+            "/Game/Streetscape/M_Fred_LanternCast",
+            2920
+          ],
+          [
+            "/Game/Streetscape/M_Fred_LanternOpal",
+            320
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Iron",
+            60
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Joint",
+            652
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Oxide",
+            2888
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Pearl",
+            9408
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
+            36
+          ]
+        ],
+        "triangles": 17410,
+        "sha": "5942f3124abbf0987fca629f73a55eadd8e88459b2d6abce0af42c14df31f796"
+      },
+      "C2": {
+        "slots": [
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
+            1142
+          ],
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_SiteSlab",
+            572
+          ],
+          [
+            "/Game/Streetscape/M_Fred_LanternCast",
+            2920
+          ],
+          [
+            "/Game/Streetscape/M_Fred_LanternOpal",
+            320
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Aged",
+            1486
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Ballast",
+            264
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Buff",
+            36
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Iron",
+            1472
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Joint",
+            1100
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Oxide",
+            2888
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Pearl",
+            10460
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Silver",
+            528
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
+            2076
+          ]
+        ],
+        "triangles": 25264,
+        "sha": "a5a97d0869cc8e56524f78d31d926264468b932b69132aef875a8947779524d0"
+      },
+      "C315": {
+        "slots": [
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
+            7930
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Aged",
+            1514
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Ballast",
+            312
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Buff",
+            3480
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Girder",
+            8208
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Iron",
+            1852
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Joint",
+            4008
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Silver",
+            1632
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
+            2548
+          ],
+          [
+            "/Game/World/Regional/StreetFinish/M_R16_Deck",
+            8
+          ],
+          [
+            "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30",
+            2840
+          ]
+        ],
+        "triangles": 34332,
+        "sha": "f183b67d49a173dd54fd7c0029c63b12f5c93df380ea66d6e08e5cabfaf824c0"
+      },
+      "C321": {
+        "slots": [
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Aged",
+            2974
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Ballast",
+            472
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Buff",
+            108
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Iron",
+            2560
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Joint",
+            1096
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Silver",
+            944
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
+            3680
+          ],
+          [
+            "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30",
+            424
+          ]
+        ],
+        "triangles": 12258,
+        "sha": "837c57c0f16defa9c8639a6232598961c8924ba71a3951cbccd98aa40400f3aa"
+      },
+      "C320": {
+        "slots": [
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
+            3692
+          ],
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_SiteSlab",
+            1240
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Buff",
+            22356
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Girder",
+            6944
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Iron",
+            144
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Joint",
+            1408
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
+            144
+          ],
+          [
+            "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30",
+            296
+          ]
+        ],
+        "triangles": 36224,
+        "sha": "31c4bd387b3644d06a4a693f087b9e40882f3a6cbd1e585d2cdddb41bdd391ed"
+      },
+      "C326": {
+        "slots": [
+          [
+            "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
+            634
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Buff",
+            3468
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Girder",
+            1088
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Iron",
+            12
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Joint",
+            248
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Silver",
+            12
+          ],
+          [
+            "/Game/World/Regional/Bridges/MI_Bridge_Waterline",
+            12
+          ],
+          [
+            "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30",
+            16
+          ]
+        ],
+        "triangles": 5490,
+        "sha": "89d1f185548941d2d0fa1ebb32c0c00f088ecabe01be6da44adbb085ecfaad97"
+      }
+    },
+    "stock": {
+      "/Game/World/WilliamPilot/Materials/MI_WP_bridge_structure_5476bf9cc469da30": "0ecbce34c0e1d3f70cf3dca2db187c214b317546cc038e9a8672fff1de4d24aa",
+      "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete": "c16b050803f7aca348d914ca8bff35e1a4cbb6fa0e160673329c77653ee13478",
+      "/Game/World/Regional/StreetFinish/M_R16_Deck": "bbb88145b5e1bd1582e02408ef65154a41c23009bffb79771b36d127fb83aad7",
+      "/Game/MarketSquare/Streets/3M4/MI_3M_SiteSlab": "681081f425dfc51e8b100c12c481bcc694c54a514bc8fe2c33dbff7292718b75",
+      "/Game/Streetscape/M_Fred_LanternCast": "6eb1487d0dfa282c46a1eba7b1880a0fcc8f00c1bb0f9b849671c4fe4e7338b8",
+      "/Game/Streetscape/M_Fred_LanternOpal": "9aa226ac12c9dcd69a765d3693336a5d1c73f763aca11af044809d1198ff67bf"
+    },
+    "form": "/Game/MarketSquare/Streets/3M4/MI_3M_Concrete",
+    "mix": {
+      "/Game/World/Regional/Bridges/MI_Bridge_Pearl": [
+        0.555,
+        0.531,
+        0.486,
+        0.85,
+        0
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Buff": [
+        0.376,
+        0.299,
+        0.21,
+        0.88,
+        0
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Aged": [
+        0.315,
+        0.231,
+        0.177,
+        0.91,
+        0
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Ballast": [
+        0.128,
+        0.132,
+        0.134,
+        0.94,
+        0
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Joint": [
+        0.176,
+        0.146,
+        0.121,
+        0.9,
+        0
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Waterline": [
+        0.102,
+        0.098,
+        0.074,
+        0.85,
+        0
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Oxide": [
+        0.132,
+        0.05,
+        0.032,
+        0.62,
+        0.15
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Girder": [
+        0.093,
+        0.138,
+        0.144,
+        0.65,
+        0.18
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Iron": [
+        0.047,
+        0.051,
+        0.05,
+        0.59,
+        0.32
+      ],
+      "/Game/World/Regional/Bridges/MI_Bridge_Silver": [
+        0.32,
+        0.333,
+        0.327,
+        0.45,
+        0.52
+      ]
+    }
+  },
+  "actors": {
+    "C1": {
+      "identity": {
+        "guid": "2F19853F472D2551681E34A310B74D40",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C1",
+          "SM_WP_C1_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/5/1A/H8V217HYYQHBNQRL77B3DV",
+      "before_sha": "119455a0ae49493f7c404a2daaeb4040b768f79dba2a23cf7b63d9434d8dcb8d",
+      "original": "/Game/World/WilliamPilot/Meshes/SM_WP_C1_bridge_structure_pass_9c6225fe67270965",
+      "original_sha": "1f046d852d786be86a8447322c5e979cd251ab34edf847f5e7ab17b31ebead68",
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C1_515344c8aba6",
+      "mesh_sha": "3b20470fcd07c687717f7a5caa9fa9e7a431f6ba20e54d0592dbbe985793e859",
+      "render": "91d4218acc580eec006d3a52f247ee0618a6e8d61a36e8a629f58ab14e235c2c",
+      "actor_sha": "cb53adb6904ec020bdb9f0c20a646bae00cc8a9369f0e743d14cfa4183abfc39"
+    },
+    "C2": {
+      "identity": {
+        "guid": "6C07438D4D1E3E398B9DC0B1F90F9DE9",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C2",
+          "SM_WP_C2_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/B/JN/AX165Z1TO287TP39J3TFKV",
+      "before_sha": "6cf69f21f44bedff72bf271a17f458cf5b05cfee13fbd648615765b5d1a90edb",
+      "original": "/Game/World/C2/Meshes/SM_WP_C2_bridge_structure_pass_a2255207b9b74847",
+      "original_sha": "681bb3212c5a92f2cd3ec856161b50c805905130ef369d1327ccab556161b215",
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C2_1a03bc42026e",
+      "mesh_sha": "87cf222e1dd5986fa32e435092783a26834b31d996339be9469a9e4e306a04e9",
+      "render": "f9a2c636a701e2095e90768e205a3330f226b1158b5f58b495bc86e1fd782bba",
+      "actor_sha": "b13626c34e5a8844fdf7864c5224f91bcf1615a83c913f5f3335df530ba48d6c"
+    },
+    "C315": {
+      "identity": {
+        "guid": "036F26AF447C204D457145A280A24062",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C315",
+          "SM_WP_C315_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/1/K5/QZDZEGQCPHEX86FC5O63QS",
+      "before_sha": "15caa105f7b9dc7d24396b6a2cd9e87d5c9099ea3f70dcc086a08d37678f5946",
+      "original": "/Game/World/C3/C315/Meshes/SM_WP_C315_bridge_structure_pass_896a125c1b43f8ad",
+      "original_sha": "2120233421dc34eb68d83b8b7080159d34deea6b897121caad661ac7c5b55296",
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C315_2afc736733d0",
+      "mesh_sha": "0f03f5a8d3d4d41f16c639999690a4e8ce29f73de6baa0ef23b7cc15e8a0bef2",
+      "render": "3ca4cbfb1905fd4465e6418484ab3638f8f57b8263f483c4951f8a80e74000aa",
+      "actor_sha": "0ed05c094e388bfd6db703bce730995a254e2a6f00271df7f05b2590e3f18c04"
+    },
+    "C321": {
+      "identity": {
+        "guid": "37CA4C0946312B6E58B6EF967E72F56A",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C321",
+          "SM_WP_C321_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/F/3U/D39CISGZFVZOFQOQN9NFVP",
+      "before_sha": "deb055830538cefc068d6bead26d8c9096dcc734e4ced436b22344aa5972a3ed",
+      "original": "/Game/World/C3/C321/Meshes/SM_WP_C321_bridge_structure_pass_631ec3a29456e724",
+      "original_sha": "f57061a4092d8a35e3efd3535af9762b99a86b7c8975374c13e8f05bdbd6c59c",
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C321_655fcc41650a",
+      "mesh_sha": "13ccb88e3aa6e349e8aea3c7f652140ceda2698e44045665696aa4cdf1bfee7f",
+      "render": "b88835d50bcf207e82b46b00a335d3c89759a3b0bc2fb93c70c40ce3bcf7f535",
+      "actor_sha": "3fee997571651d0ddaca448f4a66a1ae3232744fab821c8edfcbf2d1c56d1aa1"
+    },
+    "C320": {
+      "identity": {
+        "guid": "E471AD3644FF92873D1476BF1D7FEBA1",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C320",
+          "SM_WP_C320_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/D/JV/B7GDIM32V26I7WF9B5I6O4",
+      "before_sha": "9a9534feb723870fb8de9b709cab5e90f3b8a4f0950c96832de63a8e3a7b2cb6",
+      "original": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C320_15abf0cd68a4",
+      "original_sha": "235c6d0b9ba436c0affe6990dd403a220d405c9beed806a322ec4fd2e8e6a751",
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C320_2aee70536658",
+      "mesh_sha": "ec55aa665508e4c10788bca6cb29a95f87a987cb526ff3933626991b8d2536cb",
+      "render": "371b6d620c9fba9b3dba04327686b3a95e6b05c230f7f6942ed72b16a974ffba",
+      "actor_sha": "4a152a3b3b90dbbb12eed20d2b6aedc0a9f74981b76999d5fd5a6fb20cbf854b"
+    },
+    "C326": {
+      "identity": {
+        "guid": "643F5CD24BD68AFA9B8A0A8626C575C0",
+        "spatial": false,
+        "grid": "None",
+        "component": "StaticMeshComponent0",
+        "tags": [
+          "WP_C3",
+          "C326",
+          "SM_WP_C326_bridge_structure_pass"
+        ],
+        "shadow": true,
+        "overrides": []
+      },
+      "actor": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/8/8X/TNKFK9BRB62WJ5Y0AZA25G",
+      "before_sha": "a8e99e3e83a16114c54fac54c68c6c4f86b727e15bf2e4ce1d34a6204579ed3d",
+      "original": "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_C326_017611ff14ad",
+      "original_sha": "72153963b41a14fd1322b7f8533d0ee7f578cb418ac284ebd1fde502d1f15e6d",
+      "mesh": "/Game/World/Regional/Bridges/SM_Bridge_C326_20aeaab12cfd",
+      "mesh_sha": "ada675efb7bdf3ca0893dce664f535cbe679a9181fa2ae81bbe9b452c1c747db",
+      "render": "e51351f03d9f5ceeddb7c25dfe52f280c12c84a90341335a7dc1758857d1b817",
+      "actor_sha": "73d6f86297fc580e108e2c5661ea2a8c1df0e822e91500a41df8eca4c3225537"
+    }
+  },
+  "materials": {
+    "/Game/World/Regional/Bridges/MI_Bridge_Pearl": "5657ce520288b0ed753c62a5a1ce50208135343a4eb2f7e41b34ff5472ba5b5f",
+    "/Game/World/Regional/Bridges/MI_Bridge_Buff": "52f3326131d625114a1c25850d581a1f196d798c223edd507b33b4059e321062",
+    "/Game/World/Regional/Bridges/MI_Bridge_Aged": "50c5e1005eb89fd934e2e9c64c7c744feee46b349f5dca9e1bb7c058e23f471f",
+    "/Game/World/Regional/Bridges/MI_Bridge_Ballast": "57be26488ebb5f31d82c9178fbdb43b95304fb1ce3ee252383c2128b8dee705e",
+    "/Game/World/Regional/Bridges/MI_Bridge_Joint": "b20a5362dc8fbb125c1eedecac95f29317fbbc0d0bf240e542048c1c59f3ba01",
+    "/Game/World/Regional/Bridges/MI_Bridge_Waterline": "37d232bea05dc889a72b37845591e847fea93072383f3366c9bf036e0778f2ff",
+    "/Game/World/Regional/Bridges/MI_Bridge_Oxide": "eb763fca5f093bc87d31b36ebc6f80950793769eba727e9454ec8ca6c51dd148",
+    "/Game/World/Regional/Bridges/MI_Bridge_Girder": "5013f91b4ae333dcced1ff9fef856243ad0a94b57ab38a15425a6e95939ecacc",
+    "/Game/World/Regional/Bridges/MI_Bridge_Iron": "550b2f5b8a839d540a9fe70f75af78349054a7fea164bb9da72e752ce5e4dda7",
+    "/Game/World/Regional/Bridges/MI_Bridge_Silver": "bd5cb55421febd521035e2ad36b257a21e7a8eab4358b81211a48e2685a01cda"
+  }
+}

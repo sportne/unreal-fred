@@ -1,11 +1,88 @@
 """Offline checks for partition identity and packaged mesh coverage."""
+import json
 import unittest
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from tools.regional.baseline import package
 
 
 class CityPackage(unittest.TestCase):
+    def test_active_bridges_and_tree_lods(self):
+        # Use the real three Cambridge predecessor paths and actor identities.
+        with TemporaryDirectory() as temp, patch.object(package.stage, "REPO", Path(temp)):
+            root = Path(temp)
+            folder = root / "bridges"
+            folder.mkdir()
+            pins = (package.R16 / "bridge_pins.json").read_bytes()
+            (root / "bridge_pins.json").write_bytes(pins)
+            cambridge = json.loads(pins)
+            access = json.loads((package.R16 / "bridges/access.json").read_bytes())
+            (folder / "access.json").write_text(json.dumps(access))
+            guard = access["actors"]["C399"]
+            rows = {"guard": ("SM_WP_C399_barrier_block_hidden", guard["actor"], None),
+                    "street": ("StreetFinish_X99Y104", "/Game/Street", ("cell", "key"))}
+            mat = package.BRIDGE_ROOT + "MI_Bridge_Pearl"
+            mesh = {"slots": [[mat, 12]], "triangles": 12, "sha": "a" * 64}
+            suffix = sha256(json.dumps(mesh, sort_keys=True).encode()).hexdigest()[:12]
+            plan = dict(stock={}, mix={mat: []}, meshes={}, sources={})
+            release = dict(inputs=plan, actors={}, materials={mat: "b" * 64})
+            for tile in ("C1", "C2", "C315", "C320", "C321", "C326"):
+                name = package.BRIDGE_ROOT + f"SM_Bridge_{tile}_{suffix}"
+                source = cambridge.get(tile, dict(actor="/Game/Actor" + tile, derived="/Game/Old" + tile))
+                label = f"SM_WP_{tile}_bridge_structure_pass"
+                rows[tile] = label, source["actor"], None
+                plan["sources"][tile] = dict(label=label, original=source["derived"])
+                plan["meshes"][tile] = mesh
+                release["actors"][tile] = dict(actor=source["actor"], original=source["derived"], mesh=name)
+            old = {r["derived"] + ".uasset" for r in cambridge.values()}
+            keep = "/Game/World/Regional/StreetFinish/SM_R16_Cambridge_Other.uasset"
+            for path in old | {keep}:
+                file = root / "Content" / path.removeprefix("/Game/")
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.touch()
+            receipt = folder / "release.json"
+            with patch.object(package, "R16", root), patch.object(package, "installed_meshes", return_value=set()), \
+                    patch.object(package, "FINISH_PARTITION", package.stage.digest({"street": rows["street"]})):
+                with self.assertRaises(FileNotFoundError):
+                    package.finishes(rows)
+                receipt.write_text(json.dumps(release))
+                active = package.finishes(rows)
+                self.assertFalse(active & old)
+                self.assertIn(keep, active)
+                self.assertIn(guard["mesh"] + ".uasset", active)
+                self.assertIn(mat + ".uasset", active)
+                self.assertEqual(len(package.TREE_LODS), 4)
+                self.assertTrue(package.TREE_LODS <= active)
+                files = {p.casefold() for p in active | {package.MAIN + ".umap", package.CITY + ".umap"}}
+                self.assertEqual(package.check_files(files, set(), extra=active), 12)
+                for path in active:
+                    with self.subTest(path=path), self.assertRaises(AssertionError):
+                        package.check_files(files - {path.casefold()}, set(), extra=active)
+                with self.assertRaises(AssertionError):
+                    package.finishes(dict(rows, C1=rows["C2"]))
+                receipt.write_text(json.dumps(dict(release, materials={})))
+                with self.assertRaises(AssertionError):
+                    package.finishes(rows)
+                del release["actors"]["C320"]
+                receipt.write_text(json.dumps(release))
+                with self.assertRaises(AssertionError):
+                    package.finishes(rows)
+
+    def test_street_finish_labels_and_packages(self):
+        self.assertTrue(package.finish_cell("StreetFinish_X99Y104"))
+        for label in ("CityBlocks_X99Y104", "StreetFinish", "StreetFinish_X99Y104_Original"):
+            self.assertFalse(package.finish_cell(label))
+        art = {"/Game/World/Regional/StreetFinish/SM_Walk.uasset"}
+        with patch.object(package, "installed_meshes", return_value=set()):
+            files = {s.casefold() for s in (package.CITY + ".umap", package.MAIN + ".umap")}
+            with self.assertRaises(AssertionError):
+                package.check_files(files, set(), extra=art)
+            files.update(p.casefold() for p in art)
+            self.assertEqual(package.check_files(files, set(), extra=art), 1)
+
     def test_assignment_digest_covers_actor_fields_and_settings(self):
         original = {"name": ("label", "/Game/Actor", ("cell", "key")),
                     "fixed": ("fixed", "/Game/Fixed", None)}

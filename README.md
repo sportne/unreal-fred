@@ -1,13 +1,13 @@
 # Fredericksburg, Virginia
 
-A first-person reconstruction of Fredericksburg at 1:1 scale, built for Windows with Unreal Engine 5.9 and Blender 5.2. The long-term goal is a populated city. The current pilot is an exterior walk around **Market Square, circa 2026**.
+A first-person reconstruction of Fredericksburg at 1:1 scale, built for Windows with Unreal Engine 5.9 and Blender 5.2. The long-term goal is a populated city. The project opens on **Market Square, circa 2026**. The larger [city map](tools/regional/baseline/README.md) extends across downtown, the river and the University of Mary Washington campus.
 
-The [1.22-hectare block](data/market-square.geojson) lies between William, Caroline, George and Princess Anne streets. From William and Caroline, follow Caroline to the alley, walk uphill toward Old Town Hall and return along William. Buildings beyond this block are simplified.
+The [1.22-hectare block](data/market-square.geojson) lies between William, Caroline, George and Princess Anne streets. From William and Caroline, follow Caroline to the alley, walk uphill toward Old Town Hall and return along William. The surrounding neighborhoods mix individually modeled buildings, modular façades and simpler background shapes.
 
 ## Open the project
 
 1. Install Git LFS and run `git lfs install`. After cloning, run `git lfs pull` at the repository root to fetch Blender scenes and Unreal packages.
-2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**. The [developer menu](Plugins/FredDevMenu/README.md) uses a native project plugin. Building it on a fresh checkout needs the Unreal Windows C++ toolchain.
+2. Open [Fredericksburg.uproject](Fredericksburg.uproject) with Unreal Engine 5.9. The editor and game start in **`/Game/MarketSquare/L_MarketSquare_Main`**. The [developer menu](Plugins/FredDevMenu/README.md) and [street lighting](Plugins/FredLighting/README.md) use native plugins. Building them on a fresh checkout needs the Unreal Windows C++ toolchain.
 3. Press **Play** and use **WASD** and the mouse. The sky runs an eight-minute day and a separate three-minute cloud cover cycle. To fly in the editor, hold the right mouse button and use **WASD** and **Q/E**.
 
 Press **F10** during local play to travel, switch between walking and flight, hold the sky at a preset, or inspect timing and visibility. **Esc** closes the panel. These controls are available in Windows Development builds.
@@ -16,9 +16,9 @@ To explore beyond the square, open **Content → World → Regional → L_Region
 
 ## World expansion
 
-The [city baseline](tools/regional/baseline/README.md) combines [R8i](tools/regional/rollout/R8i.md) terrain, roads, sidewalks, trees and buildings with [134 residential upgrades](tools/regional/buildings/production/Arc/README.md), [the first three downtown blocks](tools/regional/blocks/README.md), four more downtown blocks and [271 surrounding areas](tools/regional/blocks/expansion/README.md). Both maps share one local playtest. Run `python -B tools/regional/playtest.py play --city` to start in the city. Omit `--city` to start in Market Square.
+The [city baseline](tools/regional/baseline/README.md) combines [R8i](tools/regional/rollout/R8i.md) terrain, roads, sidewalks, trees and buildings with [134 residential upgrades](tools/regional/buildings/production/Arc/README.md), [the first three downtown blocks](tools/regional/blocks/README.md), four more downtown blocks and [271 surrounding areas](tools/regional/blocks/expansion/README.md). Both maps share one local playtest. Run `python -B tools/regional/playtest.py play --city` to start in the city. For the [GTX profile](tools/regional/r15/profile.md), add `--gtx` to the city command. It groups distant woodland beyond 1 km. Native play preserves individual crowns for overhead views. Omit both flags to start in Market Square.
 
-The [regional roadmap](REGIONAL_BACKLOG.md#production-and-city-systems) tracks residential production. The upgrades cover 133 of the first 200 addresses plus 324 Wolfe. The [recovery plan](tools/regional/buildings/production/Core/recovery.md) covers the 67 remaining addresses. The [Lee Avenue planting and lamp trial](tools/regional/streetscene/street.md) is a separate study.
+The [regional roadmap](REGIONAL_BACKLOG.md#production-and-city-systems) tracks residential production. The upgrades cover 133 of the first 200 addresses plus 324 Wolfe. The [recovery plan](tools/regional/buildings/production/Core/recovery.md) covers the 67 remaining addresses. [R15](tools/regional/r15/README.md) reduces distant building and tree geometry. [R16](tools/regional/r16/README.md) adds road markings, [river crossings](tools/regional/r16/bridges/README.md), campus walks, the planted verge at Lee Avenue, revised water and ground, and lighting that follows the sky. Both maps include the Market Square street furniture and new material finishes.
 
 See [R10](tools/regional/rollout/R10.md) for the earlier regional build and measurements. Git and Git LFS hold the integrated city. Packages and geographic inputs stay local. Project sources include the [integration tools](tools/regional/rollout/README.md), [240 building sources](Art/World/R3a/README.md) and [two mature trees](Art/World/R5a/README.md).
 
@@ -52,7 +52,7 @@ To inspect the row opposite Market Square, search the Blender Outliner for `VGIN
 
 For the next block, follow the [block workflow](BLOCK_WORKFLOW.md). It covers source checks, fast greyboxing, individual building passes and the final Unreal review.
 
-The checked-in level runs without a build step. Keep the Blender scenes, shared [architecture library](Art/Library/README.md) and texture maps together under `Art/`. The square, Old Town Hall and the individual [block exteriors](Art/MarketSquare/3L) are separate assemblies. Keep manual edits separate from generated outputs.
+Saved levels need no geometry generation after the native plugins are built. Keep the Blender scenes, shared [architecture library](Art/Library/README.md) and texture maps together under `Art/`. The square, Old Town Hall and the individual [block exteriors](Art/MarketSquare/3L) are separate assemblies. Keep manual edits separate from generated outputs.
 
 - Follow the [street recipe](tools/phase3m/README.md) to update the existing street meshes. The importer uses the 3M1 template and builds the 3M4 static level. These meshes are shared with the main level.
 - After a street import, stop Play, save your work and run [import_main.py](tools/unreal/import_main.py) via **Execute Python Script**. On an existing Main it can migrate and save ground collision, then checks the shared meshes and sky sequences. Other actor changes in 3M4 need explicit integration into Main.

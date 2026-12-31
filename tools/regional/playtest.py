@@ -3,6 +3,8 @@
 Run python -B tools/regional/playtest.py plan, cook or play.
 Add --city to include L_RegionalStream in the cook or launch it with the
 regional 1080p TSR settings. The startup map remains available in that cook.
+Use play --city --gtx for 80% TSR input, shadow reuse, half-resolution GTAO
+and grouped woodland beyond 1 km.
 The default project is the working checkout. A plan does not write files.
 """
 
@@ -32,6 +34,37 @@ CITY_COMMANDS = [
     "r.Shadow.CSM.MaxCascades 2", "r.Shadow.MaxCSMResolution 1024",
     "t.MaxFPS 0",
 ]
+
+# Apply the GTX changes after Epic scalability. Keep full-resolution TSR history.
+GTX_OVERRIDES = {
+    "r.ScreenPercentage": 80,
+    "r.TSR.History.UpdateQuality": 3,
+    "r.TSR.ShadingRejection.Flickering": 0,
+    "r.TSR.RejectionAntiAliasingQuality": 2,
+    "r.TSR.ReprojectionField": 1,
+    "r.TSR.Resurrection": 0,
+    "r.Shadow.CSMShadowDepthReuse.Interval": 2,
+    "r.Shadow.CSMShadowDepthReuse": 1,
+    "r.AmbientOcclusion.Method": 1,
+    "r.GTAO.Downsample": 1,
+}
+
+
+def gtx_commands(*, woodland=False):
+    """Keep renderer-only controls for the standalone canopy and horizon experiments."""
+    settings = dict(command.split(" ", 1) for command in CITY_COMMANDS)
+    settings.update(GTX_OVERRIDES)
+    if woodland:
+        settings["fred.Woodland"] = 1
+    # Query the effective values in the Development log after the assignments.
+    return [
+        *(f"{name} {value}" for name, value in settings.items()),
+        *settings,
+        "r.TSR.History.R11G11B10",
+        "r.Shadow.CSMShadowDepthReuse.SeparateDynamic", "r.Shadow.CSMCaching",
+        "r.GTAO.TemporalFilter", "r.GTAO.SpatialFilter", "r.AmbientOcclusion.Compute",
+        "wp.Runtime.MaxLoadingStreamingCells",
+    ]
 
 
 def plan(project, *, city=False):
@@ -162,8 +195,11 @@ def cook(project, *, city=False):
     return value
 
 
-def launch_args(city=False):
+def launch_args(city=False, *, gtx=False):
+    if gtx and not city:
+        raise ValueError("--gtx requires play --city")
     root = stage.LOCAL_PLAYTEST / "Windows"
+    commands = gtx_commands(woodland=True) if gtx else CITY_COMMANDS
     return [
         root / "Fredericksburg.exe",
         *([CITY] if city else []),
@@ -173,12 +209,13 @@ def launch_args(city=False):
         "-d3d11",
         "-UserDir=" + str(stage.LOCAL_PLAYTEST / "User"),
         *(["-ResX=1920", "-ResY=1080", "-ForceRes", "-NoVSync",
-           "-ExecCmds=" + ",".join(CITY_COMMANDS)] if city else []),
+           "-ExecCmds=" + ",".join(commands)] if city else []),
     ]
 
 
 @exclusive()
-def play(*, city=False):
+def play(*, city=False, gtx=False):
+    args = launch_args(city, gtx=gtx)
     marker = stage.current_playtest()
     if not marker.is_file() or not re.fullmatch(
         "[0-9a-f]{64}", marker.read_text().strip()
@@ -190,20 +227,27 @@ def play(*, city=False):
         receipt = stage.LOCAL_PLAYTEST / "city.json"
         if not receipt.is_file() or stage.read(receipt)["package"] != marker.read_text().strip():
             raise RuntimeError("Run cook --city before play --city")
-    subprocess.run(launch_args(city), cwd=stage.LOCAL_PLAYTEST / "Windows", check=True)
+    subprocess.run(args, cwd=stage.LOCAL_PLAYTEST / "Windows", check=True)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "cook", "play"))
     parser.add_argument("--city", action="store_true", help="Include or launch the streamed city")
+    parser.add_argument("--gtx", action="store_true", help="Use the GTX profile with play --city")
     parser.add_argument(
         "--project", type=Path, default=stage.REPO / "Fredericksburg.uproject"
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.gtx and (args.action != "play" or not args.city):
+        parser.error("--gtx requires play --city")
     if args.action == "plan":
         print(subprocess.list2cmdline(plan(args.project, city=args.city)))
     elif args.action == "cook":
         cook(args.project, city=args.city)
     else:
-        play(city=args.city)
+        play(city=args.city, gtx=args.gtx)
+
+
+if __name__ == "__main__":
+    main()

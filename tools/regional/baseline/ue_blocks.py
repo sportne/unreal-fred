@@ -73,6 +73,15 @@ def sample(sm, row, raw):
         start += count
 
 
+def city_lod():
+    # Resolve the project's helper explicitly. UE has its own Python paths.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("fred_lod", HERE.parent / "r15/lod.py")
+    lod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lod)
+    return lod
+
+
 def mesh(key, row, stock, report):
     assert re.fullmatch(r"[A-Za-z0-9_-]+", key), key
     sig = d.digest(json.dumps([TAG, row], sort_keys=True).encode())
@@ -86,9 +95,18 @@ def mesh(key, row, stock, report):
         assert file.resolve() == file and not file.exists(), path
         sm = dt.make(path, dt.read_faces(key, row), materials, solid)
         E.set_metadata_tag(sm, TAG, sig)
+        if TAG == "CityBlocks" and not solid and re.fullmatch(r".+_Building[0-9]{2}", key):
+            # Only a new visual receives reductions. Never edit a reused asset.
+            result = city_lod().add_city_levels(sm)
+            # The next sample sees the bounds of all generated levels together.
+            bounds = {k: result["source"][k] for k in ("origin", "extent", "radius")}
+            E.set_metadata_tag(sm, "CityD3Bounds", json.dumps(bounds))
         assert E.save_loaded_asset(sm, False), path
     sm = u.load_asset(path)
     assert sm and E.get_metadata_tag(sm, TAG) == sig, path
+    if E.get_metadata_tag(sm, "R16_Hanover"):
+        raise RuntimeError(f"{path} has a later Hanover sidewalk correction. "
+                           "Verify that mesh with r16/hanover_run.py. See r16/hanover.md before reimporting.")
     assert sm.get_num_triangles(0) == row["triangles"], (path, sm.get_num_triangles(0), row["triangles"])
     assert sm.get_num_sections(0) == len(materials) == len(sm.get_editor_property("static_materials")), path
     assert all(sm.get_material(i) == material for i, material in enumerate(materials)), path
@@ -105,6 +123,9 @@ def mesh(key, row, stock, report):
         assert len(raw) == row["triangles"] * 96 and d.digest(raw) == row["sha"], key
         if MODE == "sample":
             sample(sm, row, raw)
+            bounds = E.get_metadata_tag(sm, "CityD3Bounds")
+            if TAG == "CityBlocks" and bounds:
+                city_lod().check_city_levels(sm, json.loads(bounds))
     report[path] = sig
     return sm
 

@@ -155,7 +155,7 @@ def packages():
     return {p.name:sha(p) for p in sorted(DISK.glob('*.uasset'))}
 
 
-def check_base():
+def check_base(*,match_package=None):
     """Retain the accepted 4A.1 library, sky and initial placement records."""
     protected = read(HERE/'junction_base.json')
     assert len(protected)==67
@@ -164,7 +164,14 @@ def check_base():
         data = path.read_bytes()
         if path.suffix=='.json':
             data = data.replace(b'\r\n',b'\n')
-        assert hashlib.sha256(data).hexdigest()==digest, '4A.1 changed: '+rel
+        actual = hashlib.sha256(data).hexdigest()
+        if actual != digest:
+            # Consumers may approve exact material or shared prop successors.
+            # Publishing and historical placement keep the original pins.
+            assert (match_package is not None and path.parent==DISK
+                    and (path.match('M_Fred_*.uasset') or path.name in {
+                        'SM_Fred_StreetTree.uasset', 'SM_Fred_BroadTree.uasset', 'SM_Fred_CurbLantern.uasset'})
+                    and match_package(DEST+'/'+path.stem,digest,actual)), '4A.1 changed: '+rel
     return {Path(p).stem.lower() for p in protected}
 
 
@@ -172,9 +179,9 @@ def digest(data):
     return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
-def check_utility_base(*,relocations=None):
+def check_utility_base(*,relocations=None,match_package=None):
     """Check the approved library and the inherited part of both ledgers."""
-    locked = check_base()
+    locked = check_base(match_package=match_package)
     pin = read(UTILITY_PIN)
     assert len(pin['files'])==116
     for rel,signature in pin['files'].items():
@@ -203,7 +210,7 @@ def check_utility_base(*,relocations=None):
     return locked
 
 
-def check_character_base():
+def check_character_base(*,match_package=None):
     """The five signed plaza lamp visuals and its cylinder move together."""
     pin = read(CHARACTER_PIN)
     installed = read(HERE/'installed.json')
@@ -224,7 +231,7 @@ def check_character_base():
         inherited = {k:v for k,v in crown['prior'].items() if not k.startswith('N08_')}
         assert set(inherited)=={'N01_W_001','N01_W_001_Tab','N02_W_001','N02_W_002'}
         prior.update(inherited)
-    locked = check_utility_base(relocations=prior)
+    locked = check_utility_base(relocations=prior,match_package=match_package)
     assert len(pin['files'])==97
     for rel,signature in pin['files'].items():
         data = (ROOT/rel).read_bytes()

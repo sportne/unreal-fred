@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -20,10 +21,26 @@ CITY_MESHES = "72f0fee87bec227bc47204a2f33428c4961b7ecfcb96b658cab2c5d671536b01"
 EXPANSION = "World/Regional/CityBlocks"
 # Checked against the 170 saved street actor labels and external packages.
 STREET_PARTITION = "db95a18236dd72a4d61fd9662ca33f82e146f9215b54f53df077db012e2bc40e"
+FINISH = "World/Regional/StreetFinish"
+# Matched all 84 R16 labels and external packages to their streamed cells.
+FINISH_PARTITION = "c1fdf6dee6d380f80c0612fef380f6773a9aa8bb724d06eb38cb2bf5ad88f396"
+R16 = Path(__file__).resolve().parents[1] / "r16"
+BRIDGE_TILES = {"C1", "C2", "C315", "C320", "C321", "C326"}
+BRIDGE_ROOT = "/Game/World/Regional/Bridges/"
+TREE_LODS = {f"/Game/RegionalVegetation/Intermediate/SM_Mid_{name}.uasset"
+             for name in ("BroadTree", "MatureShade", "StreetTree", "TallWood")}
 
 
 def street_cell(label):
     return re.fullmatch(r"CityBlocks_X\d+Y\d+", label) is not None
+
+
+def finish_cell(label):
+    return re.fullmatch(r"StreetFinish_X\d{2,3}Y\d{2,3}", label) is not None
+
+
+def added_cell(label):
+    return street_cell(label) or finish_cell(label)
 
 
 def latest(project):
@@ -54,7 +71,7 @@ def partition(log):
         cell = re.fullmatch(r"(L_RegionalStream_\S+) \((\w+)\)", entry.splitlines()[0]).groups()
         add(entry, cell)
     grids = re.findall(r"\[\+\] (\w+)\s*\n .*?Origin: (.+)\n .*?Cell Size: (\d+)\n .*?\n .*?Loading Range: ([0-9.]+)", body)
-    exterior = [r for r in rows.values() if street_cell(r[0])]
+    exterior = [r for r in rows.values() if added_cell(r[0])]
     assert len(rows) == 6447 + len(exterior) and len(grids) == 4
     assert len(exterior) == len(set(label for label, _, _ in exterior))
     assert all(cell for _, _, cell in exterior)
@@ -64,7 +81,7 @@ def partition(log):
 def verified_partition(log):
     """Check every actor name, label, package, cell and grid against the original cook."""
     rows, grids = partition(log)
-    previous = {k: v for k, v in rows.items() if not street_cell(v[0])}
+    previous = {k: v for k, v in rows.items() if not added_cell(v[0])}
     digest = stage.digest({"actors": previous, "grids": grids})
     if digest != R8I_PARTITION:
         raise ValueError(f"Actor assignments or grid settings differ from R8i in {log}: {digest}")
@@ -73,7 +90,7 @@ def verified_partition(log):
 
 def cell_keys(rows):
     keys = {cell[1] for _, _, cell in rows.values() if cell}
-    old = [cell for label, _, cell in rows.values() if cell and not street_cell(label)]
+    old = [cell for label, _, cell in rows.values() if cell and not added_cell(label)]
     assert len({v[1] for v in old}) == 4645 and len(old) == 5339
     return keys
 
@@ -134,14 +151,66 @@ def expansion_packages():
     return (old - shells) | assets
 
 
-def check_files(files, keys, expanded=False):
+def check_files(files, keys, expanded=False, extra=()):
     required = {MAIN + ".umap", CITY + ".umap"}
     required.update(f"{CITY}/_Generated_/{key}.umap" for key in keys)
     meshes = expansion_packages() if expanded else installed_meshes()
     required.update(meshes)
+    required.update(extra)
     missing = sorted(name for name in required if name.casefold() not in files)
     assert not missing, (len(missing), missing[:10])
-    return sum(Path(p).name.startswith("SM_") for p in meshes)
+    return sum(Path(p).name.startswith("SM_") for p in meshes.union(extra))
+
+
+def bridge_packages(actors):
+    """Follow the seven fixed actors to the exact published meshes and material slots."""
+    folder = R16 / "bridges"
+    release = json.loads((folder / "release.json").read_bytes())
+    access = json.loads((folder / "access.json").read_bytes())["actors"]
+    cambridge = json.loads((R16 / "bridge_pins.json").read_bytes())
+    plan = release["inputs"]
+    assert release["actors"].keys() == plan["sources"].keys() == plan["meshes"].keys() == BRIDGE_TILES
+    assert access.keys() == {"C399"} and cambridge.keys() == {"C320", "C326", "C399"}
+    fixed = {(label, path) for label, path, cell in actors.values() if cell is None}
+    required, retired, slots = set(), set(), set()
+    for tile, row in (release["actors"] | access).items():
+        if tile == "C399":
+            label = "SM_WP_C399_barrier_block_hidden"
+            assert re.fullmatch("[0-9a-f]{64}", row["target_shape"])
+            name = "SM_R16_Access_C399_" + row["target_shape"][:12]
+        else:
+            label = f"SM_WP_{tile}_bridge_structure_pass"
+            source = plan["sources"][tile]
+            assert (source["label"], source["original"]) == (label, row["original"]), tile
+            mesh = plan["meshes"][tile]
+            # The UE installer names the asset from the full geometry and slot record.
+            sig = sha256(json.dumps(mesh, sort_keys=True).encode()).hexdigest()
+            name = f"SM_Bridge_{tile}_{sig[:12]}"
+            assert sum(n for _, n in mesh["slots"]) == mesh["triangles"] > 0, tile
+            slots.update(path for path, _ in mesh["slots"])
+        assert (label, row["actor"]) in fixed, tile
+        assert row["mesh"] == BRIDGE_ROOT + name, tile
+        required.add(row["mesh"] + ".uasset")
+        if tile in cambridge:
+            pin = cambridge[tile]
+            assert (row["original"], row["actor"]) == (pin["derived"], pin["actor"]), tile
+            retired.add(pin["derived"] + ".uasset")
+    assert release["materials"].keys() == plan["mix"].keys() and release["materials"]
+    assert slots == plan["stock"].keys() | plan["mix"].keys()
+    required.update(path + ".uasset" for path in slots)
+    # The rail cut beneath Blue and Gray also depends on a coarse terrain patch.
+    required.add("/Game/RegionalBatches/R8g/R8gDistant_C314_150_150.uasset")
+    return required, retired
+
+
+def finishes(actors):
+    rows = {k: v for k, v in actors.items() if finish_cell(v[0])}
+    assets = {"/Game/" + p.relative_to(stage.REPO / "Content").as_posix()
+              for p in (stage.REPO / "Content" / FINISH).rglob("*.uasset")}
+    assert rows and assets and stage.digest(rows) == FINISH_PARTITION, (
+        "Street finish assignments changed", len(rows), stage.digest(rows))
+    bridges, retired = bridge_packages(actors)
+    return (assets - retired) | bridges | TREE_LODS
 
 
 def main():
@@ -158,7 +227,8 @@ def main():
         assert len(streets) == (170 if expanded else 0)
         if expanded:
             assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
-        count = check_files(listing(), keys, expanded)
+        extra = finishes(actors)
+        count = check_files(listing(), keys, expanded, extra)
         spatial = sum(bool(cell) for _, _, cell in actors.values())
         print(json.dumps(dict(package=package, log=log.name, maps=2, cells=len(keys),
                               spatial=spatial, persistent=len(actors) - spatial, meshes=count)))

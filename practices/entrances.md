@@ -1,5 +1,7 @@
 # Fit an entrance to the street
 
+**Brick shows through a window sill.** Look for two faces at the same height. At [218 William](../tools/phase3l/william.py) the brick return, stone base and sill all faced up at the same elevation. Extend the sill to the back of the opening before removing the duplicate bottom return. Lower the top of the base into the sill and check from above and at a shallow angle. A short sill here would leave 32 mm open at the back. Check inside each jamb too. A sample 8 mm inside the edge can reveal a thin strip missed at the center. Where a masonry ledge is meant to show, keep its visible part and meet the sill edge to edge.
+
 **A portico frames a window.** Start at the approach, trace the paving through any existing slabs, then check for an actual recessed door beneath the roof. At [Dunmore](../tools/regional/blocks/expansion/iefronts.py) seven front and side porticos needed openings. A projection alone is weak evidence. The five rear caps on 2316187 line up with windows and have no corresponding paths.
 
 **A full porch becomes a small hood.** When trees hide the door and the approach crosses a yard, [try another bay on the same wall](../tools/regional/buildings/automatic/generate_entry.py) before shrinking the deck. This recovered the porch and rails at 728 Lee. Keep visible doors and measured walks fixed. If an open upper gallery also has a hidden entry, record its location as estimated. At 710 Kenmore one end bay aligned directly over the lower door.

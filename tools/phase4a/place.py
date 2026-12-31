@@ -34,21 +34,21 @@ def proxies(row):
             yield row['id']+suffix,radius,height,a,b,z
 
 
-def rows(layer=None,*,source=None):
+def rows(layer=None,*,source=None,match_package=None):
     placements = pub['read'](source or LAYERS[layer])['placements']
     ids = {r['id'].lower() for r in placements}
     assert len(ids)==len(placements)>0
     assert all(re.fullmatch('[a-z0-9_]+',k) for k in ids)
     if layer=='character':
-        pub['check_character_base']()
+        pub['check_character_base'](match_package=match_package)
         pin = pub['read'](pub['CHARACTER_PIN'])
         assert pub['digest'](placements[:193])==pin['wp09'], 'Unexpected WP09 or inherited edits'
     if layer=='utilities':
-        pub['check_utility_base']()
+        pub['check_utility_base'](match_package=match_package)
         first = pub['read'](JUNCTIONS)['placements']
         assert placements[:len(first)]==first, 'Do not change accepted 4A.2 placements'
     if layer:
-        pub['check_base']()
+        pub['check_base'](match_package=match_package)
         desired = {r['id']:r for r in placements}
         for original in pub['read'](SOURCE)['placements']:
             candidate = desired[original['id']]
@@ -87,7 +87,7 @@ def angle(row):
     return u.MathLibrary.make_rot_from_xz(V(x,y,-x*dx+y*dy),V(dx,-dy,1))
 
 
-def specs(items,layer=None,*,signed_visuals=False):
+def specs(items,layer=None,*,signed_visuals=False,match_package=None):
     heights = env['elevations']([[*r['position'][:2],r.get('ground_z',r['position'][2])] for r in items])
     specs, checks, policies = {}, {}, {}
     index = pub['read'](pub['INDEX'])
@@ -96,7 +96,7 @@ def specs(items,layer=None,*,signed_visuals=False):
         # A fresh checkout has the pinned library but no old transfer cache.
         # Keep the accepted proxy policy for every original mesh. This also
         # covers the two prebuilt street blades first placed in 4A.2.
-        base = GUARDS[layer]()
+        base = GUARDS[layer](match_package=match_package)
         policies.update({key:'none' for key in index['sources'] if key.lower() in base})
         inherited = LAYERS['utilities'] if layer=='character' else JUNCTIONS if layer=='utilities' else SOURCE
         solids = {r['mesh'] for r in pub['read'](inherited)['placements'] if 'proxy' in r}

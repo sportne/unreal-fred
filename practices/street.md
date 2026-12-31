@@ -30,3 +30,29 @@ Check a [bike rack](../tools/regional/blocks/expansion/test_furnish.py) with a p
 For edits keyed to triangle numbers, [pin the reviewed face order and material slots](../tools/regional/blocks/buildings.py) separately from the current export. Regenerating both the mesh and its index can otherwise move a garage to the wrong wall while the two files still agree. Stable opening IDs avoid this dependency.
 
 Check thin triangles after the final pivot and precision conversion. On [Caroline](../tools/regional/blocks/hanover/buildings.md), face 2426 of 2317268 collapsed at float32 precision while a second sliver survived. An area cutoff on the source alone would risk discarding valid surfaces.
+
+## Joining paving beside a tree
+
+Check the visible finish and the collision separately. At [Ball Circle](../tools/regional/r16/campus.md), a straight walk already passed with 90 cm of brick because terrain supplies the collision. Widening the path required comparing heights at the combined grade breaks on both sides of the join. Compare UVs using one integer offset for the entire triangle. Testing each corner separately missed an extra repeat across a face. Check both ends from walking height. This test assumes the same projection and material on both sides. A deliberate curb or edging course needs a different join.
+
+## Striping over existing streets
+
+When adjacent carriageways have different lane counts, check both directions in an aerial and compare the painted width to the actual mesh. On [US 1 at Hanson and Cambridge](../tools/regional/r16/roads.md), a four-lane attribute covered sections with just two northbound through lanes. At Cambridge even the divided-road flag missed the separate southbound surface. Check the full length of each stripe independently. The dashes fit the southbound deck, but a continuous outer line would have crossed a 90 cm gap in its supporting surface. Keep all four lanes where the road or a clear view supports them. A missing count in the middle of an intersection may need no stripe at all.
+
+Check one-way flags against the individual block before choosing its paint. The [Washington Avenue aerial](../tools/regional/r16/roads.md#local-centerlines) shows a yellow pair north of Maury despite the `TF` direction code. On 353049 between Pitt and Mary Ball, the same code accompanies a single carriageway beside a median. The view there gives no clear reason to add a centerline. Keep the direction attribute and record paint exceptions separately.
+
+Compare paint against the **installed pavement and previous paint**, including later resurfacing and adjoining blocks. The [R16 road pass](../tools/regional/r16/roads.md) found 17 conflicting links that looked clear against the original road plan. End the lines before the actual crossing, then check in the game at street level. Compare heights wherever surfaces overlap in plan. Clipping every overlap would have cut gaps across bridges with more than six metres of clearance.
+
+Check a bend in plan and in profile before changing its shape. On [Washington Avenue](../tools/regional/r16/roads.md#two-approaches-checked-again-from-the-street), a long flat chord created a sharp turn in the stripes. On Prince Edward the apparent bend followed a change in grade. Smoothing the plan there would have moved the paint off its intended line.
+
+## When a sidewalk climbs the bank
+
+Measure the slope across the walk as well as along it. On [Hanover Street](../tools/regional/r16/hanover.md) the ground rose 1.87 m across a strip just 3.31 m wide. The pavement layer had followed the whole hillside. The curb and partial walk evidence helped locate the likely end. Before removing a finish, check which mesh provides the visible ground and collision, including where the tiles meet. Keep the surface if it supports the player or bridges a hole.
+
+## Where a bridge splits into two roads
+
+Join the connected deck surfaces at the same elevation before placing rails. At [Cambridge Street](../tools/regional/r16/bridge.md), closing the three road records separately left walls across the lanes. Keep the short outside returns where the width changes. Test straight walks in each lane and collisions toward the median and sides. A narrow opening can still let one diagonal walk pass. Use the first loss of forward speed to locate a stop. A capsule can slide along a sloping barrier after contact.
+
+At a grade separation, check each layer against the surface immediately below it. At [Blue and Gray](../tools/regional/r16/bridges/README.md), rail collision was correct but a coarse terrain patch rose 8.8 m through the track. Test the overlapping triangle interiors and look along the lower route. We could repair one patch because the changed normals were interior. A change near the border needs adjacent height samples.
+
+Check stripe support separately. A steep triangle at that join carried the player but failed the paint slope filter. Combining surfaces by plan alone can hide a real gap over a lower road.

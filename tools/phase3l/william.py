@@ -608,7 +608,8 @@ def _green_shop(e, number, count, head):
     e.cornice(0,L,cap-.021,'Sash',.271)
     for i in range(count):
         x = (i+.5)*L/count
-        e.window(x,1.005,19.245,20.724,'Sash','Glass',3,4,recess=.098)
+        e.window(x,1.005,19.245,20.724,'Sash','Glass',3,4,recess=.098,
+                 through_sill=number=='218')
         e.box('Sash',x,1.106,20.724,20.778,.191)
         e.box('Flashing',x,1.15,20.778,20.821,.221)
     # Dark fascia and continuous flashing, with brackets above each lamp.
@@ -720,15 +721,18 @@ def _gable(e):
         A,B = e.ztop(a)+dz,e.ztop(b)+dz
         e.solid(return_color,[(a,A-.018),(b,B-.018),(b,B+.04),(a,A+.04)],
                 d,d-.027)
-    e.window(c,.958,22.279,23.826,'Ivory','Glass',3,4,recess=.118)
+    # One continuous top at each sill and at the service threshold.
+    e.window(c,.958,22.279,23.826,'Ivory','Glass',3,4,recess=.118,through_sill=True)
     if front:
         return
-    e.window(c,.923,19.467,20.937,'Ivory','Glass',3,4,recess=.118)
-    e.box('Stone',4.792,.917,15.738,16.694,.034)
-    e.window(4.792,.917,16.694,18.345,'Ivory','LightGlass',3,4,recess=.143)
+    e.window(c,.923,19.467,20.937,'Ivory','Glass',3,4,recess=.118,through_sill=True)
+    # Seat the plinth 6 mm into the sill underside. Only ivory faces up
+    # between the projecting lip and the recessed sash.
+    e.box('Stone',4.792,.917,15.738,16.629,.034)
+    e.window(4.792,.917,16.694,18.345,'Ivory','LightGlass',3,4,recess=.143,through_sill=True)
     # Low service opening and brick stack flanking the back half of the roof.
     b = e.ground(c)+.023
-    e.reveal(c-.6,c+.6,b+.031,18.701,.279,'BrickField')
+    e.reveal(c-.6,c+.6,b+.031,18.701,.279,'BrickField',bottom=False)
     e.box('Stone',c,1.201,15.738,b+.031,.19,-.28)
     e.box('Sash',c,1.14,b+.031,18.609,-.165,-.253)
     e.box('Ivory',c,1.012,b+.047,18.545,-.146,-.207)
