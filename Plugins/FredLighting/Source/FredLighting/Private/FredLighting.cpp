@@ -15,6 +15,7 @@
 #include "UObject/StrongObjectPtr.h"
 #include "FredWoodland.h"
 #include "FredTraffic.h"
+#include "FredSurfaces.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogFredLighting, Log, All);
 
@@ -140,6 +141,7 @@ struct FSlot
 
 struct FWorldLighting
 {
+    FredSurfaces::FBindings Surfaces;
     static constexpr int32 MaxLights = 8;
     TWeakObjectPtr<UMaterialParameterCollection> Sky;
     TStrongObjectPtr<UExponentialHeightFogComponent> Fog;
@@ -396,7 +398,8 @@ class FFredLightingModule final : public IModuleInterface
         const FString Map = UWorld::RemovePIEPrefix(World->GetMapName());
         if (Map == TEXT("L_MarketSquare_Main") || Map == TEXT("L_RegionalStream"))
         {
-            Worlds.FindOrAdd(World);
+            auto& State = Worlds.FindOrAdd(World);
+            if (Map == TEXT("L_RegionalStream")) { State.Surfaces.Begin(World); }
             FredTraffic::Begin(World);
         }
     }
@@ -413,7 +416,11 @@ class FFredLightingModule final : public IModuleInterface
     void Added(ULevel* Level, UWorld* World)
     {
         auto* State = Worlds.Find(World);
-        if (State && Level) { FredTraffic::Added(World, Level); }
+        if (State && Level)
+        {
+            State->Surfaces.Add(Level);
+            FredTraffic::Added(World, Level);
+        }
         if (State && State->bWatching && Level)
         {
             State->Cells.FindOrAdd(Level);

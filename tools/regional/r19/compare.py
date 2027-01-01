@@ -58,7 +58,7 @@ def bench(label,previous):
     m.launch(folder,label,HOST,previous,schedules(),False,prepare=still.rhi.prepare,bench=folder/'bench.ps1')
 
 
-def photos(label,name,groups):
+def photos(label,name,groups, *, lighting=False):
     root=m.SCRATCH/label
     expected,receipt=m.verify(root)
     plans={}
@@ -68,7 +68,12 @@ def photos(label,name,groups):
         shots={k:240+140*j for j,k in enumerate(group)}
         events=plan['events'].split(',')[:4]
         for k,tick in shots.items():
-            events.extend([f'{tick-125}:BugItGo {poses[k]}',f'{tick-1}:LogLoc',f'{tick}:shot -nosuffix filename=@OUT@/{k}.png'])
+            events.append(f'{tick-125}:BugItGo {poses[k]}')
+            if lighting:
+                clock = 'dusk' if k.endswith('Low') else 'noon'
+                weather = 'overcast' if k.endswith('Cloud') else 'clear'
+                events.extend([f'{tick-123}:Fred.Dev {clock}', f'{tick-121}:Fred.Dev {weather}'])
+            events.extend([f'{tick-1}:LogLoc',f'{tick}:shot -nosuffix filename=@OUT@/{k}.png'])
         events.extend([f'{tick+4}:Fred.Dev status',f'{tick+6}:Fred.Woodland.Status',f'{tick+11}:quit'])
         plan['events']=','.join(events)
         plan['startup']=plan['startup'].replace('FRAMES=588',f'FRAMES={tick+18}')

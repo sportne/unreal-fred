@@ -10,8 +10,10 @@ import unittest
 from unittest.mock import patch
 
 if __package__:
+    from . import last
     from . import ue_glass as glass
 else:
+    import last
     import ue_glass as glass
 
 
@@ -21,9 +23,10 @@ class GlassStudy(unittest.TestCase):
         self.assertEqual(path, "/Game/R12/M_Palette_f89342a41022")
         content = glass.r16.ROOT / "Content"
         src = (content / (path.removeprefix("/Game/") + ".uasset")).read_bytes()
-        self.assertEqual(sha256(src).hexdigest(), glass.POST[path])
+        self.assertEqual(sha256(src).hexdigest(), "74dc3a3594fcfbe82057b17e5a912f55e97507d42f72333b0a2c7d2a3ab05340")
         stock = glass.r16.glass("palette")
-        self.assertIn(stock.encode(), src.replace(b"\r\n", b"\n"))
+        self.assertIn(last.shader().encode(), src.replace(b"\r\n", b"\n"))
+        self.assertEqual(last.shader().replace(last.DAYLIGHT, ""), stock)
         self.assertEqual(glass.shader().replace(glass.GAIN, ""), stock)
         for house in ("2311775", "2311729"):  # 719 and 711 Lee
             mesh, = (content / "R12").glob(f"SM_Arc_{house}_*.uasset")
@@ -54,7 +57,7 @@ float3 main(float3 Wall:TEXCOORD0, float3 Face:TEXCOORD1, float3 Eye:TEXCOORD2,
             float3 Paint:TEXCOORD3, float Finish:TEXCOORD4) : SV_Target {
 """
         with tempfile.TemporaryDirectory() as work:
-            for code in (glass.r16.glass("palette"), glass.shader()):
+            for code in (glass.r16.glass("palette"), glass.shader(), last.shader()):
                 (Path(work) / "test.hlsl").write_text(header + code + "\n}")
                 subprocess.run([tools[-1], "/nologo", "/WX", "/T", "ps_5_0", "/O3", "/Fc", "ps.asm",
                                 "/Fo", "ps.bin", "test.hlsl"], cwd=work, check=True, stdout=subprocess.DEVNULL)

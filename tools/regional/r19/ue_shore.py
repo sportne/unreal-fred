@@ -3,7 +3,10 @@ import math
 import struct
 from hashlib import sha256
 
-from ue_edges import STUDY, canonical, read
+if __package__:
+    from .ue_edges import STUDY, canonical, read
+else:
+    from ue_edges import STUDY, canonical, read
 
 BANK = STUDY.parent / "bank"
 POOL = "/Game/World/Regional/Corridors/SM_R18_Canal_Pool_C320"

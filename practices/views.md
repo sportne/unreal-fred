@@ -56,6 +56,32 @@ For [the GTX distance trials](../tools/regional/r15/gtx/DISTANCE.md), hiding dis
 
 **Check the projected horizon before estimating LOD distances.** In the [canopy trial](../tools/regional/trees/experiment/README.md), Unreal preserved vertical framing. The stock camera used the `FOV 78` command at its 4:3 reference aspect and produced a horizontal field of 94.39 degrees at 16:9. A literal 78-degree horizontal estimate put the Lafayette horizon more than 80 rows too high on the 864-line input grid. Match a known silhouette in a rendered frame. Constrained cameras and other aspect settings can behave differently.
 
+## A changed material works on only some meshes
+
+After a parent swap, load a known instanced consumer in a fresh game
+process. Search for `missing usage flag` and `Default Material will be used`.
+In [R19](../tools/regional/r19/README.md#review-decision), white and cream
+siding compiled but fell back on instanced meshes. A dedicated parent with
+instancing enabled cleared both warnings in the same 35 views. This only
+covers loaded consumers. Check any importer that requires a specific
+parent separately.
+
+For local wear on shared materials, check how each mesh maps the texture
+before using its coordinates to select edges. The [Lee trial](../tools/regional/r19/trim.py)
+uses the full 0–1 width of each stair nose. Sills use metres instead.
+Thresholds can reuse some of that range, so include a neighboring door
+in the comparison.
+
+Check the **exported** UVs when a shader uses a special value to recognize
+part of a building. The [regional trim](../tools/regional/r19/region_walls.py)
+has constant Blender UVs of (0,0) on returns. They reach Unreal as (0,1).
+Box ends share the marker. This test only applies to that export recipe.
+
+For site-specific glass, take the [pane list](../tools/regional/r19/region_shop.csv)
+from the final assembled openings. GE 2310634 kept 14 of 24 provisional
+panes after the wings were joined. Retaining all 24 would project shelving
+over doorways. Use each pane’s own facing and sill, especially at corners.
+
 ## Windows disappear in a whole block
 
 Compare the **default player camera** with the benchmark lens and move through a switch in both directions. At [Lewis Street](../tools/regional/r15/README.md), a 78° capture kept the white sashes while the same pose at the default field of view lost every sash. Unreal evaluates the projected size of the entire mesh. A camera can stand near the last house in a group and still be far from its center. Base a close-view margin on the rendered group bounds and the actual projection. Check the result in the game. A wider lens or a different LOD scale can shorten the margin. Distance-based streaming follows a separate rule.

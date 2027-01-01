@@ -1,6 +1,6 @@
 # Fredericksburg roadmap
 
-**R19 is underway.** The [reviewed city](tools/regional/baseline/README.md#reviewed-package) now includes the [R19 selection](tools/regional/r19/README.md#installed-selection) for terrain, canal shoreline, towpath and common brick. R19B–F have remaining production work.
+**R19 is complete.** The [city baseline](tools/regional/baseline/README.md#reviewed-package) includes the [regional dry finishes](tools/regional/r19/README.md#regional-rollout). [R20](#r20--lighting-and-weather) starts with ambient light in alleys and under porches.
 
 The goal is a city residents recognize and enjoy exploring on foot. Aim for roughly 80% fidelity in the 6.31 km² playable area and first 200 m of scenery. Judge that by the view from the street, including distinctive buildings, street proportions, materials, planting and activity. Beyond that band, prioritize the skyline and views into the distance.
 
@@ -46,15 +46,15 @@ These **historical GTX planning estimates in FPS** used a mix of movement and st
 ### R19 · Materials and surface detail
 
 - [x] **R19A · Standards and terrain shading.** Compared the installed ground, continuous lighting normals at identical positions and additional fine normal and roughness detail. Checked lawns, woodland, riverbank, canal and a section boundary. The [study](tools/regional/r19/README.md) records the measured coverage, treatment scales and the separate bank test. Refine geometry locally only where the silhouette or actual grade remains wrong. Preserve intentional breaks, waterlines and collision.
-- [ ] **R19B · Architecture.** Compare brick bonds, painted stucco, siding and porch finishes against street references. Extend successful treatments to similar buildings.
-- [ ] **R19C · Paving and natural ground.** Match asphalt grain, concrete joints, brick courses and curb transitions to the street. Give grass, bare earth, woodland floor, gravel and riverbanks distinct finishes that hold up from walking height to aerial views.
-- [ ] **R19D · Transitions and wear.** Blend natural boundaries irregularly, soften worn shoulders and gravel margins, retain crisp curbs and check tile seams. Generate runoff stains and contact wear offline. Reserve decals for local patches, cracks and scuffs. Keep planting exclusions independent of the visible ground.
-- [ ] **R19E · Glass.** Balance reflections with recessed blinds, displays or simple room shapes that suggest depth from oblique views.
-- [ ] **R19F · Edges.** Compare selective bevels and subtle cavity shading on trim, steps and masonry. Check for dark outlines in shade.
+- [x] **R19B · Architecture.** Extended shared brick and mineral paint across the region. Kept the original siding after comparison.
+- [x] **R19C · Paving and natural ground.** Updated regional terrain, asphalt, concrete, brick, gravel and a canal bank. Left campus lawn edges unchanged.
+- [x] **R19D · Transitions and wear.** Added contact wear at walk joints, gravel margins and three towpath shoulders. Kept planting exclusions separate. General runoff and a citywide decal pass were left out.
+- [x] **R19E · Glass.** Updated residential glazing and added illustrated depth behind modeled shop displays in the running city.
+- [x] **R19F · Edges.** Used selective trim shading and step wear, keeping the original geometry.
 
-**Installed selection.** The [GTX comparison](tools/regional/r19/README.md#gtx-comparison--1-january-2027) measured a broader trial. The installed package includes the revised ground shading, a 160 m canal reach, three towpath sections and the shared Caroline brick. The concrete, paint, glass and campus tests remain separate. The [campus investigation](tools/regional/r19/README.md#campus-pavement-investigation) confirmed which lawn surface receives wear. The first visible treatment looked dusty.
+**Installed selection.** The city uses revised terrain shading, a 160 m canal reach with a repaired west transition, three towpath shoulders, shared Caroline brick, mineral paint, concrete, asphalt, residential glass and step edges. Keep the original siding and [campus edges](tools/regional/r19/README.md#campus-pavement-investigation). The [combined GTX trial](tools/regional/r19/README.md#combined-gtx-results--1-january-2027) included a stronger siding variant that was rejected.
 
-**Next checks.** Check the slower city views with the installed selection, including Lafayette. Inspect the west shoreline join and check low light and overcast conditions before extending the finishes. Leave campus edges unchanged for now. Remaining work includes architecture and edges (B/F), street paving and localized wear (C/D) and glass in motion (E). Judge ground before adding R21 vegetation. Leave wetness and lighting changes for R20.
+**Regional rollout.** Extended brick, paint and trim finishes through shared materials. Regional storefront glass is limited to 536 pane records and gravel to 86 yard plans. See [coverage and GTX comparison](tools/regional/r19/README.md#regional-rollout). Leave active wetting to R20 and planting to R21.
 
 ### R20 · Lighting and weather
 
@@ -114,6 +114,7 @@ These are known exceptions to the installed work. Recheck them when the related 
 
 | Area | What remains |
 | --- | --- |
+| Surface review | Workshop VGIN 2325041 near UE (71, −2070) m has grass above the threshold and lower glazing in both R19 builds. Check the grade against the building when revisiting that area. The AI_Gravel yard uses five painted stalls on loose stone. Verify the actual finish before altering the parking plan. Check hard yard margins when adding R21 planting. |
 | Crossings and signs | [86 crossings](tools/regional/r16/traffic/landings.json) have 51 raised curb ends and 57 other landing concerns. Two lines remain ambiguous at William and Washington, and Caroline and Dixon. Check the Willis and Young circle and obscured Washington Avenue corners at Russell, Fauquier and Pierson. [Survey limits](tools/regional/r16/traffic/pictometry.md) matter for sign placement. |
 | Streets and walks | [Road coverage](tools/regional/r16/roads.md#coverage) includes uncertain turn lanes, US 1 near Mary Washington Boulevard, Hanson and Cambridge, bridge lines and ramps. Revisit Washington Avenue, College at William, the Hanover lamp, the William bank at College, sidewalk gaps and garage approaches. Check the William signal mast if the player or landing changes. |
 | Bridges and campus | Check the [US 1 fascia and Chatham pier spacing](tools/regional/r16/bridges/README.md#earlier-crossing-estimates), [Alvey canopy clearance](tools/regional/r16/campus.md#alvey-drive) for vehicles and the [UMW approaches](tools/regional/r16/campus.md) near the Link and the closed bridge tower. |

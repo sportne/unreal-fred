@@ -2,9 +2,10 @@
 
 UV0 is the fixed mapping used by the original normal-mapped materials.
 UV1 and UV2 carry linear RG and B/roughness, constant on all three corners
-of a face. The opaque master needs no texture, lookup scale or color decode.
+of a face. The R19 finish adds a texture after this original decode.
 """
 
+from hashlib import sha256
 import math
 from collections import Counter
 
@@ -67,6 +68,32 @@ def _master(assets, install):
 
     rgb = M.get_material_property_input_node(mat, MP.MP_BASE_COLOR)
     rough = M.get_material_property_input_node(mat, MP.MP_ROUGHNESS)
+    # R19 changes only the final shading. Verify the tagged finish first,
+    # then follow its Paint and Finish inputs through the original UV checks.
+    tag = E.get_metadata_tag(mat, "R19Fronts")
+    if tag:
+        assert path == "/Game/R12/M_Palette_f89342a41022"
+        assert tag == "151d8609e1be4746c3b19b9809f9e03e2b455a462a81d646e58f989678f86d08"
+        for mask, channels in ((rgb, "rgb"), (rough, "a")):
+            assert isinstance(mask, u.MaterialExpressionComponentMask)
+            assert all(mask.get_editor_property(k) == (k in channels) for k in "rgba")
+        (finish,) = inputs(rgb)
+        assert inputs(rough) == [finish] and isinstance(finish, u.MaterialExpressionCustom)
+        assert finish.get_editor_property("description") == "R19Fronts"
+        assert finish.get_editor_property("output_type") == u.CustomMaterialOutputType.CMOT_FLOAT4
+        code = finish.get_editor_property("code").replace("\r\n", "\n")
+        assert sha256(code.encode()).hexdigest() == tag
+        names = [str(pin.get_editor_property("input_name")) for pin in finish.get_editor_property("inputs")]
+        assert names == ["Paint", "Finish", "Face", "Place", "Panel", "Field"]
+        rgb, rough, face, place, panel, field = inputs(finish)
+        assert isinstance(face, u.MaterialExpressionPixelNormalWS)
+        assert isinstance(place, u.MaterialExpressionWorldPosition)
+        assert isinstance(panel, u.MaterialExpressionTextureCoordinate)
+        assert panel.get_editor_property("coordinate_index") == 0
+        assert isinstance(field, u.MaterialExpressionTextureObject)
+        tex = field.get_editor_property("texture")
+        assert tex.get_path_name().split(".")[0] == "/Game/R19Pilot/Fronts/T_R19_SoftCream_C"
+        assert E.get_metadata_tag(tex, "R19Fronts") == "789d781c76d0e849f4664cecfb8f0999ac8756aaa4b08d03615733b91f749f71"
     assert isinstance(rgb, u.MaterialExpressionAppendVector)
     rg, blue = inputs(rgb)
     (br,) = inputs(blue)

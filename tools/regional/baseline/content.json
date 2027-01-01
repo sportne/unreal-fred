@@ -1,7 +1,7 @@
 {
   "Content/": {
-    "files": 11154,
-    "sha256": "32f95d59ddb4eceeb4e0f2092bc5bff67301ed171eae0ef2b05cade798c6d543"
+    "files": 11168,
+    "sha256": "1d93b3d8598de149fcb71cc4fc24fdc0b0c9a9ebfac17bb0595d395405947360"
   },
   "Content/MarketSquare/": {
     "files": 487,
@@ -13,7 +13,7 @@
   },
   "Content/R12/": {
     "files": 172,
-    "sha256": "2d031393838cfef195d59db750ec94cba56aea0298b066b9de9f319eaab60a03"
+    "sha256": "e3d95f3f119552cf6e408f15f29756928bd0bb96dce2396de06ce655640d4ac6"
   },
   "Content/World/Regional/Downtown/": {
     "files": 111,
@@ -25,7 +25,7 @@
   },
   "Content/World/Regional/StreetFinish/": {
     "files": 126,
-    "sha256": "332540fd9f5da36a27859eef3a7d786affca644a59cec1c618f931b974247b92"
+    "sha256": "d46e45bc0009d515f28406775cbd6e634939c7971d626db52303c8ec0b3a60eb"
   },
   "Content/World/Regional/Traffic/": {
     "files": 212,
@@ -33,10 +33,10 @@
   },
   "Content/World/Regional/Corridors/": {
     "files": 56,
-    "sha256": "4a245a2b49e1afc7a9e59518c5a72b14ea72fbe59a7f17d2e15896330ca076ac"
+    "sha256": "8899077b3a988062e530b4d2a69472009caaf219f0c4d5bb60a653d551efbb92"
   },
   "Content/R19Pilot/": {
-    "files": 7,
-    "sha256": "1b4aac730891ce31f35d0f9fb6a84f7a3492b2ffe886c13cfa41be558cb48227"
+    "files": 21,
+    "sha256": "a2154efb28945900fa8f8efacf6f2aa8279217fe519393cafc3db399949a551c"
   }
 }
