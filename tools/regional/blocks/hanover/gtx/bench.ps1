@@ -1,7 +1,10 @@
-param([Parameter(Mandatory)][string] $Batch,[Parameter(Mandatory)][string] $ManifestHash)
+param([Parameter(Mandatory)][string] $Batch,[Parameter(Mandatory)][string] $ManifestHash,[switch] $Reference4090)
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
-if ($root -ne "$HOME\FredPlaytest" -or $env:COMPUTERNAME -ne 'Jack-PC-10-2022' -or $Batch -notmatch '^[a-z0-9]+$') {throw 'Wrong machine, folder or label'}
+$machine = if ($Reference4090) {'JACK-PC-02-2024'} else {'JACK-PC-10-2022'}
+$gpu = if ($Reference4090) {'NVIDIA GeForce RTX 4090'} else {'NVIDIA GeForce GTX 1650 SUPER'}
+if ($root -ne "$HOME\FredPlaytest" -or $env:COMPUTERNAME -ne $machine -or $Batch -notmatch '^[a-z0-9]+$') {throw 'Wrong machine, folder or label'}
+if (@(Get-CimInstance Win32_VideoController | Where-Object Name -eq $gpu).Count -ne 1) {throw 'Wrong GPU'}
 Set-Location -LiteralPath $root
 if (Get-Process -Name UnrealGame,Fredericksburg,UnrealEditor,UnrealEditor-Cmd -ErrorAction SilentlyContinue) {throw 'Unreal busy'}
 if ((Get-FileHash package_files.json).Hash -ne $ManifestHash) {throw 'Wrong manifest'}

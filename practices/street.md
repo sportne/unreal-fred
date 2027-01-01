@@ -65,10 +65,16 @@ Measure the slope across the walk as well as along it. On [Hanover Street](../to
 
 ## Where a bridge splits into two roads
 
+For a flickering deck edge, compare the exposed faces in a section across the span. On both [canal footbridges](../tools/regional/r18/canal/README.md) the lower beam and slab occupied the same plane over a 14 cm strip. Moving the beam face 25 mm inboard fixed the flashing without changing the walking surface. A straight span can use one width check. Sample along a tapered or stepped span, including at every width change.
+
 Join the connected deck surfaces at the same elevation before placing rails. At [Cambridge Street](../tools/regional/r16/bridge.md), closing the three road records separately left walls across the lanes. Keep the short outside returns where the width changes. Test straight walks in each lane and collisions toward the median and sides. A narrow opening can still let one diagonal walk pass. Use the first loss of forward speed to locate a stop. A capsule can slide along a sloping barrier after contact.
 
 Walk the length of a platform as well as testing its entrances. At [Fredericksburg station](../tools/regional/r17/README.md#station-structure), the stairs and landings passed while two pairs of hidden end panels blocked both platforms halfway along. Where the deck continues at the same grade, match each panel to the source record, triangle corners and winding. Require one match per triangle. A range deletion here would also remove a guard 193 m away. Keep guards at actual drops and probe both sides of the join after the repair.
 
 At a grade separation, check each layer against the surface immediately below it. At [Blue and Gray](../tools/regional/r16/bridges/README.md), rail collision was correct but a coarse terrain patch rose 8.8 m through the track. Test the overlapping triangle interiors and look along the lower route. We could repair one patch because the changed normals were interior. A change near the border needs adjacent height samples.
+
+After regrading a planted bank, check the whole root flare. On the [Rappahannock](../tools/regional/r18/river/README.md#old-mill-and-planted-roots), 98 of the 584 adjusted trees needed a visual offset that differed from the local grade change by more than 1 cm. Move the near and distant tree together and fit trunk collision to the walking surface. The offsets coincide when the planting depth stays the same.
+
+On rounded [river rocks](../tools/regional/r18/river/README.md#falmouth-ledges), keep placement independent of surface sampling. Share normals and a continuous texture projection across each crown before adding triangles. Separate unrelated touching surfaces and deliberate creases. Check the outline in motion and refresh the foam from the final waterline.
 
 Check stripe support separately. A steep triangle at that join carried the player but failed the paint slope filter. Combining surfaces by plan alone can hide a real gap over a lower road.

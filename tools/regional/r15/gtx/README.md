@@ -1,6 +1,6 @@
 # City benchmarks on the GTX 1650 SUPER
 
-Use the [launcher guide](../profile.md) for current settings and the same-build 900-frame comparison. The **80.62 FPS** run predates [grouped woodland](../../horizon/README.md#packaged-city-check). That later check covered only Lafayette and Glide. For a new city score use the [native schedules](#repeat) and [GTX launcher schedules](../profile.md#repeat-the-launcher-comparison) on one verified cook. Include access tests and captures separately.
+Use the [launcher guide](../profile.md) for current settings and the same-build 900-frame comparison. The **80.62 FPS** run predates [grouped woodland](../../horizon/README.md#packaged-city-check). That later check covered only Lafayette and Glide. Use the [stationary and paced comparison](../../r185/README.md) for new measurements. The moving results below used fixed simulation steps and cannot establish real-world travel speeds.
 
 ## Daylight
 
@@ -30,11 +30,11 @@ Package digest prefixes in order are `d18bc270c7d241f0`, `8b54af7e60fceb56`, `03
 
 R16.7 scored 1,280 matched frames across MS01–MS06, Skyline, WilliamWalk, TerraceWalk and LeeWalk. Day averaged **58.60 FPS**, night with pools enabled **63.74**, night without pools **62.31**. This excludes Fast, Lafayette and other daytime-only routes. Outward added 1,080 separate frames. Enabling pools lowered average elapsed time by 0.36 ms but increased median GPU time by 0.11 ms, reversing earlier elapsed comparisons. Session order and noise prevent a reliable lamp cost estimate.
 
-## Method
+## Historical method
 
 The [Hanover benchmark](../../blocks/hanover/gtx/README.md#method) runs the streamed city in a Windows Development game at 1920 × 1080, D3D11, Epic, 100% TSR input and history, two 1024 shadow cascades, uncapped and offscreen. The camera moves at 30 fixed simulation ticks per second and bypasses collision. The tests exclude screenshots. The [outward tours](../../blocks/expansion/gtx/README.md#scope-and-reproduction) add nine stationary views, each scored twice in opposite visit orders. The GTX had 4 GiB of VRAM and driver 617.24. The engine was UE 5.9.0-61469031.
 
-The full test scores 14,116 frames across 39 core runs and a separate 2,160 frames in two outward tours. The shorter comparison uses these nine runs from the same schedules, in this order.
+All speeds below are nominal simulation speeds. The full test scored 14,116 frames across 39 core runs and a separate 2,160 frames in two outward tours. The shorter comparison uses these nine runs from the same schedules, in this order.
 
 | Batch | Sample | Scored frames |
 |---|---|---:|
@@ -49,19 +49,4 @@ Compare the same 3,328 core frames across short trials and the corresponding sub
 
 ## Repeat
 
-Use [one local playtest](../../../../practices/transfer.md#local-playtests) and the dedicated GTX host's existing `FredPlaytest` directory. Supply its SSH alias as `$gtx`. Start with that directory empty and a verified local city cook. Use a unique lowercase label for each run. For a new revision add `--replace` with the previous verified label to the day command and choose fresh labels throughout.
-
-~~~powershell
-$measure = 'tools/regional/r15/gtx/measure.py'
-python -B $measure fineday --host $gtx --r16 day --allow-streaming-stalls
-python -B $measure fineon --host $gtx --replace fineday --r16 on
-python -B $measure fineoff --host $gtx --replace fineon --r16 off
-~~~
-
-For a short comparison rescore the day files with `python -B $measure fineday --r16 day --allow-streaming-stalls --focus`. The [reader](measure.py) accepts otherwise invalid idle counters only with matching Fast stall evidence in the game log. Leave unverified gaps unresolved.
-
-For a separate test, replace `--r16 day` with `--repeat-flight` and supply `--replace` with the previous verified label. The runner checks the installed game and repeats Fast alone. It queries `wp.Runtime.MaxLoadingStreamingCells` at tick 26. UE 5.9 defaults to four concurrent cells in `WorldPartitionSubsystem.cpp`. For a separate diagnostic label, add `--stream 8` to set the limit at tick 10. This keeps the existing blocking settings.
-
-The R16 day suite adds the same query to each standard launch. The [night pair](night.py) reuses that installation and holds the night preset at tick 35 with the weather sequence still running. Both conditions replay the first square tour including Skyline, WilliamWalk, TerraceWalk, LeeWalk and the first outward tour. Only `Fred.Lighting.Pools` changes. The runner checks `Fred.Lighting.Status` 12 ticks before each scored interval and verifies the sky and pool state. Active counts describe those samples. Other night effects, including emissive windows and bulbs, stay enabled in both runs.
-
-The [runner](measure.py) verifies the local city receipt and package before transfer. [Preflight](preflight.ps1) checks the previous manifest and every installed file before replacement. The [benchmark](../../blocks/hanover/gtx/bench.ps1) repeats the package check before each batch. For a separate shadow check replace `--r16 day` with `--cascade` and reuse the previous verified game with `--replace`. Only the schedules transfer. The override sets `r.Shadow.LODDistanceFactor.CascadeScale=1` during warm-up, doubling the second cascade factor. Omit `--focus` for the full suite. Omit `--host` and `--replace` to rescore local captures in `Saved/R15/gtx/<label>`. Use `--original` to read the baseline recorded by the unmodified Hanover procedure. Preserve reports during comparison, then retire local captures and the remote game and test files after review.
+For the [current procedure](../../r185/README.md), use a verified [local playtest](../../../../practices/transfer.md#local-playtests). Uncapped camera travel is disabled. Saved historical captures can still be scored offline. For example, run `python -B tools/regional/r15/gtx/measure.py fineday --r16 day --allow-streaming-stalls` with the original label in place of `fineday`. Leave unverified counter gaps unresolved.

@@ -1,6 +1,10 @@
 """Offline checks for isolated renderer screens and provenance."""
 
+import hashlib
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import renderer as s
@@ -8,6 +12,63 @@ import rhi
 
 
 class RendererChecks(unittest.TestCase):
+    def test_leg_speed_excludes_turns_and_catches_fast_return(self):
+        plan = rhi.paced_plan("minimal80", "both")["paced"]["Fast"]
+        sample = dict.fromkeys(s.m.score.COLUMNS, 1)
+        data = [dict(sample, prim=1, ms=1000 / 30) for _ in range(plan["frames"])]
+        a = plan["sections"][0][0]
+        data[a + 800]["ms"] = 500  # Stationary turn
+        for row in data[a:a + 800]:
+            row["ms"] = 40
+        for row in data[a + 814:a + 1614]:
+            row["ms"] = 30
+        first, second = rhi.lap_times(data, plan)
+        self.assertEqual(first["legMPS"], [75, 100])
+        self.assertLess(first["movingMPS"], 90)
+        self.assertEqual(first["worst"], 500)
+        for speed in second["legMPS"]:
+            self.assertAlmostEqual(speed, 90)
+
+    def test_reference_readers_are_isolated(self):
+        for reference in (False, True, False):
+            expected = "NVIDIA GeForce RTX 4090" if reference else "NVIDIA GeForce GTX 1650 SUPER"
+            self.assertEqual(s.m.capture_reader(reference).SETTINGS["gpu"], expected)
+            reader = rhi.reader_for("D3D11", "SM5", "minimal80", True, reference_4090=reference)
+            self.assertEqual(reader.SETTINGS["gpu"], expected)
+            self.assertEqual(s.m.score.SETTINGS["gpu"], "NVIDIA GeForce GTX 1650 SUPER")
+
+    def test_host_gates_and_native_reuse(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(s.m, "SCRATCH", Path(tmp)), \
+                patch.object(s.m.subprocess, "check_output") as remote, patch.object(s.m.subprocess, "run") as run:
+            old = Path(tmp) / "old"
+            old.mkdir()
+            package = hashlib.sha256(b"{}").hexdigest()
+            (old / "inputs.json").write_text(json.dumps({"package": package}))
+            (old / "package_files.json").write_bytes(b"{}")
+            runner = rhi.bench_text().encode("ascii")
+            (old / "bench.ps1").write_bytes(runner)
+            for reference, host, other in ((False, "JACK-PC-10-2022", "JACK-PC-02-2024"),
+                                           (True, "JACK-PC-02-2024", "JACK-PC-10-2022")):
+                folder = Path(tmp) / ("ref" if reference else "gtx")
+                args = (folder, folder.name, "alias", "old", {"citya": {}}, True)
+                remote.return_value = other
+                remote.side_effect = None
+                run.reset_mock()
+                with self.assertRaisesRegex(ValueError, "Wrong test host"):
+                    s.m.launch(*args, reference_4090=reference, native_day=True)
+                run.assert_not_called()
+                remote.side_effect = [host, "Ready"]
+                s.m.launch(*args, reference_4090=reference, native_day=True)
+                check = remote.call_args.kwargs["input"].rstrip().splitlines()[-1]
+                self.assertIn("-RunnerHash " + hashlib.sha256(runner).hexdigest(), check)
+                self.assertEqual("-Reference4090" in check, reference)
+                transfer, batch, fetch = [call.args[0] for call in run.call_args_list]
+                self.assertEqual(transfer[-2:], [folder / (folder.name + "citya.json"), "alias:FredPlaytest/"])
+                self.assertIn("-NativeDay", batch[-1])
+                self.assertEqual("-Reference4090" in batch[-1], reference)
+                self.assertEqual(fetch[-1], folder)
+                self.assertEqual((folder / "bench.ps1").read_bytes(), runner)
+
     def test_two_thirds_readback(self):
         lines = [
             "LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.",

@@ -10,6 +10,22 @@ from tools.regional.baseline import package
 
 
 class CityPackage(unittest.TestCase):
+    def test_corridor_replacements(self):
+        active, retired = package.corridor_packages(set())
+        self.assertIn("/Game/World/Regional/Corridors/M_R18_River.uasset", active)
+        self.assertIn("/Game/World/Regional/StreetFinish/M_R16_River.uasset", retired)
+        old = "/Game/World/Regional/CityBlocks/SM_X100Y102_Surface00_620bc7f963cf.uasset"
+        self.assertIn(old, retired)
+        with self.assertRaises(AssertionError):
+            package.corridor_packages({old.casefold()})
+        files = {p.casefold() for p in active | {package.CITY + ".umap", package.MAIN + ".umap"}}
+        with patch.object(package, "expansion_packages", return_value={old}):
+            meshes = package.check_files(files, set(), True, active, retired)
+            self.assertEqual(meshes, package.stage.read(package.CORRIDORS)["meshes"])
+            omitted = next(p for p in active if p.endswith("CharlesWalk.uasset"))
+            with self.assertRaises(AssertionError):
+                package.check_files(files - {omitted.casefold()}, set(), True, active, retired)
+
     def test_landmark_owners_and_visibility(self):
         release = json.loads(package.LANDMARKS.read_bytes())
         actors = {label: (label, row["path"].removesuffix(".uasset"), None)

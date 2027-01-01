@@ -1,6 +1,6 @@
 # Fredericksburg roadmap
 
-**R17 is complete. R18 starts with the shoreline.** The [six landmarks](tools/regional/r17/README.md#visit-the-landmarks) are in the [reviewed city](tools/regional/baseline/README.md#reviewed-package). Start at the stepped banks and creased island before changing the water material.
+**R18 and R18.5 are complete.** The [river, canal and rail changes](tools/regional/r18/README.md) and [six landmarks](tools/regional/r17/README.md#visit-the-landmarks) are in the [reviewed city](tools/regional/baseline/README.md#reviewed-package). Next is [R19A · Materials and surface detail](#r19--materials-and-surface-detail).
 
 The goal is a city residents recognize and enjoy exploring on foot. Aim for roughly 80% fidelity in the 6.31 km² playable area and first 200 m of scenery. Judge that by the view from the street, including distinctive buildings, street proportions, materials, planting and activity. Beyond that band, prioritize the skyline and views into the distance.
 
@@ -8,7 +8,7 @@ The goal is a city residents recognize and enjoy exploring on foot. Aim for roug
 
 ## Next milestones
 
-Continue [R12–R14 building work](#building-production) in parallel where practical. Establish the cost of the updated city at R18.5 before adding the more expensive effects in R19–R22.
+Continue [R12–R14 building work](#building-production) in parallel where practical. Compare new effects against the [R18.5 city baseline](#r185--matched-performance-baseline).
 
 ### R17 · Landmarks
 
@@ -23,20 +23,21 @@ Use the [landmark review](tools/regional/r17/README.md#review) as a starting poi
 
 ### R18 · River, canal and rail corridor
 
-- [ ] Resolve the stepped shoreline and creased island first. Check City Dock, launches, the [24 uncertain far-bank samples](tools/regional/r16/river.md#shoreline-evidence) and the canal edges. Keep depths labeled as estimates. Compare the [existing water and shore](tools/regional/r16/river.md) from the bank, bridges and above before adding shader cost.
-- [ ] Continue ballast and track beyond the station. Check the ground 95 m north and 69 m south of the [Blue and Gray repair](tools/regional/r16/bridges/README.md), plus the bridge and embankment joins. Keep the lower rail bed at road crossings and check clearance beneath the decks.
-- [ ] Once the banks fit, try flow-aligned ripples, depth tint and reflections separately. Limit foam to turbulent spots around rocks. Check moving views for shimmer and abrupt edges. Keep the canal calmer than the river.
+- [x] **River.** Smoothed the bank and island grades, checked [all 24 uncertain far-bank samples](tools/regional/r18/river/README.md#all-24-flagged-far-bank-samples), refitted the launch approaches and added shoals and rock groups. Depths are estimates. A few short points remain on the upper side channel.
+- [x] **Canal.** Added the [open water, banks, towpath sections, two footbridges and screened headwall](tools/regional/r18/canal/README.md). The uppermost 600 m is uncertain and remains dry. The walk has breaks at road crossings.
+- [x] **Rail.** Continued [both tracks](tools/regional/r18/rail/README.md) through the station approaches and over the viaduct. Cleared the ground intrusions 95 m north and 69 m south of Blue and Gray. Repaired the sidewalk and supports at Charles Street.
+- [x] **Water.** Compared [flow, depth tint and reflected bank and sky colors](tools/regional/r18/water/README.md) separately. Limited foam to the Falmouth ledges. Checked the calmer canal and the river in motion, plus the water at low sun and from below.
 
-Move on when the river, canal and track meet the terrain convincingly at the reviewed approaches and the [existing travel limits](tools/phase4c/PIPELINE.md#world-boundaries) still work, including access to both islands. Players can currently walk underwater. Swimming and boating are later possibilities.
+All [11 packaged approaches](tools/regional/r18/approaches.json) passed, including access to both islands. The existing [travel limits](tools/phase4c/PIPELINE.md#world-boundaries) remain. Players can walk underwater. Swimming and boating are later possibilities.
 
 ### R18.5 · Matched performance baseline
 
-- [ ] Repeat the [GTX comparison](tools/regional/r15/gtx/README.md) on the reviewed city. The last full run predates the new intersections. Run the GTX 1650 SUPER and an RTX 4090 reference system on the same packaged build with identical [GTX settings](tools/regional/r15/profile.md), DX11, 80% input and 1080p TSR output. Test native input separately. Compare whole systems, since CPU differences can affect the results. Use the owner's daily driver only on explicit request for this test.
-- [ ] Repeat the uncapped core and separate outward tours with matched cameras, time, weather and warm-up. Include MS01–MS06, Skyline, Lafayette and Glide. Check real-time walks, flights and cold starts separately. Record build, CPU, GPU, drivers and settings. Report average FPS, p95 and p99 frame times, frames over 16.67 ms, CPU and GPU times, VRAM and streaming stalls by route.
-- [ ] Outside timed runs, capture matched reference views in clear daylight, low sun, overcast conditions and at night. Add wet variants in R20.
-- [ ] On the 4090 alone, measure the switch to DX12/SM6 with extra effects off. Establish a 1440p control, then isolate Lumen lighting, reflections, Virtual Shadow Maps and hardware ray tracing against compatible controls. Aim for 60 FPS at 1440p before trying optional 4K. Record any required cook changes. Keep these experiments separate from the GTX profile.
+- [x] Compared build `973d63f4536b3e6e` on the GTX 1650 SUPER and RTX 4090 with [identical settings](tools/regional/r15/profile.md) and a separate native control. The [stationary 1080p DX11 sample](tools/regional/r185/README.md) averaged 84.36 and 261.67 FPS respectively on the GTX profile, 55.54 and 203.89 at native input. These are whole-PC comparisons.
+- [x] Recorded [times, memory, hardware and stalls by view](tools/regional/r185/results.md). Measured uncapped throughput at fixed viewpoints only. Both systems held 90 m/s in flight and 1.5 m/s on walks with a real 30 Hz limit. No on-route pauses over 50 ms. Initial placement took up to 1.38 s. Keep instant travel and first-launch costs separate.
+- [x] Checked 16 matched pairs across clear daylight, low sun, overcast and night outside the timed runs. Add wet variants in R20.
+- [x] The [4090 renderer trials](tools/regional/r185/renderers.md) isolated DX12/SM6, indirect lighting, reflections, virtual shadows and hardware tracing. Carry DX12 with virtual shadows alone into R20G as a candidate. Both full Lumen variants fell below 45 FPS in the sustained [Lafayette check](tools/regional/r185/renderers.md#why-lafayette-slows-down) at 1440p. Deferred optional 4K. The installed city and GTX profile retain DX11.
 
-Use these **provisional GTX core averages in FPS** to plan for activity. Revise the estimates after R18.5 and each integrated pass. Judge the 60 FPS goal separately on each normal walking route with activity present.
+These **historical GTX planning estimates in FPS** used a mix of movement and still views. The new stationary result cannot recalibrate that forecast. Revisit headroom with activity on the same fixed views. Judge the 60 FPS goal separately on each normal walking route with activity present.
 
 | R17 | R18 | R19 | R20 | R21 | R22 | R23 |
 | --- | --- | --- | --- | --- | --- | --- |

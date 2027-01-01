@@ -1,8 +1,8 @@
 """Opt-in dual-target Development screen. Never writes renderer configuration."""
 
 import argparse
-import importlib.util
 import json
+import math
 import re
 import runpy
 from collections import defaultdict
@@ -21,25 +21,34 @@ def bench_text():
     """Retain the existing transfer checks, fixed game and noninteractive launch flags."""
     text = m.BENCH.read_text(encoding="ascii")
     old = "'-d3d11','-windowed'"
-    if text.count(old) != 1 or text.count("    $flags=@(") != 1:
+    param = "[switch] $Reference4090)"
+    if text.count(old) != 1 or text.count("    $flags=@(") != 1 or text.count(param) != 1:
         raise ValueError("Review changed Hanover runner")
+    text = text.replace(param, "[switch] $Reference4090,[switch] $NativeDay)")
     switch = """    $driver = '-d3d11'
     $feature = '-sm5'
     if ($plan.startup) {
         $exec = "t.IdleWhenNotForeground 0,r.VSync 0,r.GPUCsvStatsEnabled 1,CsvCategory LevelStreamingDetail enable," + $plan.startup + ",csvprofile STARTFILE=$tag,csvprofile FRAMES=$count"
     }
-    switch ($plan.driver) {
+    if ($NativeDay) {
+        if ($plan.driver -or $plan.startup -or $plan.paced) {throw 'Unexpected native day profile'}
+    } else {
+      switch ($plan.driver) {
         'dx11' {}
         'dx12sm5' {$driver='-d3d12'}
         'dx12sm6' {$driver='-d3d12'; $feature='-sm6'}
         default {throw 'Unrecognized explicit renderer'}
+      }
     }
 """
     guard = "    if ($plan.diag)"
     if text.count(guard) != 1:
         raise ValueError("Review updated benchmark flags")
-    paced = """    if ($plan.paced) {
-        if ($name -ne 'Fast' -or $plan.driver -ne 'dx11' -or $plan.startup -notmatch '(^|,)t\\.MaxFPS 30(,|$)') {
+    paced = """    if ($NativeDay) {
+        $flags = @($flags | Where-Object {$_ -ne '-sm5'})
+    }
+    if ($plan.paced) {
+        if ($name -notin @('Fast','WilliamWalk','TerraceWalk') -or $plan.driver -ne 'dx11' -or $plan.startup -notmatch '(^|,)t\\.MaxFPS 30(,|$)') {
             throw 'Unexpected paced route or rate'
         }
         $flags = @($flags | Where-Object {$_ -notin @('-usefixedtimestep','-fps=30')})
@@ -57,11 +66,9 @@ def prepare(root, helper=None):
     (root / "bench.ps1").write_text(bench_text(), encoding="ascii")
 
 
-def reader_for(rhi, feature, startup_profile=None, paced=False):
+def reader_for(rhi, feature, startup_profile=None, paced=False, *, reference_4090=False):
     """Load a private scorer with explicit command line and CSV metadata requirements."""
-    spec = importlib.util.spec_from_file_location("dual_score", m.score.__file__)
-    reader = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(reader)
+    reader = m.capture_reader(reference_4090)
     reader.SETTINGS = dict(reader.SETTINGS, rhiname=rhi, rhifeaturelevel=feature,
                            shaderplatform="PCD3D_" + feature)
     settings = CVARS.copy()
@@ -219,10 +226,11 @@ def lap_times(data, plan):
     laps = []
     for a, b in plan["sections"]:
         # Two 800-tick legs covering 2.4 km each, with stationary turns.
-        moving = data[a:a+800] + data[a+814:a+1614]
-        elapsed = sum(r["ms"] for r in moving)
+        legs = [math.fsum(r["ms"] for r in data[start:start+800]) for start in (a, a+814)]
+        elapsed = sum(legs)
         times = screen.metrics(data[a:b])
-        laps.append(dict(n=b-a, movingMPS=4800000 / elapsed, movingSeconds=elapsed/1000,
+        laps.append(dict(n=b-a, legMPS=[2400000 / ms for ms in legs],
+                         movingMPS=4800000 / elapsed, movingSeconds=elapsed/1000,
                          includingTurnsSeconds=times["elapsedMS"]/1000,
                          p95=times["p95"], worst=times["worst"],
                          tails={k: times[k] for k in ("33ms", "50ms", "100ms")},
@@ -254,6 +262,8 @@ def score_paced(root, label, batches, reader, profile, effects):
                                                    effects in ("shadows", "both"))
     laps = lap_times(data, plan)
     for lap, (a, b) in zip(laps, plan["sections"], strict=True):
+        if max(lap["legMPS"]) > 90:
+            raise ValueError(f"Measured flight exceeded 90 m/s on a 2.4 km leg: {lap['legMPS']}")
         lap["stalls"] = {i: value for i, value in stalls.items() if a <= i < b}
         print(lap)
     return dict(inputs=inputs, version=version, profile=profile, effects=effects, paced=True,
@@ -288,8 +298,9 @@ def score_day(root, label, batches, reader, rhi, feature, profile, wide, effects
             stalls, counts = {}, None
             if name == "Fast":
                 counts = m.trunk_counts(log, override=wide, trees=False)
+            if name == "Fast" or reader.SETTINGS.get("gpu") == m.REFERENCE_GPU:
                 data, changes, version, stalls = m.read_flight(tag, plan, seen, reader,
-                                                               effects in ("shadows", "both"))
+                                                               effects in ("shadows", "both"), name=name)
             else:
                 if effects in ("shadows", "both"):
                     reader.OPTIONAL = reader.OPTIONAL | {"shadow"}
@@ -363,10 +374,11 @@ def score_pair(root, label, batches, reader, rhi, feature, profile, effects):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("label")
     parser.add_argument("driver", choices=TARGETS)
     parser.add_argument("--host")
+    parser.add_argument("--reference-4090", action="store_true", help="Owner-approved RTX 4090 comparison only")
     parser.add_argument("--replace")
     parser.add_argument("--reuse", action="store_true")
     parser.add_argument("--profile-helper", type=Path, help="Trusted cook verifier exposing prepare(out)")
@@ -396,6 +408,8 @@ def main():
         parser.error("Use --paced with DX11 as a separate run")
     if args.launcher and (not args.full or args.driver != "dx11" or args.trunk_240):
         parser.error("Use --launcher with DX11, --full and the actual production streaming distance")
+    if args.reference_4090 and not (args.launcher or args.paced):
+        parser.error("--reference-4090 is for matched DX11 --full --launcher and --paced runs")
     if args.effects:
         if len(args.profiles) == 1:
             args.profiles *= len(args.effects)
@@ -414,10 +428,12 @@ def main():
     if args.host:
         options = {} if args.reuse else dict(prepare=lambda p: prepare(p, args.profile_helper),
                                              bench=root / "bench.ps1")
-        m.launch(root, args.label, args.host, args.replace, batches, args.reuse, **options)
+        m.launch(root, args.label, args.host, args.replace, batches, args.reuse,
+                 reference_4090=args.reference_4090, **options)
     rhi, feature = TARGETS[args.driver]
     tag = args.label + "rhi"
-    reader = reader_for(rhi, feature, args.profiles[0] if args.launcher or args.paced else None, args.paced)
+    reader = reader_for(rhi, feature, args.profiles[0] if args.launcher or args.paced else None,
+                        args.paced, reference_4090=args.reference_4090)
     if args.paced:
         report = score_paced(root, args.label, batches, reader, args.profiles[0], effect)
         (root / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf8")

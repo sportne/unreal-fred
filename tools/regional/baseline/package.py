@@ -29,6 +29,7 @@ TRAFFIC_PARTITION = "bf121bc50966c92fa4042d443a1fc0c5e9bbb48fa5baa89c2fff19e4c9a
 FINISH_PARTITION = "c1fdf6dee6d380f80c0612fef380f6773a9aa8bb724d06eb38cb2bf5ad88f396"
 R16 = Path(__file__).resolve().parents[1] / "r16"
 LANDMARKS = R16.parent / "r17/landmarks/release.json"
+CORRIDORS = R16.parent / "r18/release.json"
 BRIDGE_TILES = {"C1", "C2", "C315", "C320", "C321", "C326"}
 BRIDGE_ROOT = "/Game/World/Regional/Bridges/"
 TREE_LODS = {f"/Game/RegionalVegetation/Intermediate/SM_Mid_{name}.uasset"
@@ -107,9 +108,9 @@ def assignments(log):
     return cell_keys(verified_partition(log))
 
 
-def listing():
-    toc = stage.LOCAL_PLAYTEST / "Windows/Fredericksburg/Content/Paks/Fredericksburg-Windows.utoc"
-    with TemporaryDirectory(dir=stage.LOCAL_PLAYTEST) as folder:
+def listing(root=stage.LOCAL_PLAYTEST):
+    toc = root / "Windows/Fredericksburg/Content/Paks/Fredericksburg-Windows.utoc"
+    with TemporaryDirectory(dir=root) as folder:
         csv = Path(folder) / "contents.csv"
         subprocess.run([stage.ENGINE / "Binaries/Win64/UnrealPak.exe", toc, "-List",
                         "-Csv=" + str(csv), "-abslog=" + str(csv.with_suffix(".log"))],
@@ -179,15 +180,15 @@ def expansion_packages():
     return (old - shells) | assets
 
 
-def check_files(files, keys, expanded=False, extra=()):
+def check_files(files, keys, expanded=False, extra=(), retired=()):
     required = {MAIN + ".umap", CITY + ".umap"}
     required.update(f"{CITY}/_Generated_/{key}.umap" for key in keys)
     meshes = expansion_packages() if expanded else installed_meshes()
+    meshes = meshes.union(extra).difference(retired)
     required.update(meshes)
-    required.update(extra)
     missing = sorted(name for name in required if name.casefold() not in files)
     assert not missing, (len(missing), missing[:10])
-    return sum(Path(p).name.startswith("SM_") for p in meshes.union(extra))
+    return sum(Path(p).name.startswith("SM_") for p in meshes)
 
 
 def bridge_packages(actors):
@@ -262,6 +263,22 @@ def landmark_packages(actors, files):
     return set(meshes)
 
 
+def corridor_packages(files):
+    """Only the installed bank, canal, track and water versions belong in the game."""
+    release = stage.read(CORRIDORS)
+    prefix = "Content/World/Regional/Corridors/"
+    folder = stage.REPO / prefix
+    hashes = {prefix + name: sha for name, sha in stage.inventory(folder, True).items()}
+    assert release["assets"] == dict(files=len(hashes), sha256=stage.digest(hashes)), "Changed corridor assets"
+    active = {"/Game/" + k.removeprefix("Content/") for k in hashes}
+    assert sum(Path(p).name.startswith("SM_") for p in active) == release["meshes"]
+    retired = set(release["retired"])
+    assert len(retired) == len(release["retired"]) and not active & retired
+    stale = [p for p in retired if p.casefold() in files]
+    assert not stale, ("Superseded corridor assets still packaged", sorted(stale))
+    return active, retired
+
+
 def finishes(actors):
     rows = {k: v for k, v in actors.items() if finish_cell(v[0])}
     assets = {"/Game/" + p.relative_to(stage.REPO / "Content").as_posix()
@@ -290,6 +307,22 @@ def traffic_packages(actors):
     return assets | {f"/Game/Streetscape/SM_Fred_{m}.uasset" for m in hardware}
 
 
+def check_contents(log, files):
+    actors = verified_partition(log)
+    keys = cell_keys(actors)
+    expanded = (stage.REPO / "Content" / EXPANSION).is_dir()
+    streets = {k: v for k, v in actors.items() if street_cell(v[0])}
+    assert len(streets) == (170 if expanded else 0)
+    if expanded:
+        assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
+    extra = finishes(actors) | traffic_packages(actors) | station_packages(actors) | landmark_packages(actors, files)
+    corridors, retired = corridor_packages(files)
+    count = check_files(files, keys, expanded, extra | corridors, retired)
+    spatial = sum(bool(cell) for _, _, cell in actors.values())
+    return dict(log=log.name, maps=2, cells=len(keys),
+                spatial=spatial, persistent=len(actors) - spatial, meshes=count)
+
+
 def main():
     with playtest.exclusive():
         package = playtest.fingerprint()
@@ -297,19 +330,7 @@ def main():
         assert package == stage.current_playtest().read_text().strip()
         log = latest(stage.REPO)
         assert log.stat().st_mtime_ns <= stage.current_playtest().stat().st_mtime_ns
-        actors = verified_partition(log)
-        keys = cell_keys(actors)
-        expanded = (stage.REPO / "Content" / EXPANSION).is_dir()
-        streets = {k: v for k, v in actors.items() if street_cell(v[0])}
-        assert len(streets) == (170 if expanded else 0)
-        if expanded:
-            assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
-        files = listing()
-        extra = finishes(actors) | traffic_packages(actors) | station_packages(actors) | landmark_packages(actors, files)
-        count = check_files(files, keys, expanded, extra)
-        spatial = sum(bool(cell) for _, _, cell in actors.values())
-        print(json.dumps(dict(package=package, log=log.name, maps=2, cells=len(keys),
-                              spatial=spatial, persistent=len(actors) - spatial, meshes=count)))
+        print(json.dumps(dict(package=package, **check_contents(log, listing()))))
 
 
 if __name__ == "__main__":

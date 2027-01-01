@@ -1,7 +1,7 @@
 {
   "Content/": {
-    "files": 11091,
-    "sha256": "8c3f98d78c33ca9357a9547718fe6faf7a8a1e6edb53ef7a319c2d92692064c8"
+    "files": 11147,
+    "sha256": "bf95158fdc42a8a8c4f60e610f66a0b92426541ccebf3e6470dd32f41135567f"
   },
   "Content/MarketSquare/": {
     "files": 487,
@@ -9,7 +9,7 @@
   },
   "Content/__ExternalActors__/World/Regional/L_RegionalStream/": {
     "files": 6769,
-    "sha256": "3a345f1355afdfaa3c56fa73534ed2e01001c730f2bd5ed34b441f08cee6391c"
+    "sha256": "388725d87ae3035dc5496be692c3a4357b3e7be388545c238a12bc01c1f9ce82"
   },
   "Content/R12/": {
     "files": 172,
@@ -30,5 +30,9 @@
   "Content/World/Regional/Traffic/": {
     "files": 212,
     "sha256": "04fe1b02739635fc2f3a6b92c69a628d99e0fd5cee62719b9a9027696e29f411"
+  },
+  "Content/World/Regional/Corridors/": {
+    "files": 56,
+    "sha256": "eaf692b26e5e192f3d6182f7580823f82de7f41c1c21e9217ea7c759c20b48dc"
   }
 }

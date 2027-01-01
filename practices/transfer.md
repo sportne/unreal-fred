@@ -72,6 +72,10 @@ In [the three downtown blocks](../tools/regional/baseline/ue_downtown.py), a ren
 
 ### Streaming and frame timing
 
+**Check that a control stayed comparable.** Freeze time and weather, read both back at the start and end, and verify the GPU actually ran the intended passes. In the [4090 study](../tools/regional/r185/renderers.md), dusk removed shadow work in setup runs. A later control kept the same scene but lost most of its GPU memory budget to another workload. Keep that result separate. Equal budgets alone cannot establish equal load.
+
+**Measure camera speed against elapsed time.** A 3 m step at 30 simulation ticks per second becomes 450 m/s on a machine rendering 150 FPS uncapped. Use [stationary views](../tools/regional/r185/README.md) for throughput. For real travel, use the verified paced runner, cap rendering at 30 Hz without a fixed simulation timestep, and check distance and elapsed time on each straight leg. Count pauses during travel. Report the initial placement separately. A paced pass cannot prove 60 FPS. Never launch a legacy moving batch directly.
+
 **A distant proxy can keep its original mesh loaded.** After an HLOD rebuild, compare the expected and inspected package lists, including the HLOD layer, actors, meshes and materials. Fail on a missing entry. Query direct hard dependencies in the Asset Registry. Editor metadata can mention a source without loading it. A clean direct check still leaves indirect references and runtime residency untested. Measure memory separately.
 
 **A downtown flight can miss every streaming transition.** Pair the warmed downtown route with a camera crossing a known activation threshold and an elevated skyline view. Compare distant silhouettes to the fully loaded source. Keep screenshots, forced collection and distance-field builds out of the timing runs.
@@ -137,6 +141,8 @@ Successive cooks reuse `Saved/LocalPlaytest/Windows`. The helper checks the prev
 For unattended menu checks, start with the [offscreen Slate test](../Plugins/FredDevMenu/README.md#check-a-regional-development-game). R12A reused the same playtest folder yet changed the inner executable from UnrealGame to Fredericksburg. Windows asked for network access. The Slate test exercised focus and movement without a desktop click. It cannot confirm a physical mouse click or eliminate Windows prompts for a new executable.
 
 ## Check a packaged regional build
+
+**A project copy is missing its mid-distance trees.** Filter generated folders by their location. A recursive exclusion for `Intermediate` removed six shipped assets under `Content/RegionalVegetation/Intermediate` in the [R18.5 renderer trial](../tools/regional/r185/cook_sm6.py). Copy the entire Content tree and compare its inventory with the source before cooking. Exclude a native plugin’s generated `Intermediate` directory at the plugin root. Unreal reported the missing dependencies at Display level, so counting warnings alone missed them.
 
 **A better fit can silently change an older selection.** Finer path segments made 1417 Sunken eligible after the R12A review. Record earlier exclusions explicitly and compare the accepted IDs and mesh hashes when rebuilding. Release a held address separately so it gets its own visual and access review.
 

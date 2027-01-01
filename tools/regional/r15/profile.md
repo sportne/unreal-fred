@@ -8,7 +8,7 @@ The GTX launch sets `fred.Woodland 1` after the renderer settings. Beyond 1 km, 
 
 The [packaged check](../horizon/README.md#packaged-city-check) measured 66.99 → 70.91 FPS across Lafayette and Glide. Both 99th percentiles got slower. Setup added 447–451 ms outside scoring.
 
-In a Development game, run `Fred.Woodland.Status` after startup and look for `enabled=1 ok=1` in the log. The full and paced GTX launcher benchmarks check this during warm-up. The standalone canopy and horizon experiments still start with the original trees so each experiment can control its own comparison.
+In a Development game, run `Fred.Woodland.Status` after startup and look for `enabled=1 ok=1` in the log. The stationary and paced GTX launcher benchmarks check this during warm-up. The standalone canopy and horizon experiments still start with the original trees so each experiment can control its own comparison.
 
 ## What the option changes
 
@@ -43,13 +43,4 @@ On the bridge revision the uncapped benchmark advanced 3 m per frame, over 210 m
 
 ## Repeat the launcher comparison
 
-Use the [GTX host and local cook procedure](gtx/README.md#repeat). Start with an empty dedicated host directory or supply the verified previous label with `--replace`. Use fresh labels. The [runner](gtx/rhi.py) applies the short test changes during warm-up. Today's full and paced runs use the launcher's actual startup settings, including woodland, and verify them again during warm-up. The historical runs above predate grouping.
-
-~~~powershell
-$run = 'tools/regional/r15/gtx/rhi.py'
-python -B $run bridgeb dx11 --host $gtx --profiles epic scaled75 noflicker80 minimal80 --effects control both both both
-python -B $run real dx11 --host $gtx --replace bridgeb --reuse --paced --profiles minimal80 --effects both
-python -B $run gtx dx11 --host $gtx --replace real --reuse --full --launcher --profiles minimal80 --effects both
-~~~
-
-Omit `--host`, `--replace` and `--reuse` to rescore local captures. For native and night runs use the [city benchmark](gtx/README.md#repeat).
+Follow the [R18.5 procedure](../r185/README.md). The launcher and native controls measure throughput from stationary views. The flight and walks use the paced runner separately. Verify distance and elapsed time on each machine. Never combine frame-stepped travel with uncapped rendering.

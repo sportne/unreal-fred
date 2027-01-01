@@ -53,4 +53,4 @@ For offline curb trials use a separate R8perf project in the local R8f directory
 
 ## Current Fast route
 
-[Fast](fast_flight.py) advances 3 m per tick, 800 ticks each way on the 2.4 km path. At 30 Hz this represents 90 m/s. Uncapped wall-clock travel can be much faster. Discard the first lap and score the second. Use the short command files in `Engine/Binaries/Fast90` to stay under Unreal's command-line limit. Compare positions and directions including turns against the expanded `timeline`. Re-run both builds with identical scheduling and sky progression. See the [paced test](../r15/profile.md#fast-at-real-time-speed) for actual travel speed.
+[Fast](fast_flight.py) advances 3 m per tick, 800 ticks each way on the 2.4 km path. Use the [paced test](../r185/README.md) at a real 30 Hz to keep travel at 90 m/s. Report both laps and check each leg separately. Historical tests used only the second lap and could travel faster than intended. The short command files avoid Unreal's command-line limit. Compare positions and directions including turns against the expanded `timeline`.
