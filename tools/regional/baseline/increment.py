@@ -140,7 +140,7 @@ def final(mode):
         raise ValueError("Use final record or final check with assertions enabled")
     files = {"Content/" + k: v for k, v in stage.inventory(region.ROOT / "Content", True).items()}
     receipt = {}
-    prefixes = ["Content/", "Content/MarketSquare/", ACTORS, *PREFIX.values()]
+    prefixes = ["Content/", "Content/MarketSquare/", "Content/R19Pilot/", ACTORS, *PREFIX.values()]
     for folder in ("CityBlocks", "StreetFinish", "Traffic", "Corridors"):
         if (region.ROOT / "Content/World/Regional" / folder).is_dir():
             prefixes.append("Content/World/Regional/" + folder + "/")

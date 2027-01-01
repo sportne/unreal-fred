@@ -263,14 +263,19 @@ def landmark_packages(actors, files):
     return set(meshes)
 
 
-def corridor_packages(files):
-    """Only the installed bank, canal, track and water versions belong in the game."""
-    release = stage.read(CORRIDORS)
-    prefix = "Content/World/Regional/Corridors/"
+def checked_folder(prefix):
+    """Use the installed inventory. R19 reshaded some of the original R18 meshes."""
+    receipt = stage.read(Path(__file__).with_name("content.json"))
     folder = stage.REPO / prefix
     hashes = {prefix + name: sha for name, sha in stage.inventory(folder, True).items()}
-    assert release["assets"] == dict(files=len(hashes), sha256=stage.digest(hashes)), "Changed corridor assets"
-    active = {"/Game/" + k.removeprefix("Content/") for k in hashes}
+    assert receipt[prefix] == dict(files=len(hashes), sha256=stage.digest(hashes)), prefix
+    return {"/Game/" + k.removeprefix("Content/") for k in hashes}
+
+
+def corridor_packages(files):
+    """Keep R18 mesh counts and exclusions, including after surface revisions."""
+    release = stage.read(CORRIDORS)
+    active = checked_folder("Content/World/Regional/Corridors/")
     assert sum(Path(p).name.startswith("SM_") for p in active) == release["meshes"]
     retired = set(release["retired"])
     assert len(retired) == len(release["retired"]) and not active & retired
@@ -316,6 +321,10 @@ def check_contents(log, files):
     if expanded:
         assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
     extra = finishes(actors) | traffic_packages(actors) | station_packages(actors) | landmark_packages(actors, files)
+    surfaces = checked_folder("Content/R19Pilot/")
+    cooked = {p for p in files if p.startswith("/game/r19pilot/") and p.endswith(".uasset")}
+    assert cooked == {p.casefold() for p in surfaces}, ("Unexpected R19 surface selection", cooked)
+    extra |= surfaces
     corridors, retired = corridor_packages(files)
     count = check_files(files, keys, expanded, extra | corridors, retired)
     spatial = sum(bool(cell) for _, _, cell in actors.values())

@@ -1,6 +1,6 @@
 # Fredericksburg roadmap
 
-**R18 and R18.5 are complete.** The [river, canal and rail changes](tools/regional/r18/README.md) and [six landmarks](tools/regional/r17/README.md#visit-the-landmarks) are in the [reviewed city](tools/regional/baseline/README.md#reviewed-package). Next is [R19A · Materials and surface detail](#r19--materials-and-surface-detail).
+**R19 is underway.** The [reviewed city](tools/regional/baseline/README.md#reviewed-package) now includes the [R19 selection](tools/regional/r19/README.md#installed-selection) for terrain, canal shoreline, towpath and common brick. R19B–F have remaining production work.
 
 The goal is a city residents recognize and enjoy exploring on foot. Aim for roughly 80% fidelity in the 6.31 km² playable area and first 200 m of scenery. Judge that by the view from the street, including distinctive buildings, street proportions, materials, planting and activity. Beyond that band, prioritize the skyline and views into the distance.
 
@@ -45,14 +45,16 @@ These **historical GTX planning estimates in FPS** used a mix of movement and st
 
 ### R19 · Materials and surface detail
 
-- [ ] **R19A · Standards.** Use the [material inventory](tools/regional/r16/surface.md#next-surfaces) to set shared texture scales, base colors, roughness ranges and normal strength on a few contrasting blocks.
+- [x] **R19A · Standards and terrain shading.** Compared the installed ground, continuous lighting normals at identical positions and additional fine normal and roughness detail. Checked lawns, woodland, riverbank, canal and a section boundary. The [study](tools/regional/r19/README.md) records the measured coverage, treatment scales and the separate bank test. Refine geometry locally only where the silhouette or actual grade remains wrong. Preserve intentional breaks, waterlines and collision.
 - [ ] **R19B · Architecture.** Compare brick bonds, painted stucco, siding and porch finishes against street references. Extend successful treatments to similar buildings.
-- [ ] **R19C · Paving.** Match asphalt grain, concrete joints, brick courses and curb transitions to the width and use of each street.
-- [ ] **R19D · Wear.** Generate surface maps offline with procedural stains along runoff paths and at ground contact. Reserve decals for local patches, cracks and scuffs.
+- [ ] **R19C · Paving and natural ground.** Match asphalt grain, concrete joints, brick courses and curb transitions to the street. Give grass, bare earth, woodland floor, gravel and riverbanks distinct finishes that hold up from walking height to aerial views.
+- [ ] **R19D · Transitions and wear.** Blend natural boundaries irregularly, soften worn shoulders and gravel margins, retain crisp curbs and check tile seams. Generate runoff stains and contact wear offline. Reserve decals for local patches, cracks and scuffs. Keep planting exclusions independent of the visible ground.
 - [ ] **R19E · Glass.** Balance reflections with recessed blinds, displays or simple room shapes that suggest depth from oblique views.
 - [ ] **R19F · Edges.** Compare selective bevels and subtle cavity shading on trim, steps and masonry. Check for dark outlines in shade.
 
-Compare close and distant views in sun, low light and overcast conditions. Look for readable material differences, seams and conspicuous repetition. Compare the GTX cost before wider application.
+**Installed selection.** The [GTX comparison](tools/regional/r19/README.md#gtx-comparison--1-january-2027) measured a broader trial. The installed package includes the revised ground shading, a 160 m canal reach, three towpath sections and the shared Caroline brick. The concrete, paint, glass and campus tests remain separate. The [campus investigation](tools/regional/r19/README.md#campus-pavement-investigation) confirmed which lawn surface receives wear. The first visible treatment looked dusty.
+
+**Next checks.** Check the slower city views with the installed selection, including Lafayette. Inspect the west shoreline join and check low light and overcast conditions before extending the finishes. Leave campus edges unchanged for now. Remaining work includes architecture and edges (B/F), street paving and localized wear (C/D) and glass in motion (E). Judge ground before adding R21 vegetation. Leave wetness and lighting changes for R20.
 
 ### R20 · Lighting and weather
 

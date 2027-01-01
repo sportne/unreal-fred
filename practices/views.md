@@ -18,6 +18,26 @@ For views through railings, sample sightlines from eye height to several points 
 
 For procedural alternatives, judge the street view before reading measurements. A plausible draft can still lose to the existing building. In [R11](../tools/regional/rollout/R11.md#walking-height-review), Kenmore lost its upper windows despite a close roof fit. The Charles entrance improved even though the roof still differed from the scan by 1.59 m. Use measurements to diagnose the issue a player sees. A picture alone cannot establish collision or access.
 
+## Facets on a slope
+
+Find which mesh supplies the visible face. A constructed bank can sit above
+the terrain and use the same material. Compare smooth corner normals first,
+with positions fixed. In the [R19 study](../tools/regional/r19/README.md)
+this softened the canal bank only after the separate bank mesh was included.
+An angular waterline survived because shading cannot move a silhouette.
+Inspect the profile before adding geometry or resampling heights. Match camera
+order and settling time when comparing fine grain so texture streaming does
+not decide the winner.
+
+For path edges, check the visible material at the camera and across tile
+boundaries. At UMW the mask was correct and three sod assignments succeeded,
+yet the visible lawn used `MI_3L_Privet` on separate surface meshes. Trace
+both sides of a path and verify projected hits against the image before
+changing a shared material. A camera can also see triangles owned by
+another tile. Check the actual
+paving edge in the integrated view. At a shoreline join inspect both ends
+from an oblique angle. Matching vertices can still leave a color seam.
+
 ## Match the checks to the edit
 
 For an isolated visual repair, compare the affected view and a second angle in the integrated level. Check contact locally when the player can reach the change. Save full route repeats for a consolidated build or changes to the systems those routes exercise.

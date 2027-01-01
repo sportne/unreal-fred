@@ -1,7 +1,7 @@
 {
   "Content/": {
-    "files": 11147,
-    "sha256": "bf95158fdc42a8a8c4f60e610f66a0b92426541ccebf3e6470dd32f41135567f"
+    "files": 11154,
+    "sha256": "32f95d59ddb4eceeb4e0f2092bc5bff67301ed171eae0ef2b05cade798c6d543"
   },
   "Content/MarketSquare/": {
     "files": 487,
@@ -33,6 +33,10 @@
   },
   "Content/World/Regional/Corridors/": {
     "files": 56,
-    "sha256": "eaf692b26e5e192f3d6182f7580823f82de7f41c1c21e9217ea7c759c20b48dc"
+    "sha256": "4a245a2b49e1afc7a9e59518c5a72b14ea72fbe59a7f17d2e15896330ca076ac"
+  },
+  "Content/R19Pilot/": {
+    "files": 7,
+    "sha256": "1b4aac730891ce31f35d0f9fb6a84f7a3492b2ffe886c13cfa41be558cb48227"
   }
 }
