@@ -1,0 +1,142 @@
+{
+  "actors": {
+    "HLOD_Proxy/L_RegionalStream_Buildings_L0_X0_Y-2": {
+      "path": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/C/P5/FOJXV9YC44AS1V3JILYB1C.uasset",
+      "sha256": "79cc7cbfa436d7cbfffe64bbbe3c113fe2623009feb62ea92f6d3e66c17f5e38"
+    },
+    "HLOD_Proxy/L_RegionalStream_Buildings_L0_X0_Y0": {
+      "path": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/2/I5/QYOSDV7N4XJ5RE8W1D92VP.uasset",
+      "sha256": "0253f67a83a0b8eb584fcdb749ee8f388464898e42362cfe55a7220a1ec77c69"
+    },
+    "SM_Keep_C2_building_block_0": {
+      "path": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/1/MH/5HR0PA5M1952GB04LE71JL.uasset",
+      "sha256": "d8d437a65f9dcb8fa38d4d74aac7676fbfb8efca46d1b5ee17d10ec0ad2cd5c5"
+    },
+    "SM_Regional02_0199": {
+      "path": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/0/R7/E3WZNAO9D0F79HHWX6RCLM.uasset",
+      "sha256": "25191839c4cbe428b3cb366fce02bc0be89bc3cb59b9be7f5a79f70b0eb88b4d"
+    },
+    "SM_Regional02_0202": {
+      "path": "/Game/__ExternalActors__/World/Regional/L_RegionalStream/B/2X/34BQ8WLQGUH3K8QN646FJ6.uasset",
+      "sha256": "a5b49b7fbc16e0ade5fe78b51433ebe8caf38e6f295e1fc20c0fe6c792d0c474"
+    }
+  },
+  "distant_retired": [
+    "/Game/R3a/SM_Far_0199.uasset",
+    "/Game/World/Regional/Far/SM_Far_0202.uasset"
+  ],
+  "meshes": {
+    "/Game/World/Regional/Landmarks/SM_Chatham_4f23948f6a5d.uasset": {
+      "actor": "SM_Regional02_0202",
+      "hidden": false,
+      "sha256": "e3350a2e4f6ddb07b40d9e3b8a98752c15d8188499678f57e21fc4869f2c800f",
+      "triangles": [
+        28380,
+        10216,
+        3973
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Church_6ddb6fbee74e.uasset": {
+      "actor": "SM_Keep_C2_building_block_0",
+      "hidden": false,
+      "sha256": "514805b846e4229cdd799194ac3a72c2acadca98d8fc07ede23fda1101169990",
+      "triangles": [
+        25703,
+        9254,
+        3599
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_CityHall_b0dcc3841256.uasset": {
+      "actor": "SM_Regional02_0199",
+      "hidden": false,
+      "sha256": "81f6eeddb0651897dc8da491c237c13c9d41fb57fc3aff0b420251f3397c7143",
+      "triangles": [
+        21492,
+        7737,
+        3008
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Courthouse_dc56e442c4f1.uasset": {
+      "actor": "SM_Regional02_0199",
+      "hidden": false,
+      "sha256": "016f30f2cc5471b367bd477d94d76610451ac31604ff5f71b76d90455cb3b3b2",
+      "triangles": [
+        55304,
+        19909,
+        7743
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Distant_0199_d60594f9c390.uasset": {
+      "actor": "HLOD_Proxy/L_RegionalStream_Buildings_L0_X0_Y0",
+      "hidden": false,
+      "sha256": "cdf8ebd35ead691a8cb803cd6f3d297f3d73b5b6b9a844e0260e1b9526e36d1c",
+      "triangles": [
+        2625
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Distant_0202_1f37042aa0db.uasset": {
+      "actor": "HLOD_Proxy/L_RegionalStream_Buildings_L0_X0_Y-2",
+      "hidden": false,
+      "sha256": "82f769212c8e1fe41b8092089b57b9156cec8b099c8e1ed6caef31bd035b8aaf",
+      "triangles": [
+        149
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Grounds_f2015b31369c.uasset": {
+      "actor": "SM_Regional02_0202",
+      "hidden": false,
+      "sha256": "a080b742cba765d54b9d1d87be2f949cd1dd1b2defa9e8294cc507181f0aad59",
+      "triangles": [
+        62868
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Retained_Keep_C2_building_block_0_2b622590da75.uasset": {
+      "actor": "SM_Keep_C2_building_block_0",
+      "hidden": false,
+      "sha256": "5fdcc2501f9f4b295d8da35417d8e50cf120ca403a4adac9ef97139fbe91dc06",
+      "triangles": [
+        81947,
+        29501,
+        11473
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Retained_Regional02_0199_ad6bdb8b3ed1.uasset": {
+      "actor": "SM_Regional02_0199",
+      "hidden": false,
+      "sha256": "f20caa47f4c1fd631fc2c0318e6f576e70eb4e9c5f0db7107a48665ee5545db9",
+      "triangles": [
+        67132,
+        24168,
+        9398
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Solid_Keep_C2_building_block_0_0b35f71e8dd7.uasset": {
+      "actor": "SM_Keep_C2_building_block_0",
+      "hidden": true,
+      "sha256": "5fee35a1a5c1baf150791b247b6ec762ef2342a1a0b95af3606fd87e69377fdf",
+      "triangles": [
+        224
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Solid_Regional02_0199_2608223a18f4.uasset": {
+      "actor": "SM_Regional02_0199",
+      "hidden": true,
+      "sha256": "4cd0d758ebe66edda8865cfae47ca94ac89280992d566c5fbacdf4f96f45f3e4",
+      "triangles": [
+        1172
+      ]
+    },
+    "/Game/World/Regional/Landmarks/SM_Solid_Regional02_0202_41b36a925925.uasset": {
+      "actor": "SM_Regional02_0202",
+      "hidden": true,
+      "sha256": "c307e875d01f550e1d7ac0401e4669015f3643770fa96207e1d5ccea77a5d6f7",
+      "triangles": [
+        4477
+      ]
+    }
+  },
+  "retired": [
+    "/Game/World/Regional/CityBlocks/SM_Neighbors_0199_Building00_0662ca8a4638.uasset",
+    "/Game/World/Regional/CityBlocks/SM_Keep_C2_building_block_0_Building00_38a7165a82ca.uasset"
+  ]
+}

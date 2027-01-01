@@ -2,28 +2,25 @@
 
 import math
 
-from . import opublic
 from .fronts import c, h
 from .westfronts import walls
 
 
-def arch(mesh, p):
-    j = c.Joinery(mesh, p)
-    radius = p.w * 0.5 + 0.082
-    for i in range(14):
-        a, b = (math.pi * k / 14 for k in (i, i + 1))
-        j.bar(
-            "Ivory",
-            radius * math.cos(a),
-            p.h + 0.025 + radius * 0.61 * math.sin(a),
-            radius * math.cos(b),
-            p.h + 0.025 + radius * 0.61 * math.sin(b),
-            0.126,
-            p.depth + 0.087,
-        )
-
-
-def lantern(mesh, u, v, z, r, hgt, cap, body="Ivory", roof=c.SLATE, n=8, vents=True):
+def lantern(
+    mesh,
+    u,
+    v,
+    z,
+    r,
+    hgt,
+    cap,
+    body="Ivory",
+    roof=c.SLATE,
+    n=8,
+    vents=True,
+    *,
+    soffits=False,
+):
     def ring(elev, scale):
         return [
             c.xyz(
@@ -60,48 +57,35 @@ def lantern(mesh, u, v, z, r, hgt, cap, body="Ivory", roof=c.SLATE, n=8, vents=T
             inner = ring(b, 0.95)
             c.add(mesh, mat, high[k - 1], high[k], inner[k], inner[k - 1])
     eave = ring(hgt + 0.29, 1.17)
+    if soffits:
+        # Downward-facing strips under the projecting cornice and roof.
+        for inner, outer in ((ring(hgt, 1), ring(hgt, 1.115)), (high, eave)):
+            for k in range(n):
+                c.add(mesh, "Whitewash", outer[k], outer[k - 1], inner[k - 1], inner[k])
     for k in range(n):
         c.add(mesh, roof, eave[k - 1], eave[k], c.xyz(u, v, z + hgt + 0.29 + cap))
 
 
-def high_hall(mesh, wall, door):
-    x = wall.w / 2
-    base = door.origin[2] - 0.102
-    j = c.Joinery(mesh, wall)
-    j.box("Stone", 0.08, wall.w - 0.08, base - 1.36, base, 1.805)
-    for k in range(6):
-        h.column(j, 0.74 + (wall.w - 1.48) * k / 5, 1.149, base, base + 9.89, 0.366)
-    j.box("Ivory", -0.13, wall.w + 0.13, base + 9.89, base + 10.47, 2.035)
-    j.box("Whitewash", -0.22, wall.w + 0.22, base + 10.47, base + 10.698, 2.12)
-    j.box("pale", -0.28, wall.w + 0.28, base + 10.698, base + 10.865, 2.189)
-    toe = 1.805 + 4 * 0.342
-    grade = min(
-        opublic.surface(wall.pt(x + t, 0, toe)[:2])[0] for t in (-1.56, 0, 1.56)
-    )
-    rise = (base - grade) / 5
-    if not 0.087 < rise < 0.192:
-        raise ValueError(("Check hall stair", rise))
-    for i in range(1, 5):
-        d = 1.805 + i * 0.342
-        j.box("Stone", x - 3.6, x + 3.6, base - 1.283, base - i * rise, d, d - 0.37)
+def collision(key):
+    """Additional street-level solids outside the existing survey collision."""
+    from collections import defaultdict
 
+    from r17.civic import church, court, hall
 
-def court(mesh, shape, panels, level):
-    top = level + 14.34
-    for edge in walls(shape):
-        j = c.Joinery(mesh, edge)
-        for offset in (3.197, 9.924, 13.647):
-            j.box("Ivory", 0, edge.w, level + offset, level + offset + 0.173, 0.105)
-        j.box("Ivory", -0.08, edge.w + 0.08, top - 0.42, top - 0.14, 0.24)
-        j.box("Zinc", 0, edge.w, top - 0.12, top + 0.062, 0.26)
-        # A narrow blue-grey slope outside the white membrane.
-        trim = h.Timber(mesh, edge)
-        trim.box(c.SLATE, 0, edge.w, top - 0.126, top + 1.489, 0.098, -1.56)
-        trim.box("Ivory", -0.019, edge.w + 0.019, top + 1.489, top + 1.63, 0.166, -1.58)
-    for p in panels:
-        if p.indices[2] == 0 and p.mat != "HouseDoor":
-            arch(mesh, p)
-    lantern(mesh, 83.2, 345.6, top + 0.27, 3.042, 3.453, 3.417)
+    from . import ofronts, qfronts
+    from .southfronts import parts
+
+    mesh = defaultdict(list)
+    if key == "VGIN:2317207":
+        hall.stair(mesh, ofronts.group, walls(h.footprint(key))[4], True)
+    elif key == "VGIN:2317173":
+        edges = walls(h.footprint(key))
+        level = ofronts.group.grade(edges[4], edges[4].w / 2)
+        court.portico(mesh, ofronts.group, edges[10], level, True)
+    elif key == "VGIN:2317139":
+        wall = walls(parts(2317139)[0])[27]
+        church.buttresses(mesh, wall, qfronts.group.grade(wall, wall.w / 2))
+    return mesh
 
 
 def steps(

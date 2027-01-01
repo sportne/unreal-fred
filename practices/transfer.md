@@ -16,6 +16,8 @@ Inspect triangle crossings and normals before handoff. Run the [Blender prefligh
 
 **A contact disappears after a roof edit.** Compare the shared corner coordinates at the foundation and eave and inspect the joint from both directions. At 415/417 William the sloped front pulled back above the eave while the lower corners stayed together. A changed triangle count alone cannot establish a gap. Investigate any movement at the foot separately.
 
+**Sky shows beneath an overhang.** Look up from the sidewalk and test with one-sided rays. The [Hanover spires and turret](../tools/regional/r17/civic/README.md) had complete silhouettes but open eaves. Close the exposed underside to the actual support outline, which can be off center. Check the face winding from below and avoid doubling an existing soffit.
+
 **Folded faces.** Edge pairing can pass while a wall diagonal crosses a roof. Compare triangle normals with the source polygon normal. Check the exported triangles in plan. On a steep roof, two triangles with nearly opposite normals can still face upward and meet only along their diagonal. Retriangulate actual folds in Blender and repeat the check. Inspect slivers that collapse at export precision in Unreal.
 
 **Unused batch slots.** Trace the unused finish to its source mesh. Remove only empty slots in the owned copy, preserving shared finishes. Re-export and compare per-face material names and geometry outside the intended change. Slot numbers can shift.
@@ -55,6 +57,8 @@ In [the three downtown blocks](../tools/regional/baseline/ue_downtown.py), a ren
 **A clean dependency report can miss a stale reimport path.** Unreal can render cached pixels even when the import source points into a deleted trial. At Germania we imported from the tracked swatches, reopened each package and checked the resolved source path and file hash. Scan for stale trial paths and compare matched views before retiring the copy. For textures created entirely in Unreal, check the generating assets instead.
 
 ### Collision and movement
+
+**Only the visible mesh changed.** For the [Hanover church](../tools/regional/r17/README.md#review), we could reuse the walk results after checking that the new mesh had collision disabled and the collision assets, profiles and placements still matched. Inspect the changed views. Repeat affected routes if the walking surface, obstacle placement, streaming or player movement changed. A mesh that supplies its own collision needs a movement check.
 
 **An open passage can still have blocked corners.** For L-shaped piers, probe the inside recess as well as the center and edges of each opening. The [campanile test](../tools/regional/r17/campanile/check.py) checks the recess diagonally, then checks for a solid hit farther out. A single box around each pier passed the center test but filled the recess. Solid rectangular piers need no recess test. Check headroom separately.
 
@@ -169,6 +173,8 @@ A new material slot can shift the index of every face after it. For [new road pa
 **Paint disappears after road simplification.** Test the difference in height at every original and replacement vertex and where old and new triangle edges cross. Even a change of diagonal with four unchanged corners can move the middle by 5 mm. In the [distant ground trial](../tools/regional/horizon/GroundCheck.py) the strip lift was 6 mm. We kept changes within 2 mm and retained the original pavement where needed. Separate bridge decks before comparing heights. Two decks sharing the same plan position can otherwise register a large difference with no change at all.
 
 ## A packed material gets the wrong finish
+
+When checking a reused skyline mesh, compare the displayed sRGB byte and bound the change in linear color. The [landmark transfer](../tools/regional/r17/landmarks/ue_landmarks.py) preserved every neighboring byte, although Geometry Script moved one linear channel from 0.068211153 to 0.068211146. Comparing linear floats exactly rejected this valid import. Comparing bytes alone could hide small changes in a mask, so this check also bounds linear error at 0.000001. Keep exact position checks separate.
 
 For [the regional glass](../tools/regional/r16/light.md), the shader can distinguish panes by the combination of linear color and roughness because the kit writes a constant pair per face. Testing the same color at paint roughness catches false positives. Inspect decoded UV values on a known pane and a negative example after import. Check the components that actually use a material copy. Two nearly identical instanced palettes in the city serve plants. This shortcut fails when two finishes share the same values, or when a new tint falls outside the mask. Give those cases an explicit material identity.
 

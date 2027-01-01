@@ -6,6 +6,8 @@
 
 For openings, check counts separately from positions as fractions of façade width. Rectify oblique views before measuring, exclude shutters mistaken for openings and flag occlusion or ambiguous glazing. Keep guesses out of accepted geometry.
 
+**A landmark is missing from the footprints.** Confirm a surveyed point and the roof outline on an aerial before using a nearby address. At [Chatham Manor](../tools/regional/r17/chatham/README.md#site-and-evidence) the two existing IDs describe other houses. The playable LiDAR clip ends before the house, but the scenery sample has 139 building returns. Those returns support the ridge heights. They cannot identify the house by themselves or distinguish every chimney from the roof.
+
 ## Choose an unfamiliar test building
 
 Check street and unit aliases, parent IDs and attached parts against prior work. Compare both the source outlines and the simplified outlines used by the game. In the [ten-building study](../tools/regional/buildings/transfer/README.md), a piece at 1021 Winchester overlapped an earlier example after simplification. At 1079 the overlap was microscopic. It was easy to set that candidate aside for a blind test. Such a sliver alone cannot establish shared ownership or justify merging the actual buildings. Keep a record of uncertain associations such as the entrance cover between 516 and 518 Sophia.

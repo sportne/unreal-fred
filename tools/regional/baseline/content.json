@@ -1,7 +1,7 @@
 {
   "Content/": {
-    "files": 11079,
-    "sha256": "1e9ba427d4f791fa2dd142967216d6e40c761d9d4369b6d6971a8e2c784c1cd8"
+    "files": 11091,
+    "sha256": "8c3f98d78c33ca9357a9547718fe6faf7a8a1e6edb53ef7a319c2d92692064c8"
   },
   "Content/MarketSquare/": {
     "files": 487,
@@ -9,7 +9,7 @@
   },
   "Content/__ExternalActors__/World/Regional/L_RegionalStream/": {
     "files": 6769,
-    "sha256": "12951dcf52d9fd971394e29ce4e36a7f3b381dc7cf1d6bb8e0be5adf587b4c13"
+    "sha256": "3a345f1355afdfaa3c56fa73534ed2e01001c730f2bd5ed34b441f08cee6391c"
   },
   "Content/R12/": {
     "files": 172,

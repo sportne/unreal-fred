@@ -10,6 +10,29 @@ from tools.regional.baseline import package
 
 
 class CityPackage(unittest.TestCase):
+    def test_landmark_owners_and_visibility(self):
+        release = json.loads(package.LANDMARKS.read_bytes())
+        actors = {label: (label, row["path"].removesuffix(".uasset"), None)
+                  for label, row in release["actors"].items()}
+        active = package.landmark_packages(actors, set())
+        self.assertEqual(active, set(release["meshes"]))
+        self.assertEqual(sum(label.startswith("HLOD_Proxy/") for label in actors), 2)
+        self.assertFalse(set(release["retired"]) & package.expansion_packages())
+        self.assertFalse(set(release["distant_retired"]) & active)
+        for label in actors:
+            with self.subTest(missing=label), self.assertRaises(AssertionError):
+                package.landmark_packages({k: v for k, v in actors.items() if k != label}, set())
+        for path in release["retired"] + release["distant_retired"]:
+            with self.subTest(stale=path), self.assertRaises(AssertionError):
+                package.landmark_packages(actors, {path.casefold()})
+        # A collision-only package is just as necessary as a visible mesh.
+        meshes = active | package.installed_meshes()
+        files = {p.casefold() for p in meshes | {package.CITY + ".umap", package.MAIN + ".umap"}}
+        self.assertEqual(package.check_files(files, set(), extra=active), len(meshes))
+        for path in active:
+            with self.subTest(omitted=path), self.assertRaises(AssertionError):
+                package.check_files(files - {path.casefold()}, set(), extra=active)
+
     def test_station_collision_stays_on_fixed_bridge(self):
         row = json.loads((package.R16.parent / "r17/collision_release.json").read_bytes())
         actor = row["label"], row["actor"], None

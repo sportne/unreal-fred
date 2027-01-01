@@ -14,6 +14,8 @@ Check that each standalone building still has an entrance after correcting openi
 
 ## Recessed openings and shopfronts
 
+**Brick breaks through a window lining.** Check an oblique view looking up into the recess. At [City Hall](../tools/regional/r17/civic/README.md), the brick return and ivory liner shared the same surface. One continuous lining from rim to glass cleared the overlap. Keep masonry visible wherever the trim stops short of the frame. A projecting casing alone leaves the return exposed.
+
 **A window or door reads as paint.** Inspect the wall from both sides of the approach. Look for a face spanning the opening, missing jambs or a head that stops short of the recessed frame. On a fresh rectangular wall, the [Context wall helper](../tools/phase4b/README.md#start-an-edit) cuts returns with positive depth. Edit irregular or previously cut faces by hand. Where the reference shows glazing, distinguish the door glass and solid lower panels with separate finishes. At 324 William the displays rake inward while the corner door stays vertical.
 
 **A trace hits the front wall before the return.** A shallow oblique ray can strike the exterior plane. For a straight recess, direct the ray through the aperture and across the jamb or head plane midway into the recess. Confirm both the hit actor and wall-normal depth. Check for a separate frontage or porch proxy if the ray still misses. This check does not apply directly to dormer glazing outside the seed wall plane.
@@ -37,6 +39,10 @@ Check that each standalone building still has an entrance after correcting openi
 **A second wing hides part of a wall.** Cut out the shared area and the openings together. Treat the height of the adjoining volume separately from its plan. The [corner tests](../tools/regional/buildings/urban/test_build.py) allow a window above a low addition and reject one buried behind it. A door at that height still needs a deck or other landing. At Hanover, each upper door meets a gallery instead of receiving steps to grade. At [Ramble](../tools/regional/blocks/expansion/hofronts.py), several decks had separate survey IDs. Check all pieces together under both jambs and the door center. Three of twelve doorways caught the wall edge on a horizontal ray exactly at sill height. Check forward clearance above the sill and support just outside it separately.
 
 ## Porches and steps
+
+**One side of a stair floats or disappears.** Check the first rise against the actual paving at the center, both ends and breaks in grade. Compare the visible treads with the collision surface. [City Hall](../tools/regional/r17/civic/check.py) needs several lanes across a ten-metre stair. On the [curved Chatham steps](../tools/regional/r17/chatham/check.py), follow the arc of each tread and walk toward the door from both diagonals. A straight test line near the edge of the widest step misses the narrower steps.
+
+**A post or rail disappears from one side.** Wall trim made with `Joinery.strip` omits the back when its rear depth is zero or negative. Use `houses.Timber` for exposed backs and omit any manual closing face. Keep the open profile for trim buried in a wall. Check from both sides with [horizontal rays](../tools/regional/r17/chatham/check.py). A roof-height test missed this on four chimneys.
 
 **A porch fit fails on an otherwise convincing front.** Keep a separate entrance draft. Slide the posts clear of the whole opening and check the main roof over the actual cover. At [1106 Winchester](../tools/regional/buildings/r11/README.md#street-front-and-porch-retest) a low eave elsewhere gave a misleading height limit. Keep the hold if the roof directly above blocks the beam. At 1204 Prince Edward the right-hand porch fits, yet the evidence places a separate entrance on the left. Check entry location independently.
 
@@ -65,6 +71,8 @@ Check that each standalone building still has an entrance after correcting openi
 **A street appears to be missing downhill.** Check the ray depth against the same datum used to find the street. At 728 Lee the asphalt was about 3.3 m below the door. At 704 Cornell the 2.6 m ray just reached the center but missed one edge. Only the [street extension](../tools/regional/buildings/rehearsal/ue_probe.py) needs the full survey depth. Check asphalt at both margins and limit the drop or rise from the center. Keep the local stair and sidewalk checks. A deeper ray cannot fix a route through another building, as at 1504 Caroline.
 
 ## Grade and walk tests
+
+**A short stair stops a walker despite a small rise.** At [City Hall](../tools/regional/r17/civic/README.md), the 17 mm chamfer lay just above the walker's 44.77° floor limit. One side caught at both speeds. The center caught only at the slower speed. Keeping the visible bevel and giving the collision tread a square edge cleared all three lanes. Check the actual contact surface at both 1.5 and 4.5 m/s. Keep real ramps and substantial slopes in collision.
 
 **A sill floats or stairs sink.** Sample the center and corners against the highest local walking surface across [all grade layers](../tools/phase4b/README.md#review-in-unreal). Recheck either side of a missed triangle edge. Flag gaps without support. Compare a raised sill with its landing, the lowest tread with grade at the toe, then adjacent tread heights. Measuring the second tread from terrain overstated the first rise at 304 Amelia. Walk the approach after reload and check for collision snags.
 

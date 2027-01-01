@@ -1,6 +1,6 @@
 # Fredericksburg roadmap
 
-**R17 is in progress.** [Fredericksburg station and UMW’s Centennial Campanile](tools/regional/r17/README.md) are in the [reviewed city](tools/regional/baseline/README.md#reviewed-package). Chatham Manor and the civic buildings are next.
+**R17 is complete. R18 starts with the shoreline.** The [six landmarks](tools/regional/r17/README.md#visit-the-landmarks) are in the [reviewed city](tools/regional/baseline/README.md#reviewed-package). Start at the stepped banks and creased island before changing the water material.
 
 The goal is a city residents recognize and enjoy exploring on foot. Aim for roughly 80% fidelity in the 6.31 km² playable area and first 200 m of scenery. Judge that by the view from the street, including distinctive buildings, street proportions, materials, planting and activity. Beyond that band, prioritize the skyline and views into the distance.
 
@@ -15,9 +15,9 @@ Continue [R12–R14 building work](#building-production) in parallel where pract
 - [x] **Fredericksburg station structure.** Added the underside, piers, platform arches, open parapets, braced canopy posts and paired tracks through the station block.
 - [x] **Station approaches.** Connected the parking stair and both elevator landings, cleared the Caroline sidewalk and removed invisible barriers across the platforms. Both elevators are closed exterior models.
 - [x] **UMW Centennial Campanile.** Connected the [tower and garden court](tools/regional/r17/campanile/README.md) to the campus paths. Checked passage through both arch axes, around the basin and between the hedges.
-- [ ] **Chatham Manor.** Compare the roof and chimney silhouette, the entrance from the drive and the way trees frame the house. Preserve the long views across the grounds.
-- [ ] **Civic buildings.** Check the roof lantern, towers, columns and corner entrances from the surrounding streets and skyline. Spend detail where it changes recognition.
-- [ ] Model deep reveals, projecting trim and exposed structural edges where they change the silhouette or cast a visible shadow. Try small bevels on sunlit edges that look too sharp from the sidewalk.
+- [x] **Chatham Manor.** Added the [house](tools/regional/r17/chatham/README.md) and [walled garden](tools/regional/r17/chatham/grounds.md) at the surveyed site. Checked the drive, paths, stepped roofs and four chimneys from both sides and the river. The manor remains scenery beyond the playable bank.
+- [x] **Civic buildings.** Revised [City Hall, the courthouse and Fredericksburg United Methodist Church](tools/regional/r17/civic/README.md). Checked the porticoes, roof lantern, unequal towers and entrances from the surrounding streets and skyline.
+- [x] **Details at walking height.** Recessed the openings, modeled the projecting trim and softened exposed edges. Kept the small bevels on City Hall’s stone treads out of collision so the player can climb them.
 
 Use the [landmark review](tools/regional/r17/README.md#review) as a starting point. Compare matched approaches in the city. Walk through and around the landmark, including the joins between source records. Test recognition from unlabeled views separately from route checks. Recheck the relevant Market Square views.
 

@@ -1,6 +1,6 @@
 # R17 · Landmark sightlines
 
-The streamed city contains Fredericksburg station and the [UMW Centennial Campanile and court](campanile/README.md). The [city playtest](../baseline/README.md#one-local-game-two-maps) includes both. The station has two closed elevator exteriors and a walkable stair from the parking lot. The depot and the river viaduct keep their previous designs.
+The [city playtest](../baseline/README.md#one-local-game-two-maps) includes Fredericksburg station, the [UMW Centennial Campanile and court](campanile/README.md), [Chatham Manor](chatham/README.md) and the [civic buildings on Princess Anne and Hanover](civic/README.md). The station has two closed elevator exteriors and a walkable stair from the parking lot. The depot and the river viaduct keep their previous designs.
 
 ## Visit the landmarks
 
@@ -13,6 +13,27 @@ In the regional development game, open the console with the tilde key. These com
 | South approach to the Caroline crossing | `BugItGo 30102 58739 248 0 -116.11 0` |
 | UMW bell tower from the lawn | `BugItGo -117490.2 34673.2 3653 20 194 0` |
 | Campus court and fountain | `BugItGo -121344 34475 3736 -5 -20 0` |
+| Chatham Manor from the river lawn | `BugItGo 31355.54 -51307.00 1858.08 7 -43.236 0` |
+| Chatham from the garden | `BugItGo 37912.42 -57472.00 1962.94 4 136.764 0` |
+| City Hall on Princess Anne | `BugItGo 2325.51 28800.56 829.55 12 -19.654 0` |
+| Courthouse near Charlotte | `BugItGo 5590.17 35777.09 600.21 18 -27.248 0` |
+| Fredericksburg United Methodist Church | `BugItGo -4159.09 27682.52 1130.61 19 60.709 0` |
+
+Chatham is scenery beyond the playable bank. These console views let a developer inspect the house and grounds without moving any travel limits.
+
+## Chatham and the civic buildings
+
+The earlier HV view showed a different house. The [surveyed west door, aerial outline and roof returns](chatham/README.md#site-and-evidence) place the manor in a gap in the footprint data. The Blender scene owns this separate house. Its [walled garden and paths](chatham/grounds.md) follow the terrain and leave the existing trees in place. Parking, beds and the gate alignment are estimates.
+
+For City Hall, the courthouse and the Methodist church, the [street references and recipes](civic/README.md) belong to the original three building IDs. The [transfer](landmarks/README.md) replaces just their portions of two shared meshes. It retains 149,079 neighboring source triangles and 2,258 distant faces. The manor and the two civic blocks reuse three actor packages and two existing skyline actors. Keep the original mesh sources when cleaning up exports.
+
+To repeat the packaged walk checks, use a fresh output name for each run. The [new routes](approaches.json) include both approaches to the curved steps, the garden paths, the drive entrance, the Charlotte corner and both Hanover doors. Each route is a separate round trip. The [station and campus walks](walks.json) remain useful regression tests.
+
+```powershell
+python -B tools/regional/r15/walk.py LandmarksFast --full --nullrhi --legs tools/regional/r17/approaches.json
+python -B tools/regional/r15/walk.py LandmarksFoot --legs tools/regional/r17/approaches.json
+python -B tools/regional/r15/walk.py StationAndTower --full --nullrhi --legs tools/regional/r17/walks.json
+```
 
 ## Station structure
 
@@ -43,11 +64,17 @@ Caroline Street (VGIN_RCL 354688) crosses the railway about 290 m east and 580 m
 
 ## Review
 
-The 19-view city assessment on 30 December 2026 ranked the station first for the unsupported deck and unclear approaches. Chatham Manor and the civic buildings remain on the [roadmap](../../../ROADMAP.md#r17--landmarks). The initial stairs and tower in `bd67770c398980cf` passed eleven walks. Subsequent close views exposed railings at the upper doors, grass through the east sidewalk and bare ground at the tower.
+The 19-view city assessment on 30 December 2026 ranked the station first for the unsupported deck and unclear approaches. The initial stairs and tower in `bd67770c398980cf` passed eleven walks. Subsequent close views exposed railings at the upper doors, grass through the east sidewalk and bare ground at the tower.
 
 In the next build `f221c4bd2d63b1b5`, all 20 short walks passed. Two longer walks stopped after 33.0 m and 41.3 m at the same railway join. Matching the four transverse end panels to their original source records preserved an unrelated guard between them in the export. A separate review of eight unlabeled images identified both the station and the UMW tower with high confidence. The underpass alone was ambiguous. The art review prompted the final canopy supports, continuous ballast and rounded planting. The follow-up review accepted all three changes. The gravel still looks smooth up close and the buildings around the tower are simpler than the landmark.
 
 The 31 December 2026 [city package](../baseline/README.md#reviewed-package) `ebde4149d6a20a4d` passed all 22 round trips at 4.5 m/s with rendering disabled. The two 75 m platform runs also passed in both directions with rendering enabled. All 45 inspection views were captured from the same package, including MS01–MS06. Those six views showed no change to Market Square geometry. The sky moved between captures. Four separate Unreal traces confirmed that the outer guards still stop a crossing at either side of the join.
+
+An independent reviewer saw ten unlabeled views of `42b7f5d67c8f8579`. They recognized the manor from the long wings and steps and read the City Hall and courthouse inscriptions. The unequal towers suggested the Methodist church with less certainty. A review against the photographs led to the revised sanctuary window, clearer round openings on Princess Anne and softer garden beds. The last close views prompted dark paneled doors and closed soffits on Hanover. The tower proportions, courthouse dormer surrounds and planting remain approximate.
+
+On 31 December 2026, `744b4d69c9c619af` passed 55 round trips at 4.5 m/s with rendering disabled. The 22 station and campus routes, 13 downtown approaches and 20 developer routes on the manor grounds totaled 2.08 km. Seven downtown routes passed at 1.5 m/s. With rendering enabled, the three City Hall stair approaches passed at both speeds. We moved four test lines off street furniture and corrected the [stair collision](civic/README.md). Repeating the full suite for visual edits added no new findings.
+
+In `58da93bd5341770e`, only the visible church mesh and the actor referencing it changed. All three collision assets matched the tested build byte for byte, with the same placements. We carried those movement results forward. The six Market Square views showed no visible change against `ebde4149d6a20a4d` and all 487 Market Square assets matched. The original neighboring buildings retain 408 faces with collapsed UVs on the 0199 mesh. None of the four new exteriors or the garden had that issue.
 
 ## Reference limits
 

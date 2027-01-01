@@ -6,6 +6,10 @@ from .fronts import BUFF, CREAM, Design, c, h, sh
 from .nfronts import porch
 from .southfronts import Charlotte, parts
 
+# isort: split
+# The block's public module sets the regional import path for standalone previews.
+from r17.civic import church
+
 PLANS = {
     2317006: Design(
         CREAM,
@@ -109,7 +113,6 @@ WINGS = {
             "Mahogany",
             extra={2: (8, 5), 24: (5, 1), 33: (1, None)},
             raise_eave=1.64,
-            round_heads=(27,),
         ),
         Design("InfillBrick", 2, 1, 6, 2, "Membrane"),
         Design(BUFF, 2, 1, 8, 4, "pale", "Mahogany", fold="hip", raise_eave=1.083),
@@ -120,6 +123,15 @@ POOL = (2317100,)
 
 
 class Hanover(Charlotte):
+    def piece(self, shape, recipe, porch=None):
+        if recipe is WINGS[2317139][0]:
+            from collections import defaultdict
+
+            mesh, panels = defaultdict(list), []
+            church.sanctuary(mesh, panels, self, shape, recipe)
+            return mesh, panels
+        return super().piece(shape, recipe, porch)
+
     def build(self, key):
         if key == "VGIN:2317104":
             # The public surface owns the inset pool and the adjacent terrace.
@@ -135,26 +147,7 @@ class Hanover(Charlotte):
         mesh, panels = super().build(key)
         if key == "VGIN:2317139":
             wall = walls(parts(2317139)[0])[27]
-            z = self.grade(wall, wall.w * 0.5) + 8.46
-            j = h.Timber(mesh, wall)
-            a, b = wall.w * 0.5, wall.w
-            j.strip(
-                c.BRICK, ((0, z - 0.014), (b, z - 0.014), (a, z + 5.23)), 0.017, -19.6
-            )
-            for end in (0, b):
-                j.bar("Ivory", end, z, a, z + 5.23, 0.175, 0.103)
-                points = [
-                    wall.pt(x, y, d)
-                    for x, y, d in (
-                        (end, z + 0.08, 0.126),
-                        (a, z + 5.31, 0.126),
-                        (a, z + 5.31, -19.62),
-                        (end, z + 0.08, -19.62),
-                    )
-                ]
-                c.add(mesh, c.SLATE, *points[:: 1 if end == 0 else -1])
-            for u in (154.93, 165.69):
-                lantern(mesh, u, 252.68, z + 0.16, 2.38, 4.51, 4.226, c.BRICK, n=4)
+            z = self.grade(wall, wall.w / 2) + 8.46
             lantern(
                 mesh,
                 185.56,
@@ -167,19 +160,8 @@ class Hanover(Charlotte):
                 "redroof",
                 16,
                 False,
+                soffits=True,
             )
-            for p in panels:
-                if p.indices[0] == 27 and p.mat == "HouseDoor":
-                    entry = c.Joinery(mesh, p)
-                    for side in (-0.948, 0.948):
-                        h.column(entry, side, 0.583, -0.165, 2.844, 0.134)
-                    entry.box("Ivory", -1.247, 1.247, 2.844, 3.055, 1.007)
-                    entry.box(c.SLATE, -1.28, 1.28, 3.055, 3.158, 1.073)
-                    entry.strip(
-                        "Ivory", ((-1.264, 3.158), (1.264, 3.158), (0, 3.902)), 1.036
-                    )
-                    for x in (-1.345, 1.345):
-                        entry.bar(c.SLATE, x, 3.15, 0, 3.95, 0.118, 1.163)
         if key == "VGIN:2317117":
             edge = walls(h.footprint(key))[19]
             porch(

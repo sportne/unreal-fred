@@ -1,0 +1,31 @@
+# Chatham Manor at 120 Chatham Lane
+
+[Chatham.blend](../../../../Art/World/R17/Chatham.blend) owns the exterior and its collision. The stable ID is `R17_ChathamManor`. The [HV preview](../../blocks/expansion/hvchatham.py) covers two other houses, VGIN 2317827 and 2324641. Neither occupies the manor site. The [2026 Q4 VGIN footprints](../../../phase4c/PIPELINE.md#inputs-sources-and-recovery) retrieved 13 December 2026 under CC0 have a gap here. The manor therefore adds a separate building and leaves both neighbors intact.
+
+## Site and evidence
+
+The river door anchors the model at E341.24, N539.10 m. The local X axis runs southeast along the house and Y runs northeast toward the garden. [The frame](manor.py) puts the garden door 7.68 m across the central block. The main entrances have distinct stone pediments and broad elliptical stairs. Three smaller flights serve the lower connecting wings. The exterior has 50 sash windows, 22 cellar lights and five closed doors. The hidden solid follows the wall faces and stair profiles. There is no interior.
+
+References were checked on 31 December 2026. Geometry and the Blender preview finishes are original. The game uses existing Unreal materials. Only the observations and estimates below were used. No imagery, documents or surveyed geometry are distributed with the art.
+
+- [Leslie Bird, HALS VA-60, 20 June 2013, PDF p. 2](https://tile.loc.gov/storage-services/master/pnp/habshaer/va/va2200/va2249/data/va2249data.pdf#page=2) places the west door at 38.30856, −77.455732. The modeled center is about a metre away, fitted to roof returns. [VBMP imagery](https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VBMP_Imagery/MostRecentImagery_WGS/MapServer) confirms the long axis across the lawn and garden. The [tile index](https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VBMP_Imagery/MostRecentImagery_WGS_Tile_Index/MapServer/4) lists 2025 coverage in DO_N16_7789_20 and _24. Exact flight dates are unknown. [VGIN terms](https://www.arcgis.com/home/item.html?id=0507f50c7db34ac9a726a59c65edd8e1) limit use to general information.
+- [NPS Cultural Landscapes Inventory, May 2025, PDF pp. 95–96 and 103](https://irma.nps.gov/DataStore/FileSource/Get/2244642?filename=FRSP_Chatham+Manor_CLI+Update+Park+Report_2025.pdf#page=96) describes the current two-story, seven-bay brick house. Its existing-conditions text, 2014 photograph and roof returns support a gable above the center and hipped end pavilions. The summary on PDF p. 30 describes a hip over the center. The model follows the gable evidence.
+- [NPS entrance photos, March 2016 document, pp. 1 and 3](https://parkplanning.nps.gov/showFile.cfm?projectID=63865&sfid=236974) and [storm-window scope, May 2017 document, pp. 1 and 5](https://parkplanning.nps.gov/showFile.cfm?projectID=72468&sfid=282111) guide the shutters, sash sizes, stone surrounds and stairs. Capture dates are uncertain. Proposed handrails at the principal doors are unverified. [Jack Boucher, HABS VA-339, March 1977](https://tile.loc.gov/storage-services/master/pnp/habshaer/va/va0900/va0947/data/va0947cap.pdf) shows the [south wing](https://tile.loc.gov/storage-services/service/pnp/habshaer/va/va0900/va0947/photos/165849pv.jpg) and [north roof junction](https://tile.loc.gov/storage-services/service/pnp/habshaer/va/va0900/va0947/photos/165852pv.jpg). The survey documents and photos are visual references only. Window spacing, end openings, step rises, ironwork and carved details are estimates. The side vestibule, access ramp, cellar sheds and outbuildings remain outside this exterior.
+- [USGS 3DEP](../../../phase4c/PIPELINE.md#inputs-sources-and-recovery) supplied public-domain 2022 roof returns from survey VA_NorthernVA_3_B22, cached 13 December 2026. The near-scenery sample supports a central ridge near 40.7 m NAVD88, two higher stacks and two lower stacks. In the first Blender export, 55 class-6 points above the central span differed from the slate by a median 0.042 m. Across the house 139 points differed by a median 0.075 m and up to 4.24 m. The largest residuals lie at the abrupt roof steps and chimneys. These points also informed the fit.
+
+## Edit and verify
+
+Keep the `Architecture` and `Collision` collections, object IDs, UVs and material paths. Update the scene's `openings` JSON if moving a portal or window. Blender uses east, north, up in metres relative to E341.24, N539.10, Z29.0. The [study generator](manor.py) and desktop command `python -B tools/regional/r17/chatham/scene.py` reproduce the initial design under ignored `Saved/R17Chatham/` only. Preserve later edits in the saved Blender file.
+
+From the project root export the saved scene, then test the actual transfer. [The installer input](../landmarks/build.py) reads the same `Saved/R17Chatham/edited.json.gz` and checks its source hash. The revised export contains 28,380 visible and 1,638 collision triangles.
+
+```powershell
+& 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe' --background Art/World/R17/Chatham.blend --python-exit-code 1 --python tools/regional/r17/chatham/scene.py -- export
+python -B tools/regional/r17/chatham/check.py
+```
+
+[The tests](check.py) cover transfer precision, both jambs and the head of every opening, recessed panels, roof joins and three lines up each flight against C321 terrain. The roof comparison uses `Saved/phase4c/work/ept_d8_7.npy` when available. Check integrated paths, tree clearance, route traversal and recognition separately.
+
+Review of the first export found missing rear faces on the four stacks and wing handrails. The revised model closes these parts and checks them from both sides with horizontal rays. It adds the sandstone facing beside the curved stairs. The faded porch marks on the west wall remain a possible paint detail. The river stairs ease from a level top landing to a 2.7% cross slope at the lowest tread.
+
+The standalone house check assumes 2 cm of paving at the two main approaches. Use the [integrated grounds check](grounds.md#check-the-fit) for the installed rise. Of 175 sample points, 38 landed on bare terrain, including much of the river stair's outer arc. The measured first rises ranged from about 4 to 23 cm across all five flights.

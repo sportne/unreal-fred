@@ -116,6 +116,8 @@ Run the same cameras twice to isolate the street changes. The first command show
 
 ### Chatham and Carter
 
+The `HVChatham` camera covers a house on Chatham Heights. Neither HV footprint is [Chatham Manor](../../r17/chatham/README.md). Use the [R17 viewpoints](../../r17/README.md#visit-the-landmarks) for the manor and gardens at 120 Chatham Lane.
+
 The two groups in HV lie about 2 km apart. Load the original batches for the cameras in each group so a distant streamed batch cannot leave a second building in the frame. The two local renders share street and planting IDs. The gallery counts those IDs once and checks the source group for each camera.
 
     python -B tools/regional/blocks/expansion/pair.py estate --blocks HV --only HVChatham HVHedge HVEstate

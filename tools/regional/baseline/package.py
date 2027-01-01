@@ -28,6 +28,7 @@ TRAFFIC_PARTITION = "bf121bc50966c92fa4042d443a1fc0c5e9bbb48fa5baa89c2fff19e4c9a
 # Matched all 84 R16 labels and external packages to their streamed cells.
 FINISH_PARTITION = "c1fdf6dee6d380f80c0612fef380f6773a9aa8bb724d06eb38cb2bf5ad88f396"
 R16 = Path(__file__).resolve().parents[1] / "r16"
+LANDMARKS = R16.parent / "r17/landmarks/release.json"
 BRIDGE_TILES = {"C1", "C2", "C315", "C320", "C321", "C326"}
 BRIDGE_ROOT = "/Game/World/Regional/Bridges/"
 TREE_LODS = {f"/Game/RegionalVegetation/Intermediate/SM_Mid_{name}.uasset"
@@ -169,6 +170,9 @@ def expansion_packages():
         assets.add(elevator_root + name + "_Retained.uasset")
     assets.update(elevator_root + name + ".uasset" for name in (
         "SM_StationElevators", "SM_StationElevators_Collision"))
+    # The civic actors retain their neighbours on two trimmed versions.
+    for original in stage.read(LANDMARKS)["retired"]:
+        assets.remove(original)
     assets.update("/Game/Streetscape/SM_Fred_" + name + ".uasset"
                   for name in ("Hydrant", "RoadwayArm", "RoadwayPost"))
     assets.add("/Game/MarketSquare/StreetLife/SM_MSI_RibbonBench.uasset")
@@ -238,6 +242,26 @@ def station_packages(actors):
     return {row[k] + ".uasset" for k in ("original", "mesh")}
 
 
+def landmark_packages(actors, files):
+    """Follow the installed landmark actors through both distance ranges."""
+    release = stage.read(LANDMARKS)
+    owners, meshes = release["actors"], release["meshes"]
+    assert len(release["retired"]) == len(set(release["retired"])) == 2
+    retired = release["retired"] + release["distant_retired"]
+    assert len(retired) == len(set(retired)) == 4
+    stale = [path for path in retired if path.casefold() in files]
+    assert not stale, ("Superseded landmark meshes still packaged", stale)
+    assert len(owners) == 5 and set(owners) == {m["actor"] for m in meshes.values()}
+    assert len(meshes) == 12 and sum(m["hidden"] for m in meshes.values()) == 3
+    cooked = {(label, path + ".uasset") for label, path, _ in actors.values()}
+    for name, actor in owners.items():
+        assert (name, actor["path"]) in cooked, name
+    for path, entry in list(meshes.items()) + [(a["path"], a) for a in owners.values()]:
+        src = stage.REPO / "Content" / path.removeprefix("/Game/")
+        assert stage.sha(src) == entry["sha256"], path
+    return set(meshes)
+
+
 def finishes(actors):
     rows = {k: v for k, v in actors.items() if finish_cell(v[0])}
     assets = {"/Game/" + p.relative_to(stage.REPO / "Content").as_posix()
@@ -280,8 +304,9 @@ def main():
         assert len(streets) == (170 if expanded else 0)
         if expanded:
             assert stage.digest(streets) == STREET_PARTITION, "Street actor assignments changed"
-        extra = finishes(actors) | traffic_packages(actors) | station_packages(actors)
-        count = check_files(listing(), keys, expanded, extra)
+        files = listing()
+        extra = finishes(actors) | traffic_packages(actors) | station_packages(actors) | landmark_packages(actors, files)
+        count = check_files(files, keys, expanded, extra)
         spatial = sum(bool(cell) for _, _, cell in actors.values())
         print(json.dumps(dict(package=package, log=log.name, maps=2, cells=len(keys),
                               spatial=spatial, persistent=len(actors) - spatial, meshes=count)))
