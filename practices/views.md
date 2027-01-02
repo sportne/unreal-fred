@@ -1,5 +1,7 @@
 # Check a suspected visual defect
 
+When checking exposure changes, compare identical motion with manual exposure and allow for delayed GPU readback. A cut can reset adaptation. In the [William Street test](../tools/regional/r20/transition.py) at 30 Hz, calling `LogLoc` immediately after `BugItGo` reported the new pawn position and the previous camera rotation on all three passes. Check that offset across the sequence before diagnosing a route error. Settled stills should match the requested pose directly.
+
 1. Compare a correction with the revision that showed the defect. Keep the original baseline for the overall comparison. Match camera position, orientation, lens and lighting. Verify eye height over the walk. A Sophia baseline camera sat inside the original porch. Recapture both views from a valid position. Test the first few metres of the sightline as well as the camera center. In [the Lafayette court](../tools/regional/blocks/expansion/lafayette.md), the original position was outdoors but faced a wall only 1.2 m away. A close doorway study can legitimately start that near. Judge clearance by what the view is meant to show.
 2. Test perspective before reshaping geometry. At 1013 Princess Anne a close view hid the roof pitch. Back up, inspect an oblique view and compare the measured rise and run. If an opening disappears, inspect adjoining faces too. A stretched chimney wall hid the loft at 818 Sophia.
 3. Verify the feature is visible before scoring the image. At 417 William a proxy tree hid both dormers even in the closer view. Keep the ordinary street shot and label any view with the canopy hidden as diagnostic. Use geometry checks to confirm contacts that images cannot resolve.
@@ -17,6 +19,24 @@ Check a reused camera route against the street map before describing it. The [hi
 For views through railings, sample sightlines from eye height to several points across the space. At the [Hanover courts](../tools/regional/blocks/expansion/campus.md) a solid fence blocked all 120 samples. Open rails blocked eight. That isolates the fence. Check the complete view too, including the net, trees and grade.
 
 For procedural alternatives, judge the street view before reading measurements. A plausible draft can still lose to the existing building. In [R11](../tools/regional/rollout/R11.md#walking-height-review), Kenmore lost its upper windows despite a close roof fit. The Charles entrance improved even though the roof still differed from the scan by 1.59 m. Use measurements to diagnose the issue a player sees. A picture alone cannot establish collision or access.
+
+## Comparing street lamps
+
+For [fixed fixtures](../tools/regional/r20/night_views.py), match mesh and world position before comparing fade weights along the same route. The 922 Caroline lantern occupied slot 0 in R20B and slot 5 in R20D. Different approaches can legitimately retain different nearby lamps. If the fixtures themselves move, match their source IDs instead.
+
+## Comparing nearby shadows
+
+To strengthen contact near the camera on the GTX profile, check the effective ambient occlusion settings first. In [R20C](../tools/regional/r20/README.md#r20c--shadows), increasing intensity from 0.50 to 0.70 and fade width from 50 to 70 m together kept the same nominal fade from 30 to 80 m. This depends on UE 5.9 GTAO with spatial filtering and the default power. With the spatial filter disabled, the intensity adjustment can be bypassed. Check a close porch and a distant roof view in the actual game before judging the change.
+
+## Haze and the sky
+
+Match game time as well as the weather and sun presets. The painted sky keeps moving when the sequences pause. In [R20D](../tools/regional/r20/README.md#r20d--atmosphere), matching each shot by fixed tick aligned the cloud field across six settings. Use partial cover to test cloud shadows, then clear and fully overcast skies as controls. The 10 km height-fog cutoff keeps analytic haze off the distant dome. Volumetric scattering is composited separately, so compare a strip of open sky as well as the horizon.
+
+## Approaching lights and rain
+
+Track a lamp by its world position before it enters the foreground. Compare its first visible contribution and its largest change per frame. In [R20F](../tools/regional/r20/README.md#r20f--rain-and-streetlights), two lamps were already inside the 65 m search range but had to wait for one of eight lights. Increasing the search radius alone would leave the delay. Where the lamps are already active, check their spacing against the size of each pool instead.
+
+Hold the sky overcast to isolate rain. Look diagonally under cover so the camera can see both blocked and exposed drops. Looking straight out from a narrow canopy can legitimately give zero blocked drops. Check the paving from both directions as well. On the William stairs a head-on camera saw mostly risers, while the reverse view showed the wet treads.
 
 ## Facets on a slope
 
@@ -47,6 +67,8 @@ The [218 William sill](../tools/regional/r15/gtx/README.md) changed 12 triangles
 ## When faster rendering causes a streaming pause
 
 Measure distance against elapsed time. With an uncapped camera advancing 3 m per frame, [the GTX trial](../tools/regional/r15/profile.md) actually covered 210 m/s. Keep those pauses in the throughput result. Repeat the same path paced at the intended 90 m/s to check streaming and record the initial teleport separately. A capped run cannot measure uncapped FPS.
+
+For [R20G](../tools/regional/r20/README.md#r20g--renderer-comparison), the fixed step belongs to photography only. For measured travel remove fixed-step flags, confirm the limiter readback and report distance divided by elapsed seconds per window alongside the worst frame. An average can hide a hitch. When shortening a long UE command line with `exec`, check the macro dispatch, expanded command and resulting view. Seeing the macro name alone only proves dispatch.
 
 ## Check a foliage speedup
 
@@ -81,6 +103,12 @@ For site-specific glass, take the [pane list](../tools/regional/r19/region_shop.
 from the final assembled openings. GE 2310634 kept 14 of 24 provisional
 panes after the wings were joined. Retaining all 24 would project shelving
 over doorways. Use each pane’s own facing and sill, especially at corners.
+
+## Sunlight gets through a porch roof
+
+Check the underside in both directions. At [703 Lee](../tools/regional/r20/README.md#703-lee) the two ends met the house, but a step in the surveyed outline left a triangular gap over the door. Check coverage along the entire wall and confirm it in oblique, sunlit views. Overlap in plan can still leave a vertical opening. Fix the joint before adjusting shadow bias.
+
+When rewriting an existing multilevel static mesh with Geometry Script, compare the saved screen thresholds as well as triangle counts. UE 5.9 kept all three counts at 703 Lee but cleared the thresholds. [Wait for the reduced mesh, restore the thresholds and reopen the asset](../tools/regional/r20/lee_porch.py). A single-level mesh has no distance switch to restore.
 
 ## Windows disappear in a whole block
 

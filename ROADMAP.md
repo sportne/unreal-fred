@@ -1,6 +1,6 @@
 # Fredericksburg roadmap
 
-**R19 is complete.** The [city baseline](tools/regional/baseline/README.md#reviewed-package) includes the [regional dry finishes](tools/regional/r19/README.md#regional-rollout). [R20](#r20--lighting-and-weather) starts with ambient light in alleys and under porches.
+**R20 is complete. R21 starts with planting.** The [regional city](tools/regional/baseline/README.md#reviewed-package) starts dry with [rain and thunderstorms](tools/regional/r20/README.md#r20f--rain-and-streetlights) available in F10. Keep DX11 and cascaded shadows. The warning-free virtual shadow trial lost distant shade in flight.
 
 The goal is a city residents recognize and enjoy exploring on foot. Aim for roughly 80% fidelity in the 6.31 km² playable area and first 200 m of scenery. Judge that by the view from the street, including distinctive buildings, street proportions, materials, planting and activity. Beyond that band, prioritize the skyline and views into the distance.
 
@@ -58,15 +58,15 @@ These **historical GTX planning estimates in FPS** used a mix of movement and st
 
 ### R20 · Lighting and weather
 
-- [ ] **R20A · Ambient light.** Use the [sky and lamp controls](tools/regional/r16/light.md#sky-and-street-lighting) to test an ambient cubemap as a low-cost approximation of bounced light in alleys and under porches.
-- [ ] **R20B · Exposure and grading.** Use manual exposure as a control. Check façade colors and adaptation on walks from shade into sun.
-- [ ] **R20C · Shadows.** Test ambient occlusion and contact shadows at steps and foundations and watch for moving shadow boundaries in long views.
-- [ ] **R20D · Atmosphere.** Tune haze and cloud shadows at river crossings and on the skyline. Trial volumetric haze separately.
-- [ ] **R20E · Night lighting.** Check the dark landing at the William stairs and the transition to dimmer blocks against fixture references.
-- [ ] **R20F · Rain.** Test falling rain, gradual wetting and drying, puddles and shelter under canopies.
-- [ ] **R20G · 4090 trials.** Revisit promising R18.5 options at dusk and in rain. Consider an optional preset only if the gains hold in motion at 1440p and 60 FPS.
+- [x] **R20A · Ambient light.** [Tested two cubemap strengths](tools/regional/r20/README.md) in the regional game. Keep the existing default. Gentle fill helped under porches at a cost of about 0.21 ms on the GTX. Retain it as an optional comparison for R20B.
+- [x] **R20B · Exposure and grading.** [Compared the original manual camera, a revised tone curve and bounded adaptation](tools/regional/r20/README.md#r20b--exposure-and-grading). Keep the original camera for shadow tests. Revisit dark doors and shutters at dusk in R20E.
+- [x] **R20C · Shadows.** [Tested 15 views and a downtown flight](tools/regional/r20/README.md#r20c--shadows). Short contacts helped two porches. All four variants showed shadows strengthening as the camera approached. Keep current settings.
+- [x] **R20D · Atmosphere.** [Compared six settings over the river and downtown](tools/regional/r20/README.md#r20d--atmosphere). Adopted weather-dependent height haze for the regional city. Cloud shadows remain optional. Retained the existing directional fade because the wider fade left the approaching roof shadows visible.
+- [x] **R20E · Night lighting.** [Compared 17 views and a Caroline sweep](tools/regional/r20/README.md#r20e--night-lighting). Adopted wider pools from existing lamps. Cool sky fill remains optional. The alley crossing and lower William landing still need local light.
+- [x] **R20F · Rain.** [Adopted the extended lamp reach, rain, wetting, drying, puddles and thunderstorms](tools/regional/r20/README.md#r20f--rain-and-streetlights). The city starts dry. Shelter covers selected canopies and a porch.
+- [x] **R20G · 4090 trials.** [Compared DX11, DX12 and DX12 with virtual shadows](tools/regional/r20/README.md#r20g--renderer-comparison). All held 60 FPS at native 1440p on short paced routes. Virtual shadows helped in direct light. The [final shadow test](tools/regional/r20/README.md#4090-virtual-shadows) ruled out the limited-range setting for citywide use.
 
-Check a complete day and weather cycle, including sheltered surfaces, glass, lamp pools and street readability at night. Compare the same dry and wet routes on the GTX.
+- [x] **R20 final check.** [Verified a complete day, rain, lightning, drying and dawn](tools/regional/r20/README.md#gtx-day-and-weather) on the GTX. Dry and rainy street samples held the 60 FPS cap. Repaired the [703 Lee porch](tools/regional/r20/README.md#703-lee) and checked both renderers.
 
 ### R21 · Vegetation and wildlife
 
@@ -114,6 +114,7 @@ These are known exceptions to the installed work. Recheck them when the related 
 
 | Area | What remains |
 | --- | --- |
+| Lighting and weather | Improve local lamp spill at the lower William landing and plaza, wet contrast on slabs and the edges of isolated puddles. The [virtual shadow option](tools/regional/r20/README.md#4090-virtual-shadows) still needs a way to retain distant tree and building shadows without overloading the marking queue. |
 | Surface review | Workshop VGIN 2325041 near UE (71, −2070) m has grass above the threshold and lower glazing in both R19 builds. Check the grade against the building when revisiting that area. The AI_Gravel yard uses five painted stalls on loose stone. Verify the actual finish before altering the parking plan. Check hard yard margins when adding R21 planting. |
 | Crossings and signs | [86 crossings](tools/regional/r16/traffic/landings.json) have 51 raised curb ends and 57 other landing concerns. Two lines remain ambiguous at William and Washington, and Caroline and Dixon. Check the Willis and Young circle and obscured Washington Avenue corners at Russell, Fauquier and Pierson. [Survey limits](tools/regional/r16/traffic/pictometry.md) matter for sign placement. |
 | Streets and walks | [Road coverage](tools/regional/r16/roads.md#coverage) includes uncertain turn lanes, US 1 near Mary Washington Boulevard, Hanson and Cambridge, bridge lines and ramps. Revisit Washington Avenue, College at William, the Hanover lamp, the William bank at College, sidewalk gaps and garage approaches. Check the William signal mast if the player or landing changes. |
@@ -128,5 +129,5 @@ These are known exceptions to the installed work. Recheck them when the related 
 | R7–R10 · Measurement and adoption | Measured the combined region, tested rendering and collision changes and adopted the [R8i foundation](tools/regional/rollout/R8i.md). The modular building trials informed later production. The current city supersedes the standalone experiments. |
 | R11 · Building methods | Tested automated fitting, imagery and reusable components. The resulting [production tools](tools/regional/buildings/production/README.md) support supervised batches and individual corrections. The [F10 developer menu](Plugins/FredDevMenu/README.md) was added alongside R12A for development builds. |
 | R15 · Performance | Adopted building and tree distance models. The [daytime comparison](tools/regional/r15/gtx/README.md) averaged 80.62 FPS using the [optional GTX profile](tools/regional/r15/profile.md), above the 70 FPS average goal before adding activity. Skyline, Lafayette and Glide each fell below 70. A later [woodland change](tools/regional/horizon/README.md#packaged-city-check) gained about 6% on two flights with slower 99th-percentile frames. |
-| R16 · Environment | Integrated [street furniture, planting, paths, road markings, materials, bridges and lighting](tools/regional/r16/README.md). The sky cycles through clear, cloudy and overcast conditions. Rain and wet surfaces remain future work. |
+| R16 · Environment | Integrated [street furniture, planting, paths, road markings, materials, bridges and lighting](tools/regional/r16/README.md). The sky cycles through clear, cloudy and overcast conditions. R20F adds a manual rain preset to the regional city. |
 | R16A–D · Street controls | [Screened 382 junction nodes](tools/regional/r16/traffic/README.md#what-the-coverage-means), added signs, markings and curb transitions, and animated 27 signal groups. Timings and many positions are estimates. The game has no driving simulation yet. |

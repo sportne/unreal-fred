@@ -16,7 +16,7 @@ class FFredDevMenuModule final : public IModuleInterface
         FWorldDelegates::OnWorldPostActorTick.AddRaw(this, &FFredDevMenuModule::Update);
         FWorldDelegates::OnWorldCleanup.AddRaw(this, &FFredDevMenuModule::Cleanup);
         Command = IConsoleManager::Get().RegisterConsoleCommand(TEXT("Fred.Dev"),
-            TEXT("Fredericksburg | open close status fly speed <m/s> walk market caroline alley william bridge sophia back dawn noon dusk night dayplay clear clouds overcast weatherplay trees shadows reset | Regional only: sunken franklin shaw (fly)"),
+            TEXT("Fredericksburg | open close status fly speed <m/s> walk market caroline alley william bridge sophia back dawn noon dusk night dayplay clear clouds overcast weatherplay trees shadows reset | Regional only: rain storm sunken franklin shaw (fly)"),
             FConsoleCommandWithWorldAndArgsDelegate::CreateRaw(this, &FFredDevMenuModule::Execute));
     }
 

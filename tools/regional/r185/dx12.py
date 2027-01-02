@@ -124,7 +124,7 @@ def install(ssh, scp, remote):
     print("Transferred experimental package", package, flush=True)
 
 
-def run(host, cases, deploy, suffix):
+def run(host, cases, deploy, suffix, *, make_plan=schedule):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]*", host):
         raise ValueError("Use the approved 4090 SSH alias")
     ssh = ["ssh", "-o", "BatchMode=yes", host]
@@ -135,7 +135,7 @@ def run(host, cases, deploy, suffix):
     manifest, _ = m.verify(OUT)
     for name in cases:
         tag = "fx" + name + suffix
-        plan = schedule(features.CASES[name], tag, manifest)
+        plan = make_plan(features.CASES[name], tag, manifest)
         target = OUT / (tag + ".json")
         if target.exists() or (OUT / tag).exists():
             raise FileExistsError("Use a new label for a different capture")
@@ -144,7 +144,7 @@ def run(host, cases, deploy, suffix):
         subprocess.run([*scp, target, remote], check=True)
         command = ("powershell -NoProfile -NonInteractive -File FredPlaytest/bench.ps1 "
                    f"-Tag {tag} -PlanHash {sha(target)}")
-        print("Fixed holds", name, flush=True)
+        print("Capture", name, flush=True)
         result = subprocess.run([*ssh, command])
         subprocess.run([*scp, remote + tag, OUT], check=True)
         result.check_returncode()

@@ -171,7 +171,14 @@ TSharedRef<SWidget> FFredDevSession::BuildPanel()
     Add(Line, Button(TEXT("Clear"), TEXT("clear"), Weather.IsValid()));
     Add(Line, Button(TEXT("Clouds"), TEXT("clouds"), Weather.IsValid()));
     Add(Line, Button(TEXT("Overcast"), TEXT("overcast"), Weather.IsValid()), 1.25f);
+    if (bRegionalMap) { Add(Line, Button(TEXT("Rain"), TEXT("rain"), Weather.IsValid())); }
     Add(Line, Button(TEXT("Auto"), TEXT("weatherplay"), Weather.IsValid()));
+    if (bRegionalMap)
+    {
+        Line = Row();
+        Add(Line, Button(TEXT("Thunderstorm"), TEXT("storm"), Weather.IsValid()));
+        Add(Line, Label(TEXT("Lightning and thunder"), 10, Muted), 1.45f);
+    }
 
     Heading(TEXT("VISIBILITY"), FText::FromString(TEXT("Green = visible")));
     Line = Row();

@@ -9,7 +9,7 @@ in place.
 
 ## Sky and street lighting
 
-The [F10 weather controls](../../../Plugins/FredDevMenu/Source/FredDevMenu/Private/FredPanel.cpp) provide Clear, Clouds, Overcast and Auto. They alter the sky and the light reaching the street. The current map has no falling rain, splashes or weather-driven wet pavement.
+The [F10 weather controls](../../../Plugins/FredDevMenu/Source/FredDevMenu/Private/FredPanel.cpp) in R16 provided Clear, Clouds, Overcast and Auto. R20F adds [optional rain and wet paving](../../../Plugins/FredLighting/README.md#regional-rain) in the regional game.
 
 [ambient_run.py](ambient_run.py) adjusts each map’s existing Day sequence once. Use `FRED_R16_AMBIENT_MODE` with `inspect`, `apply` and `verify` in separate commandlets. Only 125 of the 241 ambient keys change per map. The night floor rises from 0.24 to 0.36, tapering to the earlier curve before the F10 dawn and dusk presets. Noon stays at 0.83. Verification checks the other twelve animated channels, both Weather assets, autoplay and the binding to each map’s own `MS_Sky` light. Apply only to the original pair. After an interrupted save restore both backups from `Saved/R16/ambient/before` with the editor closed.
 

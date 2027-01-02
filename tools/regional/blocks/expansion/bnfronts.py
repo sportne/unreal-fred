@@ -2,7 +2,7 @@
 
 from . import bnpublic
 from .districtfronts import District, dormer_row, house, secondary
-from .fronts import BUFF, CREAM, MIST, Design, c
+from .fronts import BUFF, CREAM, MIST, Design, c, sh
 from .nfronts import porch
 from .westfronts import walls
 
@@ -94,6 +94,19 @@ PLANS = {
 
 class Frederick(District):
     def build(self, key):
+        if key == "VGIN:2311676":
+            # 703 Lee has a straight wall. The independent porch outline steps
+            # 25 cm clear of it halfway across the door. Continue along that
+            # return to seat the roof about 5 cm into the wall. Leave both
+            # ends, the front edge, posts and survey polygons as published.
+            roof = self.site(2311676)
+            points = list(roof.exterior.coords)[:-1]
+            assert len(points) == 6
+            corner = (points.index(min(points)) + 4) % len(points)
+            points[corner] = tuple(
+                a + 0.60 * (b - a) for a, b in zip(points[corner], points[corner - 1])
+            )
+            return self.piece(sh.Polygon(points), None, self.porches[2311676])
         mesh, panels = super().build(key)
         i = int(key[5:])
         if i in PLANS:

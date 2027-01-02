@@ -22,9 +22,18 @@ def william():
         292: " mode=1 collision=1 day=280.00 playing=0 weather=10.00 playing=0 shadows=1",
         293: ("LogFredLighting: Display: status sky=1 solarZ=-0.8660 factor=1.0000 pools=1 gain=1.00 "
               "hazeDensity=0.00220 levels=1 pending=0 fixtures=20 active=1\n"
+              "LogFredLighting: Display: ambient mode=1 active=0 intensity=0.00000 solarZ=-0.8660 coverage=0.5 mips=0\n"
               "LogFredLighting: Display: slot=1 mesh=SM_Fred_RoadwayArm cm=(X=-7960.74 Y=5573.57 Z=1537.11) "
               "weight=1.0000 target=1.0000 intensity=4.7500 radius=1390 shadows=0"),
     }
+
+
+def regional(log):
+    header, slots = log.split("\n", 1)
+    return (header.replace("fixtures=20", "fixtures=1652") + " reach=1 budget=24 rangeCM=8500\n"
+            "LogFredNight: Display: night mode=1 fill=0 intensity=0.00000 mips=0\n"
+            + slots.replace("radius=740", "radius=850").replace("radius=780", "radius=1150")
+            .replace("intensity=2.8 ", "intensity=3.05 ").replace("4.7500 radius=1390", "4.2500 radius=2050"))
 
 
 class TravelChecks(unittest.TestCase):
@@ -89,6 +98,20 @@ class TravelChecks(unittest.TestCase):
         day = log.split("levels=")[0] + "levels=0 pending=0 fixtures=0 active=0"
         self.assertFalse(travel.lighting(day, travel.POSES["william"], "william", "noon", True)["slots"])
 
+    def test_map_defaults(self):
+        log = regional(william()[293]).replace("slot=1", "slot=23")
+        pos = (-8049.84, 4695.74, 798)
+        self.assertIn(23, travel.lighting(log, pos, "william", "night", True)["slots"])
+        for old, new in [("slot=23", "slot=24"), ("mode=1", "mode=0"), ("fill=0", "fill=1"),
+                         ("reach=1", "reach=0"), ("budget=24", "budget=8"), ("rangeCM=8500", "rangeCM=6500"),
+                         ("radius=2050", "radius=1390"), ("4.2500", "4.7500")]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                travel.lighting(log.replace(old, new), pos, "william", "night", True)
+        main = william()[293].replace("active=1", "active=1 reach=0 budget=8 rangeCM=6500")
+        self.assertIn(1, travel.lighting(main, pos, "william", "night", False)["slots"])
+        with self.assertRaises(ValueError):
+            travel.lighting(main.replace("reach=0", "reach=1"), pos, "william", "night", False)
+
     def test_alley_walk(self):
         log = "?BugLoc=X=302.867 Y=4474.115 Z=316.300?BugRot=P=6.00 Y=153.590 R=0.00"
         self.assertEqual(travel.pose(log, "alley_walk")[0], 302.867)
@@ -121,6 +144,14 @@ class TravelChecks(unittest.TestCase):
 
         three = log([2, 0, 1])
         self.assertEqual(len(alley(three)["slots"]), 8)
+        extended = regional(three).replace("active=8", "active=9") + (
+            "\nLogFredLighting: Display: slot=18 mesh=SM_3L_Alley_South cm=(X=-1315.019 Y=5600.927 Z=560.3) "
+            "weight=1.0000 target=1.0000 intensity=2.0000 radius=850 shadows=0")
+        self.assertEqual(len(alley(extended)["slots"]), 9)
+        for bad in (regional(three), extended.replace("radius=850", "radius=740"),
+                    extended.replace("X=-1315.019", "X=-1312.019")):
+            with self.assertRaises(ValueError):
+                alley(bad)
         for city in (True, False):
             four = log([3, 0, 2, 1], city)
             self.assertEqual(len(alley(four, city)["slots"]), 8)

@@ -14,7 +14,7 @@ import rhi
 
 
 SCENES = (("noon", "clear"), ("dusk", "clear"), ("noon", "overcast"), ("night", "clear"))
-SECONDS = {"noon": 40, "dusk": 152, "night": 280, "clear": 130, "overcast": 56}
+SECONDS = {"noon": 40, "dusk": 152, "night": 280, "clear": 130, "clouds": 10, "overcast": 56}
 
 
 def schedule(label, package, gpu, light, weather):
@@ -60,6 +60,12 @@ def verify(folder, plan):
     if capture.views.verify(folder) != meta or {p.stem for p in folder.glob("*.png")} != set(meta["shots"]):
         raise ValueError(f"Unexpected photograph set or schedule in {folder}")
     log = (folder / "capture.log").read_text(encoding="utf-8-sig")
+    verify_profile(folder, plan, log)
+
+
+def verify_profile(folder, plan, log):
+    """Check actual renderer, lighting and weather for stills and fixed-step captures."""
+    meta = plan["report"]
     rhi.check_woodland(log)
     if (re.search(r"Error:|Fatal error|Ensure condition failed|Failed to compile|Failed to load package", log)
             or f'gpu="{meta["gpu"]}"' not in log or plan["startup"] not in log

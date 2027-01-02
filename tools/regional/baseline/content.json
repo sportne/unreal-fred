@@ -1,7 +1,7 @@
 {
   "Content/": {
-    "files": 11168,
-    "sha256": "1d93b3d8598de149fcb71cc4fc24fdc0b0c9a9ebfac17bb0595d395405947360"
+    "files": 11184,
+    "sha256": "90f8295a24f08fd91d8c061ce34dc78baff0925c0412dfcffa96aab322a19bef"
   },
   "Content/MarketSquare/": {
     "files": 487,
@@ -21,7 +21,7 @@
   },
   "Content/World/Regional/CityBlocks/": {
     "files": 734,
-    "sha256": "0686475cd9b420e23f3a97d79cb29ceb039bd8313f5aa1921641c181bd09d744"
+    "sha256": "19437845d13191b5c3d126a5f75582e91da3618015bdf44a891f8263f3906829"
   },
   "Content/World/Regional/StreetFinish/": {
     "files": 126,
@@ -38,5 +38,9 @@
   "Content/R19Pilot/": {
     "files": 21,
     "sha256": "a2154efb28945900fa8f8efacf6f2aa8279217fe519393cafc3db399949a551c"
+  },
+  "Content/World/Regional/Lighting/": {
+    "files": 16,
+    "sha256": "b831f2dc9d5b300686ce25b0308a8a4b78a83fd0c65dff75f6f8dce82924a4f3"
   }
 }

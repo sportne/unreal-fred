@@ -4,10 +4,19 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "HAL/IConsoleManager.h"
 #include "LevelSequence.h"
 #include "LevelSequenceActor.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogFredDev, Log, All);
+
+static void RegionalRain(UWorld* World, const TCHAR* Command)
+{
+    if (World && !World->bIsTearingDown && !World->IsBeingCleanedUp())
+    {
+        IConsoleManager::Get().ProcessUserConsoleInput(Command, *GLog, World);
+    }
+}
 
 FFredDevSession::FFredDevSession(APlayerController* Owner)
     : PC(Owner), Pawn(Owner->GetCharacter()), Viewport(Owner->GetWorld()->GetGameViewport())
@@ -50,6 +59,10 @@ void FFredDevSession::SnapshotSky(ULevelSequencePlayer* Player)
 
 void FFredDevSession::RestoreSky()
 {
+    if (bRegionalMap && PC.IsValid() && OriginalSky.Contains(Weather.Get()))
+    {
+        RegionalRain(PC->GetWorld(), TEXT("Fred.Rain dry"));
+    }
     // A replacement pawn can inherit these same players. Never evaluate Sequencer during teardown.
     for (const auto& Pair : OriginalSky)
     {
@@ -212,6 +225,7 @@ void FFredDevSession::Run(const FString& Key)
     else if (Key == TEXT("reset"))
     {
         ResetLayers();
+        if (bRegionalMap) { RegionalRain(PC->GetWorld(), TEXT("Fred.Rain dry")); }
         for (auto* Player : { Day.Get(), Weather.Get() })
         {
             if (Player)
@@ -233,25 +247,35 @@ void FFredDevSession::Run(const FString& Key)
             {TEXT("dawn"), 408}, {TEXT("noon"), 40}, {TEXT("dusk"), 152}, {TEXT("night"), 280},
             {TEXT("clear"), 130}, {TEXT("clouds"), 10}, {TEXT("overcast"), 56}
         };
-        const bool bWeather = Key == TEXT("clear") || Key == TEXT("clouds") ||
+        const bool bStorm = bRegionalMap && Key == TEXT("storm");
+        const bool bRain = bStorm || (bRegionalMap && Key == TEXT("rain"));
+        const bool bWeather = bRain || Key == TEXT("clear") || Key == TEXT("clouds") ||
                               Key == TEXT("overcast") || Key == TEXT("weatherplay");
         auto* Player = bWeather ? Weather.Get() : Day.Get();
         auto& Preset = bWeather ? WeatherPreset : DayPreset;
         if (!Player) { Message = TEXT("Sequence unavailable on this map"); }
         else if (Key == TEXT("dayplay") || Key == TEXT("weatherplay"))
         {
+            if (bWeather && bRegionalMap) { RegionalRain(PC->GetWorld(), TEXT("Fred.Rain off")); }
             SnapshotSky(Player);
             Player->Play();
             Preset.Empty();
             Message = TEXT("Cycle running");
         }
-        else if (const float* Time = Times.Find(Key))
+        else if (const float* Time = Times.Find(bRain ? FString(TEXT("overcast")) : Key))
         {
             SnapshotSky(Player);
             Player->Pause();
             Player->SetPlaybackPosition({*Time, EUpdatePositionMethod::Jump});
             Preset = Key;
             Message = TEXT("Preset held. Select Auto to resume.");
+            if (bWeather && bRegionalMap)
+            {
+                RegionalRain(PC->GetWorld(), bStorm ? TEXT("Fred.Rain storm") :
+                    bRain ? TEXT("Fred.Rain on") : TEXT("Fred.Rain off"));
+                if (bStorm) { Message = TEXT("Thunderstorm with occasional lightning and thunder."); }
+                else if (bRain) { Message = TEXT("Rain building. Select another sky to let the streets dry."); }
+            }
         }
         else { Message = TEXT("Command unavailable"); }
     }

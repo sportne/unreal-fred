@@ -107,6 +107,9 @@ def mesh(key, row, stock, report):
     if E.get_metadata_tag(sm, "R16_Hanover"):
         raise RuntimeError(f"{path} has a later Hanover sidewalk correction. "
                            "Verify that mesh with r16/hanover_run.py. See r16/hanover.md before reimporting.")
+    if E.get_metadata_tag(sm, "R20_Lee703"):
+        raise RuntimeError(f"{path} has the 703 Lee porch repair. Verify with r20/lee_porch.py "
+                           "or regenerate the part from the corrected BN recipe.")
     assert sm.get_num_triangles(0) == row["triangles"], (path, sm.get_num_triangles(0), row["triangles"])
     assert sm.get_num_sections(0) == len(materials) == len(sm.get_editor_property("static_materials")), path
     assert all(sm.get_material(i) == material for i, material in enumerate(materials)), path

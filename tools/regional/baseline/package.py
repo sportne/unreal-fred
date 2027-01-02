@@ -325,6 +325,8 @@ def check_contents(log, files):
     cooked = {p for p in files if p.startswith("/game/r19pilot/") and p.endswith(".uasset")}
     assert cooked == {p.casefold() for p in surfaces}, ("Unexpected R19 surface selection", cooked)
     extra |= surfaces
+    # Native rain and wet-surface lookups are soft references.
+    extra |= checked_folder("Content/World/Regional/Lighting/")
     corridors, retired = corridor_packages(files)
     count = check_files(files, keys, expanded, extra | corridors, retired)
     spatial = sum(bool(cell) for _, _, cell in actors.values())

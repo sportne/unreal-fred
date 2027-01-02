@@ -142,6 +142,20 @@ def check_travel(plans, native_day=False):
                 tick, _, command = item.partition(":")
                 if tick.isdecimal() and command in setup:
                     continue
+                if name == "Ambient" and tick.isdecimal() and command in {
+                    "Fred.Dev noon", "Fred.Dev clear", "Fred.Dev status", "Fred.Lighting.Status",
+                    "Fred.Ambient 0", "Fred.Ambient 1", "Fred.Ambient 2",
+                    "Fred.Grade 0", "Fred.Grade 1", "Fred.Grade 2",
+                    "Fred.Shade 0", "Fred.Shade 1", "Fred.Shade 2", "Fred.Shade 3",
+                    "Fred.Dev clouds", "Fred.Air 0", "Fred.Air 1", "Fred.Air 2",
+                    "Fred.Air 3", "Fred.Air 4", "Fred.Air 5",
+                    "Fred.Dev night", "Fred.Night 0", "Fred.Night 1", "Fred.Night 2",
+                    "Fred.Dev overcast", "Fred.Dev storm", "Fred.Rain dry", "Fred.Rain soaked",
+                    "Fred.Lighting.Reach 0", "Fred.Lighting.Reach 1",
+                }:
+                    if any(a <= int(tick) < b for a, b in plan["score"]):
+                        raise ValueError("Lighting command during a scored interval")
+                    continue
                 if not tick.isdecimal() or not re.fullmatch(r"BugItGo(?: -?\d+(?:\.\d+)?){6}", command):
                     raise ValueError(f"Unverified stationary command on {name}")
                 cuts.append(int(tick))

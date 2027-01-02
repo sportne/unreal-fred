@@ -22,6 +22,15 @@ class TestGTX(unittest.TestCase):
         shot = dict(frames=150, commands="20:BugItGo 0 0 0 0 0 0,80:BugItGo 1 2 3 4 5 6",
                     score=[[22, 80], [82, 150]])
         self.assertIsNone(measure.check_travel({"cut": {"Static": shot}}))
+        light = dict(shot, commands=shot["commands"] + ",19:Fred.Dev clouds,21:Fred.Ambient 1,80:Fred.Air 5,81:Fred.Shade 3"
+                     + ",17:Fred.Dev night,18:Fred.Night 2")
+        self.assertIsNone(measure.check_travel({"cut": {"Ambient": light}}))
+        for extra in ("22:Fred.Ambient 1", "21:Fred.Ambient 7", "21:Fred.Dev fly", "21:t.MaxFPS 0",
+                      "21:Fred.Grade 3", "22:Fred.Grade 2", "21:Fred.Shade 4", "22:Fred.Shade 1",
+                      "21:Fred.Air 6", "22:Fred.Air 2", "82:Fred.Dev clouds",
+                      "21:Fred.Night 3", "22:Fred.Night 1", "82:Fred.Dev night"):
+            with self.assertRaises(ValueError):
+                measure.check_travel({"cut": {"Ambient": dict(shot, commands=shot["commands"] + "," + extra)}})
         for span in ([5, 15], [20, 50], [21, 50], [78, 81], [80, 85], [81, 85], [82, 151]):
             with self.assertRaisesRegex(ValueError, "transition"):
                 measure.check_travel({"cut": {"Static": dict(shot, score=[span])}})

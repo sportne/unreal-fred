@@ -112,12 +112,11 @@ def blocks(log, level, commands):
     return result
 
 
-def check_alley(lamps, pos, place, city, factor):
-    # LogLoc gives the capsule center. Select uses the eye and gives existing slots
-    # a 200 cm advantage, so neither slot numbers nor their order are predictable.
+def check_alley(lamps, pos, place, city, factor, extended):
+    # LogLoc gives the capsule center. Selection uses the eye, and slot order can vary.
     eye = (*pos[:2], pos[2] + 64)
     nearest = sorted(ALLEY_LIGHTS, key=lambda p: math.dist(eye, p))
-    require(len(lamps) == 8, "Expected a full downtown lamp pool")
+    require(len(lamps) > 8 if extended else len(lamps) == 8, "Unexpected downtown lamp count")
     matched = set()
     for row in lamps.values():
         if row["mesh"] != "SM_3L_Alley_South":
@@ -126,11 +125,12 @@ def check_alley(lamps, pos, place, city, factor):
         weight = float(row["weight"])
         require(point not in matched and math.dist(row["xyz"], point) < 1
                 and math.dist(eye, point) < 3500 and abs(weight-factor) < .001
-                and float(row["radius"]) == 740 and abs(float(row["intensity"])-2*weight) < .001,
+                and float(row["radius"]) == (850 if extended else 740)
+                and abs(float(row["intensity"])-2*weight) < .001,
                 f"Incorrect alley wall lamp {row}")
         matched.add(point)
     missing = set(nearest) - matched
-    if city and place == "alley" and missing == {nearest[-1]}:
+    if city and not extended and place == "alley" and missing == {nearest[-1]}:
         # The fourth wall lamp competes with five nearby regional street fixtures.
         require(all(math.dist(eye, row["xyz"]) <= math.dist(eye, nearest[-1]) + 201
                     for row in lamps.values()), "A distant slot displaced the fourth alley lamp")
@@ -140,15 +140,27 @@ def check_alley(lamps, pos, place, city, factor):
 
 def lighting(text, pos, place, light, city, *, prior_pool=False):
     lines = re.findall(r"LogFredLighting: (?:Display: )?([^\r\n]+)", text)
+    lines = [line for line in lines if not line.startswith("ambient mode=")]
     require(lines and lines[0].startswith("status "), "Missing Fred.Lighting.Status")
     status = dict(pair.split("=") for pair in lines[0].split()[1:])
+    # Archived R16 captures predate Reach. New captures must start with the
+    # map defaults and should not rely on a command from the test harness.
+    current = bool({"reach", "budget", "rangeCM"} & status.keys())
+    extended = city and current
+    budget, distance = (24, 8500) if extended else (8, 6500)
+    if current:
+        require((status.get("reach"), status.get("budget"), status.get("rangeCM"))
+                == (str(int(city)), str(budget), str(distance)), status)
+    if extended:
+        require(re.findall(r"LogFredNight: Display: night mode=(\d+) fill=(\d+) intensity=([\d.]+) mips=(\d+)", text)
+                == [("1", "0", "0.00000", "0")], "Expected wider pools with sky fill off")
     _, solar, factor = SKY[light]
     require(status["sky"] == status["pools"] == "1" and status["pending"] == "0"
             and abs(float(status["solarZ"]) - solar) < .001
             and abs(float(status["factor"]) - factor) < .001
             and 0 < float(status["hazeDensity"]) <= .01, status)
     fixtures, active = int(status["fixtures"]), int(status["active"])
-    require(0 <= active <= 8 and active == len(lines)-1, status)
+    require(0 <= active <= budget and active == len(lines)-1, status)
     if light == "noon":
         require(active == fixtures == int(status["levels"]) == 0, status)
     elif place != "sunken":
@@ -163,18 +175,20 @@ def lighting(text, pos, place, light, city, *, prior_pool=False):
         xyz = tuple(map(float, coordinates.groups()))
         i = int(slot["slot"])
         weight = float(slot["weight"])
-        require(0 <= i < 8 and i not in lamps and slot["shadows"] == "0"
+        require(0 <= i < budget and i not in lamps and slot["shadows"] == "0"
                 and 0 <= weight <= factor+.001 and abs(float(slot["target"])-weight) < .001
-                and math.dist(pos[:2], xyz[:2]) <= 6501, line)
+                and math.dist(pos[:2], xyz[:2]) <= distance+1, line)
         lamps[i] = dict(slot, xyz=xyz)
     if place == "william" and factor:
         # L02_P_001_Arm uses the plaza pole's rotated +Y arm. A pole-origin light fails here.
         require(any(row["mesh"] == "SM_Fred_RoadwayArm"
                     and math.dist(row["xyz"], (-7960.74, 5573.57, 1537.11)) < 1
-                    and abs(float(row["weight"])-factor) < .001 and float(row["intensity"]) > 0
+                    and abs(float(row["weight"])-factor) < .001
+                    and int(row["radius"]) == (2050 if extended else 1390)
+                    and abs(float(row["intensity"])-factor*(4.25 if extended else 4.75)) < .001
                     for row in lamps.values()), "Missing or misplaced plaza arm")
     if place in ("alley", "alley_walk") and factor and not prior_pool:
-        check_alley(lamps, pos, place, city, factor)
+        check_alley(lamps, pos, place, city, factor, extended)
     return dict(status, slots=lamps)
 
 

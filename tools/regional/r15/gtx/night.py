@@ -49,12 +49,17 @@ def verify(text, plan, mode):
     for tick, report in zip(expected, reports, strict=True):
         fields = dict(pair.split("=") for pair in report.split())
         active = int(fields["active"])
+        # Archived runs predate the reach control and always used eight slots.
+        selection = tuple(fields.get(k) for k in ("reach", "budget", "rangeCM"))
+        if selection not in ((None, None, None), ("0", "8", "6500"), ("1", "24", "8500")):
+            raise ValueError(f"Unexpected lamp selection at {tick}: {report}")
+        budget = 24 if selection[0] == "1" else 8
         if not (
             int(fields["pools"]) == int(mode == "on")
             and fields["sky"] == "1"
             and abs(float(fields["solarZ"]) + .866) < .001
             and abs(float(fields["factor"]) - 1) < .001
-            and 0 <= active <= 8
+            and 0 <= active <= budget
             and (mode == "on" or active == 0)
         ):
             raise ValueError(f"Unexpected lighting at {tick}: {report}")
